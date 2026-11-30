@@ -57,6 +57,34 @@ def write_wav(path, x):
     with wave.open(path, "wb") as w:
         w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes(st.tobytes())
 
+
+def probe_dur(p):
+    return float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", p]))
+
+def measure_lufs(src, bas=None, bit=None):
+    cut = (["-ss", str(bas)] if bas else []) + (["-to", str(bit)] if bit else [])
+    out = subprocess.run(["ffmpeg", "-nostats", "-i", src] + cut + ["-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr
+    vals = [float(l.split("I:")[1].split("LUFS")[0]) for l in out.splitlines() if l.strip().startswith("I:")]
+    return vals[-1] if vals else -20.0
+
+def static_stats(a):
+    """Sabit kalan bölgelerin (tavan + iki kenar raf) kanal ortalaması/sapması: karakterlerden etkilenmez."""
+    h, w = a.shape[:2]
+    m = np.zeros((h, w), bool); m[: int(h * .14)] = True; m[:, : int(w * .07)] = True; m[:, int(w * .93):] = True
+    px = a[m].astype(float)
+    return px.mean(0), px.std(0) + 1e-3
+
+def color_match_filter(src, t, refst):
+    fr = subprocess.check_output(["ffmpeg", "-v", "error", "-ss", str(t + 0.1), "-i", src, "-frames:v", "1",
+                                  "-vf", f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H}", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"])
+    a = np.frombuffer(fr, np.uint8).reshape(H, W, 3)
+    mu, sd = static_stats(a); rm, rs = refst
+    parts = []
+    for ch, i in (("r", 0), ("g", 1), ("b", 2)):
+        g = float(np.clip(rs[i] / sd[i], 0.85, 1.15)); o = float(rm[i] - g * mu[i])
+        parts.append(f"{ch}='clip(val*{g:.4f}+({o:.2f}),0,255)'")
+    return "lutrgb=" + ":".join(parts)
+
 # ---------- overlay ----------
 def overlay(t, cfg, dur, F):
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
@@ -101,23 +129,41 @@ def overlay(t, cfg, dur, F):
 def main(cfgp):
     cfg = json.load(open(cfgp)); base = os.path.dirname(os.path.abspath(cfgp))
     tmp = os.path.join(base, "_tmp"); os.makedirs(tmp, exist_ok=True)
-    # 1) klipleri ortak biçime getir ve birleştir
-    norm = []
+    # 1) klipleri ortak biçime getir: renk eşleme + ses seviyesi eşleme, sonra yumuşak geçişle birleştir
+    ref = cfg.get("renk_referans")
+    refst = static_stats(np.asarray(Image.open(os.path.join(base, ref)).convert("RGB").resize((W, H)))) if ref else None
+    norm, durs = [], []
     for i, c in enumerate(cfg["klipler"]):
         c = c if isinstance(c, dict) else {"dosya": c}
         src = os.path.join(base, c["dosya"]); o = f"{tmp}/n{i}.mov"
         cut = (["-ss", str(c["bas"])] if "bas" in c else []) + (["-to", str(c["bit"])] if "bit" in c else [])
         vf = f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS}"
-        af = f"aresample={SR},volume={c.get('gain_db', 0)}dB"
+        if refst is not None and c.get("renk", True):
+            vf += "," + color_match_filter(src, c.get("bas", 0), refst)
+        hedef = c.get("lufs", cfg.get("lufs", -20))
+        gain = hedef - measure_lufs(src, c.get("bas"), c.get("bit")) + c.get("gain_db", 0)
+        af = f"aresample={SR},volume={gain:.2f}dB"
         if c.get("kuyruk"):
             vf += f",tpad=stop_mode=clone:stop_duration={c['kuyruk']}"; af += f",apad=pad_dur={c['kuyruk']}"
         run(["ffmpeg", "-v", "error", "-y", "-i", src] + cut + ["-vf", vf, "-af", af, "-ac", "2",
              "-c:v", "libx264", "-crf", "16", "-c:a", "pcm_s16le", "-ar", str(SR), o])
-        norm.append(o)
-    with open(f"{tmp}/list.txt", "w") as f:
-        for n in norm: f.write(f"file '{n}'\n")
-    run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", f"{tmp}/list.txt", "-c", "copy", f"{tmp}/cat.mov"])
-    dur = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f"{tmp}/cat.mov"]))
+        norm.append(o); durs.append(probe_dur(o))
+    xf = cfg.get("gecis", 0.25)
+    if len(norm) == 1 or xf <= 0:
+        with open(f"{tmp}/list.txt", "w") as f:
+            for n_ in norm: f.write(f"file '{n_}'\n")
+        run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", f"{tmp}/list.txt", "-c", "copy", f"{tmp}/cat.mov"])
+    else:
+        inp, fc, off, lv, la = [], [], 0.0, "[0:v]", "[0:a]"
+        for n_ in norm: inp += ["-i", n_]
+        for k in range(1, len(norm)):
+            off += durs[k - 1] - xf
+            fc.append(f"{lv}[{k}:v]xfade=transition=fade:duration={xf}:offset={off:.3f}[v{k}]")
+            fc.append(f"{la}[{k}:a]acrossfade=d={xf}[a{k}]")
+            lv, la = f"[v{k}]", f"[a{k}]"
+        run(["ffmpeg", "-v", "error", "-y"] + inp + ["-filter_complex", ";".join(fc), "-map", lv, "-map", la,
+             "-c:v", "libx264", "-crf", "16", "-c:a", "pcm_s16le", f"{tmp}/cat.mov"])
+    dur = probe_dur(f"{tmp}/cat.mov")
     # 2) ses katmanları
     n = int(SR * dur); fx = roomtone(dur)
     for e in cfg.get("sesler", []):
