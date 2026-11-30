@@ -1,24 +1,29 @@
 {
-  "klipler": ["K1.mp4", "K2.mp4", "K3.mp4", "K4.mp4"],
+  "klipler": [
+    {"dosya": "K1.mp4", "gain_db": 9},
+    {"dosya": "K2.mp4", "bit": 1.25, "gain_db": 9},
+    {"dosya": "K3.mp4"},
+    {"dosya": "K4.mp4", "kuyruk": 2.5}
+  ],
   "cikti": "benzinlik-2026-11-30.mp4",
   "tarih": "30 Kasım 2026",
   "yer": "Bolu Dağı · karla karışık yağmur",
-  "pompa": {"bas": 9.0, "bit": 15.0, "litre": 12.4, "fiyat": 71.30},
+  "pompa": {"bas": 3.4, "bit": 6.6, "litre": 12.4, "fiyat": 71.30},
   "sesler": [
-    {"tur": "tik", "t": 8.6, "gain": 0.5},
-    {"tur": "zil", "t": 17.5, "gain": 0.7},
-    {"tur": "zil", "t": 30.0, "gain": 0.7}
+    {"tur": "tik", "t": 3.3, "gain": 0.5},
+    {"tur": "zil", "t": 6.2, "gain": 0.5},
+    {"tur": "zil", "t": 20.5, "gain": 0.5}
   ],
   "altyazi": [
-    {"bas": 19.2, "bit": 21.2, "en": "Welcome! Cold out there, huh?", "tr": "Hoş geldin! Dışarısı soğuk, değil mi?"},
-    {"bas": 21.3, "bit": 23.9, "en": "Freezing! Just this water and these chips, please.", "tr": "Buz gibi! Sadece bu su ve bu cips, lütfen."},
-    {"bas": 24.1, "bit": 25.9, "en": "And pump two. How much do I owe you?", "tr": "Bir de iki numaralı pompa. Borcum ne kadar?"},
-    {"bas": 26.0, "bit": 27.4, "en": "Nine hundred and twenty liras, please.", "tr": "Dokuz yüz yirmi lira, lütfen."},
-    {"bas": 27.5, "bit": 28.2, "en": "Here you go.", "tr": "Buyurun."},
-    {"bas": 28.3, "bit": 29.6, "en": "Thank you. Drive safe, the road is icy.", "tr": "Teşekkürler. Dikkatli sür, yol buzlu."},
-    {"bas": 29.7, "bit": 30.6, "en": "Thanks! Have a good night.", "tr": "Sağ olun! İyi akşamlar."}
+    {"bas": 8.6, "bit": 10.8, "en": "Welcome! Cold out there, huh?", "tr": "Hoş geldin! Dışarısı soğuk, değil mi?"},
+    {"bas": 10.9, "bit": 13.2, "en": "Freezing! Just this water and these chips, please.", "tr": "Buz gibi! Sadece bu su ve bu cips, lütfen."},
+    {"bas": 13.3, "bit": 15.3, "en": "And pump two. How much do I owe you?", "tr": "Bir de iki numaralı pompa. Borcum ne kadar?"},
+    {"bas": 15.4, "bit": 16.9, "en": "Nine hundred and twenty liras, please.", "tr": "Dokuz yüz yirmi lira, lütfen."},
+    {"bas": 17.1, "bit": 18.0, "en": "Here you go.", "tr": "Buyurun."},
+    {"bas": 18.2, "bit": 19.9, "en": "Thank you. Drive safe, the road is icy.", "tr": "Teşekkürler. Dikkatli sür, yol buzlu."},
+    {"bas": 20.0, "bit": 21.4, "en": "Thanks! Have a good night.", "tr": "Sağ olun! İyi akşamlar."}
   ],
-  "kalip": {"sure": 1.6, "en": "How much do I owe you?", "tr": "Borcum ne kadar?"},
+  "kalip": {"sure": 2.3, "en": "How much do I owe you?", "tr": "Borcum ne kadar?"},
   "klip_ses": 1.0,
-  "efekt_ses": 0.8
+  "efekt_ses": 0.6
 }

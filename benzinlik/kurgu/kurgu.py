@@ -101,14 +101,19 @@ def overlay(t, cfg, dur, F):
 def main(cfgp):
     cfg = json.load(open(cfgp)); base = os.path.dirname(os.path.abspath(cfgp))
     tmp = os.path.join(base, "_tmp"); os.makedirs(tmp, exist_ok=True)
-    clips = [os.path.join(base, c) for c in cfg["klipler"]]
     # 1) klipleri ortak biçime getir ve birleştir
     norm = []
-    for i, c in enumerate(clips):
-        o = f"{tmp}/n{i}.mp4"
-        run(["ffmpeg", "-v", "error", "-y", "-i", c, "-vf", f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS}",
-             "-af", f"aresample={SR},pan=stereo|c0=c0|c1=c1" if True else "", "-c:v", "libx264", "-crf", "16", "-c:a", "pcm_s16le", "-ar", str(SR), o.replace(".mp4", ".mov")])
-        norm.append(o.replace(".mp4", ".mov"))
+    for i, c in enumerate(cfg["klipler"]):
+        c = c if isinstance(c, dict) else {"dosya": c}
+        src = os.path.join(base, c["dosya"]); o = f"{tmp}/n{i}.mov"
+        cut = (["-ss", str(c["bas"])] if "bas" in c else []) + (["-to", str(c["bit"])] if "bit" in c else [])
+        vf = f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS}"
+        af = f"aresample={SR},volume={c.get('gain_db', 0)}dB"
+        if c.get("kuyruk"):
+            vf += f",tpad=stop_mode=clone:stop_duration={c['kuyruk']}"; af += f",apad=pad_dur={c['kuyruk']}"
+        run(["ffmpeg", "-v", "error", "-y", "-i", src] + cut + ["-vf", vf, "-af", af, "-ac", "2",
+             "-c:v", "libx264", "-crf", "16", "-c:a", "pcm_s16le", "-ar", str(SR), o])
+        norm.append(o)
     with open(f"{tmp}/list.txt", "w") as f:
         for n in norm: f.write(f"file '{n}'\n")
     run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", f"{tmp}/list.txt", "-c", "copy", f"{tmp}/cat.mov"])
