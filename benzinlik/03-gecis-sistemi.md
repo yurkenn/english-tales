@@ -28,3 +28,15 @@
 - Ses eşleme: her klip ölçülüp hedef seviyeye getirilir (sessiz klipler −24, konuşmalı −20 LUFS) + baştan sona tek bir sabit ortam sesi altında çalar.
 - Kesmelerde 0,25 sn görüntü ve ses geçişi (xfade/acrossfade).
 - Tarih, pompa sayacı, altyazı, zil: önceki gibi.
+
+## İçeri/dışarı tutarlılığı (oguz'un 30 Kasım uyarısı)
+Sorun: kurye içeride kasiyerle konuşurken camda dışarıda ikinci bir kurye görünüyor (7,8–10,4 sn); sonda kurye daha kapıdayken dışarıya başka bir motorcu geliyor.
+
+**Neden:** Flow her klipte sahneyi baştan "hayal ediyor". Başlangıç karesinde dışarıda kurye varsa (G2) ve prompt "içeri giriyor" diyorsa, model bazen içeri girmiş kuryeyi yeni biri olarak çizip dışarıdakini de bırakıyor.
+
+**Kurallar:**
+1. **Durum tablosu:** Her bölüm için saniye saniye "kim nerede" tablosu yazılır (müşteri: yol / pompa / kapı / içeride / gitti; araç: yol / pompada / gitti). Klip promptu bu tabloyu açıkça söyler: "From the moment he enters, the forecourt outside the window is EMPTY except his parked scooter. Nobody else appears outside."
+2. **Başlangıç karesi durumla uyumlu olmalı:** Müşterinin içeride olduğu klip, dışarıda kimsenin olmadığı bir kareden başlar (bir önceki klibin son karesi, o da kontrol edilmiş olarak).
+3. **Kontrol adımı (her klip, kurgudan önce):** Videonun her 0,5 saniyesinden cam bölgesi büyütülmüş kareler çıkarılır, durum tablosuyla karşılaştırılır. Aynı kişi aynı anda iki yerdeyse ya da fazladan biri varsa klip reddedilir ya da kurgu yaması yapılır.
+4. **Kurgu yaması (`yamalar`):** Kamera sabit olduğu için cam bölgesi aynı videonun temiz bir anından alınan görüntüyle kapatılabilir. Ama kasiyerin başı yamanın içine giriyorsa çift yüz oluşur; bu durumda yama küçük tutulur ve kalan kısım yeniden üretimle düzeltilir.
+5. **Görüntüyü dondurma (`goruntu_bit`):** Klibin sonunda fazladan biri belirirse görüntü o andan önce dondurulur, ses devam eder.

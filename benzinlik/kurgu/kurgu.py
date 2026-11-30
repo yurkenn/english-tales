@@ -143,6 +143,10 @@ def main(cfgp):
         hedef = c.get("lufs", cfg.get("lufs", -20))
         gain = hedef - measure_lufs(src, c.get("bas"), c.get("bit")) + c.get("gain_db", 0)
         af = f"aresample={SR},volume={gain:.2f}dB"
+        if c.get("goruntu_bit") is not None:
+            # görüntüyü erken dondur (ör. kadraja fazladan biri girmeden), ses kaldığı yerden devam etsin
+            vb = c["goruntu_bit"] - c.get("bas", 0); full = (c.get("bit") or probe_dur(src)) - c.get("bas", 0)
+            vf += f",trim=end={vb},setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop_duration={full - vb:.3f}"
         if c.get("kuyruk"):
             vf += f",tpad=stop_mode=clone:stop_duration={c['kuyruk']}"; af += f",apad=pad_dur={c['kuyruk']}"
         run(["ffmpeg", "-v", "error", "-y", "-i", src] + cut + ["-vf", vf, "-af", af, "-ac", "2",
@@ -181,11 +185,33 @@ def main(cfgp):
     enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                             "-i", f"{tmp}/mix.wav", "-c:v", "libx264", "-crf", "19", "-preset", "medium", "-pix_fmt", "yuv420p",
                             "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
+    # yamalar: camdaki tutarsız bölgeyi (ör. içerideyken dışarıda görünen ikinci müşteri) aynı videonun
+    # temiz bir anından alınan görüntüyle kapatır. {"bas","bit","ofset","kutu":[x0,y0,x1,y1]}
+    yamalar = []
+    for y_ in cfg.get("yamalar", []):
+        x0, y0, x1, y1 = y_["kutu"]
+        m = Image.new("L", (x1 - x0, y1 - y0), 0); md = ImageDraw.Draw(m)
+        md.rectangle((18, 18, x1 - x0 - 18, y1 - y0 - 18), fill=255)
+        for ex, ey, rx, ry in y_.get("haric", []):   # dokunulmayacak elips (ör. kasiyerin başı)
+            md.ellipse((ex - x0 - rx, ey - y0 - ry, ex - x0 + rx, ey - y0 + ry), fill=0)
+        from PIL import ImageFilter
+        m = m.filter(ImageFilter.GaussianBlur(12))
+        src = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", str(y_["bas"] + y_["ofset"]), "-i", f"{tmp}/cat.mov",
+                                "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
+        yamalar.append(dict(y_, mask=m, src=src))
     fr = 0
     while True:
         buf = dec.stdout.read(W * H * 3)
         if len(buf) < W * H * 3: break
         im = Image.frombytes("RGB", (W, H), buf).convert("RGBA")
+        t = fr / FPS
+        for y_ in yamalar:
+            if y_["bas"] <= t < y_["bit"]:
+                sb = y_["src"].stdout.read(W * H * 3)
+                if len(sb) == W * H * 3:
+                    x0, y0, x1, y1 = y_["kutu"]
+                    clean = Image.frombytes("RGB", (W, H), sb).crop((x0, y0, x1, y1)).convert("RGBA")
+                    im.paste(clean, (x0, y0), y_["mask"])
         im.alpha_composite(overlay(fr / FPS, cfg, dur, F))
         enc.stdin.write(im.convert("RGB").tobytes()); fr += 1
     enc.stdin.close(); enc.wait(); dec.wait()

@@ -14,7 +14,8 @@
     },
     {
       "dosya": "K4.mp4",
-      "kuyruk": 2.5
+      "kuyruk": 2.5,
+      "goruntu_bit": 6.2
     }
   ],
   "cikti": "benzinlik-2026-11-30.mp4",
@@ -96,5 +97,18 @@
   "efekt_ses": 0.6,
   "renk_referans": "G1.png",
   "gecis": 0.25,
-  "lufs": -20
+  "lufs": -20,
+  "yamalar": [
+    {
+      "bas": 7.8,
+      "bit": 10.4,
+      "ofset": 3.2,
+      "kutu": [
+        285,
+        600,
+        600,
+        930
+      ]
+    }
+  ]
 }
