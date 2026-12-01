@@ -22,8 +22,8 @@ SCENE BIBLE (never change): Vertical 9:16 cozy stylized 3D animated film look, s
 1. **Hava ve tarih:** O günün Bolu Dağı havası (WebSearch, tvbolu.com.tr). Rozet metni buna göre: `BOLU DAĞI • 1 ARALIK • KARLI GECE`.
 2. **Müşteri kartı:** araç (marka logosu yok, plaka boş), kıyafet, yüz, ses tonu. Tek cümlelik tarif her prompta aynen girer.
 3. **Durum tablosu (R2)** ve **klip planı** yazılır, sonra görseller, sonra klipler.
-4. **Görseller (Codex):** S1 boş sahne, ihtiyaç varsa S-son (müşteri pencerede). S1 dışındakilerin hepsi S1 düzenlemesi.
-5. **Klipler (Flow, sırayla):** her klip bir öncekinin son karesinden başlar (R1).
+4. **Görseller (Codex, oguz'un seçtiği "6.2 sol" ayarıyla):** S1 boş sahne, ihtiyaç varsa S-son (müşteri pencerede). S1 dışındakilerin hepsi S1 düzenlemesi.
+5. **Klipler (Google Flow, gflow ile, Omni omni-1.2-flash; başka video aracı kullanılmaz):** her klip bir öncekinin son karesinden başlar (R1).
 6. **Kontrol (R5)**, sonra **kurgu (R7–R10)**, sonra teslim.
 
 ## 3. Kurallar
@@ -69,6 +69,9 @@ Hata varsa klip reddedilir ve aynı prompt + aynı başlangıç karesiyle yenide
 - EN beyaz + TR sarı altyazı, konuşan adı küçük etiket;
 - son 2,5 sn "Bugünün kalıbı" (bölümün ana cümlesi, EN + TR);
 - yazılar IG/TikTok güvenli alanında (üst 220 px, alt 450 px, sağ x>940 boş).
+
+## 3b. Paylaşım
+Her bölüm tek paylaşım paneline eklenir (kapak, video indirme, açıklama). Saat: **her gece 22:00** (masallar 20:00'de). Kapak: müşterinin pencerede göründüğü kare + "GECE BENZİNLİĞİ / Bolu Dağı · tarih" yazısı, altyazısız bir an seçilir.
 
 ## 4. Prompt şablonları
 
