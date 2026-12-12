@@ -28,4 +28,5 @@
     <string name="energy_privacy">رازداری</string>
     <string name="energy_delete_warning">اکاؤنٹ ڈیلیٹ کرنے سے Google Play سبسکرپشن منسوخ نہیں ہوتی۔ آئندہ ادائیگیاں روکنے کے لیے پہلے اپنی Google Play سبسکرپشنز کا نظم کریں۔</string>
     <string name="energy_checking">آپ کا ریڈنگ پاس چیک کیا جا رہا ہے…</string>
+    <string name="energy_downloaded_locked">ڈاؤن لوڈ ہو گیا۔ پہلی بار کھولنے کے لیے انٹرنیٹ درکار ہے۔</string>
 </resources>

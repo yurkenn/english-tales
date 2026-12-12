@@ -28,4 +28,5 @@
     <string name="energy_privacy">الخصوصية</string>
     <string name="energy_delete_warning">حذف حسابك لا يلغي اشتراك Google Play. أدِر اشتراكاتك في Google Play أولًا لإيقاف المدفوعات المستقبلية.</string>
     <string name="energy_checking">جارٍ التحقق من تذكرة القراءة…</string>
+    <string name="energy_downloaded_locked">تم التنزيل. تحتاج إلى الإنترنت عند فتحها لأول مرة.</string>
 </resources>

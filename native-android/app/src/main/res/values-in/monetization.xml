@@ -28,4 +28,5 @@
     <string name="energy_privacy">Privasi</string>
     <string name="energy_delete_warning">Menghapus akun tidak membatalkan langganan Google Play. Kelola langganan Google Play Anda terlebih dahulu untuk menghentikan pembayaran berikutnya.</string>
     <string name="energy_checking">Memeriksa tiket baca Anda…</string>
+    <string name="energy_downloaded_locked">Sudah diunduh. Perlu internet saat pertama kali dibuka.</string>
 </resources>

@@ -28,4 +28,5 @@
     <string name="energy_privacy">गोपनीयता</string>
     <string name="energy_delete_warning">अपना खाता हटाने से Google Play सदस्यता रद्द नहीं होती। आगे के भुगतान रोकने के लिए पहले अपनी Google Play सदस्यताएँ प्रबंधित करें।</string>
     <string name="energy_checking">आपका रीडिंग पास जाँचा जा रहा है…</string>
+    <string name="energy_downloaded_locked">डाउनलोड हो गया। पहली बार खोलने के लिए इंटरनेट चाहिए।</string>
 </resources>

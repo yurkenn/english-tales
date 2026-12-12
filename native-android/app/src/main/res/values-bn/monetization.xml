@@ -28,4 +28,5 @@
     <string name="energy_privacy">গোপনীয়তা</string>
     <string name="energy_delete_warning">অ্যাকাউন্ট মুছলে Google Play সাবস্ক্রিপশন বাতিল হয় না। ভবিষ্যতের পেমেন্ট বন্ধ করতে প্রথমে আপনার Google Play সাবস্ক্রিপশন পরিচালনা করুন।</string>
     <string name="energy_checking">আপনার রিডিং পাস যাচাই করা হচ্ছে…</string>
+    <string name="energy_downloaded_locked">ডাউনলোড হয়েছে। প্রথমবার খুলতে ইন্টারনেট লাগবে।</string>
 </resources>

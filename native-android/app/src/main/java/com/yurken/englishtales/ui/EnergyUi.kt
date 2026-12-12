@@ -32,14 +32,30 @@ internal fun Context.activity(): Activity? = when(this) {
     else -> null
 }
 
-/** Every reader entry, including restored navigation, passes here before download or session creation. */
+private enum class ReaderAccess { Checking, Allowed, Denied }
+
+/** Whether a story already on the device opens without a connection. Everything does while passes are off. */
+internal val LocalOpensOffline=compositionLocalOf<(String)->Boolean> {{true}}
+
+internal fun MonetizationUi.opensOffline(story: String,guest: Boolean,now: Long=System.currentTimeMillis()) =
+    !BuildConfig.MONETIZATION_ENABLED || !policyEnabled || energy?.opensOffline(story,guest,now)==true
+
+/** Wraps a story that is ready to read: a pass is spent only here, never before a download that can still fail. */
 @Composable
 internal fun ReaderEnergyAccess(model: MonetizationViewModel, storyId: String, guest: Boolean,
     onAccount: ()->Unit, onBack: ()->Unit, content: @Composable ()->Unit) {
     if(!BuildConfig.MONETIZATION_ENABLED) {content();return}
-    var allowed by remember(model,storyId) {mutableStateOf(false)}
-    LaunchedEffect(model,storyId) {model.authorize(storyId) {allowed=true}}
-    if(allowed) content() else EnergyScreen(model,guest,onAccount,onBack,onRead={model.authorize(storyId) {allowed=true}})
+    var access by remember(model,storyId) {mutableStateOf(ReaderAccess.Checking)}
+    fun check() {model.authorize(storyId,onDenied={access=ReaderAccess.Denied}) {access=ReaderAccess.Allowed}}
+    LaunchedEffect(model,storyId) {check()}
+    when(access) {
+        ReaderAccess.Allowed -> content()
+        ReaderAccess.Denied -> EnergyScreen(model,guest,onAccount,onBack,onRead={check()})
+        ReaderAccess.Checking -> Column(Modifier.fillMaxSize().background(TaleBackground).safeDrawingPadding().testTag("reader_access_checking")) {
+            Box(Modifier.padding(horizontal=24.dp,vertical=16.dp)) {ReferenceIconButton("back",stringResource(R.string.energy_close),onBack)}
+            Box(Modifier.fillMaxWidth().weight(1f),contentAlignment=Alignment.Center) {TaleLoading(mascotSize=96)}
+        }
+    }
 }
 
 @Composable

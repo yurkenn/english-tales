@@ -28,4 +28,5 @@
     <string name="energy_privacy">Privacidad</string>
     <string name="energy_delete_warning">Eliminar tu cuenta no cancela una suscripción de Google Play. Primero administra tus suscripciones de Google Play para detener los pagos futuros.</string>
     <string name="energy_checking">Verificando tu pase de lectura…</string>
+    <string name="energy_downloaded_locked">Descargado. Necesitas internet la primera vez que lo abras.</string>
 </resources>

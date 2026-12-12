@@ -68,4 +68,28 @@ class EnergyExperienceTest {
             if(previous==null) EnergyDisk(context,"guest").delete() else file.writeBytes(previous)
         }
     }
+    @Test fun anUnlockedStoryOpensWithNoPassesLeft() {
+        if(!com.yurken.englishtales.BuildConfig.MONETIZATION_ENABLED) return
+        val context=InstrumentationRegistry.getInstrumentation().targetContext
+        val file=File(context.filesDir,"energy-guest.json")
+        val previous=if(file.exists()) file.readBytes() else null
+        val now=System.currentTimeMillis()
+        EnergyDisk(context,"guest").write(JSONObject().put("policyEnabled",true).put("legacySeeded",true).put("day",EnergyPolicy.day(now))
+            .put("spent",3).put("lastClock",now).put("unlocked",JSONArray(listOf("fixture-open"))))
+        val scenario=ActivityScenario.launch(MainActivity::class.java)
+        var opened=false
+        try {
+            scenario.onActivity {activity ->
+                val model=MonetizationViewModel(context.applicationContext as Application)
+                // The account binds after the reader asks, as it does when Android restores the screen.
+                activity.setContent {EnglishTalesTheme {ReaderEnergyAccess(model,"fixture-open",true,{}, {}) {opened=true}}}
+                model.bind("guest",123,emptySet())
+            }
+            compose.waitUntil(20000) {opened}
+            compose.onNodeWithTag("energy_summary").assertDoesNotExist()
+        } finally {
+            scenario.close()
+            if(previous==null) file.delete() else file.writeBytes(previous)
+        }
+    }
 }

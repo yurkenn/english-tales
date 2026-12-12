@@ -28,4 +28,5 @@
     <string name="energy_privacy">Quyền riêng tư</string>
     <string name="energy_delete_warning">Xóa tài khoản không hủy gói đăng ký Google Play. Hãy quản lý các gói đăng ký Google Play trước để ngừng các khoản thanh toán trong tương lai.</string>
     <string name="energy_checking">Đang kiểm tra lượt đọc của bạn…</string>
+    <string name="energy_downloaded_locked">Đã tải xuống. Bạn cần có mạng khi mở lần đầu.</string>
 </resources>

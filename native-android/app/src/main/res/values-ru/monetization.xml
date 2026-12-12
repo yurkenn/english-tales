@@ -28,4 +28,5 @@
     <string name="energy_privacy">Конфиденциальность</string>
     <string name="energy_delete_warning">Удаление учетной записи не отменяет подписку Google Play. Чтобы остановить будущие платежи, сначала перейдите к управлению подписками Google Play.</string>
     <string name="energy_checking">Проверяем ваш пропуск для чтения…</string>
+    <string name="energy_downloaded_locked">Загружено. Для первого открытия нужен интернет.</string>
 </resources>

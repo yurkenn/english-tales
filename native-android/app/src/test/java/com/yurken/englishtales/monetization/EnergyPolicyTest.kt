@@ -45,4 +45,14 @@ class EnergyPolicyTest {
         assertTrue(pending.copy(balance=1,adCredits=1,pendingAdRewards=0).hasNewAdCreditSince(pending))
         assertFalse(pending.copy(balance=1,adCredits=1).hasNewAdCreditSince(null))
     }
+    @Test fun onlyUnlockedPremiumOrGuestPassStoriesOpenOffline() {
+        val free=EnergyState(3,0,0,unlocked=setOf("open"),checkedAt=10)
+        assertTrue(free.opensOffline("open",guest=false,now=20))
+        assertFalse(free.opensOffline("new",guest=false,now=20))
+        assertTrue(free.opensOffline("new",guest=true,now=20))
+        assertFalse(free.copy(balance=0).opensOffline("new",guest=true,now=20))
+        val premium=free.copy(balance=0,premiumUntil=100)
+        assertTrue(premium.opensOffline("new",guest=false,now=20))
+        assertFalse(premium.opensOffline("new",guest=false,now=100))
+    }
 }

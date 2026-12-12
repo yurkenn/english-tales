@@ -185,6 +185,10 @@ private fun TalesAccountApp(viewModel: LearningViewModel,dailyPlanRequest: Long,
     }
     TaleAlertHost(alerts) {
     LearningWriteHost(writeError,viewModel::retryLearningWrites) {
+        val opensOffline=remember(monetizationUi.energy,monetizationUi.policyEnabled,account.userId) {
+            {story: String -> monetizationUi.opensOffline(story,account.userId==null)}
+        }
+        androidx.compose.runtime.CompositionLocalProvider(LocalOpensOffline provides opensOffline) {
         NavHost(navController=nav,startDestination=startDestination,enterTransition={taleEnter},exitTransition={taleExit},popEnterTransition={talepopEnter},popExitTransition={talePopExit}) {
             composable("welcome") {WelcomeScreen(account,onGuest={nav.navigate("onboarding") {popUpTo("welcome") {inclusive=true}}},onEmail={nav.navigate("account")},onGoogle=::google)}
             composable("onboarding") { OnboardingScreen { level,genre,goal -> viewModel.completeOnboarding(level,genre,goal); nav.navigate("main") { popUpTo("onboarding") { inclusive=true } };LearningContent.recommendedStory(level,genre)?.let {nav.navigate("reader/${it.id}")} } }
@@ -218,9 +222,6 @@ private fun TalesAccountApp(viewModel: LearningViewModel,dailyPlanRequest: Long,
             }
             composable("reader/{storyId}?listen={listen}&revision={revision}",arguments=listOf(navArgument("storyId") {type=NavType.StringType},navArgument("listen") {type=NavType.BoolType;defaultValue=false},navArgument("revision") {type=NavType.StringType;defaultValue=""})) { entry ->
                 val storyId = entry.arguments?.getString("storyId")
-                ReaderEnergyAccess(monetization,storyId.orEmpty(),account.userId==null,
-                    onAccount={nav.navigate("account")},onBack={nav.popBackStack()}) {
-
                 val retainedRevision = entry.savedStateHandle.get<String>("reader_revision") ?: entry.arguments?.getString("revision")?.takeIf {it.isNotBlank()}
                 val initial = retainedRevision?.let(LearningContent::revision) ?: LearningContent.storyById[storyId]
                 var selectedStory by remember(entry) { mutableStateOf(initial?.takeIf { it.sentences.isNotEmpty() }) }
@@ -229,6 +230,8 @@ private fun TalesAccountApp(viewModel: LearningViewModel,dailyPlanRequest: Long,
                     ContentDownloadScreen(content,initial,onBack={nav.popBackStack()},onReady={selectedStory=it})
                 }
                 selectedStory?.let { story ->
+                    ReaderEnergyAccess(monetization,story.id,account.userId==null,
+                        onAccount={nav.navigate("account")},onBack={nav.popBackStack()}) {
                     LaunchedEffect(story.revisionId) {entry.savedStateHandle["reader_revision"]=story.revisionId}
                     DisposableEffect(story) { LearningContent.pin(story); onDispose { LearningContent.unpin(story) } }
                     val sessionId=rememberSaveable(story.revisionId) {java.util.UUID.randomUUID().toString()}
@@ -262,6 +265,7 @@ private fun TalesAccountApp(viewModel: LearningViewModel,dailyPlanRequest: Long,
                 friends=friendState,friendActions=FriendActions({leagues.refreshFriends(leagueUser)},{leagues.createCode(leagueUser)},
                     {leagues.addFriend(leagueUser,it)},{leagues.removeFriend(leagueUser,it)},{leagues.reportName(leagueUser,it)}))}
             composable("words") { SavedWordsScreen(snapshot,onBack={nav.popBackStack()},onRemoveWord=viewModel::removeWord,onBrowse={selectedTab=1;nav.popBackStack("main",false)},onReview=::practice) }
+        }
         }
     }
     }

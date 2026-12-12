@@ -71,4 +71,20 @@ class EnergyRepositoryDeviceTest {
         assertTrue(repo.open(owner,setOf("old"),"old").second)
         assertTrue(runCatching {repo.open(owner,setOf("old"),"new")}.isFailure)
     }
+    @Test fun verifiedPremiumOpensNewStoriesWithoutAConnectionUntilItExpires() = fixture {context,accounts ->
+        val owner=UUID.randomUUID().toString()
+        val start=System.currentTimeMillis();var now=start
+        val server=JSONObject().put("balance",0).put("adCredits",0).put("premium",true)
+            .put("premiumUntil",Instant.ofEpochMilli(start+60_000).toString())
+            .put("resetsAt",Instant.ofEpochMilli(start+86_400_000).toString()).put("unlockedStoryIds",JSONArray())
+        EnergyDisk(context,owner).write(JSONObject().put("legacySeeded",true).put("server",server).put("fetchedAt",start))
+        val repo=EnergyRepository(context,accounts,null) {now}
+        val (state,allowed)=repo.open(owner,emptySet(),"new")
+        assertTrue(allowed)
+        assertFalse("new" in state!!.unlocked)
+        now=start-1_000
+        assertTrue(runCatching {repo.open(owner,emptySet(),"new")}.isFailure)
+        now=start+60_000
+        assertTrue(runCatching {repo.open(owner,emptySet(),"new")}.isFailure)
+    }
 }

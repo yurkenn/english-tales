@@ -28,4 +28,5 @@
     <string name="energy_privacy">Privacy</string>
     <string name="energy_delete_warning">Deleting your account does not cancel a Google Play subscription. Manage your Google Play subscriptions first to stop future payments.</string>
     <string name="energy_checking">Checking your reading pass…</string>
+    <string name="energy_downloaded_locked">Downloaded. You need internet the first time you open it.</string>
 </resources>

@@ -17,10 +17,10 @@ enum class ReadingStatus {
 data class StoryFilters(val level: String? = null, val status: ReadingStatus? = null, val length: ReadingLength? = null, val offlineOnly: Boolean = false) {
     val active: Boolean get() = level != null || status != null || length != null || offlineOnly
     /** A story whose length is not known yet never matches a length filter. */
-    fun matches(story: Story, progress: Int): Boolean =
+    fun matches(story: Story, progress: Int, opensOffline: (String) -> Boolean = { true }): Boolean =
         (level == null || story.level == level) && (status == null || ReadingStatus.of(progress) == status) &&
             (length == null || ReadingLength.of(ReadingTime.minutes(story)) == length) &&
-            (!offlineOnly || readableOffline(story))
+            (!offlineOnly || readableOffline(story) && opensOffline(story.id))
 
     companion object {
         val levels = listOf("A1", "A2", "B1")

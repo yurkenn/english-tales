@@ -28,4 +28,5 @@
     <string name="energy_privacy">ความเป็นส่วนตัว</string>
     <string name="energy_delete_warning">การลบบัญชีไม่ได้ยกเลิกการสมัครสมาชิก Google Play โปรดจัดการการสมัครสมาชิก Google Play ก่อนเพื่อหยุดการชำระเงินในอนาคต</string>
     <string name="energy_checking">กำลังตรวจสอบสิทธิ์อ่านของคุณ…</string>
+    <string name="energy_downloaded_locked">ดาวน์โหลดแล้ว ต้องใช้อินเทอร์เน็ตเมื่อเปิดครั้งแรก</string>
 </resources>

@@ -166,6 +166,7 @@ fun CatalogScreen(snapshot: LearningSnapshot, onOpenStory: (String) -> Unit, pad
     var lengthFilter by rememberSaveable { mutableStateOf<ReadingLength?>(null) }
     var offlineFilter by rememberSaveable { mutableStateOf(false) }
     val filters=StoryFilters(levelFilter,statusFilter,lengthFilter,offlineFilter)
+    val opensOffline=LocalOpensOffline.current
     fun clearFilters() { levelFilter=null; statusFilter=null; lengthFilter=null; offlineFilter=false }
     fun leaveList() { listMode=""; search=""; clearFilters() }
     BackHandler(enabled=listMode.isNotBlank()) { leaveList() }
@@ -176,14 +177,14 @@ fun CatalogScreen(snapshot: LearningSnapshot, onOpenStory: (String) -> Unit, pad
     // Categories come from the stories' tags (Q4.5), so a new tag needs no app release.
     val tagOrder=LearningContent.tagOrder
     val categories=remember(stories,tagOrder) { stories.flatMap(StoryTag::of).distinctBy { it.id }.sortedBy { tagOrder.indexOf(it.id).let { i -> if(i<0) Int.MAX_VALUE else i } } }
-    val filtered=remember(stories,newest,listMode,search,filters,snapshot.readingPositions,snapshot.storyProgress,snapshot.favoriteStoryIds,snapshot.level) { (if(listMode=="new") newest else stories).filter { story ->
+    val filtered=remember(stories,newest,listMode,search,filters,snapshot.readingPositions,snapshot.storyProgress,snapshot.favoriteStoryIds,snapshot.level,opensOffline) { (if(listMode=="new") newest else stories).filter { story ->
         (listMode!="books" || (snapshot.progressFor(story))>0) &&
         (listMode!=FAVORITES || story.id in snapshot.favoriteStoryIds) &&
         (!listMode.startsWith(TAG_LIST) || StoryTag.of(story).any { it.id==listMode.removePrefix(TAG_LIST) }) &&
         (listMode!="adventure" || story.genre!="Günlük yaşam") &&
         (listMode!="level" || story.level==snapshot.level) &&
         (search.isBlank() || story.title.contains(search,true) || story.description.contains(search,true)) &&
-        filters.matches(story,snapshot.progressFor(story))
+        filters.matches(story,snapshot.progressFor(story),opensOffline)
     } }
     Column(Modifier.fillMaxSize().padding(padding)) {
         if(listMode.isBlank()) {
@@ -246,7 +247,7 @@ fun CatalogScreen(snapshot: LearningSnapshot, onOpenStory: (String) -> Unit, pad
             }
             LibraryFilters(filters,showLevels=listMode!="level",onLevel={levelFilter=it},onStatus={statusFilter=it},
                 lengths=remember(stories) { stories.mapNotNull {ReadingLength.of(ReadingTime.minutes(it))}.distinct().sorted() },onLength={lengthFilter=it},
-                offerOffline=remember(stories) { stories.any {!StoryFilters.readableOffline(it)} },onOffline={offlineFilter=it}) { clearFilters() }
+                offerOffline=remember(stories,opensOffline) { stories.any {!StoryFilters.readableOffline(it) || !opensOffline(it.id)} },onOffline={offlineFilter=it}) { clearFilters() }
             // An empty result has no list to title, so the mascot stands alone.
             if(filtered.isNotEmpty()) {
                 Text(if(listMode=="books") stringResource(R.string.okunanlar) else stringResource(R.string.kitaplar_2),fontSize=10.sp,letterSpacing=1.sp,color=TaleBlue,modifier=Modifier.fillMaxWidth().padding(18.dp))

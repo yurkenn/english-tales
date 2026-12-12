@@ -68,21 +68,22 @@ class MonetizationViewModel(application: Application): AndroidViewModel(applicat
             if(request==generation) result.onSuccess {(value,enabled) -> applyEnergy(value,enabled)}
         }}
     }
-    fun authorize(story: String,onAllowed: ()->Unit) {
+    /** Exactly one callback runs. An account change during the check starts it again for the new account. */
+    fun authorize(story: String,onDenied: ()->Unit={},onAllowed: ()->Unit) {
         if(!BuildConfig.MONETIZATION_ENABLED) {onAllowed();return}
         val request=generation;val user=owner;val old=legacy
         viewModelScope.launch {serial.withLock {
-            if(request!=generation) return@withLock
+            if(request!=generation) {authorize(story,onDenied,onAllowed);return@withLock}
             mutable.value=mutable.value.copy(busy=true,error=false)
             val result=withContext(Dispatchers.IO) {runCatching {
                 // Policy is refreshed in the background; cached/offline unlocks never wait on a network policy call.
                 if(!repository.cachedPolicy()) null to true else repository.open(user,old,story)
             }}
-            if(request!=generation) return@withLock
+            if(request!=generation) {authorize(story,onDenied,onAllowed);return@withLock}
             mutable.value=mutable.value.copy(busy=false,error=result.isFailure)
             result.getOrNull()?.first?.let {applyEnergy(it)}
             if(result.getOrNull()?.second==true) onAllowed()
-            else if(result.isSuccess) signal(MonetizationEvent.LIMIT)
+            else {if(result.isSuccess) signal(MonetizationEvent.LIMIT);onDenied()}
         }}
     }
     fun offers(force: Boolean=false) {

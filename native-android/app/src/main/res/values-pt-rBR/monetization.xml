@@ -28,4 +28,5 @@
     <string name="energy_privacy">Privacidade</string>
     <string name="energy_delete_warning">Excluir sua conta não cancela uma assinatura do Google Play. Gerencie primeiro suas assinaturas do Google Play para interromper pagamentos futuros.</string>
     <string name="energy_checking">Verificando seu passe de leitura…</string>
+    <string name="energy_downloaded_locked">Baixado. Você precisa de internet na primeira vez que abrir.</string>
 </resources>
