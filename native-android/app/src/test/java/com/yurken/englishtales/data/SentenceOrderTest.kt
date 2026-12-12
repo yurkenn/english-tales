@@ -36,6 +36,11 @@ class SentenceOrderTest {
         }
     }
 
+    @Test fun dictationKeepsTheExactCatalogTextForVoiceLookup() {
+        val text = " The cat sat on the mat. "
+        assertEquals(text, SentenceOrder.candidates(listOf(story("A1", text))).single().sentence)
+    }
+
     @Test fun repeatedWordsAreInterchangeable() {
         val q = OrderQuestion("The cat saw the dog.", "", "", "A1", "x", listOf("the", "dog.", "The", "cat", "saw"))
         assertTrue(q.isCorrect(listOf(2, 3, 4, 0, 1)))

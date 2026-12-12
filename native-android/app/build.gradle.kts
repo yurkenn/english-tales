@@ -155,7 +155,10 @@ android {
     kotlinOptions { jvmTarget = "17" }
     buildFeatures { compose = true; buildConfig = true }
     // Lists the res/values-* languages in the system per-app language picker (Android 13+).
-    androidResources { generateLocaleConfig = true }
+    androidResources {
+        generateLocaleConfig = true
+        noCompress += "m4a" // AssetManager.openFd reads each recording directly from the APK.
+    }
     // Every language remains available offline when selected inside a Play-installed app.
     bundle { language { enableSplit = false } }
     // New strings can land in Turkish first; translations follow per language without breaking the build.

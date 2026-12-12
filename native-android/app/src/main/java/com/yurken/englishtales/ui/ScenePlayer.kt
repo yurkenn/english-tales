@@ -134,7 +134,7 @@ internal fun ScenePlayer(initial: SceneRun, art: SceneArt, padding: PaddingValue
         }
         val running = resumed && !paused && !leaving
         DisposableEffect(narrator, running, sound) {
-            if (running && sound) narrator.speakScene(node.line.text["en"], node.actor?.pitch ?: 1f)
+            if (running && sound) narrator.speakScene(node.line.text["en"], node.speaker, node.actor?.pitch ?: 1f)
             onDispose { narrator.stop() }
         }
         fun advance() {
@@ -162,7 +162,7 @@ internal fun ScenePlayer(initial: SceneRun, art: SceneArt, padding: PaddingValue
             if (lifecycle.currentState == Lifecycle.State.RESUMED && !exploration) advance()
         }
         ScenePresentation(current, node, art, padding, still, running, clock.totalMillis(),
-            speaking = narrator.speaking || (!durationOver && (!sound || narrator.available == false)),
+            speaking = narrator.speaking || (!durationOver && (!sound || narrator.available(listOf(node.line.text["en"]), node.speaker) == false)),
             paused = paused, sound = sound, close = ::close, toggleSound = {
                 if (sound) narrator.stop()
                 sound = !sound
