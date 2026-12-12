@@ -6,7 +6,6 @@
     <string name="energy_empty">คุณใช้สิทธิ์อ่านของวันนี้หมดแล้ว</string>
     <string name="energy_watch">ดูโฆษณา · +1 สิทธิ์อ่าน</string>
     <string name="energy_premium">อ่านได้ไม่จำกัดด้วย Premium</string>
-    <string name="energy_premium_description">เปิดเรื่องใหม่ได้ไม่จำกัดโดยไม่มีโฆษณา ระหว่างที่ Premium ยังใช้งานได้ คุณเปิดเรื่องที่ดาวน์โหลดไว้ได้แม้ไม่มีอินเทอร์เน็ต</string>
     <string name="energy_premium_end">สิทธิ์เข้าถึง Premium ถึง: %1$s</string>
     <string name="energy_unavailable">ไม่สามารถดำเนินการนี้ได้ เรื่องที่ปลดล็อกแล้วของคุณยังปลอดภัย โปรดตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง</string>
     <string name="energy_pending">กำลังรอการยืนยัน รีเฟรชบัญชีของคุณเพื่อตรวจสอบอีกครั้ง</string>
@@ -47,4 +46,9 @@
     <string name="p_remind">เตือนฉันก่อนเก็บเงินครั้งแรกสองวัน</string>
     <string name="p_notice">ช่วงทดลองใช้ฟรีจะสิ้นสุดวันที่ %1$s ยกเลิกใน Google Play ก่อนถึงเวลานั้นเพื่อไม่ให้เสียเงิน</string>
     <string name="p_name">Premium</string>
+    <string name="p_benefit_stories">เปิดเรื่องใหม่ได้ไม่จำกัด</string>
+    <string name="p_benefit_ads">อ่านแบบไม่มีโฆษณา</string>
+    <string name="p_benefit_offline">เปิดเรื่องที่ดาวน์โหลดไว้ได้โดยไม่ต้องใช้อินเทอร์เน็ต</string>
+    <string name="p_free_title">อ่านฟรีต่อได้เช่นกัน</string>
+    <string name="p_first_story">คุณอ่านเรื่องแรกจบแล้ว! Premium ให้คุณเปิดเรื่องใหม่ได้ไม่จำกัด</string>
 </resources>

@@ -20,6 +20,7 @@ import androidx.compose.ui.unit.dp
 import androidx.test.platform.app.InstrumentationRegistry
 import com.yurken.englishtales.R
 import com.yurken.englishtales.data.*
+import com.yurken.englishtales.monetization.*
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -77,6 +78,25 @@ class DesignGalleryTest {
     @Test fun g22_sceneLine() = scene("22-scene-line", "show")
     @Test fun g23_sceneChoice() = scene("23-scene-choice", "hat")
     @Test fun g24_sceneResult() = scene("24-scene-result", null)
+
+    private val passes = EnergyState(0, 0, System.currentTimeMillis() + 3_600_000)
+    private val monthly = PremiumOffer(Plan.MONTHLY, StorePrice(39_990_000, "TRY", "₺39,99"))
+    private val yearly = PremiumOffer(Plan.YEARLY, StorePrice(309_990_000, "TRY", "₺309,99"))
+    private val plans = MonetizationUi(true, passes, offersLoaded = true, offers = listOf(monthly, yearly))
+    private val member = plans.copy(energy = passes.copy(premiumUntil = System.currentTimeMillis() + 30 * 86_400_000L))
+    private fun premium(name: String, ui: MonetizationUi, guest: Boolean = false, height: Int = 1500) =
+        shot(name, height = height) { EnergyScreenContent(ui, guest, true, EnergyScreenActions(), adAvailable = true) }
+
+    @Test fun g40_premiumPlans() = premium("40-premium-plans", plans)
+    @Test fun g41_premiumTrialGuest() = premium("41-premium-trial-guest",
+        plans.copy(offers = listOf(monthly, yearly.copy(free = java.time.Period.ofDays(7)))), guest = true, height = 1700)
+    @Test fun g42_premiumWelcome() = premium("42-premium-welcome", member.copy(receipt = Receipt.Purchased(null)), height = 844)
+    @Test fun g43_premiumPending() = premium("43-premium-pending", plans.copy(purchasePending = true), height = 844)
+    @Test fun g44_passLimit() = shot("44-pass-limit") {
+        AccessContent(true, false, plans.copy(energy = passes.copy(unlocked = setOf(LearningContent.stories.first().id))),
+            false, true, true, EnergyScreenActions())
+    }
+    @Test fun g45_firstStoryCard() = shot("45-first-story-card", height = 260) { FirstStoryCard({}, {}) }
 
     private fun scene(name: String, target: String?) {
         val episode = context.assets.sceneEpisode("the_magic_box")

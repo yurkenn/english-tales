@@ -17,6 +17,7 @@ import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.semantics.*
@@ -79,17 +80,19 @@ internal fun AccessContent(confirmed: Boolean, checking: Boolean, ui: Monetizati
     androidx.activity.compose.BackHandler(opened) { opened = false }
     EnergyPage(if (opened) ({ opened = false }) else actions.onBack) {
         when {
-            checking -> Text(stringResource(R.string.energy_checking), Modifier.testTag("reader_access_checking"))
+            checking -> {
+                TaleLoading(Modifier.fillMaxWidth().padding(top=72.dp).testTag("reader_access_checking"), 96)
+                Centered(stringResource(R.string.energy_checking))
+            }
             !confirmed || energy == null -> {
-                Text(stringResource(R.string.energy_unavailable))
+                Friend(MascotMood.Support)
+                Centered(stringResource(R.string.energy_unavailable))
                 EnergyButton(R.string.energy_retry_read, "retry", actions.onRead)
             }
             opened -> {
                 Heading(R.string.p_opened)
                 stories.forEach { story ->
-                    OutlinedButton({ actions.onOpened(story.id) }, Modifier.fillMaxWidth().heightIn(min=48.dp)) {
-                        Text(story.title)
-                    }
+                    ChunkyButton(story.title, { actions.onOpened(story.id) }, Modifier.fillMaxWidth(), TaleSurface, TaleInk, border=TaleLine)
                 }
             }
             ui.premium || energy.balance > 0 || !ui.policyEnabled -> {
@@ -97,8 +100,9 @@ internal fun AccessContent(confirmed: Boolean, checking: Boolean, ui: Monetizati
                 EnergyButton(R.string.hikayeyi_oku, "resume", actions.onRead)
             }
             else -> {
+                Friend(MascotMood.Sleepy)
                 Heading(R.string.energy_empty)
-                Text(stringResource(R.string.energy_reset, localDate(energy.resetsAt)))
+                Centered(stringResource(R.string.energy_reset, localDate(energy.resetsAt)))
                 if (stories.isNotEmpty()) EnergyButton(R.string.p_opened, "opened", { opened = true })
                 RewardButton(ui, guest, adAvailable, actions)
                 if (store && !ui.purchasePending && !ui.status.issue) EnergyButton(R.string.p_plans, "plans", actions.onPlans)
@@ -200,17 +204,24 @@ internal fun EnergyPage(onBack: ()->Unit, body: @Composable ColumnScope.()->Unit
 
 @Composable
 private fun Heading(id: Int) {
-    Text(stringResource(id), Modifier.semantics { heading() }, style=MaterialTheme.typography.headlineSmall,
-        fontWeight=FontWeight.ExtraBold, color=TaleInk)
+    Text(stringResource(id), Modifier.fillMaxWidth().semantics { heading() }, style=MaterialTheme.typography.headlineSmall,
+        fontFamily=TaleDisplay, fontWeight=FontWeight.ExtraBold, color=TaleInk, textAlign=TextAlign.Center)
+}
+
+@Composable
+private fun Centered(text: String) {
+    Text(text, Modifier.fillMaxWidth(), color=TaleMuted, fontWeight=FontWeight.Bold, textAlign=TextAlign.Center)
+}
+
+@Composable
+private fun ColumnScope.Friend(mood: MascotMood) {
+    TalesMascot(mood, Modifier.size(150.dp).align(Alignment.CenterHorizontally))
 }
 
 @Composable
 internal fun EnergyButton(id: Int, tag: String, action: ()->Unit, enabled: Boolean = true) {
-    OutlinedButton(action, Modifier.fillMaxWidth().heightIn(min=48.dp).testTag(tag), enabled=enabled,
-        shape=RoundedCornerShape(16.dp), colors=ButtonDefaults.outlinedButtonColors(
-            contentColor=TaleInk, containerColor=TaleSurface)) {
-        Text(stringResource(id), fontWeight=FontWeight.Bold)
-    }
+    ChunkyButton(stringResource(id), action, Modifier.fillMaxWidth().testTag(tag), TaleSurface,
+        if (enabled) TaleInk else TaleMuted, enabled, TaleLine)
 }
 
 @Composable
@@ -251,27 +262,28 @@ internal fun EnergyScreenContent(ui: MonetizationUi, guest: Boolean, restoreAvai
     var counted by rememberSaveable { mutableStateOf(false) }
     val purchased = ui.receipt as? Receipt.Purchased
     val celebrate = purchased != null && ui.premium && !ui.purchasePending
+    Box {
     key(ui.receipt, ui.purchasePending) {
         EnergyPage(actions.onBack) {
             when {
-                ui.purchasePending -> Heading(R.string.p_name)
+                ui.purchasePending -> {
+                    Friend(MascotMood.Thinking)
+                    Heading(R.string.p_name)
+                }
                 ui.premium -> {
-                    if (celebrate) PremiumFriends()
+                    if (celebrate) PremiumFriends(200.dp)
                     Heading(if (celebrate) R.string.p_ready else R.string.p_name)
                     if (ui.receipt == Receipt.Restored) Text(stringResource(R.string.p_restored), Modifier.testTag("restored"))
-                    Text(stringResource(R.string.energy_premium_description))
+                    PremiumBenefits()
                 }
-                ui.status.issue -> Heading(R.string.p_name)
+                ui.status.issue -> {
+                    Friend(MascotMood.Support)
+                    Heading(R.string.p_name)
+                }
                 else -> {
                     PremiumFriends()
                     Heading(R.string.energy_premium)
-                    Text(stringResource(R.string.energy_premium_description))
-                    HorizontalDivider(color=TaleLine)
-                    Text(stringResource(R.string.energy_description))
-                    ui.energy?.let {
-                        Text(stringResource(R.string.energy_reset, localDate(it.resetsAt)), color=TaleMuted)
-                    }
-                    RewardButton(ui, guest, adAvailable, actions)
+                    PremiumBenefits()
                     if (ui.adPending) Text(stringResource(R.string.energy_pending))
                     if (ui.receipt == Receipt.NoneFound) Text(stringResource(R.string.p_missing))
                     if (ui.priced) {
@@ -279,13 +291,15 @@ internal fun EnergyScreenContent(ui: MonetizationUi, guest: Boolean, restoreAvai
                         PlanCards(ui.offers, preferred, guest, !ui.busy, actions.onBuy)
                     } else if (ui.offersLoaded || !restoreAvailable || !ui.policyEnabled)
                         Text(stringResource(R.string.energy_offer_unavailable))
+                    FreeVersion(ui)
+                    RewardButton(ui, guest, adAvailable, actions)
                 }
             }
             if (ui.busy || ui.loading) LinearProgressIndicator(Modifier.fillMaxWidth())
             if (ui.error) Text(stringResource(R.string.energy_unavailable), color=MaterialTheme.colorScheme.error)
             if (ui.premium && !ui.purchasePending && (hasStory || celebrate))
-                EnergyButton(if (hasStory || purchased?.story != null) R.string.hikayeyi_oku else R.string.okumaya_devam_et,
-                    "continue_story", actions.onRead)
+                ChunkyButton(stringResource(if (hasStory || purchased?.story != null) R.string.hikayeyi_oku else R.string.okumaya_devam_et),
+                    actions.onRead, Modifier.fillMaxWidth().testTag("continue_story"), TaleBlue, TaleOnBlue)
             PremiumDetails(ui)
             if (restoreAvailable && ui.ready && !ui.purchasePending) {
                 if (guest) Text(stringResource(R.string.p_login_restore))
@@ -297,5 +311,7 @@ internal fun EnergyScreenContent(ui: MonetizationUi, guest: Boolean, restoreAvai
             Link(R.string.energy_terms, "https://englishtales-app.web.app/subscription-terms.html")
             Link(R.string.energy_privacy, "https://englishtales-app.web.app/privacy")
         }
+    }
+    if (celebrate) ConfettiBurst(Modifier.matchParentSize(), purchased, 110)
     }
 }

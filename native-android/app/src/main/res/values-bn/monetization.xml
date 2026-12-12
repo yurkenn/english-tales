@@ -6,7 +6,6 @@
     <string name="energy_empty">আপনি আজকের রিডিং পাস ব্যবহার করে ফেলেছেন</string>
     <string name="energy_watch">বিজ্ঞাপন দেখুন · +1 রিডিং পাস</string>
     <string name="energy_premium">Premium দিয়ে সীমাহীন পড়ুন</string>
-    <string name="energy_premium_description">বিজ্ঞাপন ছাড়াই যত খুশি নতুন গল্প খুলুন। Premium চালু থাকলে ডাউনলোড করা গল্প ইন্টারনেট ছাড়াও খুলতে পারবেন।</string>
     <string name="energy_premium_end">Premium অ্যাক্সেস থাকবে: %1$s পর্যন্ত</string>
     <string name="energy_unavailable">এই কাজটি সম্পন্ন করা যায়নি। আপনার আনলক করা গল্পগুলো নিরাপদ আছে। সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।</string>
     <string name="energy_pending">যাচাই এখনও বাকি। আবার দেখতে আপনার অ্যাকাউন্ট রিফ্রেশ করুন।</string>
@@ -47,4 +46,9 @@
     <string name="p_remind">প্রথম পেমেন্টের দুই দিন আগে মনে করিয়ে দিন</string>
     <string name="p_notice">আপনার বিনামূল্যের ট্রায়াল %1$s তারিখে শেষ হবে। টাকা কাটা এড়াতে তার আগে Google Play-তে বাতিল করুন।</string>
     <string name="p_name">Premium</string>
+    <string name="p_benefit_stories">যত খুশি নতুন গল্প</string>
+    <string name="p_benefit_ads">বিজ্ঞাপন ছাড়া পড়া</string>
+    <string name="p_benefit_offline">ডাউনলোড করা গল্প ইন্টারনেট ছাড়াই খোলে</string>
+    <string name="p_free_title">বিনামূল্যে পড়া চালিয়ে যান</string>
+    <string name="p_first_story">আপনি প্রথম গল্পটি শেষ করেছেন! Premium-এ যত খুশি নতুন গল্প খুলতে পারবেন।</string>
 </resources>

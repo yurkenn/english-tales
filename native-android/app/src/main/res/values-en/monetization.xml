@@ -6,7 +6,6 @@
     <string name="energy_empty">You’ve used today’s passes.</string>
     <string name="energy_watch">Watch an ad · +1 reading pass</string>
     <string name="energy_premium">Read without limits with Premium</string>
-    <string name="energy_premium_description">Open as many new stories as you like, with no ads. While Premium is active, you can open downloaded stories offline too.</string>
     <string name="energy_premium_end">Premium is active until %1$s.</string>
     <string name="energy_unavailable">We could not complete this action. Your unlocked stories are safe. Check your connection and try again.</string>
     <string name="energy_pending">Verification is pending. Refresh your account to check again.</string>
@@ -47,4 +46,9 @@
     <string name="p_remind">Remind me two days before the first charge</string>
     <string name="p_notice">Your free trial ends on %1$s. Cancel in Google Play before then to avoid paying.</string>
     <string name="p_name">Premium</string>
+    <string name="p_benefit_stories">As many new stories as you like</string>
+    <string name="p_benefit_ads">Reading without ads</string>
+    <string name="p_benefit_offline">Downloaded stories open offline</string>
+    <string name="p_free_title">Keep reading for free</string>
+    <string name="p_first_story">You finished your first story! With Premium, you can open as many new ones as you like.</string>
 </resources>

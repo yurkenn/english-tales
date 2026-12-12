@@ -6,7 +6,6 @@
     <string name="energy_empty">Anda sudah memakai tiket baca hari ini</string>
     <string name="energy_watch">Tonton iklan · +1 tiket baca</string>
     <string name="energy_premium">Baca tanpa batas dengan Premium</string>
-    <string name="energy_premium_description">Buka cerita baru sepuasnya tanpa iklan. Selama Premium aktif, cerita yang sudah diunduh juga bisa dibuka tanpa internet.</string>
     <string name="energy_premium_end">Akses Premium hingga: %1$s</string>
     <string name="energy_unavailable">Tindakan ini tidak dapat diselesaikan. Cerita yang sudah terbuka tetap aman. Periksa koneksi Anda dan coba lagi.</string>
     <string name="energy_pending">Verifikasi masih tertunda. Muat ulang akun Anda untuk memeriksa lagi.</string>
@@ -47,4 +46,9 @@
     <string name="p_remind">Ingatkan dua hari sebelum tagihan pertama</string>
     <string name="p_notice">Uji coba gratis berakhir pada %1$s. Batalkan sebelumnya di Google Play agar tidak dikenai biaya.</string>
     <string name="p_name">Premium</string>
+    <string name="p_benefit_stories">Cerita baru sebanyak yang kamu mau</string>
+    <string name="p_benefit_ads">Membaca tanpa iklan</string>
+    <string name="p_benefit_offline">Cerita yang diunduh bisa dibuka tanpa internet</string>
+    <string name="p_free_title">Tetap bisa membaca gratis</string>
+    <string name="p_first_story">Cerita pertamamu selesai! Dengan Premium, kamu bisa membuka cerita baru sebanyak yang kamu mau.</string>
 </resources>

@@ -6,7 +6,6 @@
     <string name="energy_empty">आपने आज के रीडिंग पास इस्तेमाल कर लिए हैं</string>
     <string name="energy_watch">विज्ञापन देखें · +1 रीडिंग पास</string>
     <string name="energy_premium">Premium के साथ बिना सीमा पढ़ें</string>
-    <string name="energy_premium_description">बिना विज्ञापन जितनी चाहें नई कहानियाँ खोलें। Premium चालू रहने तक डाउनलोड की गई कहानियाँ बिना इंटरनेट भी खोल सकते हैं।</string>
     <string name="energy_premium_end">Premium एक्सेस इस तारीख तक: %1$s</string>
     <string name="energy_unavailable">यह काम पूरा नहीं हो सका। आपकी अनलॉक की गई कहानियाँ सुरक्षित हैं। अपना कनेक्शन जाँचें और फिर से कोशिश करें।</string>
     <string name="energy_pending">सत्यापन लंबित है। दोबारा जाँचने के लिए अपना खाता रीफ़्रेश करें।</string>
@@ -47,4 +46,9 @@
     <string name="p_remind">पहले भुगतान से दो दिन पहले याद दिलाएँ</string>
     <string name="p_notice">आपका मुफ़्त ट्रायल %1$s को खत्म होगा। शुल्क से बचने के लिए उससे पहले Google Play में रद्द करें।</string>
     <string name="p_name">Premium</string>
+    <string name="p_benefit_stories">जितनी चाहें उतनी नई कहानियाँ</string>
+    <string name="p_benefit_ads">बिना विज्ञापन पढ़ना</string>
+    <string name="p_benefit_offline">डाउनलोड की गई कहानियाँ बिना इंटरनेट खुलती हैं</string>
+    <string name="p_free_title">मुफ़्त में पढ़ना जारी रखें</string>
+    <string name="p_first_story">आपने अपनी पहली कहानी पूरी कर ली! Premium के साथ जितनी चाहें उतनी नई कहानियाँ खोलें।</string>
 </resources>

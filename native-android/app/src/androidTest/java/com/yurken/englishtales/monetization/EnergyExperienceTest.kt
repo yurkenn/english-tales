@@ -19,6 +19,7 @@ import java.io.File
 /** Real rendered screens, isolated from production accounts and ad traffic. */
 class EnergyExperienceTest {
     @get:Rule val compose=createEmptyComposeRule()
+    @org.junit.Before fun loadStories() {com.yurken.englishtales.data.LearningContent.initialize(InstrumentationRegistry.getInstrumentation().targetContext)}
     @Test fun readerRespectsConfiguredEnergyPolicy() {
         val instrumentation=InstrumentationRegistry.getInstrumentation()
         val context=instrumentation.targetContext

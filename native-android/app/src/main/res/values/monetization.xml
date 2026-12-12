@@ -6,7 +6,6 @@
     <string name="energy_empty">Bugünkü okuma hakların bitti.</string>
     <string name="energy_watch">Reklam izle · +1 okuma hakkı</string>
     <string name="energy_premium">Premium ile sınırsız oku</string>
-    <string name="energy_premium_description">Premium ile dilediğin kadar yeni hikâye aç, reklamsız oku. Üyeliğin sürdükçe indirdiğin hikâyeleri internetsiz de açabilirsin.</string>
     <string name="energy_premium_end">Premium üyeliğin %1$s tarihine kadar geçerli.</string>
     <string name="energy_unavailable">Şu anda işlem tamamlanamadı. Açılmış hikâyelerin korunuyor. Bağlantını kontrol edip yeniden dene.</string>
     <string name="energy_pending">Doğrulama bekleniyor. Hesabını yenileyerek tekrar kontrol edebilirsin.</string>
@@ -48,4 +47,9 @@
     <string name="p_remind">İlk ödemeden iki gün önce hatırlat</string>
     <string name="p_notice">Ücretsiz denemen %1$s tarihinde sona eriyor. Ücret ödememek için bu tarihten önce Google Play’den iptal et.</string>
     <string name="p_name">Premium</string>
+    <string name="p_benefit_stories">Dilediğin kadar yeni hikâye</string>
+    <string name="p_benefit_ads">Reklamsız okuma</string>
+    <string name="p_benefit_offline">İndirdiğin hikâyeleri internetsiz açma</string>
+    <string name="p_free_title">Ücretsiz de okumaya devam</string>
+    <string name="p_first_story">İlk hikâyeni bitirdin! Premium ile dilediğin kadar yeni hikâye açabilirsin.</string>
 </resources>

@@ -6,7 +6,6 @@
     <string name="energy_empty">Вы использовали все пропуска на сегодня</string>
     <string name="energy_watch">Посмотреть рекламу · +1 пропуск</string>
     <string name="energy_premium">Читайте без ограничений с Premium</string>
-    <string name="energy_premium_description">Открывайте сколько угодно новых историй без рекламы. Пока действует Premium, загруженные истории можно открывать без интернета.</string>
     <string name="energy_premium_end">Доступ к Premium до: %1$s</string>
     <string name="energy_unavailable">Не удалось выполнить действие. Ваши разблокированные истории сохранены. Проверьте подключение и повторите попытку.</string>
     <string name="energy_pending">Проверка ещё не завершена. Обновите данные учетной записи, чтобы проверить снова.</string>
@@ -47,4 +46,9 @@
     <string name="p_remind">Напомнить за два дня до первого списания</string>
     <string name="p_notice">Бесплатный период заканчивается %1$s. Чтобы не платить, отмените подписку в Google Play до этой даты.</string>
     <string name="p_name">Premium</string>
+    <string name="p_benefit_stories">Сколько угодно новых историй</string>
+    <string name="p_benefit_ads">Чтение без рекламы</string>
+    <string name="p_benefit_offline">Загруженные истории открываются без интернета</string>
+    <string name="p_free_title">Продолжайте читать бесплатно</string>
+    <string name="p_first_story">Вы прочитали первую историю! С Premium можно открывать сколько угодно новых.</string>
 </resources>

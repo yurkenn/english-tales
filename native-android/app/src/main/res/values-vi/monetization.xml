@@ -6,7 +6,6 @@
     <string name="energy_empty">Bạn đã dùng hết lượt đọc hôm nay</string>
     <string name="energy_watch">Xem quảng cáo · +1 lượt đọc</string>
     <string name="energy_premium">Đọc không giới hạn với Premium</string>
-    <string name="energy_premium_description">Mở không giới hạn truyện mới mà không có quảng cáo. Khi Premium còn hiệu lực, bạn cũng có thể mở truyện đã tải xuống khi ngoại tuyến.</string>
     <string name="energy_premium_end">Quyền truy cập Premium đến: %1$s</string>
     <string name="energy_unavailable">Không thể hoàn tất thao tác này. Các truyện đã mở khóa của bạn vẫn an toàn. Hãy kiểm tra kết nối và thử lại.</string>
     <string name="energy_pending">Đang chờ xác minh. Làm mới tài khoản để kiểm tra lại.</string>
@@ -47,4 +46,9 @@
     <string name="p_remind">Nhắc tôi hai ngày trước lần thu phí đầu tiên</string>
     <string name="p_notice">Thời gian dùng thử miễn phí kết thúc vào %1$s. Hãy hủy trên Google Play trước thời điểm đó để không bị tính phí.</string>
     <string name="p_name">Premium</string>
+    <string name="p_benefit_stories">Đọc bao nhiêu truyện mới tùy thích</string>
+    <string name="p_benefit_ads">Đọc không có quảng cáo</string>
+    <string name="p_benefit_offline">Mở truyện đã tải xuống khi không có mạng</string>
+    <string name="p_free_title">Vẫn có thể đọc miễn phí</string>
+    <string name="p_first_story">Bạn đã đọc xong truyện đầu tiên! Với Premium, bạn có thể mở bao nhiêu truyện mới tùy thích.</string>
 </resources>

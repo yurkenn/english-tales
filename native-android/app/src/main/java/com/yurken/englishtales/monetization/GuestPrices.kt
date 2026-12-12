@@ -20,41 +20,48 @@ internal fun GoogleSubscriptionOption.quoteFor(plan: Plan): PremiumOffer? =
     productDetails.takeIf { it.productId == plan.product }?.subscriptionOfferDetails
         ?.singleOrNull { it.offerToken == offerToken }?.quoteFor(plan)
 
-/** Read-only Play connection. No RevenueCat configuration, login or purchase listener for a guest. */
-internal suspend fun guestPrices(context: Context): List<PremiumOffer> {
+/** Read-only Play connection. No RevenueCat configuration, login or purchase listener. */
+private suspend fun <T> play(context: Context, query: BillingClient.((T?) -> Unit) -> Unit): T? {
     val client = BillingClient.newBuilder(context.applicationContext)
         .setListener { _, _ -> }
         .enablePendingPurchases(PendingPurchasesParams.newBuilder().enableOneTimeProducts().build())
         .build()
     try {
-        val products = Plan.entries.map {
-            QueryProductDetailsParams.Product.newBuilder().setProductId(it.product)
-                .setProductType(BillingClient.ProductType.SUBS).build()
-        }
-        val params = QueryProductDetailsParams.newBuilder().setProductList(products).build()
         return withTimeout(15_000) {
             suspendCancellableCoroutine { next ->
+                fun done(value: T?) { if (next.isActive) next.resume(value) }
                 client.startConnection(object : BillingClientStateListener {
                     override fun onBillingServiceDisconnected() = Unit
                     override fun onBillingSetupFinished(result: BillingResult) {
-                        if (!next.isActive) return
-                        if (result.responseCode != BillingClient.BillingResponseCode.OK) {
-                            next.resume(emptyList())
-                            return
-                        }
-                        client.queryProductDetailsAsync(params) { response, details ->
-                            if (next.isActive) next.resume(if (response.responseCode != BillingClient.BillingResponseCode.OK)
-                                emptyList() else Plan.entries.mapNotNull { plan ->
-                                val options = details.productDetailsList.singleOrNull { it.productId == plan.product }
-                                    ?.subscriptionOfferDetails.orEmpty().mapNotNull { it.quoteFor(plan)?.let { q -> q to Unit } }
-                                chooseOffer(options, System.currentTimeMillis())?.first
-                            })
-                        }
+                        if (result.responseCode != BillingClient.BillingResponseCode.OK) done(null)
+                        else if (next.isActive) client.query(::done)
                     }
                 })
             }
         }
     } finally {
         client.endConnection()
+    }
+}
+
+internal suspend fun guestPrices(context: Context): List<PremiumOffer> = play<List<PremiumOffer>>(context) { done ->
+    val products = Plan.entries.map {
+        QueryProductDetailsParams.Product.newBuilder().setProductId(it.product)
+            .setProductType(BillingClient.ProductType.SUBS).build()
+    }
+    queryProductDetailsAsync(QueryProductDetailsParams.newBuilder().setProductList(products).build()) { response, details ->
+        done(if (response.responseCode != BillingClient.BillingResponseCode.OK) null else Plan.entries.mapNotNull { plan ->
+            val options = details.productDetailsList.singleOrNull { it.productId == plan.product }
+                ?.subscriptionOfferDetails.orEmpty().mapNotNull { it.quoteFor(plan)?.let { q -> q to Unit } }
+            chooseOffer(options, System.currentTimeMillis())?.first
+        })
+    }
+}.orEmpty()
+
+/** Play lists completed and still-pending orders. False means it answered and has neither; null means it did not answer. */
+internal suspend fun playHasOrder(context: Context): Boolean? = play(context) { done ->
+    queryPurchasesAsync(QueryPurchasesParams.newBuilder().setProductType(BillingClient.ProductType.SUBS).build()) { response, orders ->
+        done(if (response.responseCode != BillingClient.BillingResponseCode.OK) null
+            else orders.any { order -> order.products.any { id -> Plan.entries.any { it.product == id } } })
     }
 }

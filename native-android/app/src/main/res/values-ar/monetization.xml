@@ -6,7 +6,6 @@
     <string name="energy_empty">لقد استخدمت تذاكر القراءة لهذا اليوم</string>
     <string name="energy_watch">شاهد إعلانًا · +1 تذكرة قراءة</string>
     <string name="energy_premium">اقرأ بلا حدود مع Premium</string>
-    <string name="energy_premium_description">افتح ما تشاء من القصص الجديدة بلا إعلانات. يمكنك أيضًا فتح القصص التي نزّلتها دون اتصال ما دام اشتراك Premium ساريًا.</string>
     <string name="energy_premium_end">الوصول إلى Premium حتى: %1$s</string>
     <string name="energy_unavailable">تعذّر إكمال هذا الإجراء. قصصك المفتوحة في أمان. تحقّق من اتصالك وحاول مرة أخرى.</string>
     <string name="energy_pending">التحقق قيد الانتظار. حدّث حسابك للتحقق مرة أخرى.</string>
@@ -47,4 +46,9 @@
     <string name="p_remind">ذكّرني قبل أول دفعة بيومين</string>
     <string name="p_notice">تنتهي التجربة المجانية بتاريخ %1$s. ألغِ الاشتراك قبل ذلك في Google Play لتجنب الدفع.</string>
     <string name="p_name">Premium</string>
+    <string name="p_benefit_stories">قصص جديدة بقدر ما تشاء</string>
+    <string name="p_benefit_ads">قراءة بلا إعلانات</string>
+    <string name="p_benefit_offline">فتح القصص التي نزّلتها دون إنترنت</string>
+    <string name="p_free_title">واصل القراءة مجانًا</string>
+    <string name="p_first_story">أنهيت قصتك الأولى! مع Premium يمكنك فتح قصص جديدة بقدر ما تشاء.</string>
 </resources>

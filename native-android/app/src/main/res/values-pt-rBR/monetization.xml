@@ -6,7 +6,6 @@
     <string name="energy_empty">Você usou os passes de leitura de hoje</string>
     <string name="energy_watch">Assistir a um anúncio · +1 passe de leitura</string>
     <string name="energy_premium">Leia sem limites com o Premium</string>
-    <string name="energy_premium_description">Abra quantas histórias novas quiser, sem anúncios. Com o Premium ativo, você também pode abrir histórias baixadas sem internet.</string>
     <string name="energy_premium_end">Acesso Premium até: %1$s</string>
     <string name="energy_unavailable">Não foi possível concluir esta ação. Suas histórias desbloqueadas estão seguras. Verifique sua conexão e tente novamente.</string>
     <string name="energy_pending">A verificação está pendente. Atualize sua conta para verificar novamente.</string>
@@ -47,4 +46,9 @@
     <string name="p_remind">Lembrar dois dias antes da primeira cobrança</string>
     <string name="p_notice">Seu teste grátis termina em %1$s. Cancele antes no Google Play para não pagar.</string>
     <string name="p_name">Premium</string>
+    <string name="p_benefit_stories">Quantas histórias novas você quiser</string>
+    <string name="p_benefit_ads">Leitura sem anúncios</string>
+    <string name="p_benefit_offline">Histórias baixadas abrem sem internet</string>
+    <string name="p_free_title">Continue lendo de graça</string>
+    <string name="p_first_story">Você terminou sua primeira história! Com o Premium, pode abrir quantas novas quiser.</string>
 </resources>

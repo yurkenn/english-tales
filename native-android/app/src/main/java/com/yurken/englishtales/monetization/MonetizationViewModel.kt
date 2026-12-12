@@ -75,6 +75,17 @@ class MonetizationViewModel(application: Application): AndroidViewModel(applicat
             adPending = value.pendingAdRewards > 0, purchasePending = checkout != null, receipt = receipt, ready = true)
     }
 
+    /** A payment cancelled in Google Play never reports back. Only when Play itself has no order may the learner buy again. */
+    private suspend fun settlePending(request: Long, user: String) {
+        val order = checkout ?: return
+        val listed = runCatching { playHasOrder(getApplication()) }.getOrNull()
+        if (listed != false || request != generation || checkout !== order || mutable.value.premium) return
+        val saved = withContext(Dispatchers.IO) { runCatching { repository.savePending(user, null) } }
+        if (saved.isFailure || request != generation) return
+        checkout = null
+        mutable.value = mutable.value.copy(purchasePending = false)
+    }
+
     private fun updateStatus() {
         val request = generation
         val user = owner
@@ -109,7 +120,10 @@ class MonetizationViewModel(application: Application): AndroidViewModel(applicat
                 } else repository.refresh(user,old)
                 value to enabled
             }}
-            if(request==generation) result.onSuccess {(value,enabled) -> accept(value,enabled)}
+            if(request==generation) result.onSuccess {(value,enabled) ->
+                accept(value,enabled)
+                if (request == generation) settlePending(request,user)
+            }
         }}
     }
 
@@ -208,7 +222,7 @@ class MonetizationViewModel(application: Application): AndroidViewModel(applicat
                     repository.syncPremium(user,old)
                 }}
                 if(request==generation) {
-                    result.onSuccess {accept(it)}
+                    result.onSuccess {accept(it); if (request == generation) settlePending(request,user)}
                     if (request == generation) mutable.value=mutable.value.copy(busy=false,error=result.isFailure)
                 }
             }

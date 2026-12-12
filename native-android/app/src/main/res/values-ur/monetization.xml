@@ -6,7 +6,6 @@
     <string name="energy_empty">آپ آج کے ریڈنگ پاس استعمال کر چکے ہیں</string>
     <string name="energy_watch">اشتہار دیکھیں · +1 ریڈنگ پاس</string>
     <string name="energy_premium">Premium کے ساتھ بغیر حد کے پڑھیں</string>
-    <string name="energy_premium_description">بغیر اشتہارات کے جتنی چاہیں نئی کہانیاں کھولیں۔ Premium فعال رہنے تک ڈاؤن لوڈ کی ہوئی کہانیاں انٹرنیٹ کے بغیر بھی کھول سکتے ہیں۔</string>
     <string name="energy_premium_end">Premium رسائی اس تاریخ تک: %1$s</string>
     <string name="energy_unavailable">یہ کارروائی مکمل نہیں ہو سکی۔ آپ کی ان لاک کی گئی کہانیاں محفوظ ہیں۔ اپنا کنکشن چیک کریں اور دوبارہ کوشش کریں۔</string>
     <string name="energy_pending">تصدیق ابھی زیرِ التوا ہے۔ دوبارہ چیک کرنے کے لیے اپنا اکاؤنٹ ریفریش کریں۔</string>
@@ -47,4 +46,9 @@
     <string name="p_remind">پہلی ادائیگی سے دو دن پہلے یاد دلائیں</string>
     <string name="p_notice">آپ کی مفت آزمائش %1$s کو ختم ہو گی۔ رقم کٹنے سے بچنے کے لیے اس سے پہلے Google Play میں منسوخ کریں۔</string>
     <string name="p_name">Premium</string>
+    <string name="p_benefit_stories">جتنی چاہیں نئی کہانیاں</string>
+    <string name="p_benefit_ads">اشتہارات کے بغیر پڑھنا</string>
+    <string name="p_benefit_offline">ڈاؤن لوڈ کی گئی کہانیاں انٹرنیٹ کے بغیر کھلتی ہیں</string>
+    <string name="p_free_title">مفت پڑھنا جاری رکھیں</string>
+    <string name="p_first_story">آپ نے اپنی پہلی کہانی مکمل کر لی! Premium کے ساتھ جتنی چاہیں نئی کہانیاں کھولیں۔</string>
 </resources>
