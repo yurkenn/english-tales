@@ -13,6 +13,7 @@ class TaleColorsContrastTest {
     }
 
     private fun textPairs(c: TaleColors) = buildList {
+        add(Triple("ink/wrongAnswer", c.ink, c.wrongAnswerFill()))
         val grounds = mapOf("background" to c.background, "surface" to c.surface, "panel" to c.panel)
         for ((name, ground) in grounds) {
             for ((text, color) in mapOf("ink" to c.ink, "muted" to c.muted, "blue" to c.blue, "purple" to c.purple,

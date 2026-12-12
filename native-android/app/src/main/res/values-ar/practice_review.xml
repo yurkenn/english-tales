@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="word_mastery">مستوى الإتقان، %1$d من ٥</string>
+    <plurals name="retry_mistakes">
+        <item quantity="zero">مراجعة أخطائي (%1$d)</item>
+        <item quantity="one">مراجعة أخطائي (%1$d)</item>
+        <item quantity="two">مراجعة أخطائي (%1$d)</item>
+        <item quantity="few">مراجعة أخطائي (%1$d)</item>
+        <item quantity="many">مراجعة أخطائي (%1$d)</item>
+        <item quantity="other">مراجعة أخطائي (%1$d)</item>
+    </plurals>
+    <plurals name="save_and_practice">
+        <item quantity="zero">حفظ الكلمات والتدرّب عليها (%1$d)</item>
+        <item quantity="one">حفظ الكلمات والتدرّب عليها (%1$d)</item>
+        <item quantity="two">حفظ الكلمات والتدرّب عليها (%1$d)</item>
+        <item quantity="few">حفظ الكلمات والتدرّب عليها (%1$d)</item>
+        <item quantity="many">حفظ الكلمات والتدرّب عليها (%1$d)</item>
+        <item quantity="other">حفظ الكلمات والتدرّب عليها (%1$d)</item>
+    </plurals>
+    <plurals name="practice_selected">
+        <item quantity="zero">التدرّب على الكلمات المحددة (%1$d)</item>
+        <item quantity="one">التدرّب على الكلمات المحددة (%1$d)</item>
+        <item quantity="two">التدرّب على الكلمات المحددة (%1$d)</item>
+        <item quantity="few">التدرّب على الكلمات المحددة (%1$d)</item>
+        <item quantity="many">التدرّب على الكلمات المحددة (%1$d)</item>
+        <item quantity="other">التدرّب على الكلمات المحددة (%1$d)</item>
+    </plurals>
+</resources>

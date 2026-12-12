@@ -30,6 +30,8 @@ fun OnboardingScreen(analyticsControls: @Composable () -> Unit = { com.yurken.en
     var genre by rememberSaveable { mutableStateOf("") }
     var goal by rememberSaveable { mutableIntStateOf(1) }
     var placement by rememberSaveable { mutableStateOf(false) }
+    fun back() { if(step>0) step-- }
+    androidx.activity.compose.BackHandler(enabled=step>0 && !placement) { back() }
     // A tapped answer moves straight on; going back shows the earlier answer still picked.
     if (placement) {
         PlacementScreen(onUseLevel = { level=it; step=2; placement=false }, onCancel = { placement=false })
@@ -37,7 +39,7 @@ fun OnboardingScreen(analyticsControls: @Composable () -> Unit = { com.yurken.en
     }
     Column(Modifier.fillMaxSize().background(TaleBackground).statusBarsPadding().navigationBarsPadding()) {
         Row(Modifier.fillMaxWidth().height(56.dp).padding(horizontal=12.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(8.dp)) {
-            if(step>0) Box(Modifier.size(48.dp).contentLabel(stringResource(R.string.geri)).clickable(role=Role.Button) { step-- },contentAlignment=Alignment.Center) { ReferenceIcon("back",TaleInk,Modifier.size(22.dp)) }
+            if(step>0) Box(Modifier.size(48.dp).contentLabel(stringResource(R.string.geri)).clickable(role=Role.Button,onClick=::back),contentAlignment=Alignment.Center) { ReferenceIcon("back",TaleInk,Modifier.size(22.dp)) }
             if(step>0) QuizProgress(step/4f,Modifier.weight(1f).padding(end=12.dp))
         }
         key(step) {

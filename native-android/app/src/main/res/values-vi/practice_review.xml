@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="word_mastery">Mức độ thành thạo, %1$d trên 5</string>
+    <plurals name="retry_mistakes">
+        <item quantity="other">Luyện lại %1$d từ đã sai</item>
+    </plurals>
+    <plurals name="save_and_practice">
+        <item quantity="other">Lưu và luyện %1$d từ</item>
+    </plurals>
+    <plurals name="practice_selected">
+        <item quantity="other">Luyện %1$d từ</item>
+    </plurals>
+</resources>

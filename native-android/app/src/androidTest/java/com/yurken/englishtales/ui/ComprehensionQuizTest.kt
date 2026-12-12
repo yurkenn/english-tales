@@ -33,11 +33,27 @@ class ComprehensionQuizTest {
         assertEquals(listOf("d"),StoryQuestion.parse(array).map {it.id})
     }
 
+    private val scope=QuizScope("guest","story","r1")
+
+    @Test fun scoresAreIsolatedByOwnerStoryAndRevisionAndIgnoreLegacyKeys() {
+        context.getSharedPreferences(name,0).edit().putString("story","2/2").commit()
+        val results=ComprehensionResults(context,name)
+        assertNull(results.best(scope))
+        results.record(scope,QuizScore(1,2))
+        val signedIn=scope.copy(ownerId="account")
+        assertNull(results.best(signedIn))
+        results.record(signedIn,QuizScore(2,2))
+        assertNull(results.best(signedIn.copy(ownerId="other")))
+        assertNull(results.best(signedIn.copy(revisionId="r2")))
+        assertNull(results.best(signedIn.copy(storyId="other")))
+        assertEquals(QuizScore(1,2),ComprehensionResults(context,name).best(scope))
+    }
+
     @Test fun answersAreCheckedScoredAndTheBestResultIsKept() {
         val results=ComprehensionResults(context,name)
         val questions=listOf(StoryQuestion("q1","main","Who helps?",listOf("A mouse","A fox"),0),
             StoryQuestion("q2","detail","What breaks?",listOf("A rope","A tree"),0))
-        compose.setContent {EnglishTalesTheme {ComprehensionQuiz("story",questions,results=results)}}
+        compose.setContent {EnglishTalesTheme {ComprehensionQuiz(scope,questions,results=results)}}
         compose.onNodeWithText("Soru 1 / 2",substring=true).assertIsDisplayed()
         compose.onNode(hasText("A mouse") and isSelectable()).performClick()
         compose.onNodeWithText("Kontrol et").performClick()
@@ -48,7 +64,7 @@ class ComprehensionQuizTest {
         compose.onNodeWithText("Doğru cevap: A rope").assertIsDisplayed()
         compose.onNodeWithText("Bitir").performClick()
         compose.onNodeWithText("Sonuç: 1/2").assertIsDisplayed()
-        assertEquals(QuizScore(1,2),results.best("story"))
+        assertEquals(QuizScore(1,2),results.best(scope))
         // A worse retry keeps the earlier best result.
         compose.onNodeWithText("Tekrar dene").performClick()
         compose.onNode(hasText("A fox") and isSelectable()).performClick()

@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Generated from values: python tooling/sync_turkish_resources.py -->
+    <string name="word_mastery">Kelimeye hâkimiyet, 5 üzerinden %1$d</string>
+    <plurals name="retry_mistakes">
+        <item quantity="one">Yanlış yaptığım %1$d kelimeyi tekrarla</item>
+        <item quantity="other">Yanlış yaptığım %1$d kelimeyi tekrarla</item>
+    </plurals>
+    <plurals name="save_and_practice">
+        <item quantity="one">%1$d kelimeyi kaydet ve çalış</item>
+        <item quantity="other">%1$d kelimeyi kaydet ve çalış</item>
+    </plurals>
+    <plurals name="practice_selected">
+        <item quantity="one">%1$d kelimeyle çalış</item>
+        <item quantity="other">%1$d kelimeyle çalış</item>
+    </plurals>
+</resources>

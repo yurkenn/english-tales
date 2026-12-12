@@ -34,7 +34,7 @@ import androidx.compose.ui.unit.sp
 import com.yurken.englishtales.data.WordInfo
 
 @Composable
-fun FlashcardGame(liveWords: List<WordInfo>,sessionId: Int,savedIds: Set<String>,padding: PaddingValues,onWordReviewed: (String,Boolean)->Unit,onLessonComplete: (Int)->Unit,onExit: ()->Unit,onRestart: ()->Unit,snapshot: LearningSnapshot,onDone: ()->Unit=onExit) {
+fun FlashcardGame(liveWords: List<WordInfo>,sessionId: Int,savedIds: Set<String>,padding: PaddingValues,onWordReviewed: (String,Boolean)->Unit,onLessonComplete: (Int)->Unit,onExit: ()->Unit,onRestart: ()->Unit,snapshot: LearningSnapshot,onDone: ()->Unit=onExit,onMiss: (String)->Unit={}) {
     // Frozen at start: a sync can drop a saved word mid-session, and the deck must not shrink under the current card.
     val words=remember(sessionId) {liveWords}
     var index by rememberSaveable(sessionId) {mutableIntStateOf(0)}
@@ -54,6 +54,7 @@ fun FlashcardGame(liveWords: List<WordInfo>,sessionId: Int,savedIds: Set<String>
     fun next(correct: Boolean) {
         // A swipe animation may finish after a button already advanced this card.
         if(finished || index!=displayedIndex) return
+        if(!correct) onMiss(word.id)
         if(word.id in savedIds) onWordReviewed(word.id,correct)
         combo.record(correct)
         if(correct) remembered++

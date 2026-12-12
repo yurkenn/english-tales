@@ -100,7 +100,7 @@ private val SentenceButtonGap=10.dp
 private fun readerTextStyle(fontSize: Int,lineSpacing: Float,font: ReadingFont,color: Color=Color.Unspecified)=TextStyle(fontSize=fontSize.sp,lineHeight=(fontSize*lineSpacing).sp,
     fontFamily=font.body,color=color,textDirection=androidx.compose.ui.text.style.TextDirection.Ltr,textAlign=TextAlign.Left)
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class,ExperimentalLayoutApi::class)
 @Composable
 internal fun ReaderScreen(story: Story, snapshot: LearningSnapshot, onBack: () -> Unit, onSaveWord: (String) -> Unit, onProgress: (Int,String) -> Unit, autoListen: Boolean=false, onComplete: (Long)->Unit, onHintDismiss: ()->Unit,sessionId: String,onCheckpoint: (String,Long)->Unit,onOpenWords: ()->Unit={},appearanceStore: ReadingPreferencesStore?=null,onSaveGlossaryWord: (WordInfo)->Unit={},onLookup: (WordInfo)->Unit={},narratorFactory: (Context)->Narrator=::Narrator,pageFits: ((from: Int,to: Int)->Boolean)?=null) {
     val context=LocalContext.current
@@ -137,6 +137,7 @@ internal fun ReaderScreen(story: Story, snapshot: LearningSnapshot, onBack: () -
             }
         }
     }
+    AppTheme.ReaderSystemBars(appearance.dark)
     val palette=readerPalette(appearance.theme)
     val fontSize=appearance.fontSize
     var options by remember { mutableStateOf(false) }
@@ -189,9 +190,9 @@ internal fun ReaderScreen(story: Story, snapshot: LearningSnapshot, onBack: () -
         val muted=palette.muted
         LaunchedEffect(pageStart) { scroll.scrollTo(0) }
         // Each sentence is its own utterance, so the one being read can be highlighted (Q4.8).
-        var narrationFrom by remember { mutableIntStateOf(0) }
+        var narrationFrom by remember { mutableStateOf<Int?>(null) }
         fun listen(from: Int=0) { narrationFrom=from; narrator.speakAll(pageSentences.drop(from).map { it.english }) }
-        val readingIndex=narrator.spokenIndex?.let { narrationFrom+it }
+        val readingIndex=narrationFrom?.let {from -> narrator.spokenIndex?.plus(from)}
         // Starts once per reader visit: a rotation or restore must not restart speech the learner paused.
         var autoListened by rememberSaveable(story.revisionId) { mutableStateOf(false) }
         LaunchedEffect(autoListen,pageStarts!=null) { if(autoListen && !autoListened && pageStarts!=null) { autoListened=true;listen() } }
@@ -208,7 +209,7 @@ internal fun ReaderScreen(story: Story, snapshot: LearningSnapshot, onBack: () -
         // Where the last touch on the text landed decides whether the word card opens above or below it, so it never hides the word.
         var touchY by remember { mutableFloatStateOf(0f) }
         var screenHeight by remember { mutableIntStateOf(0) }
-        Box(Modifier.fillMaxSize().background(background).onSizeChanged {screenHeight=it.height}.statusBarsPadding().navigationBarsPadding()) {
+        Box(Modifier.fillMaxSize().background(background).statusBarsPadding().navigationBarsPadding().onSizeChanged {screenHeight=it.height}) {
             // On tablets and in landscape the page keeps a book-like line length instead of spanning the screen.
             Column(Modifier.fillMaxHeight().centeredWidth(ReadingWidth)) {
                 Row(Modifier.fillMaxWidth().heightIn(min=52.dp).padding(horizontal=14.dp),verticalAlignment=Alignment.CenterVertically) {
@@ -306,36 +307,45 @@ internal fun ReaderScreen(story: Story, snapshot: LearningSnapshot, onBack: () -
             selectedWord?.let { word ->
                 // Like a book app's dictionary card: it opens on the half of the page away from the word.
                 val below=touchY<screenHeight/2f
-                val headerOffset=with(androidx.compose.ui.platform.LocalDensity.current) {52.dp.roundToPx()}
+                val density=androidx.compose.ui.platform.LocalDensity.current
+                val height=with(density) {screenHeight.toDp()}
+                val stacked=sideBySide(2)==1
+                val compact=stacked || height<420.dp
+                val headerOffset=with(density) {if(compact) 0 else 52.dp.roundToPx()}
+                val available=if(below || compact) height else height-52.dp
                 Popup(alignment=if(below) Alignment.BottomCenter else Alignment.TopCenter,offset=IntOffset(0,if(below) 0 else headerOffset),onDismissRequest={selectedWord=null},properties=PopupProperties(focusable=true)) {
                     val still=reduceMotion()
                     val open=remember(word.id) {Animatable(if(still) 1f else 0.92f)}
                     LaunchedEffect(word.id) {open.animateTo(1f,spring(dampingRatio=0.7f,stiffness=Spring.StiffnessMedium))}
                     // Padding inside the popup window leaves room for the shadow instead of clipping it into a grey box.
-                    Column(Modifier.padding(16.dp).widthIn(max=440.dp).fillMaxWidth().graphicsLayer {scaleX=open.value;scaleY=open.value;alpha=((open.value-0.92f)/0.08f).coerceIn(0f,1f)}
+                    Column(Modifier.heightIn(max=available).padding(if(compact) 8.dp else 16.dp).widthIn(max=440.dp).fillMaxWidth().graphicsLayer {scaleX=open.value;scaleY=open.value;alpha=((open.value-0.92f)/0.08f).coerceIn(0f,1f)}
                         .shadow(18.dp,RoundedCornerShape(26.dp)).border(1.dp,palette.line,RoundedCornerShape(26.dp)).background(palette.surface,RoundedCornerShape(26.dp)).padding(start=18.dp,end=18.dp,top=16.dp,bottom=16.dp),
                         verticalArrangement=Arrangement.spacedBy(12.dp)) {
                         val lookupOnly=Glossary.isLookupOnly(word)
                         val lemma=Glossary.lemmaOf(word)
                         val saved=word.id in snapshot.savedWordIds
-                        // A big listen button, the word and its meaning, and the mascot looking on, like a game's word card.
-                        Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(12.dp)) {
-                            ChunkyBox(accent,Modifier.size(56.dp).contentLabel(stringResource(R.string.kelimesini_dinle, word.word)),RoundedCornerShape(16.dp),depth=4.dp,
-                                contentAlignment=Alignment.Center,onClick={narrator.speak(word.word)}) {ReferenceIcon("volume",background,Modifier.size(26.dp))}
-                            Column(Modifier.weight(1f)) {
-                                Text(word.word,fontSize=28.sp,lineHeight=32.sp,fontFamily=TaleDisplay,fontWeight=FontWeight.ExtraBold,color=foreground)
-                                Text(word.translation,fontSize=17.sp,fontWeight=FontWeight.Bold,color=muted)
+                        Column(Modifier.weight(1f,fill=false).verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(12.dp)) {
+                            // A big listen button, the word and its meaning, and the mascot looking on, like a game's word card.
+                            Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(12.dp)) {
+                                ChunkyBox(accent,Modifier.size(56.dp).contentLabel(stringResource(R.string.kelimesini_dinle, word.word)),RoundedCornerShape(16.dp),depth=4.dp,
+                                    contentAlignment=Alignment.Center,onClick={narrationFrom=null;narrator.speak(word.word)}) {ReferenceIcon("volume",background,Modifier.size(26.dp))}
+                                Column(Modifier.weight(1f)) {
+                                    Text(word.word,fontSize=28.sp,lineHeight=32.sp,fontFamily=TaleDisplay,fontWeight=FontWeight.ExtraBold,color=foreground)
+                                    Text(word.translation,fontSize=17.sp,fontWeight=FontWeight.Bold,color=muted)
+                                }
+                                TalesMascot(if(saved) MascotMood.Proud else MascotMood.Reading,if(compact) Modifier.size(32.dp) else Modifier.size(58.dp,68.dp))
                             }
-                            TalesMascot(if(saved) MascotMood.Proud else MascotMood.Reading,Modifier.size(58.dp,68.dp))
+                            Text(if(lookupOnly && !saved) stringResource(R.string.glossary_label) else if(saved) stringResource(R.string.kayitli) else stringResource(R.string.kaydedilmedi),fontSize=12.sp,fontWeight=FontWeight.Bold,color=muted)
+                            if(lookupOnly && !lemma.equals(word.word,ignoreCase=true)) Text(stringResource(R.string.glossary_lemma,lemma),fontSize=13.sp,color=muted)
+                            selectedSentence?.translation?.takeIf {it.isNotBlank()}?.let {
+                                Text(it,fontSize=14.sp,lineHeight=20.sp,color=foreground,modifier=Modifier.fillMaxWidth().background(accent.copy(alpha=0.08f),RoundedCornerShape(14.dp)).padding(horizontal=12.dp,vertical=10.dp))
+                            }
+                            if(word.pronunciation.isNotBlank() || word.example.isNotBlank()) TextButton(onClick={more=!more},colors=ButtonDefaults.textButtonColors(contentColor=accent)) { Text(if(more) word.pronunciation else stringResource(R.string.daha_fazla_goster)) }
+                            if(more) Text(word.example,color=muted,fontSize=13.sp,fontFamily=appearance.font.body)
                         }
-                        Text(if(lookupOnly && !saved) stringResource(R.string.glossary_label) else if(saved) stringResource(R.string.kayitli) else stringResource(R.string.kaydedilmedi),fontSize=12.sp,fontWeight=FontWeight.Bold,color=muted)
-                        if(lookupOnly && !lemma.equals(word.word,ignoreCase=true)) Text(stringResource(R.string.glossary_lemma,lemma),fontSize=13.sp,color=muted)
-                        selectedSentence?.translation?.takeIf {it.isNotBlank()}?.let {
-                            Text(it,fontSize=14.sp,lineHeight=20.sp,color=foreground,modifier=Modifier.fillMaxWidth().background(accent.copy(alpha=0.08f),RoundedCornerShape(14.dp)).padding(horizontal=12.dp,vertical=10.dp))
-                        }
-                        if(word.pronunciation.isNotBlank() || word.example.isNotBlank()) TextButton(onClick={more=!more},colors=ButtonDefaults.textButtonColors(contentColor=accent)) { Text(if(more) word.pronunciation else stringResource(R.string.daha_fazla_goster)) }
-                        if(more) Text(word.example,color=muted,fontSize=13.sp,fontFamily=appearance.font.body)
-                        Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(12.dp)) {
+                        // In a very short split-screen window keep both actions reachable and leave the definition some room.
+                        FlowRow(Modifier.fillMaxWidth().heightIn(max=(available-112.dp).coerceAtLeast(56.dp)).verticalScroll(rememberScrollState()),
+                            horizontalArrangement=Arrangement.spacedBy(12.dp),verticalArrangement=Arrangement.spacedBy(8.dp),maxItemsInEachRow=if(stacked) 1 else 2) {
                             ChunkyBox(palette.surface,Modifier.weight(1f).heightIn(min=52.dp),RoundedCornerShape(16.dp),depth=4.dp,border=palette.line,contentAlignment=Alignment.Center,onClick={selectedWord=null}) {
                                 Text(stringResource(R.string.kapat),Modifier.padding(12.dp),fontSize=15.sp,fontWeight=FontWeight.ExtraBold,color=foreground)
                             }

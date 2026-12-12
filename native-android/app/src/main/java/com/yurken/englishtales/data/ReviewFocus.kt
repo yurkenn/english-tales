@@ -24,6 +24,9 @@ object ReviewFocus {
             .map { it.key }
     }
 
+    /** A corrective round only contains missed words that still resolve, once each. */
+    fun retry(missed: List<String>, snapshot: LearningSnapshot) = missed.distinct().mapNotNull(snapshot::wordFor)
+
     /** Practice order: chosen words, then weak, then due, then the rest of the saved list. */
     fun order(seeded: List<String>, weak: List<String>, due: List<String>, saved: List<String>) = (seeded + weak + due + saved).distinct()
 }

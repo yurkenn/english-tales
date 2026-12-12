@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="word_mastery">ความชำนาญ %1$d จาก 5</string>
+    <plurals name="retry_mistakes">
+        <item quantity="other">ลองใหม่อีกครั้งกับ %1$d คำที่ตอบผิด</item>
+    </plurals>
+    <plurals name="save_and_practice">
+        <item quantity="other">บันทึกและฝึก %1$d คำ</item>
+    </plurals>
+    <plurals name="practice_selected">
+        <item quantity="other">ฝึก %1$d คำ</item>
+    </plurals>
+</resources>
