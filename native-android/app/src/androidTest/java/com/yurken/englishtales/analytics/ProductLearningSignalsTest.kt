@@ -38,9 +38,10 @@ class ProductLearningSignalsTest {
     @Test fun successfulWritesEmitOnceAndNeverContainLearningContent() {
         store.completeOnboarding("A1", "Günlük yaşam", 1); store.completeOnboarding("A1", "Günlük yaşam", 1)
         store.startReading("quiet-morning"); store.startReading("quiet-morning")
-        store.completeReading("quiet-morning", "read-one"); store.completeReading("quiet-morning", "read-one")
+        assertTrue(store.completeReading("quiet-morning", "read-one"))
+        assertFalse(store.completeReading("quiet-morning", "read-one"))
         store.completeReading("quiet-morning", "another-read-on-same-day")
-        store.completeReading("red-umbrella", "read-two")
+        assertFalse(store.completeReading("red-umbrella", "read-two"))
         store.completeLesson(3, "practice-one"); store.completeLesson(3, "practice-one")
         assertEquals(listOf(LearningSignal.OnboardingCompleted, LearningSignal.StoryStarted,
             LearningSignal.StoryCompleted(true), LearningSignal.StoryCompleted(false),

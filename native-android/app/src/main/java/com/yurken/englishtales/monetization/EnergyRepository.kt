@@ -1,6 +1,7 @@
 package com.yurken.englishtales.monetization
 
 import android.content.Context
+import com.yurken.englishtales.analytics.PaywallSource
 import android.util.AtomicFile
 import com.yurken.englishtales.BuildConfig
 import com.yurken.englishtales.data.*
@@ -114,8 +115,17 @@ internal class EnergyRepository(private val context: Context, private val accoun
         return saveServer(owner, legacy, result) to result.getBoolean("allowed")
     }
     fun cachedPolicy(): Boolean = if(BuildConfig.DEBUG) true else disk("guest").read().optBoolean("policyEnabled",false)
-    fun purchasePending(owner: String)=disk(owner).read().optBoolean("purchasePending")
-    fun purchasePending(owner: String,pending: Boolean) {disk(owner).write(disk(owner).read().put("purchasePending",pending))}
+    fun pending(owner: String): Checkout? {
+        val json = disk(owner).read()
+        if (!json.optBoolean("purchasePending")) return null
+        return Checkout(PaywallSource.entries.find { it.name == json.optString("source") },
+            Plan.entries.find { it.name == json.optString("plan") }, json.optString("story").ifBlank { null })
+    }
+    fun savePending(owner: String, checkout: Checkout?) {
+        val ledger = disk(owner)
+        ledger.write(ledger.read().put("purchasePending", checkout != null)
+            .put("source", checkout?.source?.name).put("plan", checkout?.plan?.name).put("story", checkout?.story))
+    }
     fun policy(): Boolean {
         // Preview builds are local QA; release uses the anonymous server kill switch with a cached fallback.
         if(BuildConfig.DEBUG) return true

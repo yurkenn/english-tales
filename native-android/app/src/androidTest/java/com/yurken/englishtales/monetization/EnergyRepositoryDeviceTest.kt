@@ -34,6 +34,19 @@ class EnergyRepositoryDeviceTest {
         })
         try {test(context,accounts)} finally {directory.deleteRecursively()}
     }
+    @Test fun pendingCheckoutSurvivesRestartAndNeverCrossesAccounts() = fixture {context,accounts ->
+        val alice = UUID.randomUUID().toString()
+        val bob = UUID.randomUUID().toString()
+        val checkout = Checkout(com.yurken.englishtales.analytics.PaywallSource.LIMIT, Plan.YEARLY, "wanted")
+        EnergyRepository(context,accounts,null).savePending(alice, checkout)
+        val restarted = EnergyRepository(context,accounts,null)
+        assertEquals(checkout, restarted.pending(alice))
+        assertNull(restarted.pending(bob))
+        assertNull(restarted.pending("guest"))
+        restarted.savePending(alice, null)
+        assertNull(EnergyRepository(context,accounts,null).pending(alice))
+    }
+
     @Test fun guestSpendingIsDurableAndReopenIsFree() = fixture {context,accounts ->
         val now=Instant.parse("2026-10-24T12:00:00Z").toEpochMilli()
         repeat(3) { assertTrue(EnergyRepository(context,accounts,null) {now}.open("guest",emptySet(),"story-$it").second) }

@@ -55,6 +55,8 @@ class LearningViewModel(application: Application,private val auth: AccountServic
     private val writes = LearningWriteRecovery({mutableAccount.value=mutableAccount.value.copy(message=text(R.string.account_message_action_failed),messageTone=MessageTone.Error)}) { mutableState.value=readSnapshot(store) }
     val writeError: StateFlow<LearningWriteError?> = writes.error
     private val mutableCompletions=MutableStateFlow<Set<String>>(emptySet())
+    private val firstReading = MutableStateFlow<String?>(null)
+    val firstReadingSession: StateFlow<String?> = firstReading
     val completedSessions: StateFlow<Set<String>> = mutableCompletions
 
     init {
@@ -159,7 +161,7 @@ class LearningViewModel(application: Application,private val auth: AccountServic
         val source=LearningContent.storyById[storyId]
         mutate {
             val completed=store.sessionCompleted(sessionId)
-            store.completeReading(storyId,sessionId,activeMillis,source)
+            if (store.completeReading(storyId,sessionId,activeMillis,source)) firstReading.value = sessionId
             if(!completed && store.sessionCompleted(sessionId)) mutableCompletions.value=(mutableCompletions.value+sessionId).toList().takeLast(256).toSet()
         }
     }
@@ -318,6 +320,7 @@ class LearningViewModel(application: Application,private val auth: AccountServic
         finally {switching=false;unscoped.forEach {mutations.trySend(it)}}
         syncEpoch++
         writes.reset()
+        firstReading.value = null
         mutableCompletions.value=emptySet()
         onOwnerChanged(owner)
         if(previous!=null && previous!=owner.id) retireSync(previous)

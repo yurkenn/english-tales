@@ -10,7 +10,7 @@ class MonetizationConsentTest {
         val transport=object: MetricsTransport {
             override fun setEnabled(enabled: Boolean) {}
             override fun reset() {}
-            override fun log(event: ProductEvent,mode: PracticeMode?) {sent+=event}
+            override fun log(event: ProductEvent,mode: PracticeMode?, source: PaywallSource?, plan: Plan?) {sent+=event}
         }
         val storage=object: MetricsStorage {
             var state=MetricsState()

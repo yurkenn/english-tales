@@ -1,5 +1,7 @@
 package com.yurken.englishtales.analytics
 
+import com.yurken.englishtales.monetization.Plan
+
 import org.junit.Assert.*
 import org.junit.Test
 
@@ -17,7 +19,7 @@ class ProductMetricsTest {
         var fail = false
         override fun setEnabled(enabled: Boolean) { consent += enabled }
         override fun reset() { resets++ }
-        override fun log(event: ProductEvent, mode: PracticeMode?) { if (fail) error("offline"); events += event to mode }
+        override fun log(event: ProductEvent, mode: PracticeMode?, source: PaywallSource?, plan: Plan?) { if (fail) error("offline"); events += event to mode }
         fun count(event: ProductEvent) = events.count { it.first == event }
     }
     private val storage = Memory()

@@ -90,18 +90,27 @@ class ReleaseUiLayoutTest {
         check(name, dark=premium, after={
             compose.onNodeWithContentDescription(context.getString(R.string.energy_close))
                 .assertHeightIsAtLeast(48.dp).assertWidthIsAtLeast(48.dp)
-            compose.onNodeWithText(context.getString(R.string.energy_retry_read))
-                .performScrollTo().apply {if(premium) assertIsEnabled() else assertIsNotEnabled()}
-            if(!guest && !premium) {
-                compose.onNodeWithText(context.getString(R.string.energy_watch)).performScrollTo().assertIsNotEnabled()
-                compose.onNodeWithText(context.getString(R.string.energy_offer_unavailable)).performScrollTo().assertIsDisplayed()
-            } else compose.onNodeWithText(context.getString(R.string.energy_watch)).assertDoesNotExist()
+            compose.onNodeWithText(context.getString(R.string.energy_watch)).assertDoesNotExist()
+            if (purchasePending) compose.onNodeWithTag("payment_pending").assertExists()
+            else if (premium) compose.onNodeWithTag("access_end").assertExists()
+            else compose.onNodeWithText(context.getString(R.string.energy_offer_unavailable)).performScrollTo().assertIsDisplayed()
             compose.onNodeWithText(context.getString(R.string.energy_terms)).performScrollTo().assertIsDisplayed()
         }) {
             EnergyScreenContent(MonetizationUi(policyEnabled=true,energy=state,
                 adPending=adPending,purchasePending=purchasePending,offersLoaded=true),guest,true,
                 EnergyScreenActions(onRead={}))
         }
+    }
+
+    @Test fun pricedPremiumAtLargeText() = check("premium-plans", dark=true, after={
+        compose.onNodeWithTag("choose_MONTHLY").performScrollTo().assertHeightIsAtLeast(48.dp)
+        compose.onNodeWithTag("choose_YEARLY").performScrollTo().assertHeightIsAtLeast(48.dp)
+        compose.onNodeWithContentDescription(context.getString(R.string.energy_close)).assertIsDisplayed()
+    }) {
+        EnergyScreenContent(MonetizationUi(true, EnergyState(2,0,0), offers=listOf(
+            PremiumOffer(Plan.MONTHLY, StorePrice(5_000_000,"USD","USD 5.00")),
+            PremiumOffer(Plan.YEARLY, StorePrice(42_000_000,"USD","USD 42.00"),java.time.Period.ofDays(7))
+        )),false,true,EnergyScreenActions())
     }
 
     @Test fun energyStatusAtLargeText() = check("energy-status", after={

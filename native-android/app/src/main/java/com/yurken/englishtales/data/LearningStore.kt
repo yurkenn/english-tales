@@ -257,7 +257,7 @@ class LearningStore(private val context: Context,val owner: LearningOwner=Learni
         },"story_id=?",arrayOf(storyId))
         if(sentenceId!=null) {val id=UUID.randomUUID().toString();enqueue(id,"apply_progress_event",operations.progress(id,story,sentenceId,maxOf(previous,percent.coerceIn(0,100)),clock()))}
     }
-    fun completeReading(storyId: String,sessionId: String=UUID.randomUUID().toString(),activeMillis: Long=0,source: Story?=null) {
+    fun completeReading(storyId: String,sessionId: String=UUID.randomUUID().toString(),activeMillis: Long=0,source: Story?=null): Boolean {
         val now=clock();val today=LearningPolicy.dayKey(now)
         var newlyCompleted=false
         var firstForLearner=false
@@ -279,6 +279,7 @@ class LearningStore(private val context: Context,val owner: LearningOwner=Learni
             unlockBadges(db,now)
         }
         if(newlyCompleted) productSignal(LearningSignal.StoryCompleted(firstForLearner))
+        return newlyCompleted && firstForLearner
     }
     fun completeLesson(answered: Int, sessionId: String,kind: String="choice",questionCount: Int=5,activeMillis: Long=0) {
         require(kind in listOf("choice","card","match","spell") && questionCount in 1..5 && answered>=0)

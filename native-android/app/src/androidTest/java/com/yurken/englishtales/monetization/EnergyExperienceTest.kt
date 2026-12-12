@@ -53,8 +53,8 @@ class EnergyExperienceTest {
             }
             compose.waitUntil(20000) {compose.onAllNodesWithText(context.getString(R.string.energy_empty)).fetchSemanticsNodes().isNotEmpty()}
             assertFalse(opened)
-            compose.onNodeWithText(context.getString(R.string.energy_sign_in)).assertExists()
-            compose.onNodeWithText(context.getString(R.string.energy_retry_read)).assertIsNotEnabled()
+            compose.onNodeWithText(context.getString(R.string.energy_refresh)).assertExists()
+            compose.onNodeWithText(context.getString(R.string.energy_retry_read)).assertDoesNotExist()
             compose.waitForIdle();assertFalse(opened)
             compose.mainClock.advanceTimeBy(1_000)
             compose.waitForIdle()

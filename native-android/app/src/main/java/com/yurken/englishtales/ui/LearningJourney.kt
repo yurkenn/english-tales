@@ -215,7 +215,7 @@ fun EarnedBadges(snapshot: LearningSnapshot) {
 }
 
 @Composable
-fun ReadingResultScreen(story: Story,snapshot: LearningSnapshot,onPractice: (List<String>)->Unit,onDailyPlan: ()->Unit,onBack: ()->Unit=onDailyPlan) {
+fun ReadingResultScreen(story: Story,snapshot: LearningSnapshot,onPractice: (List<String>)->Unit,onDailyPlan: ()->Unit,onBack: ()->Unit=onDailyPlan, invitation: @Composable ()->Unit = {}) {
     val words=remember(story) {LearningContent.wordsForStory(story).take(5)}
     val scope=QuizScope(snapshot.ownerId,story.id,story.revisionId)
     var selected by rememberSaveable(scope,words) {mutableStateOf(words.filter {word ->
@@ -271,6 +271,7 @@ fun ReadingResultScreen(story: Story,snapshot: LearningSnapshot,onPractice: (Lis
                 ChunkyButton(pluralStringResource(action,batch.size,batch.size),{onPractice(batch)},Modifier.fillMaxWidth())
             }
             TextButton(onClick=onDailyPlan,modifier=Modifier.heightIn(min=48.dp)) {Text(stringResource(R.string.gunluk_planima_don),fontWeight=FontWeight.ExtraBold)}
+            invitation()
             if(snapshot.todayReadings==1) ReminderControls()
         }
     }

@@ -1,5 +1,7 @@
 package com.yurken.englishtales.analytics
 
+import com.yurken.englishtales.monetization.Plan
+
 import android.content.Context
 import android.annotation.SuppressLint
 import android.os.Bundle
@@ -48,11 +50,14 @@ internal class FirebaseMetricsTransport(context: Context) : MetricsTransport {
             setEnabled(false)
         }
     }
-    override fun log(event: ProductEvent, mode: PracticeMode?) {
+    override fun log(event: ProductEvent, mode: PracticeMode?, source: PaywallSource?, plan: Plan?) {
         if (!BuildConfig.PRODUCT_ANALYTICS_AVAILABLE) return
         // Never add account IDs, session IDs, content IDs, text, answers or free-form properties.
-        val parameters = if (event == ProductEvent.PRACTICE_COMPLETED && mode != null)
-            Bundle().apply { putString("mode", mode.wireName) } else null
+        val parameters = Bundle().apply {
+            if (event == ProductEvent.PRACTICE_COMPLETED && mode != null) putString("mode", mode.wireName)
+            source?.let { putString("source", it.wireName) }
+            plan?.let { putString("plan", if (it == Plan.MONTHLY) "monthly" else "yearly") }
+        }.takeUnless { it.isEmpty }
         analytics.logEvent(event.wireName, parameters)
     }
 }
