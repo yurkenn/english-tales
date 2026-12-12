@@ -46,6 +46,7 @@ internal open class Narrator(context: Context, private val focus: NarrationFocus
     private var ready = false
     private var closed = false
     private var pending: List<String>? = null
+    private var scenePitch: Float? = null
     private val queue = NarrationQueue()
     private val main = Handler(Looper.getMainLooper())
     var preparing by mutableStateOf(false)
@@ -99,12 +100,19 @@ internal open class Narrator(context: Context, private val focus: NarrationFocus
 
     fun speak(text: String) = speakAll(listOf(text))
 
+    /** Only scene narrators opt in. Reader instances never call setPitch. */
+    fun speakScene(text: String, pitch: Float) {
+        scenePitch = pitch
+        speak(text)
+    }
+
     /** Reads [texts] one after another as separate utterances, so [spokenIndex] follows the reading. */
     open fun speakAll(texts: List<String>) {
         if (closed || texts.isEmpty()) return
         if (!ready) { if (error == null) {pending = texts;preparing = true}; return }
         if (!focus.request()) { error = appContext.getString(R.string.ses_su_anda_baska_bir); return }
         error = null
+        scenePitch?.let { engine?.setPitch(it) }
         val ids = queue.start(texts.size)
         speaking = texts.indices.all { i -> engine?.speak(texts[i], if (i == 0) TextToSpeech.QUEUE_FLUSH else TextToSpeech.QUEUE_ADD, null, ids[i]) == TextToSpeech.SUCCESS }
         spokenIndex = if (speaking) 0 else null

@@ -1,0 +1,12 @@
+<resources>
+    <string name="scene_story">นิทานแบบโต้ตอบ</string>
+    <string name="scene_continue">ไปต่อ</string>
+    <string name="scene_pause">หยุดชั่วคราว</string>
+    <string name="scene_resume">เล่นต่อ</string>
+    <string name="scene_replay">เล่นฉากนี้ซ้ำ</string>
+    <string name="scene_mute">ปิดเสียง</string>
+    <string name="scene_unmute">เปิดเสียง</string>
+    <string name="scene_again">เล่นอีกครั้ง</string>
+    <string name="scene_done">เสร็จสิ้น</string>
+    <string name="scene_you">คุณ</string>
+</resources>

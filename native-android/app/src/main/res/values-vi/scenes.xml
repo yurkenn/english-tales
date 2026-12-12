@@ -1,0 +1,12 @@
+<resources>
+    <string name="scene_story">Truyện tương tác</string>
+    <string name="scene_continue">Tiếp tục</string>
+    <string name="scene_pause">Tạm dừng</string>
+    <string name="scene_resume">Tiếp tục phát</string>
+    <string name="scene_replay">Phát lại cảnh</string>
+    <string name="scene_mute">Tắt âm thanh</string>
+    <string name="scene_unmute">Bật âm thanh</string>
+    <string name="scene_again">Chơi lại</string>
+    <string name="scene_done">Xong</string>
+    <string name="scene_you">Bạn</string>
+</resources>

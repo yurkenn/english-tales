@@ -107,9 +107,14 @@ private fun PracticeSession(snapshot: LearningSnapshot,onLessonComplete: (Int,St
             onCompletedExit(expected,active) {if(active()) leave()}
         } else leave()
     }
-    BackHandler(enabled=mode.isNotEmpty()) {exit()}
+    BackHandler(enabled=mode.isNotEmpty()) { if(mode.startsWith("scene:")) mode="" else exit() }
     LaunchedEffect(mode) { onSessionActive(mode.isNotEmpty()) }
     DisposableEffect(Unit) { onDispose {onSessionActive(false)} }
+    // A local story has no word reviews or practice draft. It shares the game's full-screen host.
+    if(mode.startsWith("scene:")) {
+        SceneGame(mode.removePrefix("scene:"),snapshot.ownerId,padding) { mode="" }
+        return
+    }
     val scope=rememberCoroutineScope()
     var startJob by remember { mutableStateOf<Job?>(null) }
     // Gap sessions scan the whole dictionary, so they are built on Default; every other step stays on Main.
@@ -184,6 +189,9 @@ private fun PracticeSession(snapshot: LearningSnapshot,onLessonComplete: (Int,St
             Text(if(saved.isEmpty()) stringResource(R.string.baslamak_icin_ornek_kelimeler_hazir) else stringResource(R.string.kelimenin_tekrar_zamani_geldi_2, snapshot.dueWordIds.size),fontSize=14.sp,fontWeight=FontWeight.Bold,color=TaleMuted,modifier=Modifier.padding(horizontal=16.dp))
             if(snapshot.weakWordIds.isNotEmpty()) Text(stringResource(R.string.weak_words_count, snapshot.weakWordIds.size),fontSize=14.sp,color=TaleMuted,modifier=Modifier.padding(horizontal=16.dp,vertical=4.dp))
             Spacer(Modifier.height(16.dp))
+            SceneCards(snapshot.ownerId) { id ->
+                if(startJob?.isActive!=true && launchId==null) mode="scene:$id"
+            }
             // Today's quests sit above the board, as in the design, since every game counts toward them.
             quests?.let { it(Modifier.padding(start=16.dp,end=16.dp,bottom=16.dp)) }
             // Probes the device voice; listening games are offered only when English speech works.

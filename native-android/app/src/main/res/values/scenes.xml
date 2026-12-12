@@ -1,0 +1,12 @@
+<resources>
+    <string name="scene_story">İnteraktif hikâye</string>
+    <string name="scene_continue">Devam et</string>
+    <string name="scene_pause">Duraklat</string>
+    <string name="scene_resume">Sürdür</string>
+    <string name="scene_replay">Sahneyi tekrar oynat</string>
+    <string name="scene_mute">Sesi kapat</string>
+    <string name="scene_unmute">Sesi aç</string>
+    <string name="scene_again">Tekrar oyna</string>
+    <string name="scene_done">Bitti</string>
+    <string name="scene_you">Sen</string>
+</resources>

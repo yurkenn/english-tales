@@ -12,7 +12,7 @@ import java.io.File
 import java.util.UUID
 
 class DeletedAccountCleanupTest {
-    private val files=listOf("deleted-account-cleanup","quest_chests","league_memory","game_records","avatar_choice")
+    private val files=listOf("deleted-account-cleanup","quest_chests","league_memory","game_records","avatar_choice",SceneResults.FILE)
 
     private fun isolated(test: (Context)->Unit) {
         val target=InstrumentationRegistry.getInstrumentation().targetContext
@@ -111,6 +111,32 @@ class DeletedAccountCleanupTest {
         catch(expected: IllegalStateException) {assertEquals(setOf(deleted.id),DeletedAccountCleanup.pending(context))}
         DeletedAccountCleanup.clean(context)
         assertTrue(DeletedAccountCleanup.pending(context).isEmpty());assertTrue(keys(context,deleted.id).isEmpty())
+    }
+
+    @Test fun sceneRecordAndResumeAreLocalToTheDeletedLearner() = isolated { context ->
+        val account = LearningOwner.Account(UUID.randomUUID().toString())
+        val episode = SceneParser.parse(context.assets.open("scenes/the_magic_box/episode.json").bufferedReader().use { it.readText() })
+        val guest = SceneResults(context, "guest")
+        val user = SceneResults(context, account.id)
+        var run = SceneRun(episode, 1)
+        while (!run.finished) {
+            run = if (run.options.isEmpty()) run.advance() else run.choose(run.options.single { it.correct }.id)
+        }
+        user.save(run)
+        user.dismissResult(episode)
+        assertEquals(3, user.best(episode))
+        assertNull(guest.best(episode))
+        val retry = SceneRun(episode, 5).advance().advance().advance().choose("hide_on")
+        guest.save(retry)
+        user.save(retry)
+        user.sound = false
+        assertEquals(3, user.best(episode))
+        assertEquals(retry.encode(), user.resume(episode)?.encode())
+        DeletedAccountPreferences.erase(context, account)
+        assertNull(user.best(episode))
+        assertNull(user.resume(episode))
+        assertTrue(user.sound)
+        assertEquals(retry.encode(), guest.resume(episode)?.encode())
     }
 
     @Test fun completeAcceptsNonCanonicalUserId() = isolated {context ->
