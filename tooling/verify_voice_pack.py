@@ -30,6 +30,10 @@ def source_keys(assets):
         episode = json.loads(path.read_text(encoding="utf-8"))
         for node in episode["nodes"]:
             groups[episode["level"] + " scenes"].add((node["speaker"], node["text"]))
+    for path in sorted((assets / "boards").glob("*/round.json")):
+        game = json.loads(path.read_text(encoding="utf-8"))
+        for step in game["steps"]:
+            groups[game["level"] + " boards"].add((step["speaker"], step["cue"]["en"]))
     return groups
 
 

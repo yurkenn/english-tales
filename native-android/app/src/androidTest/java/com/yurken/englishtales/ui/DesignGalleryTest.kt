@@ -98,6 +98,25 @@ class DesignGalleryTest {
     }
     @Test fun g45_firstStoryCard() = shot("45-first-story-card", height = 260) { FirstStoryCard({}, {}) }
 
+    @Test fun g25_scoopsStart() = board("25", "scoops", "start")
+    @Test fun g26_scoopsMistake() = board("26", "scoops", "mistake", "choc", "berry")
+    @Test fun g27_scoopsSuccess() = board("27", "scoops", "success", "lemon", "berry")
+    @Test fun g28_shutterStart() = board("28", "shutter", "start")
+    @Test fun g29_shutterMistake() = board("29", "shutter", "mistake", "7")
+    @Test fun g30_shutterSuccess() = board("30", "shutter", "success", "3")
+    @Test fun g31_airmailStart() = board("31", "airmail", "start")
+    @Test fun g32_airmailMistake() = board("32", "airmail", "mistake", "castle", "light")
+    @Test fun g33_airmailSuccess() = board("33", "airmail", "success", "castle", "tent")
+
+    private fun board(number: String, id: String, state: String, vararg answer: String) {
+        val game = context.assets.boardRound(id)
+        val art = context.assets.boardArt(game)
+        val start = BoardRun(game)
+        val run = if (answer.isEmpty()) start else start.edit(answer.toList()).submit()
+        val results = SceneResults(context, "gallery", "gallery_boards").apply { sound = false }
+        shot("$number-$id-$state") { BoardPlayer(run, art, PaddingValues(), results, still = true) {} }
+    }
+
     private fun scene(name: String, target: String?) {
         val episode = context.assets.sceneEpisode("the_magic_box")
         val art = context.assets.sceneArt(episode)

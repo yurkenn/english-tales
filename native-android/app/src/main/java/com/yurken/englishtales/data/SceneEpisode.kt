@@ -38,10 +38,18 @@ internal data class SceneNode(
     val durationMs: Int?, val next: String?, val goal: SceneText?, val choices: List<SceneOption>
 )
 
+internal sealed interface SceneContent {
+    val id: String
+    val revision: String
+    val title: SceneText
+    val level: String
+    fun scope(owner: String) = QuizScope(owner, id, revision)
+}
+
 internal data class SceneEpisode(
-    val id: String, val revision: String, val title: SceneText, val level: String,
+    override val id: String, override val revision: String, override val title: SceneText, override val level: String,
     val start: String, val nodes: Map<String, SceneNode>, val questions: List<SceneNode>
-) {
+) : SceneContent {
     val files = buildSet {
         for (node in nodes.values) {
             add(node.background)
@@ -52,30 +60,48 @@ internal data class SceneEpisode(
             node.layers.forEach { add(it.file) }
         }
     }
-    fun scope(owner: String) = QuizScope(owner, id, revision)
 }
 
-/** Version 1. Resolve all references before a scene can reach the renderer. */
-internal object SceneParser {
-    private val poses = setOf("neutral", "talk", "happy", "worried", "surprised", "confused")
-    private val identifier = Regex("[a-zA-Z0-9_-]+")
-    private fun JsonElement.string() = asString.also { require(asJsonPrimitive.isString && it.isNotBlank()) }
-    private fun JsonObject.str(key: String) = get(key).string()
-    private fun JsonObject.id() = str("id").also { require(identifier.matches(it)) }
-    private fun JsonElement.number() = asFloat.also { require(asJsonPrimitive.isNumber && it.isFinite()) }
-    private fun JsonElement.int() = asBigDecimal.intValueExact().also { require(asJsonPrimitive.isNumber) }
-    private fun JsonObject.obj(key: String) = get(key).asJsonObject
-    private fun JsonObject.array(key: String) = get(key).asJsonArray
-    private fun <T> JsonObject.entriesOf(key: String, read: (JsonElement) -> T) =
+internal abstract class SceneJsonReader {
+    protected val identifier = Regex("[a-zA-Z0-9_-]+")
+    protected fun JsonElement.string() = asString.also { require(asJsonPrimitive.isString && it.isNotBlank()) }
+    protected fun JsonObject.str(key: String) = get(key).string()
+    protected fun JsonObject.id() = str("id").also { require(identifier.matches(it)) }
+    protected fun JsonElement.number() = asFloat.also { require(asJsonPrimitive.isNumber && it.isFinite()) }
+    protected fun JsonElement.int() = asBigDecimal.intValueExact().also { require(asJsonPrimitive.isNumber) }
+    protected fun JsonObject.obj(key: String) = get(key).asJsonObject
+    protected fun JsonObject.array(key: String) = get(key).asJsonArray
+    protected fun <T> JsonObject.entriesOf(key: String, read: (JsonElement) -> T) =
         obj(key).entrySet().associate { (id, value) -> require(identifier.matches(id)); id to read(value) }
 
-    fun parse(json: String): SceneEpisode = try {
+    protected fun root(json: String): JsonObject {
         val reader = JsonReader(json.reader()).apply { strictness = Strictness.STRICT }
         val root = JsonParser.parseReader(reader).asJsonObject
         require(reader.peek() == JsonToken.END_DOCUMENT)
-        read(root)
+        return root
+    }
+}
+
+/** Version 1. Resolve all references before a scene can reach the renderer. */
+internal object SceneParser : SceneJsonReader() {
+    private val poses = setOf("neutral", "talk", "happy", "worried", "surprised", "confused")
+    fun parse(json: String): SceneEpisode = try {
+        read(root(json))
     } catch (error: Exception) {
         throw IllegalArgumentException("Invalid scene episode: ${error.message}", error)
+    }
+
+    // Boards share the cast, including the exact voice pitch and sprite paths.
+    fun cast(json: String): Map<String, SceneActor> {
+        val assets = root(json).obj("assets")
+        return actors(assets) { assets.str("root") + it }
+    }
+
+    private fun actors(assets: JsonObject, file: (String) -> String) = assets.entriesOf("characters") {
+        val actor = it.asJsonObject
+        val mouth = actor.getAsJsonArray("mouth")?.map { v -> v.int() }.orEmpty()
+        require(mouth.isEmpty() || (mouth.size == 4 && mouth[0] < mouth[2] && mouth[1] < mouth[3]))
+        SceneActor(actor.str("name"), file(actor.str("sprite")), mouth, actor["pitch"]?.number() ?: 1f)
     }
 
     private fun read(root: JsonObject): SceneEpisode {
@@ -92,12 +118,7 @@ internal object SceneParser {
             require(!it.startsWith('/') && ".." !in it && it.endsWith(".webp"))
         }
         val backgrounds = assets.entriesOf("backgrounds") { file(it.string()) }
-        val actors = assets.entriesOf("characters") {
-            val actor = it.asJsonObject
-            val mouth = actor.getAsJsonArray("mouth")?.map { v -> v.int() }.orEmpty()
-            require(mouth.isEmpty() || (mouth.size == 4 && mouth[0] < mouth[2] && mouth[1] < mouth[3]))
-            SceneActor(actor.str("name"), file(actor.str("sprite")), mouth, actor["pitch"]?.number() ?: 1f)
-        }
+        val actors = actors(assets, ::file)
         val sprites = assets.entriesOf("props") { file(it.string()) } +
             actors.filterValues { "{pose}" !in it.sprite }.mapValues { it.value.sprite }
         val positions = root.entriesOf("positions") {

@@ -1,0 +1,10 @@
+<resources>
+    <string name="board_group">Permainan animasi</string>
+    <string name="board_undo">Urungkan</string>
+    <string name="board_edit">Perbaiki</string>
+    <string name="board_restart">Ulangi ronde</string>
+    <string name="board_warning">Mulai lagi? Hasil terbaikmu tetap tersimpan.</string>
+    <string name="board_explain">Dapatkan satu bintang untuk setiap tugas yang benar pada percobaan pertama.</string>
+    <string name="board_first">Percobaan pertama</string>
+    <string name="board_fixed">Setelah latihan</string>
+</resources>

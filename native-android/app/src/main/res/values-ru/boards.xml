@@ -1,0 +1,10 @@
+<resources>
+    <string name="board_group">Игры с анимацией</string>
+    <string name="board_undo">Отменить</string>
+    <string name="board_edit">Исправить</string>
+    <string name="board_restart">Начать раунд заново</string>
+    <string name="board_warning">Начать сначала? Лучший результат сохранится.</string>
+    <string name="board_explain">За каждое задание, выполненное с первой попытки, даётся звезда.</string>
+    <string name="board_first">С первой попытки</string>
+    <string name="board_fixed">После тренировки</string>
+</resources>

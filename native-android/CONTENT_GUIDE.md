@@ -109,3 +109,15 @@ Snapshot’ın altı eski tablosu desteklenir; Türkçe eski alanlardan, eksik s
 ## Bilinen sınırlar
 
 Türler şu an `Günlük yaşam`, `Macera`, `Gizem`; seviyeler A1/A2/B1. Yeni bir tür yalnız JSON'a yazılarak eklenemez; Android ve backend sözleşmeleri birlikte değişmelidir. Kitaplıktaki “Yeni hikâyeler” rafı aktif listenin son üç öğesini alır; gerçek yayın tarihine göre sıralama henüz yoktur.
+
+## Oyna sekmesindeki animasyonlu turlar
+
+Yeni bir tur için `app/src/main/assets/boards/` altında aynı mekanikteki klasörü kopyala. Klasör adı ve `round.json` içindeki `id` aynı olmalı. Benzersiz bir kimlik seç. Uygulama kartları klasörlerden bulur. Var olan bir turun cevaplarını değiştiriyorsan `round` numarasını artır. Kayıt ve en iyi sonuç hesap, kimlik ve tur numarasına bağlıdır.
+
+- Üç adımın her biri için `speaker`, `cue`, `accent`, `hint`, `success` ve `accepted` alanlarını doldur. Görünen metinleri 12 dilde yaz. `{name}` ve `{n}` alanlarını çevirilerde koru. Vurgular İngilizce cümlede aynen geçmeli. Ses anahtarı oyuncu kimliği ve `cue.en` metnidir.
+- Görselleri aynı klasöre WebP olarak koy. Fon 4:3, nesneler kare ve saydamdır. Dosya adı nesne kimliğiyle eşleşir. Ece, Can ve Mimo görselleri Sihirli Kutu ile ortaktır.
+- `stack` için kabul edilen dizileri alttan üste yaz. Tekrar serbesttir. En çok üç kat kullanılabilir.
+- `film` için kareler 1’den başlar. `start` ilk gösterilen karedir. `miss` her kare için bir tepki anahtarı, doğru kareler için `null` içerir. Katman konumları ve genişlikleri yüzde cinsindendir. `offstage` nesnelerin giriş ve çıkışını belirler.
+- `route` için her adayı yalnız bir kez kullan. Geçerli sıraların tümünü yaz. İkisinden yalnız biri seçilecekse `exclusive` içinde iki ada kimliğini belirt. Başlangıcı ve durakları sol üst köşeden yüzdeyle konumlandır.
+
+`./gradlew --offline :app:testDebugUnitTest` ile dosyaları ve çeviri alanlarını denetle. Yeni turdaki doğru dizileri İngilizce yönergeden bağımsız olarak da kontrol et.

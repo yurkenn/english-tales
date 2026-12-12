@@ -61,6 +61,20 @@ class VoicePackTest(unittest.TestCase):
         self.assertIn(f"{size} audio bytes, {size + self.index.stat().st_size} bytes total", report)
         self.assertIn("A2 sentences: 1/1", self.check(self.word, dict(self.line, speaker="narrator")))
 
+    def test_board_cues_use_only_the_exact_english_line_and_actor(self):
+        board = self.root / "boards/post"
+        board.mkdir(parents=True)
+        (board / "round.json").write_text(json.dumps({
+            "level": "B1", "steps": [{"speaker": "ece", "cue": {"en": "Both.", "tr": "İkisi de."}}]
+        }))
+        self.assertIn("B1 boards: 0/1", self.check())
+        self.audio.write_bytes(FTYP + movie())
+        cue = dict(self.word, speaker="ece", text="Both.")
+        self.assertIn("B1 boards: 1/1", self.check(cue))
+        for wrong in [dict(cue, speaker="can"), dict(cue, text="İkisi de.")]:
+            with self.assertRaisesRegex(ValueError, "orphan"):
+                self.check(wrong)
+
     def test_missing_orphan_and_shared_files(self):
         with self.assertRaisesRegex(ValueError, "missing"):
             self.check(self.word)

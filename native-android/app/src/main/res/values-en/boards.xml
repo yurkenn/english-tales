@@ -1,0 +1,10 @@
+<resources>
+    <string name="board_group">Animated games</string>
+    <string name="board_undo">Undo</string>
+    <string name="board_edit">Edit</string>
+    <string name="board_restart">Restart round</string>
+    <string name="board_warning">Start over? Your best result will stay.</string>
+    <string name="board_explain">Earn one star for each task you get right on the first try.</string>
+    <string name="board_first">First try</string>
+    <string name="board_fixed">After practice</string>
+</resources>

@@ -29,9 +29,33 @@ internal fun AssetManager.sceneArt(episode: SceneEpisode, thumbnail: Boolean = f
         first.hosts.forEach { add(it.actor.image(it.pose)) }
         first.layers.forEach { add(it.file) }
     }
+    return decodeArt(files, thumbnail) { "scenes/${episode.id}/$it" }
+}
+
+internal const val BOARD_PREFIX = "board:"
+private const val CAST = "scenes/the_magic_box"
+
+internal fun AssetManager.boardRound(id: String): BoardRound {
+    val actors = open("$CAST/episode.json").bufferedReader().use { SceneParser.cast(it.readText()) }
+    return open("boards/$id/round.json").bufferedReader().use {
+        BoardParser.parse(it.readText(), actors)
+    }.also { require(it.id == id) }
+}
+
+internal fun AssetManager.boardArt(game: BoardRound, thumbnail: Boolean = false): SceneArt {
+    val actors = buildMap {
+        val poses = if (thumbnail) listOf("neutral") else listOf("neutral", "happy", "surprised")
+        for (actor in game.actors.values) for (pose in poses) {
+            put(actor.image(pose), "$CAST/${actor.image(pose)}")
+        }
+    }
+    return decodeArt(game.files + actors.keys, thumbnail) { actors[it] ?: "boards/${game.id}/$it.webp" }
+}
+
+private fun AssetManager.decodeArt(files: Collection<String>, thumbnail: Boolean, path: (String) -> String): SceneArt {
     val options = BitmapFactory.Options().apply { inSampleSize = if (thumbnail) 4 else 1 }
     return files.associateWith { file ->
-        open("scenes/${episode.id}/$file").use { stream ->
+        open(path(file)).use { stream ->
             requireNotNull(BitmapFactory.decodeStream(stream, null, options)).asImageBitmap()
         }
     }

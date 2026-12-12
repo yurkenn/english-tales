@@ -1,0 +1,10 @@
+<resources>
+    <string name="board_group">Trò chơi hoạt hình</string>
+    <string name="board_undo">Hoàn tác</string>
+    <string name="board_edit">Sửa</string>
+    <string name="board_restart">Chơi lại vòng này</string>
+    <string name="board_warning">Bắt đầu lại? Thành tích tốt nhất vẫn được giữ.</string>
+    <string name="board_explain">Mỗi nhiệm vụ đúng ngay lần đầu được một sao.</string>
+    <string name="board_first">Lần đầu</string>
+    <string name="board_fixed">Sau khi luyện tập</string>
+</resources>

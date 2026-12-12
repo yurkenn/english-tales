@@ -1,0 +1,10 @@
+<resources>
+    <string name="board_group">एनिमेशन वाले खेल</string>
+    <string name="board_undo">पूर्ववत करें</string>
+    <string name="board_edit">सुधारें</string>
+    <string name="board_restart">दौर फिर शुरू करें</string>
+    <string name="board_warning">फिर से शुरू करें? आपका सबसे अच्छा स्कोर बना रहेगा।</string>
+    <string name="board_explain">पहली कोशिश में सही किए हर काम के लिए एक तारा मिलता है।</string>
+    <string name="board_first">पहली कोशिश</string>
+    <string name="board_fixed">अभ्यास के बाद</string>
+</resources>

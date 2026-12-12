@@ -29,10 +29,17 @@ import kotlinx.coroutines.withTimeoutOrNull
 internal fun SceneGame(id: String, owner: String, padding: PaddingValues, exit: () -> Unit) {
     val context = LocalContext.current
     val results = remember(owner) { SceneResults(context, owner) }
-    val loaded by produceState<Pair<SceneEpisode, SceneArt>?>(null, id) {
+    val loaded by produceState<Pair<SceneContent, SceneArt>?>(null, id) {
         value = withContext(Dispatchers.IO) {
-            val episode = context.assets.sceneEpisode(id)
-            episode to context.assets.sceneArt(episode)
+            with(context.assets) {
+                if (id.startsWith(BOARD_PREFIX)) {
+                    val game = boardRound(id.removePrefix(BOARD_PREFIX))
+                    game to boardArt(game)
+                } else {
+                    val episode = sceneEpisode(id)
+                    episode to sceneArt(episode)
+                }
+            }
         }
     }
     val ready = loaded
@@ -42,10 +49,17 @@ internal fun SceneGame(id: String, owner: String, padding: PaddingValues, exit: 
     }
     val (episode, art) = ready
     key(owner, episode.id, episode.revision) {
-        val initial = remember { results.resume(episode) ?: SceneRun(episode) }
-        ScenePlayer(initial, art, padding, results.sound, results::save, { results.sound = it }) {
-            results.dismissResult(episode)
-            exit()
+        if (episode is BoardRound) {
+            BoardPlayer(remember { results.resume(episode) ?: BoardRun(episode) }, art, padding, results) {
+                results.dismissResult(episode)
+                exit()
+            }
+        } else if (episode is SceneEpisode) {
+            val initial = remember { results.resume(episode) ?: SceneRun(episode) }
+            ScenePlayer(initial, art, padding, results.sound, results::save, { results.sound = it }) {
+                results.dismissResult(episode)
+                exit()
+            }
         }
     }
 }
@@ -63,7 +77,7 @@ private fun touchExploration(): State<Boolean> {
 }
 
 @Composable
-private fun sceneReducedMotion(): Boolean {
+internal fun sceneReducedMotion(): Boolean {
     val initial = reduceMotion()
     val resolver = LocalContext.current.contentResolver
     var disabled by remember { mutableStateOf(initial) }
