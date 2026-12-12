@@ -293,6 +293,29 @@ class RemoteContentTest {
             assertFalse(model.status.value.busy); assertNull(model.status.value.downloading)
         }
     }
+    @Test fun distinctReaderWaitsForFailedDownloadAndGetsItsOwnResult()=runBlocking {
+        val fixture=Fixture(); val repo=ContentRepository(context,fixture)
+        repo.restore(); repo.refresh()
+        val story=LearningContent.stories.single()
+        val missing=story.copy(id="missing",revisionId=UUID.randomUUID().toString())
+        val app=InstrumentationRegistry.getInstrumentation().targetContext.applicationContext as android.app.Application
+        val model=withContext(Dispatchers.Main) {ContentViewModel(app,repo)}
+        withTimeout(10_000) {model.status.first {!it.busy && it.message.isNotEmpty()}}
+        val gate=java.util.concurrent.CountDownLatch(1); fixture.downloadGate=gate
+        val ready=kotlinx.coroutines.CompletableDeferred<Story>()
+        withContext(Dispatchers.Main) {
+            model.download(missing) {fail("Wrong story returned")}
+            model.download(story) {ready.complete(it)}
+            assertEquals(missing.id,model.status.value.downloading)
+            assertTrue(model.downloadStatuses.value.getValue(story.revisionId).busy)
+        }
+        gate.countDown()
+        assertEquals(story.revisionId,withTimeout(10_000) {ready.await()}.revisionId)
+        assertTrue(model.downloadStatuses.value.getValue(missing.revisionId).failed)
+        assertFalse(model.downloadStatuses.value.getValue(story.revisionId).failed)
+        assertFalse(model.status.value.busy)
+    }
+
     @Test fun readerRecreatedMidDownloadStillOpensTheStory()=runBlocking {
         val fixture=Fixture(); val repo=ContentRepository(context,fixture)
         repo.restore(); repo.refresh()

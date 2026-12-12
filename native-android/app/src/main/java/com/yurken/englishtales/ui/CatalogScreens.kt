@@ -38,6 +38,9 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.ProgressBarRangeInfo
+import androidx.compose.ui.semantics.progressBarRangeInfo
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.res.stringResource
 import com.yurken.englishtales.AppLanguage
 import com.yurken.englishtales.data.ChestUi
@@ -47,6 +50,8 @@ import com.yurken.englishtales.data.LearningContent
 import com.yurken.englishtales.data.StoryLinks
 import com.yurken.englishtales.data.LearningSnapshot
 import com.yurken.englishtales.data.savedWordList
+import com.yurken.englishtales.data.WordInfo
+import com.yurken.englishtales.data.WordKnowledge
 import com.yurken.englishtales.data.WordStage
 import com.yurken.englishtales.data.StoryDifficulty
 import com.yurken.englishtales.data.ReadingStatus
@@ -556,14 +561,14 @@ fun SavedWordsScreen(snapshot: LearningSnapshot, onBack: () -> Unit, onRemoveWor
                     ChunkyBox(TaleBlue,Modifier.size(48.dp).contentLabel(stringResource(R.string.kelimesini_dinle, word.word)),RoundedCornerShape(14.dp),depth=3.dp,contentAlignment=Alignment.Center,onClick={narrator.speak(word.word)}) {
                         ReferenceIcon("volume",TaleOnBlue,Modifier.size(22.dp))
                     }
-                    Column(Modifier.weight(1f),verticalArrangement=Arrangement.spacedBy(3.dp)) {
+                    Column(Modifier.weight(1f).semantics(mergeDescendants=true) {},verticalArrangement=Arrangement.spacedBy(3.dp)) {
                         FlowRow(horizontalArrangement=Arrangement.spacedBy(8.dp),verticalArrangement=Arrangement.spacedBy(2.dp)) {
                             Text(word.word,fontFamily=TaleDisplay,fontSize=19.sp,fontWeight=FontWeight.ExtraBold,modifier=Modifier.align(Alignment.CenterVertically))
                             if(word.id in snapshot.dueWordIds) Text(stringResource(R.string.word_due_chip),fontSize=11.sp,fontWeight=FontWeight.ExtraBold,color=TalePurple,
                                 modifier=Modifier.align(Alignment.CenterVertically).background(LocalTaleColors.current.tilePurple,RoundedCornerShape(8.dp)).padding(horizontal=8.dp,vertical=2.dp))
                         }
                         Text(word.translation,fontSize=14.sp,fontWeight=FontWeight.Bold,color=TaleMuted)
-                        MasteryBar(snapshot,word.id)
+                        MasteryBar(snapshot,word)
                     }
                     TextButton(onClick={onRemoveWord(word.id);alerts.show(context.getString(R.string.alert_word_removed,word.word),TaleAlertKind.Info)},contentPadding=PaddingValues(4.dp)) { Text(stringResource(R.string.kaldir),fontSize=12.sp,fontWeight=FontWeight.Bold,color=TaleMuted) }
                 }
@@ -585,10 +590,15 @@ fun SavedWordsScreen(snapshot: LearningSnapshot, onBack: () -> Unit, onRemoveWor
 
 /** Five short bars: how settled a word is, from just saved to known. */
 @Composable
-private fun MasteryBar(snapshot: LearningSnapshot,wordId: String) {
-    val stability=snapshot.wordStability[wordId] ?: 0.0
-    val filled=if(snapshot.wordStages[wordId]==WordStage.KNOWN) 5 else when {stability>=21 -> 4; stability>=7 -> 3; stability>=2 -> 2; else -> 1}
-    Row(Modifier.padding(top=3.dp).clearAndSetSemantics {},horizontalArrangement=Arrangement.spacedBy(4.dp)) {
+private fun MasteryBar(snapshot: LearningSnapshot,word: WordInfo) {
+    val stability=snapshot.wordStability[word.id] ?: 0.0
+    // Stages are kept per dictionary form, not per word id.
+    val filled=if(WordKnowledge.lemmaOf(word)?.let {snapshot.wordStages[it]}==WordStage.KNOWN) 5 else when {stability>=21 -> 4; stability>=7 -> 3; stability>=2 -> 2; else -> 1}
+    val description=stringResource(R.string.word_mastery,filled)
+    Row(Modifier.padding(top=3.dp).semantics {
+        stateDescription=description
+        progressBarRangeInfo=ProgressBarRangeInfo(filled.toFloat(),0f..5f,steps=4)
+    },horizontalArrangement=Arrangement.spacedBy(4.dp)) {
         repeat(5) { i -> Box(Modifier.size(16.dp,5.dp).background(if(i<filled) TaleGreen else TaleLine,RoundedCornerShape(3.dp))) }
     }
 }
@@ -625,14 +635,12 @@ internal fun ReadingMinutes(story: Story, modifier: Modifier = Modifier) {
         modifier=modifier.semantics {contentDescription=description})
 }
 
+internal fun storyPreviewWords(story: Story) = LearningContent.wordsForStory(story).take(8)
+
 /** A few dictionary words the story uses, with their meaning, so the page shows what the reader will learn. */
 @Composable
 private fun StoryWordsPreview(story: Story) {
-    val words=remember(story.revisionId) {
-        // The story's words as one space-padded line, so a word or phrase is a plain substring check instead of one regex per dictionary word.
-        val text=story.sentences.joinToString(" ",prefix=" ",postfix=" ") {it.english.lowercase().split(Regex("[^a-z0-9]+")).filter(String::isNotEmpty).joinToString(" ")}
-        LearningContent.words.asSequence().filter {w -> w.word.length>2 && text.contains(" "+w.word.lowercase()+" ")}.take(8).toList()
-    }
+    val words=remember(story) {storyPreviewWords(story)}
     if(words.isEmpty()) return
     Column(Modifier.fillMaxWidth().padding(horizontal=24.dp,vertical=24.dp).background(TaleSurface,RoundedCornerShape(20.dp)).border(1.dp,TaleLine,RoundedCornerShape(20.dp)).padding(16.dp),
         verticalArrangement=Arrangement.spacedBy(12.dp)) {

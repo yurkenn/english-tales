@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="word_mastery">Mastery, %1$d out of 5</string>
+    <plurals name="retry_mistakes">
+        <item quantity="one">Retry %1$d missed word</item>
+        <item quantity="other">Retry %1$d missed words</item>
+    </plurals>
+    <plurals name="save_and_practice">
+        <item quantity="one">Save and practice %1$d word</item>
+        <item quantity="other">Save and practice %1$d words</item>
+    </plurals>
+    <plurals name="practice_selected">
+        <item quantity="one">Practice %1$d word</item>
+        <item quantity="other">Practice %1$d words</item>
+    </plurals>
+</resources>

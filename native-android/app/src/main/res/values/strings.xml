@@ -219,7 +219,7 @@
     <string name="bir_ceviri_sec">Bir çeviri seç</string>
     <string name="dogru_anlami_bul">Doğru anlamı bul.</string>
     <string name="kelimeleri_eslestir">Kelimeleri eşleştir</string>
-    <string name="ingilizce_ve_turkce_ciftleri_bul">İngilizce ve Türkçe çiftleri bul.</string>
+    <string name="ingilizce_ve_turkce_ciftleri_bul">İngilizce kelimeleri anlamlarıyla eşleştir.</string>
     <string name="kelimeyi_olustur">Kelimeyi oluştur</string>
     <string name="harfleri_dogru_siraya_koy">Harfleri doğru sıraya koy.</string>
     <string name="dogru">%1$s / %2$s doğru</string>

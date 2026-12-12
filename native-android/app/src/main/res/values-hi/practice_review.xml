@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="word_mastery">शब्द पर पकड़, 5 में से %1$d</string>
+    <plurals name="retry_mistakes">
+        <item quantity="one">अपनी %1$d गलती सुधारें</item>
+        <item quantity="other">अपनी %1$d गलतियाँ सुधारें</item>
+    </plurals>
+    <plurals name="save_and_practice">
+        <item quantity="one">%1$d शब्द सहेजें और अभ्यास करें</item>
+        <item quantity="other">%1$d शब्द सहेजें और अभ्यास करें</item>
+    </plurals>
+    <plurals name="practice_selected">
+        <item quantity="one">%1$d शब्द का अभ्यास करें</item>
+        <item quantity="other">%1$d शब्दों का अभ्यास करें</item>
+    </plurals>
+</resources>

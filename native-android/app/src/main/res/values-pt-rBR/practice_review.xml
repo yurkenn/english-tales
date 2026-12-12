@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="word_mastery">Domínio, %1$d de 5</string>
+    <plurals name="retry_mistakes">
+        <item quantity="one">Revisar %1$d erro</item>
+        <item quantity="many">Revisar %1$d erros</item>
+        <item quantity="other">Revisar %1$d erros</item>
+    </plurals>
+    <plurals name="save_and_practice">
+        <item quantity="one">Salvar e praticar %1$d palavra</item>
+        <item quantity="many">Salvar e praticar %1$d palavras</item>
+        <item quantity="other">Salvar e praticar %1$d palavras</item>
+    </plurals>
+    <plurals name="practice_selected">
+        <item quantity="one">Praticar %1$d palavra</item>
+        <item quantity="many">Praticar %1$d palavras</item>
+        <item quantity="other">Praticar %1$d palavras</item>
+    </plurals>
+</resources>

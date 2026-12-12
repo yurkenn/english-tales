@@ -22,20 +22,21 @@ import androidx.compose.ui.unit.sp
 import com.yurken.englishtales.R
 import com.yurken.englishtales.data.ComprehensionResults
 import com.yurken.englishtales.data.QuizScore
+import com.yurken.englishtales.data.QuizScope
 import com.yurken.englishtales.data.StoryQuestion
 
 /** Post-reading comprehension check (Q5.3). It does not change points or the learning plan. */
 @Composable
-internal fun ComprehensionQuiz(storyId: String, questions: List<StoryQuestion>, modifier: Modifier = Modifier,
+internal fun ComprehensionQuiz(scope: QuizScope, questions: List<StoryQuestion>, modifier: Modifier = Modifier,
     results: ComprehensionResults = ComprehensionResults(LocalContext.current)) {
     if (questions.isEmpty()) return
-    var attempt by rememberSaveable(storyId) { mutableIntStateOf(0) }
-    var index by rememberSaveable(storyId, attempt) { mutableIntStateOf(0) }
-    var correctCount by rememberSaveable(storyId, attempt) { mutableIntStateOf(0) }
-    var selected by rememberSaveable(storyId, attempt, index) { mutableStateOf<Int?>(null) }
-    var checked by rememberSaveable(storyId, attempt, index) { mutableStateOf(false) }
-    var finished by rememberSaveable(storyId, attempt) { mutableStateOf(false) }
-    var best by remember(storyId) { mutableStateOf(results.best(storyId)) }
+    var attempt by rememberSaveable(scope) { mutableIntStateOf(0) }
+    var index by rememberSaveable(scope, attempt) { mutableIntStateOf(0) }
+    var correctCount by rememberSaveable(scope, attempt) { mutableIntStateOf(0) }
+    var selected by rememberSaveable(scope, attempt, index) { mutableStateOf<Int?>(null) }
+    var checked by rememberSaveable(scope, attempt, index) { mutableStateOf(false) }
+    var finished by rememberSaveable(scope, attempt) { mutableStateOf(false) }
+    var best by remember(scope) { mutableStateOf(results.best(scope)) }
     // The design's white quiz card: a small blue heading, the question, chunky answers and a green check key.
     ChunkyBox(TaleSurface, modifier.fillMaxWidth(), RoundedCornerShape(22.dp), depth = 5.dp, border = TaleLine) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -68,7 +69,7 @@ internal fun ComprehensionQuiz(storyId: String, questions: List<StoryQuestion>, 
                     checked = true
                     if (selected == question.answer) correctCount++
                 } else if (index == questions.lastIndex) {
-                    best = results.record(storyId, QuizScore(correctCount, questions.size))
+                    best = results.record(scope, QuizScore(correctCount, questions.size))
                     finished = true
                 } else index++
             }, Modifier.fillMaxWidth(), color = if (selected != null) TaleGreen else TaleLine, onColor = if (selected != null) TaleOnGreen else TaleMuted, enabled = selected != null)

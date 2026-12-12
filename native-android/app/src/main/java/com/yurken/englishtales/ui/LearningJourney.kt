@@ -5,6 +5,8 @@ import androidx.compose.ui.platform.LocalDensity
 import com.yurken.englishtales.AppLanguage
 import androidx.compose.foundation.*
 import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -75,9 +77,9 @@ fun DailyPlan(snapshot: LearningSnapshot,onRead: (String)->Unit,onPractice: (Lis
             snapshot.weakWordIds.isNotEmpty() -> snapshot.weakWordIds.take(5).let {Triple(it,stringResource(R.string.weak_words_practice, it.size),stringResource(R.string.weak_words_summary))}
             else -> null
         }
-        if(review!=null || onPlay!=null) FlowRow(Modifier.fillMaxWidth().appearIn(2),horizontalArrangement=Arrangement.spacedBy(12.dp),verticalArrangement=Arrangement.spacedBy(12.dp),maxItemsInEachRow=sideBySide(2)) {
-            review?.let {(batch,title,subtitle) -> ShortcutTile(TalePurple,TaleOnPurple,title,subtitle,{ReferenceIcon("review",TaleOnPurple,Modifier.size(28.dp))},Modifier.weight(1f)) {onPractice(batch)}}
-            onPlay?.let {play -> ShortcutTile(TaleYellow,TaleOnYellow,stringResource(R.string.kelimeleri_eslestir),stringResource(R.string.quick_game),{TaleArt(R.drawable.game_match,Modifier.size(34.dp))},Modifier.weight(1f),play)}
+        if(review!=null || onPlay!=null) TileBoard(if(review!=null && onPlay!=null) sideBySide(2) else 1,Modifier.fillMaxWidth().appearIn(2)) {
+            review?.let {(batch,title,subtitle) -> ShortcutTile(TalePurple,TaleOnPurple,title,subtitle,{ReferenceIcon("review",TaleOnPurple,Modifier.size(28.dp))},Modifier) {onPractice(batch)}}
+            onPlay?.let {play -> ShortcutTile(TaleYellow,TaleOnYellow,stringResource(R.string.kelimeleri_eslestir),stringResource(R.string.quick_game),{TaleArt(R.drawable.game_match,Modifier.size(34.dp))},Modifier,play)}
         }
         if(review==null && snapshot.savedWordIds.isNotEmpty()) {
             Text(stringResource(R.string.tekrarlarin_guncel),color=TaleMuted)
@@ -125,7 +127,7 @@ private fun GoalHeroCard(snapshot: LearningSnapshot) {
 private fun ShortcutTile(color: Color,onColor: Color,title: String,subtitle: String,icon: @Composable ()->Unit,modifier: Modifier,onClick: ()->Unit) {
     ChunkyBox(color,modifier.heightIn(min=118.dp),RoundedCornerShape(22.dp),onClick=onClick) {
         Column(Modifier.padding(14.dp),verticalArrangement=Arrangement.spacedBy(4.dp)) {
-            icon()
+            Box(Modifier.size(34.dp),contentAlignment=Alignment.Center) {icon()}
             Spacer(Modifier.height(2.dp))
             Text(title,style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.ExtraBold,color=onColor)
             Text(subtitle,style=MaterialTheme.typography.bodySmall,fontWeight=FontWeight.Bold,color=onColor)
@@ -212,7 +214,12 @@ fun EarnedBadges(snapshot: LearningSnapshot) {
 
 @Composable
 fun ReadingResultScreen(story: Story,snapshot: LearningSnapshot,onPractice: (List<String>)->Unit,onDailyPlan: ()->Unit,onBack: ()->Unit=onDailyPlan) {
-    val words=remember(story.id) {LearningContent.wordsForStory(story).take(5)}
+    val words=remember(story) {LearningContent.wordsForStory(story).take(5)}
+    val scope=QuizScope(snapshot.ownerId,story.id,story.revisionId)
+    var selected by rememberSaveable(scope,words) {mutableStateOf(words.filter {word ->
+        // Words saved while reading stay ticked, so a learner who saved them all still gets the practice key.
+        WordKnowledge.lemmaOf(word)?.let {snapshot.wordStages[it]}!=WordStage.KNOWN
+    }.map {it.id})}
     val goalDone=stringResource(R.string.gunluk_hedef_tamamlandi)
     val goalText=stringResource(R.string.gunluk_hedef_adim, snapshot.todaySessions, snapshot.dailyGoal)
     Box(Modifier.fillMaxSize()) {
@@ -233,21 +240,34 @@ fun ReadingResultScreen(story: Story,snapshot: LearningSnapshot,onPractice: (Lis
                 ResultStat(ReadingTime.minutes(story)?.let {"$it"} ?: "–",stringResource(R.string.story_stat_minutes),TaleBlue,TaleOnBlue,Modifier.weight(1f))
                 ResultStat("${snapshot.todaySessions.coerceAtMost(snapshot.dailyGoal)}/${snapshot.dailyGoal}",stringResource(R.string.bugunku_planin),TaleYellow,TaleOnYellow,Modifier.weight(1f))
             }
-            ComprehensionQuiz(story.id,story.questions)
+            key(scope) {ComprehensionQuiz(scope,story.questions)}
             Text(stringResource(R.string.okudugun_kelimeleri_simdi_hatirlamayi_deneyelim),fontSize=14.sp,fontWeight=FontWeight.Bold,color=TaleMuted)
             // The story's words as one card of rows, each word beside its meaning.
             if(words.isNotEmpty()) ChunkyBox(TaleSurface,Modifier.fillMaxWidth(),depth=5.dp,border=TaleLine) {
                 Column(Modifier.padding(horizontal=16.dp,vertical=6.dp)) {
                     words.forEachIndexed {i,word ->
                         if(i>0) HorizontalDivider(color=TaleLine,thickness=2.dp)
-                        FlowRow(Modifier.fillMaxWidth().padding(vertical=10.dp),horizontalArrangement=Arrangement.spacedBy(8.dp),maxItemsInEachRow=sideBySide(2)) {
-                            Text(word.word,fontFamily=TaleDisplay,fontSize=18.sp,fontWeight=FontWeight.ExtraBold,modifier=Modifier.weight(1f))
-                            Text(word.translation,color=TaleMuted,fontWeight=FontWeight.Bold,modifier=Modifier.weight(1f))
+                        val checked=word.id in selected
+                        Row(Modifier.fillMaxWidth().heightIn(min=48.dp).toggleable(checked,role=Role.Checkbox) {
+                            selected=if(it) selected+word.id else selected-word.id
+                        }.padding(vertical=10.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(8.dp)) {
+                            Checkbox(checked,onCheckedChange=null,colors=CheckboxDefaults.colors(checkedColor=TaleGreen,checkmarkColor=TaleOnGreen))
+                            FlowRow(Modifier.weight(1f),horizontalArrangement=Arrangement.spacedBy(8.dp),maxItemsInEachRow=sideBySide(2)) {
+                                Column(Modifier.weight(1f)) {
+                                    Text(word.word,fontFamily=TaleDisplay,fontSize=18.sp,fontWeight=FontWeight.ExtraBold)
+                                    if(word.id in snapshot.savedWordIds) Text(stringResource(R.string.kayitli),color=TaleBlue,fontSize=12.sp)
+                                }
+                                Text(word.translation,color=TaleMuted,fontWeight=FontWeight.Bold,modifier=Modifier.weight(1f).align(Alignment.CenterVertically))
+                            }
                         }
                     }
                 }
             }
-            if(words.isNotEmpty()) ChunkyButton(stringResource(R.string.kelimeyi_kaydet_ve_calis, words.size),{onPractice(words.map {it.id})},Modifier.fillMaxWidth())
+            val batch=words.map {it.id}.filter {it in selected}
+            if(batch.isNotEmpty()) {
+                val action=if(batch.all {it in snapshot.savedWordIds}) R.plurals.practice_selected else R.plurals.save_and_practice
+                ChunkyButton(pluralStringResource(action,batch.size,batch.size),{onPractice(batch)},Modifier.fillMaxWidth())
+            }
             TextButton(onClick=onDailyPlan,modifier=Modifier.heightIn(min=48.dp)) {Text(stringResource(R.string.gunluk_planima_don),fontWeight=FontWeight.ExtraBold)}
             if(snapshot.todayReadings==1) ReminderControls()
         }

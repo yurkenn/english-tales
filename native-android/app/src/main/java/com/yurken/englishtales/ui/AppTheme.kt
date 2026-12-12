@@ -46,12 +46,22 @@ object AppTheme {
     fun select(context: Context, next: AppThemeMode) {
         mode = next
         prefs(context).edit().putString("mode", next.name).apply()
-        generateSequence(context) { (it as? ContextWrapper)?.baseContext }.filterIsInstance<ComponentActivity>().firstOrNull()?.let(::applySystemBars)
+        generateSequence(context) { (it as? ContextWrapper)?.baseContext }.filterIsInstance<ComponentActivity>().firstOrNull()?.let { applySystemBars(it) }
+    }
+
+    @Composable
+    internal fun ReaderSystemBars(dark: Boolean) {
+        val context = LocalContext.current
+        androidx.compose.runtime.DisposableEffect(context, dark) {
+            val activity = generateSequence(context) { (it as? ContextWrapper)?.baseContext }.filterIsInstance<ComponentActivity>().firstOrNull()
+            activity?.let { applySystemBars(it, dark) }
+            onDispose { activity?.let { applySystemBars(it) } }
+        }
     }
 
     /** Status and navigation bar icons follow the chosen theme, not only the phone's night mode. */
-    fun applySystemBars(activity: ComponentActivity) {
-        val dark = { resources: android.content.res.Resources -> when (mode) {
+    fun applySystemBars(activity: ComponentActivity, readerDark: Boolean? = null) {
+        val dark = { resources: android.content.res.Resources -> readerDark ?: when (mode) {
             AppThemeMode.SYSTEM -> (resources.configuration.uiMode and android.content.res.Configuration.UI_MODE_NIGHT_MASK) == android.content.res.Configuration.UI_MODE_NIGHT_YES
             AppThemeMode.LIGHT -> false
             AppThemeMode.DARK -> true

@@ -232,7 +232,11 @@ private fun TalesAccountApp(viewModel: LearningViewModel,dailyPlanRequest: Long,
                 val play=com.yurken.englishtales.play.LocalPlayStoreFeatures.current
                 val finished=snapshot.storyProgress.values.count {it>=100}
                 LaunchedEffect(finished) {play?.onStoryFinished(finished)}
-                (entry.arguments?.getString("revision")?.let(LearningContent::revision) ?: LearningContent.storyById[entry.arguments?.getString("storyId")])?.let {story -> ReadingResultScreen(story,snapshot,onPractice={ids -> viewModel.saveWords(ids);practice(ids)},onDailyPlan={completedExit(entry.arguments?.getString("session").orEmpty(),{true},::dailyPlan)},onBack=::dailyPlan) }
+                (entry.arguments?.getString("revision")?.let(LearningContent::revision) ?: LearningContent.storyById[entry.arguments?.getString("storyId")])?.let {story -> ReadingResultScreen(story,snapshot,onPractice={ids ->
+                    val newWords=ids.filterNot {it in snapshot.savedWordIds}
+                    if(newWords.isNotEmpty()) viewModel.saveWords(newWords)
+                    practice(ids)
+                },onDailyPlan={completedExit(entry.arguments?.getString("session").orEmpty(),{true},::dailyPlan)},onBack=::dailyPlan) }
             }
             composable("settings") {LearningSettingsScreen(snapshot,onBack={nav.popBackStack()},onSave={level,genre,goal,name ->viewModel.updatePreferences(level,genre,goal,name);nav.popBackStack()})}
             composable("downloads") {ContentDownloadsScreen(content,onBack={nav.popBackStack()})}
@@ -252,15 +256,16 @@ private fun TalesAccountApp(viewModel: LearningViewModel,dailyPlanRequest: Long,
 
 @Composable
 internal fun MainTabs(snapshot: LearningSnapshot, selectedTab: Int, onTabSelected: (Int)->Unit, onOpenStory: (String)->Unit,onOpenWords: ()->Unit,onLessonComplete: (Int,String,String,Int,Long)->Unit,onWordReviewed: (String,Boolean)->Unit,onRead: (String)->Unit,onPractice: (List<String>)->Unit,onSettings: ()->Unit,onAccount: ()->Unit,launchId: String?,launchWords: List<String>,onLaunchConsumed: ()->Unit,onDailyPlan: ()->Unit,onSessionStart: (String,String,Int)->Unit,onCheckpoint: (String,Long)->Unit,onSessionAbandoned: (String)->Unit,onCompletedExit: (String,()->Boolean,()->Unit)->Unit,library: LibraryActions?=null,league: (@Composable (Modifier)->Unit)?=null,quests: (@Composable (Modifier)->Unit)?=null) {
+    var matchLaunch by rememberSaveable {mutableStateOf<String?>(null)}
     var practicing by remember { mutableStateOf(false) }
     // Each tab keeps its saved state while another tab is shown: a reminder or widget tap mid-practice must not drop the session.
     val tabs=rememberSaveableStateHolder()
     Scaffold(containerColor=TaleBackground,bottomBar={ if(!practicing) TalesBottomBar(selectedTab,onTabSelected) }) { padding ->
         // Tabs cross-fade instead of cutting; the practice tab keeps its running session state.
         TaleSwitch(selectedTab) { tab -> tabs.SaveableStateProvider(tab) { when(tab) {
-            0 -> StudyScreen(snapshot,onOpenStory,onOpenWords,padding,onRead,onPractice,league,quests,onPlay={onTabSelected(2)})
+            0 -> StudyScreen(snapshot,onOpenStory,onOpenWords,padding,onRead,onPractice,league,quests,onPlay={matchLaunch=java.util.UUID.randomUUID().toString();onTabSelected(2)})
             1 -> CatalogScreen(snapshot,onOpenStory,padding,library)
-            2 -> PracticeScreen(snapshot,onLessonComplete,onWordReviewed,padding,onSessionStart,onCheckpoint,onSessionAbandoned,onSessionActive={practicing=it},launchId=launchId,launchWordIds=launchWords,onLaunchConsumed=onLaunchConsumed,onDailyPlan=onDailyPlan,onCompletedExit=onCompletedExit,quests=quests)
+            2 -> PracticeScreen(snapshot,onLessonComplete,onWordReviewed,padding,onSessionStart,onCheckpoint,onSessionAbandoned,onSessionActive={practicing=it},launchId=matchLaunch?:launchId,launchMode=if(matchLaunch!=null) "match" else "ladder",launchWordIds=launchWords,onLaunchConsumed={matchLaunch=null;onLaunchConsumed()},onDailyPlan=onDailyPlan,onCompletedExit=onCompletedExit,quests=quests)
             else -> ProfileScreen(snapshot,onOpenWords,padding,onSettings,onAccount,league)
         } } }
     }

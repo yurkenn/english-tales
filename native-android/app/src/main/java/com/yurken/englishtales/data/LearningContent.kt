@@ -132,9 +132,13 @@ private fun storyWords(story: Story, phrases: PhraseMatcher.Index): List<WordInf
     story.sentences.flatMap { sentenceWords(story, it, phrases) }.distinctBy { it.id }
 
 /** A learning word or one of the learner's saved glossary words. */
-fun LearningSnapshot.wordFor(id: String): WordInfo? = LearningContent.wordById[id] ?: personalWords[id]
+fun LearningSnapshot.wordFor(id: String): WordInfo? = LearningContent.wordById[id] ?: personalWords[id]?.let { word ->
+    val lemma = Glossary.lemmaOf(word)
+    LearningContent.glossary.lookup(lemma)?.takeIf { it.lemma == lemma }
+        ?.let {word.copy(translation = it.gloss)} ?: word
+}
 /** Saved words in dictionary order, then saved glossary words in the order they were added. */
-fun LearningSnapshot.savedWordList(): List<WordInfo> = (LearningContent.words+personalWords.values).filter {it.id in savedWordIds}
+fun LearningSnapshot.savedWordList(): List<WordInfo> = (LearningContent.words+personalWords.keys.mapNotNull(::wordFor)).filter {it.id in savedWordIds}
 
 /** Sentence IDs are stable across revisions, so a position carries over while its sentence still exists. */
 fun ReadingPosition.carriesTo(story: Story) = revisionId==story.revisionId || story.sentences.any {it.id==sentenceId}

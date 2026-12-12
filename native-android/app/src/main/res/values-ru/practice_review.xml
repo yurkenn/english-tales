@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="word_mastery">Уровень освоения, %1$d из 5</string>
+    <plurals name="retry_mistakes">
+        <item quantity="one">Исправить %1$d ошибку</item>
+        <item quantity="few">Исправить %1$d ошибки</item>
+        <item quantity="many">Исправить %1$d ошибок</item>
+        <item quantity="other">Исправить %1$d ошибки</item>
+    </plurals>
+    <plurals name="save_and_practice">
+        <item quantity="one">Сохранить и повторить %1$d слово</item>
+        <item quantity="few">Сохранить и повторить %1$d слова</item>
+        <item quantity="many">Сохранить и повторить %1$d слов</item>
+        <item quantity="other">Сохранить и повторить %1$d слова</item>
+    </plurals>
+    <plurals name="practice_selected">
+        <item quantity="one">Повторить %1$d слово</item>
+        <item quantity="few">Повторить %1$d слова</item>
+        <item quantity="many">Повторить %1$d слов</item>
+        <item quantity="other">Повторить %1$d слова</item>
+    </plurals>
+</resources>

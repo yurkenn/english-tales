@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="word_mastery">Penguasaan, %1$d dari 5</string>
+    <plurals name="retry_mistakes">
+        <item quantity="other">Coba lagi %1$d kata yang salah</item>
+    </plurals>
+    <plurals name="save_and_practice">
+        <item quantity="other">Simpan dan latih %1$d kata</item>
+    </plurals>
+    <plurals name="practice_selected">
+        <item quantity="other">Latih %1$d kata</item>
+    </plurals>
+</resources>

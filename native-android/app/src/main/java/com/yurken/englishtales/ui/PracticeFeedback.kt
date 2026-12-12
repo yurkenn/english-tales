@@ -15,6 +15,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
@@ -28,6 +29,8 @@ import com.yurken.englishtales.R
 
 /** How an answer choice looks: untouched, picked, or graded. */
 enum class OptionState { Idle, Selected, Correct, Wrong }
+
+internal fun TaleColors.wrongAnswerFill() = error.copy(alpha = 0.10f).compositeOver(surface)
 
 /** Grades a choice once the answer is checked: the right one turns green, a wrong pick red, the rest fade back. */
 internal fun optionState(selected: Boolean, checked: Boolean, isAnswer: Boolean) = when {
@@ -48,7 +51,7 @@ internal fun AnswerOption(label: String, selected: Boolean, state: OptionState, 
         OptionState.Idle -> c.line; OptionState.Selected -> c.blue; OptionState.Correct -> c.success; OptionState.Wrong -> c.error
     }, tween(TaleMotion.standard), label = "border")
     val fill by animateColorAsState(when (state) {
-        OptionState.Idle -> c.surface; OptionState.Selected -> c.mint; OptionState.Correct -> c.tileGreen; OptionState.Wrong -> c.error.copy(alpha = 0.10f)
+        OptionState.Idle -> c.surface; OptionState.Selected -> c.mint; OptionState.Correct -> c.tileGreen; OptionState.Wrong -> c.wrongAnswerFill()
     }, tween(TaleMotion.standard), label = "fill")
     var pops by remember { mutableIntStateOf(0) }
     var shakes by remember { mutableIntStateOf(0) }

@@ -45,7 +45,7 @@ fun PlacementScreen(onUseLevel: (String) -> Unit, onCancel: () -> Unit, fromSett
             horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             IconButton(onClick = ::exit) { ReferenceIcon("close", TaleMuted, Modifier.size(22.dp).contentLabel(stringResource(R.string.placement_cancel_confirm))) }
             QuizProgress(answers.size.toFloat() / ReadingPlacement.questions.size, Modifier.weight(1f))
-            Text("${answers.size + 1}/${ReadingPlacement.questions.size}", fontWeight = FontWeight.ExtraBold, color = TaleMuted, modifier = Modifier.padding(end = 12.dp))
+            Text(stringResource(R.string.placement_progress, answers.size + 1, ReadingPlacement.questions.size), fontWeight = FontWeight.ExtraBold, color = TaleMuted, modifier = Modifier.padding(end = 12.dp))
         } else SimpleTopBar(stringResource(R.string.placement_title), ::exit)
         key(started, answers.size) {
             Column(
@@ -79,21 +79,27 @@ fun PlacementScreen(onUseLevel: (String) -> Unit, onCancel: () -> Unit, fromSett
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             Text(question.level, fontWeight = FontWeight.ExtraBold, fontSize = 13.sp, color = TaleOnBlue,
                                 modifier = Modifier.background(TaleBlue, RoundedCornerShape(8.dp)).padding(horizontal = 8.dp, vertical = 3.dp))
-                            Text(stringResource(R.string.placement_progress, answers.size + 1, ReadingPlacement.questions.size), fontWeight = FontWeight.Bold, fontSize = 13.sp, color = TaleMuted)
+                            Text(stringResource(if (question.prompt.isEmpty()) R.string.placement_complete_sentence else R.string.placement_read_question),
+                                fontFamily = TaleDisplay, fontSize = 22.sp, lineHeight = 26.sp, fontWeight = FontWeight.ExtraBold)
                         }
-                        Text(stringResource(if (question.prompt.isEmpty()) R.string.placement_complete_sentence else R.string.placement_read_question),
-                            fontFamily = TaleDisplay, fontSize = 22.sp, lineHeight = 26.sp, fontWeight = FontWeight.ExtraBold)
                         ChunkyBox(TaleSurface, Modifier.fillMaxWidth(), RoundedCornerShape(22.dp), depth = 5.dp, border = TaleLine) {
                             Text(question.passage, fontFamily = TaleDisplay, fontSize = if (question.passage.length > 60) 20.sp else 26.sp,
                                 lineHeight = if (question.passage.length > 60) 26.sp else 32.sp, fontWeight = FontWeight.Bold, modifier = Modifier.fillMaxWidth().padding(20.dp))
                         }
                         if (question.prompt.isNotEmpty()) Text(question.prompt, fontSize = 16.sp, fontWeight = FontWeight.ExtraBold)
-                        // Short answers sit two by two as big keys; sentences and large text get a row each.
-                        val pairs = question.options.all { it.length <= 12 }
-                        FlowRow(Modifier.fillMaxWidth().selectableGroup(), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(12.dp),
-                            maxItemsInEachRow = if (pairs) sideBySide(2) else 1) {
-                            question.options.forEachIndexed { i, label ->
-                                AnswerKey(label, selected == i, big = pairs, modifier = Modifier.weight(1f).appearIn(i)) { selected = i }
+                        // Give all three keys the same width, even when the longest needs a whole row.
+                        BoxWithConstraints(Modifier.fillMaxWidth().selectableGroup()) {
+                            val longest = question.options.maxOf { it.length }
+                            val scale = androidx.compose.ui.platform.LocalDensity.current.fontScale
+                            val across = longest <= 5 && sideBySide(3) == 3 && maxWidth >= (108 + 54 * longest * scale).dp
+                            if (across) Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                                question.options.forEachIndexed { i, label ->
+                                    AnswerKey(label, selected == i, big = true, modifier = Modifier.weight(1f).appearIn(i)) { selected = i }
+                                }
+                            } else Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                                question.options.forEachIndexed { i, label ->
+                                    AnswerKey(label, selected == i, big = longest <= 12, modifier = Modifier.fillMaxWidth().appearIn(i)) { selected = i }
+                                }
                             }
                         }
                         Spacer(Modifier.height(4.dp))

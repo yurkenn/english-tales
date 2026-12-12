@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="word_mastery">مہارت، 5 میں سے %1$d</string>
+    <plurals name="retry_mistakes">
+        <item quantity="one">اپنی %1$d غلطی درست کریں</item>
+        <item quantity="other">اپنی %1$d غلطیاں درست کریں</item>
+    </plurals>
+    <plurals name="save_and_practice">
+        <item quantity="one">%1$d لفظ محفوظ کریں اور مشق کریں</item>
+        <item quantity="other">%1$d الفاظ محفوظ کریں اور مشق کریں</item>
+    </plurals>
+    <plurals name="practice_selected">
+        <item quantity="one">%1$d لفظ کی مشق کریں</item>
+        <item quantity="other">%1$d الفاظ کی مشق کریں</item>
+    </plurals>
+</resources>

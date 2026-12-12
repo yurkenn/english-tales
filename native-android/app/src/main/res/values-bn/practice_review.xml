@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="word_mastery">দক্ষতা, ৫-এর মধ্যে %1$d</string>
+    <plurals name="retry_mistakes">
+        <item quantity="one">ভুল করা %1$dটি শব্দ আবার অনুশীলন করি</item>
+        <item quantity="other">ভুল করা %1$dটি শব্দ আবার অনুশীলন করি</item>
+    </plurals>
+    <plurals name="save_and_practice">
+        <item quantity="one">%1$dটি শব্দ সংরক্ষণ করে অনুশীলন করি</item>
+        <item quantity="other">%1$dটি শব্দ সংরক্ষণ করে অনুশীলন করি</item>
+    </plurals>
+    <plurals name="practice_selected">
+        <item quantity="one">%1$dটি শব্দ অনুশীলন করি</item>
+        <item quantity="other">%1$dটি শব্দ অনুশীলন করি</item>
+    </plurals>
+</resources>

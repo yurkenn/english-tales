@@ -42,13 +42,23 @@ import java.util.Locale
 
 /** Right answers in a row within one practice session; any miss resets the run. */
 @Stable
-class ComboState(current: Int = 0, best: Int = 0) {
+class ComboState(current: Int = 0, best: Int = 0, private var day: String = "",
+    private val onBest: (String, Int) -> Unit = { _, _ -> }) {
     var current by mutableIntStateOf(current); private set
     var best by mutableIntStateOf(best); private set
-    fun record(correct: Boolean) { current = if (correct) current + 1 else 0; best = maxOf(best, current) }
+    fun record(correct: Boolean, credit: Boolean = true, today: String = LearningPolicy.dayKey(System.currentTimeMillis())) {
+        if (today != day) { reset(); day = today }
+        current = if (correct) current + 1 else 0
+        if (current > best) {
+            best = current
+            if (credit) onBest(day, best)
+        }
+    }
     fun reset() { current = 0; best = 0 }
     companion object {
-        val Saver = listSaver<ComboState, Int>({ listOf(it.current, it.best) }, { ComboState(it[0], it[1]) })
+        fun saver(onBest: (String, Int) -> Unit) = listSaver<ComboState, Any>(
+            { listOf(it.current, it.best, it.day) },
+            { ComboState(it[0] as Int, it[1] as Int, it.getOrNull(2) as? String ?: "", onBest) })
     }
 }
 
@@ -59,8 +69,8 @@ internal val LocalCombo = staticCompositionLocalOf { ComboState() }
 internal object GameRecords {
     private fun prefs(context: Context) = context.getSharedPreferences("game_records", Context.MODE_PRIVATE)
     private fun today() = LearningPolicy.dayKey(System.currentTimeMillis())
-    fun noteCombo(context: Context, owner: String, combo: Int) {
-        val key = "$owner:combo:${today()}"
+    fun noteCombo(context: Context, owner: String, day: String, combo: Int) {
+        val key = "$owner:combo:$day"
         if (combo > prefs(context).getInt(key, 0)) prefs(context).edit().putInt(key, combo).apply()
     }
     fun todayCombo(context: Context, owner: String) = prefs(context).getInt("$owner:combo:${today()}", 0)

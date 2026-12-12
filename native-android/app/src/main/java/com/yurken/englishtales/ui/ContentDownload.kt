@@ -14,6 +14,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.yurken.englishtales.data.ContentStatus
 import com.yurken.englishtales.data.ContentViewModel
 import com.yurken.englishtales.data.Story
 
@@ -57,24 +58,27 @@ fun ContentDownloadsScreen(content: ContentViewModel,onBack: ()->Unit) {
 
 @Composable
 fun ContentDownloadAction(content: ContentViewModel, story: Story) {
-    val status by content.status.collectAsState()
+    val global by content.status.collectAsState()
+    val downloads by content.downloadStatuses.collectAsState()
+    val status=downloads[story.revisionId]
     Column(Modifier.fillMaxWidth().padding(horizontal=24.dp,vertical=12.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
         if(content.repository.isDownloaded(story)) {
             Text(stringResource(R.string.cevrimdisi_okumaya_hazir),color=TaleBlue,fontSize=14.sp)
-            TextButton(onClick={content.removeDownload(story)},enabled=!status.busy) {Text(stringResource(R.string.indirmeyi_kaldir))}
+            TextButton(onClick={content.removeDownload(story)},enabled=!global.busy) {Text(stringResource(R.string.indirmeyi_kaldir))}
         } else {
             Text(if(story.sentences.isNotEmpty()) stringResource(R.string.metin_cihazinda_hazir_kapagi_da) else stringResource(R.string.okumadan_once_hikaye_ve_kapak),color=TaleMuted,fontSize=12.sp)
-            OutlinedButton(onClick={content.download(story)},enabled=!status.busy,modifier=Modifier.fillMaxWidth()) {
-                Text(if(status.downloading==story.id) stringResource(R.string.indiriliyor) else stringResource(R.string.cevrimdisi_indir))
+            OutlinedButton(onClick={content.download(story)},enabled=status?.busy!=true,modifier=Modifier.fillMaxWidth()) {
+                Text(if(status?.busy==true) stringResource(R.string.indiriliyor) else stringResource(R.string.cevrimdisi_indir))
             }
         }
-        if(status.message.isNotBlank() && !content.repository.isDownloaded(story)) Text(status.message,color=TaleMuted,fontSize=12.sp)
+        if(status!=null && (status.failed || !content.repository.isDownloaded(story))) Text(status.message,color=TaleMuted,fontSize=12.sp)
     }
 }
 
 @Composable
 fun ContentDownloadScreen(content: ContentViewModel,story: Story?,onBack: ()->Unit,onReady: (Story)->Unit) {
-    val status by content.status.collectAsState()
+    val downloads by content.downloadStatuses.collectAsState()
+    val status=story?.let {downloads[it.revisionId]} ?: ContentStatus()
     Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding()) {
         SimpleTopBar(story?.title ?: stringResource(R.string.hikaye),onBack)
         Column(Modifier.fillMaxWidth().weight(1f).padding(24.dp),verticalArrangement=Arrangement.Center,horizontalAlignment=Alignment.CenterHorizontally) {

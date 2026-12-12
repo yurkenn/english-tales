@@ -22,6 +22,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -40,24 +41,35 @@ import kotlinx.coroutines.withContext
 
 private const val VOICE_PROBE_WAIT_MS=2_000L
 
+// Flashcards and matching render their own GameResult, but share the same session's mistakes.
+private val LocalRetryAction=staticCompositionLocalOf<(@Composable ()->Unit)?> {null}
+
 @Composable
-fun PracticeScreen(snapshot: LearningSnapshot,onLessonComplete: (Int,String,String,Int,Long)->Unit,onWordReviewed: (String,Boolean)->Unit,padding: PaddingValues,onSessionStart: (String,String,Int)->Unit,onCheckpoint: (String,Long)->Unit,onSessionAbandoned: (String)->Unit,onSessionActive: (Boolean)->Unit={}, launchId: String?=null, launchWordIds: List<String> = emptyList(), onLaunchConsumed: ()->Unit={}, onDailyPlan: ()->Unit={},onCompletedExit: (String,()->Boolean,()->Unit)->Unit={_,active,next ->if(active()) next()},quests: (@Composable (Modifier)->Unit)?=null) {
+fun PracticeScreen(snapshot: LearningSnapshot,onLessonComplete: (Int,String,String,Int,Long)->Unit,onWordReviewed: (String,Boolean)->Unit,padding: PaddingValues,onSessionStart: (String,String,Int)->Unit,onCheckpoint: (String,Long)->Unit,onSessionAbandoned: (String)->Unit,onSessionActive: (Boolean)->Unit={}, launchId: String?=null, launchWordIds: List<String> = emptyList(), onLaunchConsumed: ()->Unit={}, onDailyPlan: ()->Unit={},onCompletedExit: (String,()->Boolean,()->Unit)->Unit={_,active,next ->if(active()) next()},quests: (@Composable (Modifier)->Unit)?=null,launchMode: String="ladder") {
     // One combo per session: games record their checked answers, the result screen and today's quest read the best run.
-    val combo=rememberSaveable(saver=ComboState.Saver) {ComboState()}
     val context=androidx.compose.ui.platform.LocalContext.current
-    LaunchedEffect(combo.best,snapshot.ownerId) {if(combo.best>0) GameRecords.noteCombo(context,snapshot.ownerId,combo.best)}
+    val owner=snapshot.ownerId
+    val onBest: (String,Int)->Unit = {day,best -> GameRecords.noteCombo(context,owner,day,best)}
+    val combo=rememberSaveable(owner,saver=ComboState.saver(onBest)) {ComboState(onBest=onBest)}
     CompositionLocalProvider(LocalCombo provides combo) {
-        PracticeSession(snapshot,onLessonComplete,onWordReviewed,padding,onSessionStart,onCheckpoint,onSessionAbandoned,onSessionActive,launchId,launchWordIds,onLaunchConsumed,onDailyPlan,onCompletedExit,quests)
+        PracticeSession(snapshot,onLessonComplete,onWordReviewed,padding,onSessionStart,onCheckpoint,onSessionAbandoned,onSessionActive,launchId,launchWordIds,onLaunchConsumed,onDailyPlan,onCompletedExit,quests,launchMode)
     }
 }
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun PracticeSession(snapshot: LearningSnapshot,onLessonComplete: (Int,String,String,Int,Long)->Unit,onWordReviewed: (String,Boolean)->Unit,padding: PaddingValues,onSessionStart: (String,String,Int)->Unit,onCheckpoint: (String,Long)->Unit,onSessionAbandoned: (String)->Unit,onSessionActive: (Boolean)->Unit, launchId: String?, launchWordIds: List<String>, onLaunchConsumed: ()->Unit, onDailyPlan: ()->Unit,onCompletedExit: (String,()->Boolean,()->Unit)->Unit,quests: (@Composable (Modifier)->Unit)?) {
+private fun PracticeSession(snapshot: LearningSnapshot,onLessonComplete: (Int,String,String,Int,Long)->Unit,onWordReviewed: (String,Boolean)->Unit,padding: PaddingValues,onSessionStart: (String,String,Int)->Unit,onCheckpoint: (String,Long)->Unit,onSessionAbandoned: (String)->Unit,onSessionActive: (Boolean)->Unit, launchId: String?, launchWordIds: List<String>, onLaunchConsumed: ()->Unit, onDailyPlan: ()->Unit,onCompletedExit: (String,()->Boolean,()->Unit)->Unit,quests: (@Composable (Modifier)->Unit)?,launchMode: String) {
     val combo=LocalCombo.current
     val saved=snapshot.savedWordList()
     val supplemental=LearningContent.words.filter {it.id !in snapshot.savedWordIds}
     var mode by rememberSaveable { mutableStateOf("") }
+    val corrective=mode=="retry"
+    var missed by rememberSaveable { mutableStateOf(emptyList<String>()) }
+    fun miss(id: String) {if(id !in missed) missed=missed+id}
+    fun review(id: String,correct: Boolean) {
+        if(!correct) miss(id)
+        if(!corrective && id in snapshot.savedWordIds) onWordReviewed(id,correct)
+    }
     var question by rememberSaveable { mutableIntStateOf(0) }
     var correctCount by rememberSaveable { mutableIntStateOf(0) }
     var finished by rememberSaveable { mutableStateOf(false) }
@@ -88,8 +100,8 @@ private fun PracticeSession(snapshot: LearningSnapshot,onLessonComplete: (Int,St
     fun kindOf(value: String)=when(value) {"cloze"->SentenceGap.SESSION_KIND;"listen"->ListeningQuiz.SESSION_KIND;"order"->SentenceOrder.SESSION_KIND;"dictation"->Dictation.SESSION_KIND;"ladder"->PracticeLadder.SESSION_KIND;else->value}
     val sessionKind=kindOf(mode)
     fun exit(plan: Boolean=false) {
-        val leave={onSessionAbandoned(sessionKey);mode="";if(plan) onDailyPlan()}
-        if(plan && finished) {
+        val leave={if(!corrective) onSessionAbandoned(sessionKey);mode="";if(plan) onDailyPlan()}
+        if(plan && finished && !corrective) {
             val expected=sessionKey
             val active={sessionKey==expected && finished && mode.isNotEmpty()}
             onCompletedExit(expected,active) {if(active()) leave()}
@@ -113,16 +125,20 @@ private fun PracticeSession(snapshot: LearningSnapshot,onLessonComplete: (Int,St
             if(orderQuestions.isEmpty()) {if(mode.isNotEmpty()) exit();return}
         }
         val priority=ReviewFocus.order(seeded,snapshot.weakWordIds,snapshot.dueWordIds,saved.map {it.id}).mapNotNull(snapshot::wordFor)
-        // Seeded words can be missing from the loaded content (a synced account offline on a new phone); fall back to the usual mix.
-        val pool=(if(seeded.isNotEmpty()) priority.take(seeded.size.coerceIn(1,5)) else emptyList())
-            .ifEmpty {(priority+supplemental.shuffled()).distinctBy {it.id}.take(5)}
+        val pool=when(value) {
+            "match" -> matchingBoard(priority+supplemental.shuffled())
+            // Never replace a missing mistake with an unrelated word.
+            "retry" -> ReviewFocus.retry(seeded,snapshot)
+            else -> (if(seeded.isNotEmpty()) priority.take(seeded.size.coerceIn(1,5)) else emptyList())
+                .ifEmpty {(priority+supplemental.shuffled()).distinctBy {it.id}.take(5)}
+        }
         val drawn=if(value=="cloze") gapQuestions.map {it.prompt.wordId} else if(value=="order" || value=="dictation") orderQuestions.map {it.sentenceId} else pool.shuffled().map {it.id}
         // Built before any session state changes, so the previous screen stays intact until the new one is ready.
         val candidates=if(value=="ladder" && pool.isNotEmpty()) gapSession(gapPrompts.orEmpty().filter {it.wordId in drawn},drawn,snapshot.level) else emptyList()
-        if(sessionKey.isNotEmpty()) onSessionAbandoned(sessionKey)
+        if(sessionKey.isNotEmpty() && !corrective && value!="retry") onSessionAbandoned(sessionKey)
         val sentenceMode=value=="cloze" || value=="order" || value=="dictation"
         if(!sentenceMode && pool.isEmpty()) {if(mode.isNotEmpty()) exit();return}
-        session++; ids=drawn;mode=value;question=0;correctCount=0;finished=false;combo.reset()
+        session++; ids=drawn;mode=value;question=0;correctCount=0;finished=false;missed=emptyList();combo.reset()
         // Q5.8: each word gets the drill that fits its stage, and the session climbs from word drills to games.
         if(value=="ladder") {
             val plan=PracticeLadder.plan(ids,snapshot.wordStates,snapshot.wordStability,candidates.map {it.prompt.wordId}.toSet(),voiceReady)
@@ -146,7 +162,10 @@ private fun PracticeSession(snapshot: LearningSnapshot,onLessonComplete: (Int,St
     // It waits for the sentence prompts and the voice probe, else every context and listening rung would fall back to recall.
     LaunchedEffect(launchId) {
         if(launchId==null) return@LaunchedEffect
-        if(launchId!=launchedId) {
+        if(launchId!=launchedId && launchMode=="match") {
+            launchedId=launchId
+            if(mode.isEmpty()) start("match")
+        } else if(launchId!=launchedId) {
             val key=sessionKey
             snapshotFlow {gapPrompts!=null}.first {it}
             // A device whose voice is slow to answer still starts, without the listening rung.
@@ -157,7 +176,7 @@ private fun PracticeSession(snapshot: LearningSnapshot,onLessonComplete: (Int,St
         onLaunchConsumed()
     }
     // The kind is read from the live mode: a value captured in an earlier frame could still be empty and the store would reject it.
-    LaunchedEffect(sessionKey) {if(sessionKey.isNotEmpty() && mode.isNotEmpty() && !finished) onSessionStart(sessionKey,kindOf(mode),sessionCount)}
+    LaunchedEffect(sessionKey) {if(sessionKey.isNotEmpty() && mode.isNotEmpty() && !finished && !corrective) onSessionStart(sessionKey,kindOf(mode),sessionCount)}
     if(mode.isEmpty()) {
         Column(Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState())) {
             GameStatsBar(snapshot)
@@ -171,7 +190,7 @@ private fun PracticeSession(snapshot: LearningSnapshot,onLessonComplete: (Int,St
             val voice=rememberNarrator()
             LaunchedEffect(voice.available) {voiceReady=voice.available==true;if(voice.available!=null) voiceProbed=true}
             // The design's two-column game board: bright tiles first, quieter white ones after.
-            FlowRow(Modifier.fillMaxWidth().padding(horizontal=16.dp),horizontalArrangement=Arrangement.spacedBy(12.dp),verticalArrangement=Arrangement.spacedBy(12.dp),maxItemsInEachRow=sideBySide(2)) {
+            TileBoard(sideBySide(2),Modifier.fillMaxWidth().padding(horizontal=16.dp)) {
                 ModeCard(stringResource(R.string.kelimeleri_eslestir),stringResource(R.string.ingilizce_ve_turkce_ciftleri_bul),R.drawable.game_match,GameTint.Coral,index=1) {start("match")}
                 ModeCard(stringResource(R.string.kelime_kartlari),stringResource(R.string.kelimeleri_tani_ve_dinle),R.drawable.game_cards,GameTint.Blue,index=1) {start("card")}
                 ModeCard(stringResource(R.string.ladder_mode),stringResource(R.string.ladder_subtitle),R.drawable.game_ladder,GameTint.Purple,index=2) {start("ladder")}
@@ -187,9 +206,6 @@ private fun PracticeSession(snapshot: LearningSnapshot,onLessonComplete: (Int,St
                 // Dictation needs a voice too; it appears only once English speech is known to work.
                 if(showDictation) ModeCard(stringResource(R.string.dictation_mode),stringResource(R.string.dictation_subtitle),R.drawable.game_dictation,GameTint.Indigo,enabled=orderCandidates!=null,index=4) {start("dictation")}
                 ModeCard(stringResource(R.string.kelimeyi_olustur),stringResource(R.string.harfleri_dogru_siraya_koy),R.drawable.game_spell,GameTint.Amber,index=5) {start("spell")}
-                // An odd last tile keeps its half width, as on the canvas's two-column board, instead of stretching across.
-                val tiles=6+listOf(showOrder,showListen,showDictation).count {it}
-                if(sideBySide(2)==2 && tiles%2==1) Spacer(Modifier.weight(1f))
             }
             if(voice.available==false) Text(stringResource(R.string.listen_unavailable),
                 modifier=Modifier.padding(horizontal=16.dp,vertical=8.dp),style=MaterialTheme.typography.bodySmall,color=TaleMuted)
@@ -198,14 +214,33 @@ private fun PracticeSession(snapshot: LearningSnapshot,onLessonComplete: (Int,St
         return
     }
     val words=ids.mapNotNull(snapshot::wordFor)
-    val timer=rememberActiveLearningTime(sessionKey,snapshot.activeSessionMillis[sessionKey]?:0,!finished,onCheckpoint)
+    // Corrective rounds have no persisted session, checkpoints, rewards or ad boundary.
+    val timer=if(corrective) null else rememberActiveLearningTime(sessionKey,snapshot.activeSessionMillis[sessionKey]?:0,!finished,onCheckpoint)
     val count=sessionCount
-    val complete: (Int)->Unit = {finished=true;onLessonComplete(it.coerceIn(0,count),sessionKey,sessionKind,count,timer.pause())}
-    if(mode=="card") { FlashcardGame(words,session,snapshot.savedWordIds,padding,onWordReviewed,complete,{exit()},{start("card")},snapshot,onDone={exit(true)});return }
-    if(mode=="match") { MatchingGame(words,session,snapshot.savedWordIds,padding,onWordReviewed,complete,{exit()},{start("match")},snapshot,onDone={exit(true)});return }
-    if(finished) { GameResult(stringResource(R.string.dogru, correctCount, count),correctCount*5,padding,{exit(true)},{start(mode)},snapshot,correct=correctCount,total=count);return }
+    val complete: (Int)->Unit = {
+        finished=true
+        if(timer!=null) onLessonComplete(it.coerceIn(0,count),sessionKey,sessionKind,count,timer.pause())
+    }
+    if(mode=="card" || mode=="match" || finished) {
+        val retry=ReviewFocus.retry(missed,snapshot).map {it.id}
+        CompositionLocalProvider(LocalRetryAction provides {
+            if(retry.isNotEmpty()) {
+                ChunkyButton(pluralStringResource(R.plurals.retry_mistakes,retry.size,retry.size),{start("retry",retry)},
+                    Modifier.fillMaxWidth(),color=TaleSurface,onColor=TaleInk,border=TaleLine)
+                Spacer(Modifier.height(10.dp))
+            }
+        }) {
+            when(mode) {
+                "card" -> FlashcardGame(words,session,snapshot.savedWordIds,padding,onWordReviewed,complete,{exit()},{start("card")},snapshot,onDone={exit(true)},onMiss=::miss)
+                "match" -> MatchingGame(words,session,snapshot.savedWordIds,padding,onWordReviewed,complete,{exit()},{start("match")},snapshot,onDone={exit(true)},onMiss=::miss,timer=timer)
+                else -> GameResult(stringResource(R.string.dogru, correctCount, count),if(corrective) 0 else correctCount*5,padding,{exit(true)},
+                    {if(corrective) start("retry",ids) else start(mode)},snapshot,correct=correctCount,total=count)
+            }
+        }
+        return
+    }
     if(mode=="listen") {
-        ListeningGame(listenQuestions,session,padding,onAnswer={id,correct -> if(id in snapshot.savedWordIds) onWordReviewed(id,correct)},
+        ListeningGame(listenQuestions,session,padding,onAnswer=::review,
             onComplete={correctCount=it;complete(it)},onExit={exit()})
         return
     }
@@ -218,7 +253,7 @@ private fun PracticeSession(snapshot: LearningSnapshot,onLessonComplete: (Int,St
         return
     }
     if(mode=="cloze") {
-        SentenceGapGame(gapQuestions,session,padding,onAnswer={id,correct -> if(id in snapshot.savedWordIds) onWordReviewed(id,correct)},
+        SentenceGapGame(gapQuestions,session,padding,onAnswer=::review,
             onComplete={correctCount=it;complete(it)},onExit={exit()})
         return
     }
@@ -230,12 +265,12 @@ private fun PracticeSession(snapshot: LearningSnapshot,onLessonComplete: (Int,St
         if(step==3) {finished=true;complete(correctCount)} else ladderStep=step
     }
     if(mode=="ladder" && ladderStep==1) {
-        SentenceGapGame(gapQuestions,session,padding,onAnswer={id,correct -> if(id in snapshot.savedWordIds) onWordReviewed(id,correct)},
+        SentenceGapGame(gapQuestions,session,padding,onAnswer=::review,
             onComplete={correctCount+=it;nextLadderStep(1)},onExit={exit()})
         return
     }
     if(mode=="ladder" && ladderStep==2) {
-        ListeningGame(listenQuestions,session,padding,onAnswer={id,correct -> if(id in snapshot.savedWordIds) onWordReviewed(id,correct)},
+        ListeningGame(listenQuestions,session,padding,onAnswer=::review,
             onComplete={correctCount+=it;nextLadderStep(2)},onExit={exit()})
         return
     }
@@ -243,7 +278,7 @@ private fun PracticeSession(snapshot: LearningSnapshot,onLessonComplete: (Int,St
     val word=words.getOrNull(question)
     if(word==null) {LaunchedEffect(session) {if(!finished) {finished=true;complete(correctCount)}};return}
     // In the ladder each question has its own drill; other modes use one drill for the whole session.
-    val drill=if(mode=="ladder") ladderModes.getOrElse(question) {PracticeLadder.RECOGNISE} else mode
+    val drill=if(corrective) "choice" else if(mode=="ladder") ladderModes.getOrElse(question) {PracticeLadder.RECOGNISE} else mode
     var answer by rememberSaveable(question,drill,session) { mutableStateOf<String?>(null) }
     var chosen by rememberSaveable(question,drill,session) { mutableStateOf(emptyList<Int>()) }
     // Phrases are spelled without their spaces; a blank tile would be indistinguishable.
@@ -257,12 +292,14 @@ private fun PracticeSession(snapshot: LearningSnapshot,onLessonComplete: (Int,St
         if(answer!=null && (correct || advanceWrong)) {
             delay(if(correct) 700 else 0)
             if(correct) correctCount++
-            if(word.id in snapshot.savedWordIds) onWordReviewed(word.id,correct)
+            review(word.id,correct)
             val lastDrill=if(mode=="ladder") ladderModes.count(PracticeLadder::isWordDrill)-1 else words.lastIndex
             if(question==lastDrill) {if(mode=="ladder") nextLadderStep(0) else {finished=true;complete(correctCount)}} else question++
         }
     }
-    GameViewport(padding) {
+    // Reserve room for wrapped keys even on a narrow phone. The viewport scrolls as a whole.
+    val minimum=if(drill=="choice") 450.dp else 550.dp+56.dp*((letters.size-1)/5)
+    GameViewport(padding,minimum) {
         GameHeader((question+1).toFloat()/(if(mode=="ladder") ladderModes.count(PracticeLadder::isWordDrill).coerceAtLeast(1) else words.size)) {exit()}
         Row(Modifier.fillMaxWidth().padding(vertical=8.dp),verticalAlignment=Alignment.CenterVertically) {
             Text(if(drill=="choice") stringResource(R.string.bir_ceviri_secin) else stringResource(R.string.kelimeyi_olustur_2),fontSize=16.sp,fontWeight=FontWeight.Bold,modifier=Modifier.weight(1f))
@@ -276,7 +313,7 @@ private fun PracticeSession(snapshot: LearningSnapshot,onLessonComplete: (Int,St
             Spacer(Modifier.height(8.dp))
             options.forEachIndexed { i,option ->
                 // The right translation lights up green as soon as any choice is made.
-                AnswerOption(option,answer==option,optionState(answer==option,answer!=null,option==word.translation),answer==null,{answer=option;combo.record(option==word.translation)},Modifier.appearIn(i))
+                AnswerOption(option,answer==option,optionState(answer==option,answer!=null,option==word.translation),answer==null,{answer=option;combo.record(option==word.translation,credit=!corrective)},Modifier.appearIn(i))
             }
         } else {
             Box(Modifier.weight(1f).fillMaxWidth(),contentAlignment=Alignment.Center) {
@@ -287,11 +324,19 @@ private fun PracticeSession(snapshot: LearningSnapshot,onLessonComplete: (Int,St
                     modifier=Modifier.shakeOn(shakes).popOn(pops).border(2.dp,if(answer==null) TaleLine else if(correct) TaleSuccess else TaleError,RoundedCornerShape(12.dp)).padding(horizontal=18.dp,vertical=12.dp).animateContentSize())
             }
             CompositionLocalProvider(androidx.compose.ui.platform.LocalLayoutDirection provides androidx.compose.ui.unit.LayoutDirection.Ltr) {
-            Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(vertical=24.dp),horizontalArrangement=Arrangement.Center) {
+            FlowRow(Modifier.fillMaxWidth().padding(vertical=12.dp),horizontalArrangement=Arrangement.Center) {
                 letters.forEachIndexed { i,c ->
                     val used=i in chosen
                     val tileAlpha by animateFloatAsState(if(used) 0.35f else 1f,label="tile")
-                    Box(Modifier.padding(3.dp).size(38.dp,50.dp).graphicsLayer {alpha=tileAlpha}.background(if(used) TaleLine else TaleSurface,RoundedCornerShape(10.dp)).border(if(used) 2.dp else 1.5.dp,if(used) TaleBlue else TaleLine,RoundedCornerShape(10.dp)).pressScale(enabled=answer==null && !used) {chosen=chosen+i;if(chosen.size==letters.size) {answer=chosen.joinToString("") {letters[it].toString()};combo.record(answer==spelling)}},contentAlignment=Alignment.Center) {Text(c.toString(),fontSize=17.sp,fontWeight=FontWeight.Bold)}
+                    Box(Modifier.size(48.dp,56.dp).pressScale(enabled=answer==null && !used) {
+                        chosen=chosen+i
+                        if(chosen.size==letters.size) {answer=chosen.joinToString("") {letters[it].toString()};combo.record(answer==spelling)}
+                    },contentAlignment=Alignment.Center) {
+                        Box(Modifier.size(38.dp,50.dp).graphicsLayer {alpha=tileAlpha}.background(if(used) TaleLine else TaleSurface,RoundedCornerShape(10.dp))
+                            .border(if(used) 2.dp else 1.5.dp,if(used) TaleBlue else TaleLine,RoundedCornerShape(10.dp)),contentAlignment=Alignment.Center) {
+                            Text(c.toString(),fontSize=17.sp,fontWeight=FontWeight.Bold)
+                        }
+                    }
                 }
             }
             }
@@ -319,16 +364,15 @@ private enum class GameTint(val face: Color?, val ink: Color?) {
 }
 
 /** A game tile of the board: its art in the top corner, then the game's name and a short line, on a chunky colored face. */
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun FlowRowScope.ModeCard(title: String,subtitle: String,art: Int,tint: GameTint,enabled: Boolean=true,index: Int=0,onClick: ()->Unit) {
+private fun ModeCard(title: String,subtitle: String,art: Int,tint: GameTint,enabled: Boolean=true,index: Int=0,onClick: ()->Unit) {
     val still=reduceMotion()
     // Each tile's art bobs on its own beat, so the board feels alive without moving in lockstep.
     val bob=if(still || !enabled) rememberUpdatedState(0f) else rememberInfiniteTransition(label="gameArt")
         .animateFloat(-1f,1f,infiniteRepeatable(tween(1_500+index*170,easing=FastOutSlowInEasing),RepeatMode.Reverse),label="gameArtBob")
     val face=tint.face ?: TaleSurface
     val ink=tint.ink ?: TaleInk
-    ChunkyBox(face,Modifier.weight(1f).appearIn(index).heightIn(min=136.dp).graphicsLayer {alpha=if(enabled) 1f else 0.5f},RoundedCornerShape(20.dp),depth=5.dp,
+    ChunkyBox(face,Modifier.appearIn(index).heightIn(min=136.dp).graphicsLayer {alpha=if(enabled) 1f else 0.5f},RoundedCornerShape(20.dp),depth=5.dp,
         border=if(tint.face==null) TaleLine else null,onClick=onClick,enabled=enabled) {
         Column(Modifier.fillMaxWidth().padding(horizontal=12.dp,vertical=10.dp),verticalArrangement=Arrangement.spacedBy(2.dp)) {
             Image(painterResource(art),null,Modifier.align(Alignment.End).size(64.dp).graphicsLayer {translationY=bob.value*4f*density;rotationZ=bob.value*2f},contentScale=ContentScale.Fit)
@@ -371,6 +415,7 @@ fun GameResult(subtitle: String,points: Int,padding: PaddingValues,onExit: ()->U
         }
         ChunkyButton(stringResource(R.string.gunluk_planima_don),onExit,Modifier.fillMaxWidth().appearIn(6))
         Spacer(Modifier.height(10.dp))
+        LocalRetryAction.current?.invoke()
         ChunkyButton(stringResource(R.string.yeniden_calis),onRestart,Modifier.fillMaxWidth().appearIn(6),color=TaleSurface,onColor=TaleInk,border=TaleLine)
     }
     ConfettiBurst(Modifier.fillMaxSize(),subtitle,pieces=if(stars==3) 120 else 70)

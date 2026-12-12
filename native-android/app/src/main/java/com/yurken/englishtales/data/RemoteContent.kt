@@ -467,8 +467,9 @@ class ContentViewModel internal constructor(application: Application, val reposi
     private val mutableEvents = MutableSharedFlow<ContentEvent>(extraBufferCapacity = 4)
     /** Outcomes of downloads, removals and refreshes the learner asked for; background refreshes stay silent. */
     val events = mutableEvents.asSharedFlow()
+    // Refreshes and removals must not overwrite the status of a download waiting behind them.
     private fun finish(status: ContentStatus, success: Boolean, announce: Boolean = true) {
-        mutableStatus.value = status
+        if (mutableStatus.value.downloading == null) mutableStatus.value = status
         if (announce) mutableEvents.tryEmit(ContentEvent(success, status.message))
     }
     private var lastRefreshAt: Long? = null
@@ -476,48 +477,62 @@ class ContentViewModel internal constructor(application: Application, val reposi
     fun refreshIfStale(now: Long = android.os.SystemClock.elapsedRealtime()) {
         if (ContentRefreshPolicy.isStale(lastRefreshAt, now)) refresh()
     }
-    private var refreshing = false
-    /** A download queued behind this refresh owns the status, so the refresh only announces its outcome. */
-    private fun finishRefresh(status: ContentStatus, success: Boolean, announce: Boolean) {
-        refreshing = false
-        if (mutableStatus.value.downloading == null) finish(status, success, announce)
-        else if (announce) mutableEvents.tryEmit(ContentEvent(success, status.message))
-    }
     private var refreshJob: Job? = null
     /** Waits for the running refresh, or runs one now; a shared link to a just-published story needs the newest catalog. */
     suspend fun awaitRefresh() { (refreshJob?.takeIf { it.isActive } ?: run { refresh(); refreshJob?.takeIf { it.isActive } })?.join() }
     fun refresh(userInitiated: Boolean = false) {
         if (mutableStatus.value.busy) return
-        refreshing = true
         mutableStatus.value = ContentStatus(busy = true, message = text(R.string.content_message_refreshing))
         refreshJob = viewModelScope.launch {
-            try { repository.refresh(); lastRefreshAt = android.os.SystemClock.elapsedRealtime(); finishRefresh(ContentStatus(message = text(R.string.content_message_up_to_date)), true, userInitiated) }
-            catch (_: Exception) { finishRefresh(ContentStatus(message = text(R.string.content_message_refresh_failed), failed = true), false, userInitiated) }
+            try { repository.refresh(); lastRefreshAt = android.os.SystemClock.elapsedRealtime(); finish(ContentStatus(message = text(R.string.content_message_up_to_date)), true, userInitiated) }
+            catch (_: Exception) { finish(ContentStatus(message = text(R.string.content_message_refresh_failed), failed = true), false, userInitiated) }
         }
     }
-    /** Callers waiting on the running download, by revision; a reader recreated mid-download joins instead of being dropped. */
-    private val waiting = mutableMapOf<String, MutableList<(Story) -> Unit>>()
-    /** Waits behind a running refresh (the repository lock serialises them); one download runs at a time. */
+    // The repository mutex serialises distinct revisions behind refreshes and removals.
+    // A second reader of the same revision joins its callbacks, including after rotation.
+    private val waiting = linkedMapOf<String, MutableList<(Story) -> Unit>>()
+    private val mutableDownloads = MutableStateFlow<Map<String, ContentStatus>>(emptyMap())
+    val downloadStatuses = mutableDownloads.asStateFlow()
+
     fun download(story: Story, onReady: (Story) -> Unit = {}) {
-        waiting[story.revisionId]?.let { it += onReady; return }
-        val current = mutableStatus.value
-        if (current.downloading != null || (current.busy && !refreshing)) return
-        mutableStatus.value = ContentStatus(true, text(R.string.content_message_downloading), story.id)
-        val callbacks = mutableListOf(onReady).also { waiting[story.revisionId] = it }
+        val revision = story.revisionId
+        waiting[revision]?.let { it += onReady; return }
+        val callbacks = mutableListOf(onReady)
+        waiting[revision] = callbacks
+        val progress = ContentStatus(true, text(R.string.content_message_downloading), story.id)
+        mutableDownloads.value += revision to progress
+        if (waiting.size == 1) mutableStatus.value = progress
         viewModelScope.launch {
-            try { val ready = try { repository.download(story) } finally { waiting.remove(story.revisionId) }
-                finish(ContentStatus(message = text(R.string.content_message_downloaded)), true); callbacks.forEach { it(ready) } }
-            // The saved copy still opens, but the failure is reported instead of claiming the language is ready offline.
-            catch (partial: IncompleteDownloadException) { finish(ContentStatus(message = text(R.string.content_message_language_incomplete), failed = true), false); callbacks.forEach { it(partial.story) } }
-            catch (_: Exception) { finish(ContentStatus(message = text(R.string.content_message_download_failed), failed = true), false) }
+            var ready: Story? = null
+            val outcome = try {
+                ready = repository.download(story)
+                ContentStatus(message = text(R.string.content_message_downloaded))
+            } catch (partial: IncompleteDownloadException) {
+                ready = partial.story
+                ContentStatus(message = text(R.string.content_message_language_incomplete), failed = true)
+            } catch (cancelled: kotlinx.coroutines.CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                ContentStatus(message = text(R.string.content_message_download_failed), failed = true)
+            } finally {
+                waiting.remove(revision)
+            }
+            mutableDownloads.value += revision to outcome
+            mutableStatus.value = waiting.keys.firstOrNull()?.let { mutableDownloads.value[it] } ?: outcome
+            mutableEvents.tryEmit(ContentEvent(!outcome.failed, "${story.title} · ${outcome.message}"))
+            ready?.let { result -> callbacks.forEach { it(result) } }
         }
     }
     fun removeDownload(story: Story) {
         if(mutableStatus.value.busy) return
         mutableStatus.value=ContentStatus(busy=true)
         viewModelScope.launch {
-            try {repository.removeDownload(story);finish(ContentStatus(message=text(R.string.content_message_download_removed)),true)}
-            catch (_: Exception) {finish(ContentStatus(message=text(R.string.content_message_remove_failed),failed=true),false)}
+            val outcome = try {
+                repository.removeDownload(story)
+                if (story.revisionId !in waiting) mutableDownloads.value -= story.revisionId
+                ContentStatus(message=text(R.string.content_message_download_removed))
+            } catch (_: Exception) { ContentStatus(message=text(R.string.content_message_remove_failed),failed=true) }
+            finish(outcome,!outcome.failed)
         }
     }
 }

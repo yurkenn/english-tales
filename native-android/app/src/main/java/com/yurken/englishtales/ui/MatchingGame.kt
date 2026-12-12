@@ -26,10 +26,27 @@ import com.yurken.englishtales.data.WordInfo
 import androidx.compose.ui.platform.LocalContext
 import kotlinx.coroutines.delay
 
+private val labelSpace=Regex("[\\s\\p{Z}]+")
+private fun labelKey(text: String)=java.text.Normalizer.normalize(text,java.text.Normalizer.Form.NFKC)
+    .trim().lowercase(java.util.Locale.ROOT).replace(labelSpace," ")
+
+/** Accept a pair only if both faces are unambiguous, keeping the original review priority. */
+internal fun matchingBoard(pool: List<WordInfo>): List<WordInfo> = buildList {
+    val english=mutableSetOf<String>()
+    val meanings=mutableSetOf<String>()
+    for(word in pool.distinctBy {it.id}) {
+        val left=labelKey(word.word)
+        val right=labelKey(word.translation)
+        if(left.isEmpty() || right.isEmpty() || left in english || right in meanings) continue
+        english+=left;meanings+=right;add(word)
+        if(size==5) break
+    }
+}
+
 @Composable
-fun MatchingGame(liveWords: List<WordInfo>,sessionId: Int,savedIds: Set<String>,padding: PaddingValues,onWordReviewed: (String,Boolean)->Unit,onLessonComplete: (Int)->Unit,onExit: ()->Unit,onRestart: ()->Unit,snapshot: LearningSnapshot,onDone: ()->Unit=onExit) {
+fun MatchingGame(liveWords: List<WordInfo>,sessionId: Int,savedIds: Set<String>,padding: PaddingValues,onWordReviewed: (String,Boolean)->Unit,onLessonComplete: (Int)->Unit,onExit: ()->Unit,onRestart: ()->Unit,snapshot: LearningSnapshot,onDone: ()->Unit=onExit,onMiss: (String)->Unit={},timer: com.yurken.englishtales.data.ForegroundLearningClock?=null) {
     // Frozen at start: a sync can drop a saved word mid-session, and a matched pair must not vanish from the board.
-    val words=remember(sessionId) {liveWords}
+    val words=remember(sessionId) {matchingBoard(liveWords)}
     val translationIds=rememberSaveable(sessionId) {words.shuffled().map {it.id}}
     val translations=translationIds.mapNotNull {id -> words.find {it.id==id}}
     var selected by rememberSaveable(sessionId) {mutableStateOf<String?>(null)}
@@ -46,14 +63,14 @@ fun MatchingGame(liveWords: List<WordInfo>,sessionId: Int,savedIds: Set<String>,
     // Quizlet-style race against the clock: the board's time is kept per board size, and a faster finish is a new record.
     var elapsed by rememberSaveable(sessionId) {mutableLongStateOf(0L)}
     var record by rememberSaveable(sessionId) {mutableStateOf<Boolean?>(null)}
-    LaunchedEffect(sessionId,finished) {
-        var last=android.os.SystemClock.elapsedRealtime()
-        while(true) {delay(100);if(finished) break;val now=android.os.SystemClock.elapsedRealtime();elapsed+=now-last;last=now}
+    val clock=timer ?: rememberActiveLearningTime("match-$sessionId",0,!finished) {_,_ ->}
+    LaunchedEffect(clock,finished) {
+        while(!finished) {elapsed=clock.totalMillis();delay(100)}
     }
     // The time is frozen at the last match; a late clock tick must not change what the result shows.
     var finalMillis by rememberSaveable(sessionId) {mutableLongStateOf(0L)}
     fun finish() {
-        finished=true;finalMillis=elapsed
+        finished=true;finalMillis=clock.pause()
         record=GameRecords.recordMatch(context,snapshot.ownerId,words.size,finalMillis)
         onLessonComplete((words.size-mistakes).coerceAtLeast(0))
     }
@@ -95,7 +112,7 @@ fun MatchingGame(liveWords: List<WordInfo>,sessionId: Int,savedIds: Set<String>,
                             if(word.id in savedIds) onWordReviewed(word.id,true)
                             combo.record(true)
                             if(words.all {it.id in matched}) finish()
-                        } else {mistakes++;wrongPair=current to word.id;wrongTick++;combo.record(false);if(current in savedIds) onWordReviewed(current,false)}
+                        } else {mistakes++;wrongPair=current to word.id;wrongTick++;combo.record(false);onMiss(current);if(current in savedIds) onWordReviewed(current,false)}
                         selected=null
                     }
                 } }
