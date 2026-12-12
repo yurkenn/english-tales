@@ -1,0 +1,19 @@
+<resources>
+    <string name="memory_trail">По следам моих слов</string>
+    <string name="memory_check">Еженедельная проверка памяти</string>
+    <string name="memory_trail_benefit">Встречай сохранённые слова в рассказах своего уровня.</string>
+    <string name="memory_check_benefit">Каждую неделю проверяй, какие слова ты помнишь.</string>
+    <string name="memory_trail_sample">Один список рассказов бесплатно</string>
+    <string name="memory_check_sample">Одна проверка памяти бесплатно</string>
+    <string name="memory_pick">Выбери до 5 слов или доверь выбор нам.</string>
+    <string name="memory_suggested">Мы подобрали для тебя</string>
+    <string name="memory_make">Создать мой список</string>
+    <string name="memory_next">Создать другой список</string>
+    <string name="memory_none">Сохрани слово из рассказа своего уровня, и мы вместе пойдём по его следам.</string>
+    <string name="memory_need">Дочитай рассказ или нажимай на слова при чтении. Начнём, когда наберётся хотя бы 6 слов, с которыми ты познакомился неделю назад или раньше.</string>
+    <string name="memory_start">Начать проверку</string>
+    <string name="memory_due">Следующая проверка — %1$s</string>
+    <string name="memory_remembered">Удалось вспомнить %1$d из %2$d</string>
+    <string name="memory_compare">Общих слов в двух проверках — %1$d. В прошлый раз удалось вспомнить %2$d, в этот раз — %3$d.</string>
+    <string name="memory_see">Посмотреть в рассказе</string>
+</resources>

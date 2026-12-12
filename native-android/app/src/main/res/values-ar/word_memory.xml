@@ -1,0 +1,19 @@
+<resources>
+    <string name="memory_trail">تتبّع كلماتي</string>
+    <string name="memory_check">اختبار الذاكرة الأسبوعي</string>
+    <string name="memory_trail_benefit">اعثر على كلماتك المحفوظة في قصص تناسب مستواك.</string>
+    <string name="memory_check_benefit">اكتشف كل أسبوع الكلمات التي تتذكّرها.</string>
+    <string name="memory_trail_sample">قائمة قصص واحدة مجانًا</string>
+    <string name="memory_check_sample">اختبار ذاكرة واحد مجانًا</string>
+    <string name="memory_pick">اختر حتى 5 كلمات أو اترك لنا الاختيار.</string>
+    <string name="memory_suggested">اختياراتنا لك</string>
+    <string name="memory_make">إنشاء قائمتي</string>
+    <string name="memory_next">إنشاء قائمة أخرى</string>
+    <string name="memory_none">احفظ كلمة من قصة تناسب مستواك لنتتبّعها معًا.</string>
+    <string name="memory_need">أكمل قصة أو اضغط على الكلمات أثناء القراءة. يمكننا البدء بعد مرور أسبوع على تعرّفك على 6 كلمات على الأقل.</string>
+    <string name="memory_start">ابدأ الاختبار</string>
+    <string name="memory_due">الاختبار التالي في %1$s</string>
+    <string name="memory_remembered">تذكّرت %1$d من أصل %2$d</string>
+    <string name="memory_compare">من بين الكلمات المشتركة وعددها %1$d، تذكّرت %2$d في المرة الماضية و%3$d هذه المرة.</string>
+    <string name="memory_see">عرض الكلمة في القصة</string>
+</resources>

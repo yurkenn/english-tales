@@ -1,0 +1,19 @@
+<resources>
+    <string name="memory_trail">Telusuri kata-kataku</string>
+    <string name="memory_check">Cek ingatan mingguan</string>
+    <string name="memory_trail_benefit">Temukan kembali kata yang kamu simpan dalam cerita sesuai levelmu.</string>
+    <string name="memory_check_benefit">Cari tahu kata apa saja yang kamu ingat setiap minggu.</string>
+    <string name="memory_trail_sample">Satu daftar cerita gratis</string>
+    <string name="memory_check_sample">Satu cek ingatan gratis</string>
+    <string name="memory_pick">Pilih hingga 5 kata atau biarkan kami memilihnya.</string>
+    <string name="memory_suggested">Pilihan kami untukmu</string>
+    <string name="memory_make">Buat daftarku</string>
+    <string name="memory_next">Buat daftar baru</string>
+    <string name="memory_none">Simpan kata dari cerita sesuai levelmu agar kita bisa menelusurinya bersama.</string>
+    <string name="memory_need">Selesaikan cerita atau ketuk kata saat membaca. Kita bisa mulai jika ada setidaknya 6 kata yang kamu temui seminggu lalu atau lebih.</string>
+    <string name="memory_start">Mulai cek ingatan</string>
+    <string name="memory_due">Cek berikutnya pada %1$s</string>
+    <string name="memory_remembered">Kamu ingat %1$d dari %2$d</string>
+    <string name="memory_compare">Dari %1$d kata yang muncul di kedua sesi, kamu ingat %2$d sebelumnya dan %3$d kali ini.</string>
+    <string name="memory_see">Lihat di cerita</string>
+</resources>

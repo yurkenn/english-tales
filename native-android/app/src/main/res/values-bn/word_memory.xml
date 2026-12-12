@@ -1,0 +1,19 @@
+<resources>
+    <string name="memory_trail">আমার শব্দের খোঁজে</string>
+    <string name="memory_check">সাপ্তাহিক স্মৃতি যাচাই</string>
+    <string name="memory_trail_benefit">তোমার স্তরের গল্পে সেভ করা শব্দগুলো আবার খুঁজে নাও।</string>
+    <string name="memory_check_benefit">প্রতি সপ্তাহে দেখো কোন শব্দগুলো মনে আছে।</string>
+    <string name="memory_trail_sample">একটি গল্পের তালিকা বিনামূল্যে</string>
+    <string name="memory_check_sample">একবার বিনামূল্যে স্মৃতি যাচাই</string>
+    <string name="memory_pick">সর্বোচ্চ ৫টি শব্দ বেছে নাও অথবা আমাদের বেছে নিতে দাও।</string>
+    <string name="memory_suggested">তোমার জন্য আমাদের পছন্দ</string>
+    <string name="memory_make">আমার তালিকা তৈরি করো</string>
+    <string name="memory_next">নতুন তালিকা তৈরি করো</string>
+    <string name="memory_none">তোমার স্তরের কোনো গল্প থেকে একটি শব্দ সেভ করো। চলো একসঙ্গে সেটি খুঁজি।</string>
+    <string name="memory_need">একটি গল্প শেষ করো অথবা পড়ার সময় শব্দে ট্যাপ করো। অন্তত ৬টি শব্দ দেখার পর এক সপ্তাহ পেরিয়ে গেলে আমরা শুরু করতে পারি।</string>
+    <string name="memory_start">যাচাই শুরু করো</string>
+    <string name="memory_due">পরের যাচাই %1$s</string>
+    <string name="memory_remembered">তোমার %2$dটির মধ্যে %1$dটি মনে ছিল</string>
+    <string name="memory_compare">দুইবারই আসা %1$dটি শব্দের মধ্যে গতবার %2$dটি আর এবার %3$dটি তোমার মনে ছিল।</string>
+    <string name="memory_see">গল্পে দেখো</string>
+</resources>

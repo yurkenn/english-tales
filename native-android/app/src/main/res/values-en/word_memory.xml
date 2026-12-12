@@ -1,0 +1,19 @@
+<resources>
+    <string name="memory_trail">Follow my words</string>
+    <string name="memory_check">Weekly memory check</string>
+    <string name="memory_trail_benefit">Find your saved words again in stories at your level.</string>
+    <string name="memory_check_benefit">Check which words you remember each week.</string>
+    <string name="memory_trail_sample">One free story list</string>
+    <string name="memory_check_sample">One free memory check</string>
+    <string name="memory_pick">Choose up to 5 words or leave it to us.</string>
+    <string name="memory_suggested">Our picks for you</string>
+    <string name="memory_make">Build my list</string>
+    <string name="memory_next">Build another list</string>
+    <string name="memory_none">Save a word in a story at your level so we can follow it together.</string>
+    <string name="memory_need">Finish a story or tap words as you read. We can start once you’ve met at least 6 words a week ago or earlier.</string>
+    <string name="memory_start">Start the check</string>
+    <string name="memory_due">Next check on %1$s</string>
+    <string name="memory_remembered">You remembered %1$d of %2$d</string>
+    <string name="memory_compare">Of the %1$d words in both checks, you remembered %2$d last time and %3$d this time.</string>
+    <string name="memory_see">See it in the story</string>
+</resources>

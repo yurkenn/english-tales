@@ -1,0 +1,19 @@
+<resources>
+    <string name="memory_trail">Siga minhas palavras</string>
+    <string name="memory_check">Teste semanal de memória</string>
+    <string name="memory_trail_benefit">Reencontre suas palavras salvas em histórias do seu nível.</string>
+    <string name="memory_check_benefit">Descubra toda semana quais palavras você lembra.</string>
+    <string name="memory_trail_sample">Uma lista de histórias grátis</string>
+    <string name="memory_check_sample">Um teste de memória grátis</string>
+    <string name="memory_pick">Escolha até 5 palavras ou deixe a escolha com a gente.</string>
+    <string name="memory_suggested">Sugestões para você</string>
+    <string name="memory_make">Criar minha lista</string>
+    <string name="memory_next">Criar outra lista</string>
+    <string name="memory_none">Salve uma palavra em uma história do seu nível para seguirmos a pista dela.</string>
+    <string name="memory_need">Termine uma história ou toque nas palavras ao ler. Podemos começar quando você tiver visto pelo menos 6 palavras há uma semana ou mais.</string>
+    <string name="memory_start">Começar o teste</string>
+    <string name="memory_due">Próximo teste em %1$s</string>
+    <string name="memory_remembered">Você lembrou %1$d de %2$d</string>
+    <string name="memory_compare">Das %1$d palavras dos dois testes, você lembrou %2$d da última vez e %3$d desta vez.</string>
+    <string name="memory_see">Ver na história</string>
+</resources>

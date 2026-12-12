@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Generated from values: python tooling/sync_turkish_resources.py -->
+    <string name="memory_trail">Kelimelerimin peşinde</string>
+    <string name="memory_check">Haftalık hafıza kontrolü</string>
+    <string name="memory_trail_benefit">Kaydettiğin kelimeleri seviyene uygun hikâyelerde yeniden gör.</string>
+    <string name="memory_check_benefit">Her hafta tanıştığın kelimelerden hangilerini hatırladığını gör.</string>
+    <string name="memory_trail_sample">Bir hikâye listesi ücretsiz</string>
+    <string name="memory_check_sample">Bir hafıza kontrolü ücretsiz</string>
+    <string name="memory_pick">En fazla 5 kelime seç. Seçmezsen önerilerimizi kullanırız.</string>
+    <string name="memory_suggested">Senin için seçtiklerimiz</string>
+    <string name="memory_make">Listemi oluştur</string>
+    <string name="memory_next">Yeni liste oluştur</string>
+    <string name="memory_none">Seviyene uygun bir hikâyede kelime kaydet. Sonra birlikte izini sürelim.</string>
+    <string name="memory_need">Bir hikâye bitir veya okurken kelimelere dokun. Üzerinden bir hafta geçen en az 6 kelimeyle başlayabiliriz.</string>
+    <string name="memory_start">Kontrole başla</string>
+    <string name="memory_due">Sonraki kontrol %1$s</string>
+    <string name="memory_remembered">Hatırladıkların %1$d / %2$d</string>
+    <string name="memory_compare">İki kontrolde de çıkan %1$d kelimeden geçen sefer %2$d, bu kez %3$d tanesini hatırladın.</string>
+    <string name="memory_see">Hikâyede gör</string>
+</resources>

@@ -1,0 +1,19 @@
+<resources>
+    <string name="memory_trail">Theo dấu từ của tôi</string>
+    <string name="memory_check">Kiểm tra trí nhớ hằng tuần</string>
+    <string name="memory_trail_benefit">Gặp lại các từ đã lưu trong những câu chuyện phù hợp với trình độ của bạn.</string>
+    <string name="memory_check_benefit">Mỗi tuần, hãy xem bạn còn nhớ những từ nào.</string>
+    <string name="memory_trail_sample">Miễn phí một danh sách truyện</string>
+    <string name="memory_check_sample">Miễn phí một lần kiểm tra trí nhớ</string>
+    <string name="memory_pick">Chọn tối đa 5 từ hoặc để chúng tôi chọn giúp bạn.</string>
+    <string name="memory_suggested">Gợi ý cho bạn</string>
+    <string name="memory_make">Tạo danh sách của tôi</string>
+    <string name="memory_next">Tạo danh sách khác</string>
+    <string name="memory_none">Hãy lưu một từ trong truyện phù hợp với trình độ của bạn để cùng theo dấu từ đó.</string>
+    <string name="memory_need">Đọc hết một truyện hoặc chạm vào các từ khi đọc. Bạn có thể bắt đầu khi đã gặp ít nhất 6 từ cách đây một tuần trở lên.</string>
+    <string name="memory_start">Bắt đầu kiểm tra</string>
+    <string name="memory_due">Lần kiểm tra tiếp theo vào %1$s</string>
+    <string name="memory_remembered">Bạn nhớ %1$d trên %2$d từ</string>
+    <string name="memory_compare">Trong %1$d từ có ở cả hai lần, bạn nhớ %2$d từ lần trước và %3$d từ lần này.</string>
+    <string name="memory_see">Xem từ trong truyện</string>
+</resources>

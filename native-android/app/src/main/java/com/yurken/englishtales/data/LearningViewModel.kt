@@ -134,6 +134,37 @@ class LearningViewModel(application: Application,private val auth: AccountServic
 
     fun recordLookup(word: WordInfo) = mutate {store.recordLookup(word)}
 
+    internal fun lookupInStory(word: WordInfo, sentence: String) = mutate {
+        store.recordLookup(word)
+        if (!switching) {
+            val book = store.memory.read()
+            store.saveMemory(book, book.lookup(word.id, sentence, System.currentTimeMillis()))
+        }
+    }
+
+    private val localMemory = MutableStateFlow<MemoryData?>(null)
+    internal val memory: StateFlow<MemoryData?> = localMemory
+
+    internal fun loadMemory(owner: String) = mutate(sync = false) {
+        if (!switching && store.owner.id == owner) {
+            val met = store.encounters()
+            val book = store.memory.read()
+            val current = book.mark(met.finishes)
+            store.saveMemory(book, current)
+            localMemory.value = MemoryData(current, met)
+        }
+    }
+
+    internal fun editMemory(expected: MemoryBook, generation: Long, edit: (MemoryBook) -> MemoryBook) = mutate(sync = false) {
+        val data = localMemory.value
+        if (!switching && data != null && generation == account.value.scope && expected.owner == store.owner.id) {
+            val book = store.memory.read()
+            val next = if (book.accepts(store.owner.id, expected)) edit(book) else book
+            store.saveMemory(book, next)
+            localMemory.value = data.copy(book = next)
+        }
+    }
+
     fun toggleFavorite(storyId: String) {
         var favorite: Boolean?=null
         mutate {
@@ -162,6 +193,15 @@ class LearningViewModel(application: Application,private val auth: AccountServic
         mutate {
             val completed=store.sessionCompleted(sessionId)
             if (store.completeReading(storyId,sessionId,activeMillis,source)) firstReading.value = sessionId
+            if (!switching && store.sessionCompleted(sessionId)) {
+                val before = store.memory.read()
+                if (before.trail?.stories?.any { it.id == storyId && !it.done } == true) {
+                    val counts = store.readableDatabase.finishCounts()
+                    val after = before.mark(counts)
+                    store.saveMemory(before, after)
+                    localMemory.value = localMemory.value?.copy(book = after)
+                }
+            }
             if(!completed && store.sessionCompleted(sessionId)) mutableCompletions.value=(mutableCompletions.value+sessionId).toList().takeLast(256).toSet()
         }
     }
@@ -320,6 +360,7 @@ class LearningViewModel(application: Application,private val auth: AccountServic
         finally {switching=false;unscoped.forEach {mutations.trySend(it)}}
         syncEpoch++
         writes.reset()
+        localMemory.value = null
         firstReading.value = null
         mutableCompletions.value=emptySet()
         onOwnerChanged(owner)
