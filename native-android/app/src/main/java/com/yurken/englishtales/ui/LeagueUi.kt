@@ -124,7 +124,7 @@ internal fun LeagueScreen(state: LeagueUi, displayName: String, onBack: () -> Un
         if (standing == null) {
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 if (state == LeagueUi.Failed) Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    TaleArt(R.drawable.mascot_offline, Modifier.size(150.dp).appearIn(0))
+                    TalesMascot(MascotMood.Sleepy, Modifier.size(150.dp).appearIn(0))
                     Text(stringResource(R.string.league_failed_short), color = TaleMuted)
                     TextButton(onClick = onRefresh) { Text(stringResource(R.string.league_retry)) }
                 } else TaleLoading()
@@ -296,7 +296,7 @@ private fun FriendsPane(state: FriendsUi, actions: FriendActions, onMember: (Lea
     if (ready == null) {
         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
             if (state == FriendsUi.Failed) Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                TaleArt(R.drawable.mascot_offline, Modifier.size(150.dp).appearIn(0))
+                TalesMascot(MascotMood.Sleepy, Modifier.size(150.dp).appearIn(0))
                 Text(stringResource(R.string.friends_failed), color = TaleMuted)
                 TextButton(onClick = actions.refresh) { Text(stringResource(R.string.league_retry)) }
             } else TaleLoading()

@@ -95,7 +95,7 @@ internal fun LanguageWelcomeScreen(
                         }
                         // The mascot asks the question in a speech bubble, like the rest of the first launch.
                         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                            TalesMascot(MascotMood.Welcome, Modifier.size(92.dp, 108.dp), animate = false)
+                            TalesMascot(MascotMood.Welcome, Modifier.size(92.dp, 108.dp), animate = true)
                             val bubble = RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp, bottomEnd = 20.dp, bottomStart = 6.dp)
                             Text(stringResource(if (AppLanguage.languageCode(locale) == "en") R.string.first_language_english_note else R.string.first_language_description),
                                 fontSize = 14.sp, lineHeight = 20.sp, fontWeight = FontWeight.Bold, color = TaleInk,

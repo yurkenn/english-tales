@@ -218,6 +218,7 @@ private fun BoardActions(run: BoardRun, lang: String, undo: () -> Unit, submit: 
 private fun BoardRecap(run: BoardRun, padding: PaddingValues, lang: String, best: Int, close: () -> Unit, again: () -> Unit) {
     Column(Modifier.fillMaxSize().padding(padding).background(TaleBackground).verticalScroll(rememberScrollState()).padding(16.dp),
         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        TalesMascot(if (run.stars == 3) MascotMood.Proud else MascotMood.Celebrate, Modifier.size(112.dp), animate = true)
         ResultStars(run.stars, Modifier.semantics { liveRegion = LiveRegionMode.Polite })
         Text(run.game.title[lang], fontFamily = TaleDisplay, fontSize = 24.sp, fontWeight = FontWeight.ExtraBold, color = TaleInk)
         Caption(stringResource(R.string.quiz_best, best, 3))

@@ -1,5 +1,6 @@
 package com.yurken.englishtales.ui
 
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
@@ -93,6 +94,8 @@ fun FlashcardGame(liveWords: List<WordInfo>,sessionId: Int,savedIds: Set<String>
             .background(TaleLine,RoundedCornerShape(28.dp)).padding(bottom=6.dp)
             .background(if(back) LocalTaleColors.current.tileBlue else TaleSurface,RoundedCornerShape(28.dp)).border(2.dp,if(back) TaleBlue.copy(alpha=0.4f) else TaleLine,RoundedCornerShape(28.dp))
             .clickable(role=Role.Button) {revealed=true}.graphicsLayer {rotationY=if(back) 180f else 0f}.padding(24.dp),horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.Center) {
+            // Tali reacts to the card just answered from the top of the next one.
+            if(LocalDensity.current.fontScale<1.3f) ReactiveTali(Modifier.padding(bottom=8.dp).size(72.dp),if(back) MascotMood.Idle else MascotMood.Thinking)
             Text(word.word,modifier=Modifier.fillMaxWidth(),fontFamily=TaleDisplay,fontSize=if(back) 20.sp else 40.sp,lineHeight=if(back) 24.sp else 44.sp,fontWeight=FontWeight.ExtraBold,color=if(back) TaleMuted else TaleInk,
                 textAlign=androidx.compose.ui.text.style.TextAlign.Center)
             Text(word.pronunciation,fontSize=13.sp,color=TaleMuted,textAlign=androidx.compose.ui.text.style.TextAlign.Center,modifier=Modifier.fillMaxWidth().padding(vertical=10.dp))

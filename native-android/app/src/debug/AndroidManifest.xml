@@ -1,5 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <application>
         <activity android:name="com.yurken.englishtales.TranslationVisualActivity" android:exported="false" />
+        <activity android:name="com.yurken.englishtales.TaliShowcaseActivity" android:exported="true" />
     </application>
 </manifest>

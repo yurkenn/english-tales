@@ -15,11 +15,11 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.yurken.englishtales.R
 
-/** The app's wait state: the thinking mascot breathing over a slim progress bar, instead of a bare spinner. */
+/** The app's wait state: the mascot thinking over a slim progress bar, instead of a bare spinner. */
 @Composable
 internal fun TaleLoading(modifier: Modifier = Modifier, mascotSize: Int = 120) {
     Column(modifier, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(20.dp)) {
-        TalesMascot(MascotMood.Thinking, Modifier.size(mascotSize.dp).pulseWhile(true), description = stringResource(R.string.yukleniyor))
+        TalesMascot(MascotMood.Thinking, Modifier.size(mascotSize.dp), description = stringResource(R.string.yukleniyor))
         LinearProgressIndicator(Modifier.width(140.dp).height(10.dp).clip(RoundedCornerShape(5.dp)), color = TaleGreen, trackColor = TaleLine)
     }
 }
