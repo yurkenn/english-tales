@@ -99,11 +99,11 @@ android {
         targetSdk = 36
         // Keep every supported UI language offline, without bundling unused SDK translations.
         resourceConfigurations += listOf("tr", "en", "es", "b+es+419", "pt", "pt-rBR", "in", "id", "ar", "vi", "hi", "ru", "bn", "ur", "th")
-        // Play Console checked 2026-10-29: production 52, highest uploaded code 56 (internal sandbox).
+        // Live on 2026-12-13: 58 / 2.4.1 (built 2026-11-15 from codex/chunkybox-hotfix). 59 is the next release.
         // Recheck before upload; a local candidate does not reserve a version code in Play Console.
         // The release workflow passes -PreleaseVersionCode/-PreleaseVersionName.
-        versionCode = providers.gradleProperty("releaseVersionCode").orNull?.toInt() ?: 57
-        versionName = providers.gradleProperty("releaseVersionName").orNull ?: "2.4.0"
+        versionCode = providers.gradleProperty("releaseVersionCode").orNull?.toInt() ?: 59
+        versionName = providers.gradleProperty("releaseVersionName").orNull ?: "2.5.0"
         buildConfigField("String", "SUPABASE_URL", "\"${debugServiceSetting("SUPABASE_URL")}\"")
         buildConfigField("String", "SUPABASE_PUBLISHABLE_KEY", "\"${debugServiceSetting("SUPABASE_PUBLISHABLE_KEY")}\"")
         buildConfigField("String", "GOOGLE_WEB_CLIENT_ID", "\"${contentSetting("GOOGLE_WEB_CLIENT_ID")}\"")
