@@ -74,6 +74,24 @@ class DesignGalleryTest {
     @Test fun g19_settings() = shot("19-ayarlar") {LearningSettingsScreen(snapshot,{},{_,_,_,_->})}
     @Test fun g20_account() = shot("20-hesap") {AccountScreen(AccountState(),{},{_,_->},{})}
     @Test fun g21_empty() = shot("21-bos-durum") {SavedWordsScreen(LearningSnapshot(),{},{},onBrowse={})}
+    @Test fun g22_sceneLine() = scene("22-scene-line", "show")
+    @Test fun g23_sceneChoice() = scene("23-scene-choice", "hat")
+    @Test fun g24_sceneResult() = scene("24-scene-result", null)
+
+    private fun scene(name: String, target: String?) {
+        val episode = context.assets.sceneEpisode("the_magic_box")
+        val art = context.assets.sceneArt(episode)
+        var run = SceneRun(episode, 17)
+        while (run.node?.id != target) {
+            check(!run.finished)
+            run = if (run.options.isEmpty()) run.advance() else run.choose(run.options.single { it.correct }.id)
+        }
+        shot(name) {
+            if (run.finished) SceneResult(run, art, PaddingValues(), {}, {})
+            else ScenePresentation(run, requireNotNull(run.node), art, PaddingValues(), sound = true)
+        }
+    }
+
     // Tall twins of the screens that scroll, so what sits below the fold is compared too.
     @Test fun g05_studyFull() = shot("05-calis-tam",height=2400) {Scaffold(bottomBar={TalesBottomBar(0) {}}) {StudyScreen(snapshot,{},{},it,{},{},onPlay={})}}
     @Test fun g06_libraryFull() = shot("06-oku-tam",height=2400) {Scaffold(bottomBar={TalesBottomBar(1) {}}) {CatalogScreen(snapshot,{},it)}}

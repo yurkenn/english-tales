@@ -1,0 +1,12 @@
+<resources>
+    <string name="scene_story">Cerita interaktif</string>
+    <string name="scene_continue">Lanjut</string>
+    <string name="scene_pause">Jeda</string>
+    <string name="scene_resume">Lanjutkan</string>
+    <string name="scene_replay">Putar ulang adegan</string>
+    <string name="scene_mute">Matikan suara</string>
+    <string name="scene_unmute">Nyalakan suara</string>
+    <string name="scene_again">Main lagi</string>
+    <string name="scene_done">Selesai</string>
+    <string name="scene_you">Kamu</string>
+</resources>

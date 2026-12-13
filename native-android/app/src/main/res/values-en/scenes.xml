@@ -1,0 +1,12 @@
+<resources>
+    <string name="scene_story">Interactive story</string>
+    <string name="scene_continue">Continue</string>
+    <string name="scene_pause">Pause</string>
+    <string name="scene_resume">Resume</string>
+    <string name="scene_replay">Replay scene</string>
+    <string name="scene_mute">Mute</string>
+    <string name="scene_unmute">Turn sound on</string>
+    <string name="scene_again">Play again</string>
+    <string name="scene_done">Done</string>
+    <string name="scene_you">You</string>
+</resources>

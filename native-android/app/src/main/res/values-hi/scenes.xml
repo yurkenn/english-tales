@@ -1,0 +1,12 @@
+<resources>
+    <string name="scene_story">इंटरैक्टिव कहानी</string>
+    <string name="scene_continue">आगे बढ़ें</string>
+    <string name="scene_pause">रोकें</string>
+    <string name="scene_resume">फिर से चलाएँ</string>
+    <string name="scene_replay">दृश्य दोबारा चलाएँ</string>
+    <string name="scene_mute">आवाज़ बंद करें</string>
+    <string name="scene_unmute">आवाज़ चालू करें</string>
+    <string name="scene_again">फिर खेलें</string>
+    <string name="scene_done">हो गया</string>
+    <string name="scene_you">आप</string>
+</resources>

@@ -1,0 +1,12 @@
+<resources>
+    <string name="scene_story">História interativa</string>
+    <string name="scene_continue">Continuar</string>
+    <string name="scene_pause">Pausar</string>
+    <string name="scene_resume">Retomar</string>
+    <string name="scene_replay">Rever a cena</string>
+    <string name="scene_mute">Desativar o som</string>
+    <string name="scene_unmute">Ativar o som</string>
+    <string name="scene_again">Jogar de novo</string>
+    <string name="scene_done">Concluir</string>
+    <string name="scene_you">Você</string>
+</resources>

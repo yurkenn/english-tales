@@ -29,7 +29,7 @@ object SentenceOrder {
             val words = words(sentence.english)
             if (words.size !in MIN_WORDS..MAX_WORDS || sentence.translation.isBlank()) return@mapNotNull null
             if (sentence.english.any { it in "\"“”‘’—–()" } || words.map { w -> w.lowercase().trim { !it.isLetterOrDigit() } }.distinct().size < 3) return@mapNotNull null
-            OrderQuestion(sentence.english.trim(), sentence.translation, story.title, story.level, sentence.id, words)
+            OrderQuestion(sentence.english, sentence.translation, story.title, story.level, sentence.id, words)
         }
     }
 

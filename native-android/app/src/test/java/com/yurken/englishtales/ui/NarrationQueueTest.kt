@@ -30,6 +30,21 @@ class NarrationQueueTest {
         assertFalse(queue.owns("english-tales-2-12")); assertFalse(queue.owns(null)); assertFalse(queue.owns("other"))
     }
 
+    @Test fun ttsAfterAClipResumesAtItsAbsoluteIndexAndRejectsEarlierCallbacks() {
+        val queue = NarrationQueue()
+        val before = queue.start(1).single()
+        assertTrue(queue.done(before))
+        val after = queue.start(2, first = 2)
+        assertFalse(queue.started(before))
+        assertTrue(queue.started(after[0]))
+        assertEquals(2, queue.current)
+        assertFalse(queue.done(after[0]))
+        assertTrue(queue.started(after[1]))
+        assertEquals(3, queue.current)
+        assertTrue(queue.done(after[1]))
+        assertFalse(queue.running)
+    }
+
     @Test fun finishingStopsTrackingUntilTheNextBatch() {
         val queue=NarrationQueue()
         val ids=queue.start(2)

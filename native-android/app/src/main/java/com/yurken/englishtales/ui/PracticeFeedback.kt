@@ -45,7 +45,8 @@ internal fun optionState(selected: Boolean, checked: Boolean, isAnswer: Boolean)
  * with a check badge and a wrong pick shakes, so the result reads at a glance without relying on color alone.
  */
 @Composable
-internal fun AnswerOption(label: String, selected: Boolean, state: OptionState, enabled: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier, role: Role = Role.RadioButton) {
+internal fun AnswerOption(label: String, selected: Boolean, state: OptionState, enabled: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier, role: Role = Role.RadioButton,
+    english: Boolean = false) {
     val c = LocalTaleColors.current
     val border by animateColorAsState(when (state) {
         OptionState.Idle -> c.line; OptionState.Selected -> c.blue; OptionState.Correct -> c.success; OptionState.Wrong -> c.error
@@ -65,7 +66,8 @@ internal fun AnswerOption(label: String, selected: Boolean, state: OptionState, 
         .padding(horizontal = 14.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         OptionBadge(state, border)
-        Text(label, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge, fontWeight = if (state == OptionState.Idle) FontWeight.SemiBold else FontWeight.ExtraBold, color = TaleInk)
+        Text(if (english) englishText(label) else androidx.compose.ui.text.AnnotatedString(label),
+            Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge, fontWeight = if (state == OptionState.Idle) FontWeight.SemiBold else FontWeight.ExtraBold, color = TaleInk)
     }
 }
 

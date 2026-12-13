@@ -4,8 +4,8 @@ import android.content.Context
 
 /** Device-local preferences keyed by a learning owner; only the deleted account's own keys are removed. */
 internal object DeletedAccountPreferences {
-    /** Files whose keys are `OWNER:...`: chest points, league place, game records and quiz scores. */
-    private val prefixed=listOf("quest_chests","league_memory","game_records",ComprehensionResults.FILE)
+    /** Files whose keys are `OWNER:...`: chest points, league place, game records, quiz scores and scenes. */
+    private val prefixed=listOf("quest_chests","league_memory","game_records",ComprehensionResults.FILE,SceneResults.FILE)
     /** Files whose key is exactly the owner id. */
     private val exact=listOf("avatar_choice")
 

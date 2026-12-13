@@ -85,9 +85,6 @@ private fun PracticeSession(snapshot: LearningSnapshot,onLessonComplete: (Int,St
     var ladderModes by rememberSaveable { mutableStateOf(emptyList<String>()) }
     // Q5.8: 0 = per-word drills, 1 = context questions, 2 = listening.
     var ladderStep by rememberSaveable { mutableIntStateOf(0) }
-    // Known once the menu has probed the English voice; until then the ladder has no listening rung.
-    var voiceReady by remember { mutableStateOf(false) }
-    var voiceProbed by remember { mutableStateOf(false) }
     // The launch that started the current session, so a restored screen does not start it again.
     var launchedId by rememberSaveable { mutableStateOf<String?>(null) }
     val stories=LearningContent.stories
@@ -107,9 +104,27 @@ private fun PracticeSession(snapshot: LearningSnapshot,onLessonComplete: (Int,St
             onCompletedExit(expected,active) {if(active()) leave()}
         } else leave()
     }
-    BackHandler(enabled=mode.isNotEmpty()) {exit()}
+    BackHandler(enabled=mode.isNotEmpty()) { if(mode.startsWith("scene:")) mode="" else exit() }
     LaunchedEffect(mode) { onSessionActive(mode.isNotEmpty()) }
     DisposableEffect(Unit) { onDispose {onSessionActive(false)} }
+    // A local story has no word reviews or practice draft. It shares the game's full-screen host.
+    if(mode.startsWith("scene:")) {
+        SceneGame(mode.removePrefix("scene:"),snapshot.ownerId,padding) { mode="" }
+        return
+    }
+    // Check the same draw that will be played. A partial pack cannot unlock an uncovered question.
+    val voice=rememberNarrator()
+    // An empty pack keeps the original draw at round start, including on replay.
+    val listenPool=if(!voice.hasRecordings) null else remember(session,saved,supplemental,snapshot.weakWordIds,snapshot.dueWordIds) {
+        val priority=ReviewFocus.order(emptyList(),snapshot.weakWordIds,snapshot.dueWordIds,saved.map {it.id})
+        (priority.mapNotNull(snapshot::wordFor)+supplemental.shuffled()).distinctBy {it.id}.take(5)
+    }
+    val dictationPool=remember(session,orderCandidates,snapshot.level) {
+        SentenceOrder.session(orderCandidates.orEmpty(),snapshot.level)
+    }
+    if (mode=="listen" || mode=="dictation" || mode=="ladder") {
+        DisposableEffect(voice) { onDispose { voice.stop() } }
+    }
     val scope=rememberCoroutineScope()
     var startJob by remember { mutableStateOf<Job?>(null) }
     // Gap sessions scan the whole dictionary, so they are built on Default; every other step stays on Main.
@@ -121,14 +136,25 @@ private fun PracticeSession(snapshot: LearningSnapshot,onLessonComplete: (Int,St
             if(gapUnavailable) {if(mode.isNotEmpty()) exit();return}
         }
         if(value=="order" || value=="dictation") {
-            orderQuestions=SentenceOrder.session(orderCandidates.orEmpty(),snapshot.level)
+            orderQuestions=when {
+                value=="order" -> SentenceOrder.session(orderCandidates.orEmpty(),snapshot.level)
+                voice.available(dictationPool.map {it.sentence})==true -> dictationPool
+                // A clip-only replay can reuse the last covered round if the new draw has gaps.
+                finished && voice.available(orderQuestions.map {it.sentence})==true -> orderQuestions.shuffled()
+                else -> emptyList()
+            }
             if(orderQuestions.isEmpty()) {if(mode.isNotEmpty()) exit();return}
         }
         val priority=ReviewFocus.order(seeded,snapshot.weakWordIds,snapshot.dueWordIds,saved.map {it.id}).mapNotNull(snapshot::wordFor)
-        val pool=when(value) {
-            "match" -> matchingBoard(priority+supplemental.shuffled())
+        val pool=when {
+            value=="listen" && listenPool!=null -> when {
+                voice.available(listenPool.map {it.word})==true -> listenPool
+                finished -> ids.mapNotNull(snapshot::wordFor).takeIf { words -> voice.available(words.map {it.word})==true }.orEmpty()
+                else -> emptyList()
+            }
+            value=="match" -> matchingBoard(priority+supplemental.shuffled())
             // Never replace a missing mistake with an unrelated word.
-            "retry" -> ReviewFocus.retry(seeded,snapshot)
+            value=="retry" -> ReviewFocus.retry(seeded,snapshot)
             else -> (if(seeded.isNotEmpty()) priority.take(seeded.size.coerceIn(1,5)) else emptyList())
                 .ifEmpty {(priority+supplemental.shuffled()).distinctBy {it.id}.take(5)}
         }
@@ -141,7 +167,8 @@ private fun PracticeSession(snapshot: LearningSnapshot,onLessonComplete: (Int,St
         session++; ids=drawn;mode=value;question=0;correctCount=0;finished=false;missed=emptyList();combo.reset()
         // Q5.8: each word gets the drill that fits its stage, and the session climbs from word drills to games.
         if(value=="ladder") {
-            val plan=PracticeLadder.plan(ids,snapshot.wordStates,snapshot.wordStability,candidates.map {it.prompt.wordId}.toSet(),voiceReady)
+            val listenTexts=pool.filter {snapshot.wordStates[it.id]=="known"}.map {it.word}
+            val plan=PracticeLadder.plan(ids,snapshot.wordStates,snapshot.wordStability,candidates.map {it.prompt.wordId}.toSet(),voice.available(listenTexts)==true)
             ids=plan.map {it.first};ladderModes=plan.map {it.second}
             val context=plan.filter {it.second==PracticeLadder.CONTEXT}.map {it.first}.toSet()
             gapQuestions=candidates.filter {it.prompt.wordId in context}
@@ -169,7 +196,7 @@ private fun PracticeSession(snapshot: LearningSnapshot,onLessonComplete: (Int,St
             val key=sessionKey
             snapshotFlow {gapPrompts!=null}.first {it}
             // A device whose voice is slow to answer still starts, without the listening rung.
-            withTimeoutOrNull(VOICE_PROBE_WAIT_MS) {snapshotFlow {voiceProbed}.first {it}}
+            withTimeoutOrNull(VOICE_PROBE_WAIT_MS) {snapshotFlow {voice.englishVoice}.first {it!=null}}
             // A session the learner started while this waited is kept.
             if(sessionKey==key) {launchedId=launchId;start("ladder",launchWordIds)}
         }
@@ -184,11 +211,13 @@ private fun PracticeSession(snapshot: LearningSnapshot,onLessonComplete: (Int,St
             Text(if(saved.isEmpty()) stringResource(R.string.baslamak_icin_ornek_kelimeler_hazir) else stringResource(R.string.kelimenin_tekrar_zamani_geldi_2, snapshot.dueWordIds.size),fontSize=14.sp,fontWeight=FontWeight.Bold,color=TaleMuted,modifier=Modifier.padding(horizontal=16.dp))
             if(snapshot.weakWordIds.isNotEmpty()) Text(stringResource(R.string.weak_words_count, snapshot.weakWordIds.size),fontSize=14.sp,color=TaleMuted,modifier=Modifier.padding(horizontal=16.dp,vertical=4.dp))
             Spacer(Modifier.height(16.dp))
+            SceneCards(snapshot.ownerId) { id ->
+                if(startJob?.isActive!=true && launchId==null) mode="scene:$id"
+            }
             // Today's quests sit above the board, as in the design, since every game counts toward them.
             quests?.let { it(Modifier.padding(start=16.dp,end=16.dp,bottom=16.dp)) }
-            // Probes the device voice; listening games are offered only when English speech works.
-            val voice=rememberNarrator()
-            LaunchedEffect(voice.available) {voiceReady=voice.available==true;if(voice.available!=null) voiceProbed=true}
+            val listenReady=voice.available(listenPool.orEmpty().map {it.word})
+            val dictationReady=voice.available(dictationPool.map {it.sentence})
             // The design's two-column game board: bright tiles first, quieter white ones after.
             TileBoard(sideBySide(2),Modifier.fillMaxWidth().padding(horizontal=16.dp)) {
                 ModeCard(stringResource(R.string.kelimeleri_eslestir),stringResource(R.string.ingilizce_ve_turkce_ciftleri_bul),R.drawable.game_match,GameTint.Coral,index=1) {start("match")}
@@ -196,18 +225,18 @@ private fun PracticeSession(snapshot: LearningSnapshot,onLessonComplete: (Int,St
                 ModeCard(stringResource(R.string.ladder_mode),stringResource(R.string.ladder_subtitle),R.drawable.game_ladder,GameTint.Purple,index=2) {start("ladder")}
                 ModeCard(stringResource(R.string.bir_ceviri_sec),stringResource(R.string.dogru_anlami_bul),R.drawable.game_choice,GameTint.Orange,index=2) {start("choice")}
                 val showOrder=orderCandidates?.isEmpty()!=true
-                val showListen=voice.available!=false
-                val showDictation=voice.available==true && showOrder
+                val showListen=listenReady!=false
+                val showDictation=dictationReady==true && showOrder
                 // A game still loading or without sentences says so on its own tile instead of in a loose line under the board.
                 val gapNote=when {gapPrompts==null -> stringResource(R.string.gap_preparing); gapPrompts?.isEmpty()==true || gapUnavailable -> stringResource(R.string.gap_unavailable); else -> null}
                 if(showOrder) ModeCard(stringResource(R.string.order_mode),if(orderCandidates==null) stringResource(R.string.gap_preparing) else stringResource(R.string.order_subtitle),R.drawable.game_order,GameTint.Green,enabled=orderCandidates!=null,index=3) {start("order")}
                 ModeCard(stringResource(R.string.gap_mode),gapNote ?: stringResource(R.string.gap_subtitle),R.drawable.game_gap,GameTint.Teal,enabled=gapNote==null,index=3) {start("cloze")}
-                if(showListen) ModeCard(stringResource(R.string.listen_mode),if(voice.available==null) stringResource(R.string.listen_preparing) else stringResource(R.string.listen_subtitle),R.drawable.game_listen,GameTint.Pink,enabled=voice.available==true,index=4) {start("listen")}
+                if(showListen) ModeCard(stringResource(R.string.listen_mode),if(listenReady==null) stringResource(R.string.listen_preparing) else stringResource(R.string.listen_subtitle),R.drawable.game_listen,GameTint.Pink,enabled=listenReady==true,index=4) {start("listen")}
                 // Dictation needs a voice too; it appears only once English speech is known to work.
                 if(showDictation) ModeCard(stringResource(R.string.dictation_mode),stringResource(R.string.dictation_subtitle),R.drawable.game_dictation,GameTint.Indigo,enabled=orderCandidates!=null,index=4) {start("dictation")}
                 ModeCard(stringResource(R.string.kelimeyi_olustur),stringResource(R.string.harfleri_dogru_siraya_koy),R.drawable.game_spell,GameTint.Amber,index=5) {start("spell")}
             }
-            if(voice.available==false) Text(stringResource(R.string.listen_unavailable),
+            if(listenReady==false && dictationReady==false) Text(stringResource(R.string.listen_unavailable),
                 modifier=Modifier.padding(horizontal=16.dp,vertical=8.dp),style=MaterialTheme.typography.bodySmall,color=TaleMuted)
             Spacer(Modifier.height(16.dp))
         }
@@ -240,12 +269,12 @@ private fun PracticeSession(snapshot: LearningSnapshot,onLessonComplete: (Int,St
         return
     }
     if(mode=="listen") {
-        ListeningGame(listenQuestions,session,padding,onAnswer=::review,
+        ListeningGame(listenQuestions,session,padding,narrator=voice,onAnswer=::review,
             onComplete={correctCount=it;complete(it)},onExit={exit()})
         return
     }
     if(mode=="dictation") {
-        DictationGame(orderQuestions,session,padding,onComplete={correctCount=it;complete(it)},onExit={exit()})
+        DictationGame(orderQuestions,session,padding,narrator=voice,onComplete={correctCount=it;complete(it)},onExit={exit()})
         return
     }
     if(mode=="order") {
@@ -270,7 +299,7 @@ private fun PracticeSession(snapshot: LearningSnapshot,onLessonComplete: (Int,St
         return
     }
     if(mode=="ladder" && ladderStep==2) {
-        ListeningGame(listenQuestions,session,padding,onAnswer=::review,
+        ListeningGame(listenQuestions,session,padding,narrator=voice,onAnswer=::review,
             onComplete={correctCount+=it;nextLadderStep(2)},onExit={exit()})
         return
     }

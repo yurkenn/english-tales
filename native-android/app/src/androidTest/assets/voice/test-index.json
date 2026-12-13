@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {"speaker": "narrator", "text": "first", "file": "first.m4a"},
+    {"speaker": "narrator", "text": "middle", "file": "middle.m4a"},
+    {"speaker": "ece", "text": "first", "file": "ece.m4a"},
+    {"speaker": "narrator", "text": "broken", "file": "broken.m4a"}
+  ]
+}

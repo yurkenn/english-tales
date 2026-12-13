@@ -1,0 +1,12 @@
+<resources>
+    <string name="scene_story">অংশগ্রহণমূলক গল্প</string>
+    <string name="scene_continue">এগিয়ে যান</string>
+    <string name="scene_pause">বিরতি দিন</string>
+    <string name="scene_resume">আবার চালান</string>
+    <string name="scene_replay">দৃশ্যটি আবার দেখুন</string>
+    <string name="scene_mute">শব্দ বন্ধ করুন</string>
+    <string name="scene_unmute">শব্দ চালু করুন</string>
+    <string name="scene_again">আবার খেলুন</string>
+    <string name="scene_done">শেষ</string>
+    <string name="scene_you">আপনি</string>
+</resources>

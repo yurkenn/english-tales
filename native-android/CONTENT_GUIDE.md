@@ -22,6 +22,22 @@ Bu sayılar paketin içeriğini belirtir. Canlı ortamın yayın durumu, anonim 
 
 `npm run content:audit -- --require-lang tr` Türkçe bütünlüğünü zorunlu tutar; örneğin `--require-lang es-419` o dilin bütün etkin katalogdaki cümle, kelime ve açıklamalarını ister. Raporda dil başına eksik sayıları bulunur. Yayın kontrolü revision'a eklenmiş her dilin o revision'da tam olmasını ister; hiç eklenmemiş bir dil yayını engellemez. Boş taslak alanı çeviri satırı üretmez ve yayınlanana kadar tamamlanmalıdır.
 
+## Paket içi sesler
+
+`app/src/main/assets/voice/index.json` dosyasında `entries` boşken cihazın İngilizce sesi kullanılır. Aşağıdaki örnekte iki kayıt aynı dosyayı paylaşır.
+
+```json
+{"schemaVersion":1,"entries":[
+  {"speaker":"narrator","text":"quiet","file":"lines.wav","startMs":0,"endMs":800},
+  {"speaker":"ece","text":"Welcome to our magic show!","file":"lines.wav","startMs":800,"endMs":2800}
+]}
+```
+
+- Her anahtar bir kez kullanılır. Kelime ve cümlelerde `narrator`, sahnelerde düğümün `speaker` değeri kullanılır. İngilizce metni boşluk ve noktalama dahil aynen kopyala. Düzenlenen metin eski kayıtla eşleşmez.
+- WAV dosyalarını dizinin içine koy. Adında yalnızca ASCII harf, rakam, alt çizgi ve tire, sonunda `.wav` kullan. [Android'in desteklediği](https://developer.android.com/media/platform/supported-formats) 16 kHz, tek kanal, 16 bit doğrusal PCM seçildi. Standart 44 bayt WAV başlığı kullan, ek metadata ekleme. Ses saniyede 32.000 bayt tutar.
+- Aralıklar tam milisaniyedir. Başlangıç dahil, bitiş hariçtir. Aralıklar çakışamaz. Oynatıcı API 24'te de her milisaniye için tam 16 örnek ayırır. Bellek kullanımını sınırlamak için tek kayıt en fazla 60 saniyedir. Dosya daha uzun olabilir.
+- Depo kökünde `python3 tooling/verify_voice_pack.py` çalıştır. Kapsama, benzersiz konuşmacı ve metin çiftleri üzerinden hesaplanır. Sözlük ortak olduğu için kelimeler ayrı raporlanır. Sahne seçenekleri seslendirilmez.
+
 ## İngilizce anlama soruları (Q5.3)
 
 [Soru sözleşmesi](backend/QUESTIONS_CONTRACT.md): hikâyede isteğe bağlı `questions: [{id,kind,prompt,options,answer}]` dizisi kullanılır. Soru ve seçenekler İngilizcedir; destek diline göre açıklama/çeviri yoktur. `kind`: `main`, `detail`, `inference`; 2–4 dolu ve farklı seçenek, sıfır tabanlı doğru yanıt indeksi gerekir. Kalıcı soru kimliklerini koru. Dizi sırası exporter tarafından `position=index+1` yapılır. Eski sorusuz revizyonlar geçerlidir.
