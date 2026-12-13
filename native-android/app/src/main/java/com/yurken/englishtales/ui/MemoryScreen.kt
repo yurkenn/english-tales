@@ -19,6 +19,7 @@ import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
@@ -147,9 +148,9 @@ internal fun MemoryHeading(trail: Boolean, sample: Boolean, back: () -> Unit) {
 
 @Composable
 internal fun MemoryNote(message: Int, plans: Boolean, actions: MemoryActions) {
-    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        TalesMascot(if (plans) MascotMood.Proud else MascotMood.Support, Modifier.size(82.dp))
-        Text(stringResource(message), color = TaleInk)
+    Column(Modifier.fillMaxWidth(), Arrangement.spacedBy(12.dp), Alignment.CenterHorizontally) {
+        TalesMascot(if (plans) MascotMood.Proud else MascotMood.Support, Modifier.size(112.dp))
+        Text(stringResource(message), color = TaleInk, textAlign = TextAlign.Center)
         ChunkyButton(stringResource(if (plans) R.string.p_plans else R.string.empty_browse_stories),
             if (plans) actions.plans else actions.browse, Modifier.fillMaxWidth().testTag(if (plans) "memory_plans" else "memory_browse"),
             TaleBlue, TaleOnBlue)
