@@ -98,6 +98,7 @@ fun MatchingGame(liveWords: List<WordInfo>,sessionId: Int,savedIds: Set<String>,
         Row(Modifier.fillMaxWidth().padding(vertical=10.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(8.dp)) {
             Text(stringResource(R.string.kelimeleri_eslestirin),fontFamily=TaleDisplay,fontSize=24.sp,lineHeight=28.sp,fontWeight=FontWeight.ExtraBold,modifier=Modifier.weight(1f))
             ComboBadge()
+            ReactiveTali(Modifier.size(56.dp))
         }
         Row(Modifier.fillMaxWidth().weight(1f),horizontalArrangement=Arrangement.spacedBy(10.dp)) {
             Column(Modifier.weight(1f),verticalArrangement=Arrangement.spacedBy(10.dp)) {

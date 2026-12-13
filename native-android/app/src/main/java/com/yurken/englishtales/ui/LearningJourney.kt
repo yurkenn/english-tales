@@ -108,7 +108,7 @@ private fun GoalHeroCard(snapshot: LearningSnapshot) {
     ChunkyBox(TaleBlue,Modifier.fillMaxWidth().appearIn(0),RoundedCornerShape(26.dp)) {
         Box(Modifier.fillMaxWidth().heightIn(min=150.dp)) {
             TalesMascot(if(snapshot.dailyGoalReached) MascotMood.Celebrate else MascotMood.Welcome,
-                Modifier.align(Alignment.BottomEnd).offset(x=6.dp,y=8.dp).size(116.dp,140.dp),animate=true)
+                Modifier.align(Alignment.BottomEnd).offset(x=(-2).dp,y=8.dp).size(116.dp,140.dp),animate=true)
             Column(Modifier.fillMaxWidth(0.64f).padding(start=18.dp,top=16.dp,bottom=18.dp),verticalArrangement=Arrangement.spacedBy(6.dp)) {
                 Text(greeting,style=MaterialTheme.typography.headlineSmall,color=TaleOnBlue)
                 Text(if(snapshot.dailyGoalReached) stringResource(R.string.hedef_tamamlandi_istersen_okumaya_devam) else stringResource(R.string.bir_hikaye_veya_kisa_bir),

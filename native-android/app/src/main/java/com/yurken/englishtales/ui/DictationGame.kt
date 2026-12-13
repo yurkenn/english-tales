@@ -43,7 +43,9 @@ internal fun DictationGame(
     val result = Dictation.check(question.sentence, typed)
     val playing = narrator.speaking || narrator.preparing
     LaunchedEffect(session, index) { narrator.speak(question.sentence) }
-    Column(Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).centeredWidth(ContentWidth).padding(16.dp),
+    val scroll = rememberScrollState()
+    QuizScroll(scroll, index, checked)
+    Column(Modifier.fillMaxSize().padding(padding).verticalScroll(scroll).centeredWidth(ContentWidth).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp)) {
         QuizHeader(index, questions.size, stringResource(R.string.gap_exit), { narrator.stop(); onExit() })
         Text(stringResource(R.string.dictation_instruction), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)

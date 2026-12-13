@@ -52,7 +52,9 @@ internal fun ListeningGame(
     val playing = narrator.speaking || narrator.preparing
     // Each new word is played once on arrival; the learner can replay it as often as needed.
     LaunchedEffect(session, index) { narrator.speak(question.word) }
-    Column(Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(16.dp),
+    val scroll = rememberScrollState()
+    QuizScroll(scroll, index, checked)
+    Column(Modifier.fillMaxSize().padding(padding).verticalScroll(scroll).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp)) {
         QuizHeader(index, questions.size, stringResource(R.string.listen_exit), { narrator.stop(); onExit() }, R.string.listen_progress)
         Text(stringResource(R.string.listen_instruction), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)

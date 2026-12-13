@@ -46,8 +46,15 @@ class ComboState(current: Int = 0, best: Int = 0, private var day: String = "",
     private val onBest: (String, Int) -> Unit = { _, _ -> }) {
     var current by mutableIntStateOf(current); private set
     var best by mutableIntStateOf(best); private set
+    /** Answers given since this state was made, for the mascot's reactions. */
+    var answers by mutableIntStateOf(0); private set
+    private var lastRight = false
+    private var lastAt = 0L
+    /** Whether the last answer was right, or null when it was not given just now. */
+    fun freshAnswer(): Boolean? = lastRight.takeIf { answers > 0 && System.nanoTime() - lastAt < 1_500_000_000L }
     fun record(correct: Boolean, credit: Boolean = true, today: String = LearningPolicy.dayKey(System.currentTimeMillis())) {
         if (today != day) { reset(); day = today }
+        lastRight = correct; lastAt = System.nanoTime(); answers++
         current = if (correct) current + 1 else 0
         if (current > best) {
             best = current
@@ -315,7 +322,8 @@ internal fun StreakMilestoneDialog(days: Int, week: List<com.yurken.englishtales
     RewardSpotlight(stringResource(R.string.streak_milestone_title, days), stringResource(R.string.streak_milestone_text), stringResource(R.string.reward_continue),
         glow = TaleWarm, onDismiss = onDismiss, confettiKey = "streak$days", inWindow = inWindow,
         extra = { if (week.isNotEmpty()) WeekFlames(week, frozenDays) }) {
-        StreakFlameHero(days, Modifier.flicker(true))
+        StreakFlameHero(days)
+        TalesMascot(MascotMood.Celebrate, Modifier.align(Alignment.BottomEnd).offset(x = 34.dp, y = 22.dp).size(92.dp), animate = true)
     }
 }
 
@@ -331,9 +339,48 @@ internal fun FreezeGiftDialog(onDismiss: () -> Unit) {
 /** The open chest over its bonus, as the chest moment's hero. */
 @Composable
 internal fun ChestRewardHero(points: Int) {
+    val still = reduceMotion()
+    // The chest rattles for a moment before the lid flies open and the coins jump out.
+    var open by remember { mutableStateOf(still) }
+    LaunchedEffect(Unit) { if (!still) { delay(ChestRattleMillis.toLong()); open = true } }
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        QuestChest(ready = false, open = true, modifier = Modifier.size(124.dp))
-        AnimatedCounter(points, style = MaterialTheme.typography.headlineMedium.copy(fontFamily = TaleDisplay, fontSize = 48.sp, lineHeight = 50.sp, fontWeight = FontWeight.ExtraBold),
+        Box(contentAlignment = Alignment.Center) {
+            QuestChest(ready = !open, open = open, modifier = Modifier.size(124.dp))
+            if (open) CoinFountain(Modifier.size(124.dp))
+        }
+        // The number keeps its place while the chest is shut, so nothing jumps when it opens.
+        if (!open) Text(" ", style = MaterialTheme.typography.headlineMedium.copy(fontFamily = TaleDisplay, fontSize = 48.sp, lineHeight = 50.sp))
+        else AnimatedCounter(points, style = MaterialTheme.typography.headlineMedium.copy(fontFamily = TaleDisplay, fontSize = 48.sp, lineHeight = 50.sp, fontWeight = FontWeight.ExtraBold),
             color = TaleYellow, prefix = "+")
     }
 }
+
+/** How long the reward chest rattles before it opens; its confetti waits for the same moment. */
+internal const val ChestRattleMillis = 700
+
+/** Coins leaping out of the opened chest and falling past it, once. */
+@Composable
+private fun CoinFountain(modifier: Modifier = Modifier) {
+    if (reduceMotion()) return
+    val time = remember { Animatable(0f) }
+    LaunchedEffect(Unit) { time.animateTo(1f, tween(1_300, easing = LinearEasing)) }
+    Canvas(modifier) {
+        val t = time.value
+        if (t >= 1f) return@Canvas
+        for (i in 0 until 12) {
+            // Coins leave one after another, each on its own arc.
+            val u = ((t - i * 0.02f) / 0.78f)
+            if (u <= 0f || u >= 1f) continue
+            val side = (i - 5.5f) / 5.5f
+            val x = size.width * (0.5f + side * (0.25f + 0.5f * taliHash(i)) * u)
+            val y = size.height * (0.42f - (2.4f + 0.9f * taliHash(i + 40)) * u + 3.1f * u * u)
+            val radius = size.width * 0.055f
+            val turn = kotlin.math.abs(kotlin.math.cos(u * 11f + i)).coerceAtLeast(0.2f)
+            val alpha = 1f - ease(0.8f, 1f, u)
+            drawOval(TaleGoldEdge, Offset(x - radius * turn, y - radius), Size(radius * 2f * turn, radius * 2f), alpha)
+            drawOval(TaleYellow, Offset(x - radius * turn * 0.72f, y - radius * 0.72f), Size(radius * 1.44f * turn, radius * 1.44f), alpha)
+        }
+    }
+}
+
+private val TaleGoldEdge = Color(0xFFE59A0C)

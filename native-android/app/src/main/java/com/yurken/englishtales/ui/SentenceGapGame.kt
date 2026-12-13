@@ -56,7 +56,7 @@ fun SentenceGapGame(
     val prompt=question.prompt
     val correct=selected==prompt.wordId
     val scroll=rememberScrollState()
-    LaunchedEffect(index) {scroll.scrollTo(0)}
+    QuizScroll(scroll,index,checked)
     Column(Modifier.fillMaxSize().padding(padding).background(TaleBackground).verticalScroll(scroll).padding(16.dp),
         verticalArrangement=Arrangement.spacedBy(14.dp)) {
         QuizHeader(index,questions.size,stringResource(R.string.gap_exit),onExit)

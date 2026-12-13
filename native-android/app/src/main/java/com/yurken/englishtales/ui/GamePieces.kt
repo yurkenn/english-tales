@@ -44,7 +44,10 @@ internal fun ChunkyBox(color: Color, modifier: Modifier = Modifier, shape: Shape
     val source = remember { MutableInteractionSource() }
     val pressed by source.collectIsPressedAsState()
     val still = reduceMotion()
-    val animatedSink by animateDpAsState(if (pressed && onClick != null && enabled) depth * 0.8f else 0.dp,
+    // A quick tap is over before the spring has moved; keep the key down long enough to be seen.
+    var held by remember { mutableStateOf(false) }
+    LaunchedEffect(pressed) { if (!pressed) kotlinx.coroutines.delay(90); held = pressed }
+    val animatedSink by animateDpAsState(if ((pressed || held) && onClick != null && enabled) depth * 0.8f else 0.dp,
         if (still) spring(stiffness = Spring.StiffnessHigh) else spring(dampingRatio = 0.6f, stiffness = Spring.StiffnessMedium), label = "sink")
     // The spring can overshoot its target, but both padding values must stay non-negative.
     val sink = animatedSink.coerceIn(0.dp, depth)

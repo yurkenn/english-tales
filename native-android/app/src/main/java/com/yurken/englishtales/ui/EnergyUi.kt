@@ -215,7 +215,7 @@ private fun Centered(text: String) {
 
 @Composable
 private fun ColumnScope.Friend(mood: MascotMood) {
-    TalesMascot(mood, Modifier.size(150.dp).align(Alignment.CenterHorizontally))
+    TalesMascot(mood, Modifier.size(150.dp).align(Alignment.CenterHorizontally), animate = true)
 }
 
 @Composable

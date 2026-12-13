@@ -15,16 +15,21 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.drawscope.rotate
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.drawscope.scale
+import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.TextStyle
 import kotlinx.coroutines.delay
 import kotlin.math.PI
+import kotlin.math.abs
 import kotlin.math.cos
+import kotlin.math.exp
 import kotlin.math.sin
 import kotlin.random.Random
 
@@ -97,37 +102,59 @@ fun AnimatedCounter(value: Int, modifier: Modifier = Modifier, style: TextStyle 
     Text(prefix + animated.value.toInt(), modifier, style = style, color = color)
 }
 
-private data class Particle(val angle: Float, val speed: Float, val spin: Float, val color: Color, val size: Float, val drift: Float)
+private class Particle(val angle: Float, val reach: Float, val turn: Float, val spin: Float, val color: Color, val size: Float, val sway: Float, val shape: Int, val late: Float)
 
-/** A one-shot burst of brand-colored paper pieces from the top centre; purely decorative. */
+/** A one-shot burst of brand-colored paper, streamers and stars from the top centre that flutters down; purely decorative. */
 @Composable
-fun ConfettiBurst(modifier: Modifier = Modifier, key: Any = Unit, pieces: Int = 70) {
+fun ConfettiBurst(modifier: Modifier = Modifier, key: Any = Unit, pieces: Int = 70, delayMillis: Int = 0) {
     if (reduceMotion()) return
     val colors = LocalTaleColors.current.let { listOf(TaleYellow, it.blue, it.purple, it.success, it.warm) }
     val particles = remember(key) {
         val random = Random(key.hashCode())
         List(pieces) {
-            Particle(angle = (PI * (0.15 + random.nextDouble() * 0.7)).toFloat(), speed = 0.55f + random.nextFloat() * 0.7f,
-                spin = random.nextFloat() * 720f - 360f, color = colors[random.nextInt(colors.size)],
-                size = 5f + random.nextFloat() * 6f, drift = random.nextFloat() * 2f - 1f)
+            Particle(angle = (PI * (0.04 + random.nextDouble() * 0.92)).toFloat(), reach = 0.35f + random.nextFloat() * 0.75f,
+                turn = random.nextFloat() * 360f, spin = random.nextFloat() * 900f - 450f, color = colors[random.nextInt(colors.size)],
+                size = 5f + random.nextFloat() * 5f, sway = random.nextFloat() * 6.28f, shape = random.nextInt(6), late = random.nextFloat() * 0.06f)
         }
     }
     val time = remember(key) { Animatable(0f) }
-    LaunchedEffect(key) { time.animateTo(1f, tween(1800, easing = LinearEasing)) }
-    if (time.value >= 1f) return
+    LaunchedEffect(key) { delay(delayMillis.toLong()); time.animateTo(1f, tween(2_600, easing = LinearEasing)) }
+    val star = remember { confettiStar() }
+    // Only the draw phase follows the clock, so the burst never recomposes the screen around it.
     Canvas(modifier.fillMaxSize()) {
-        val t = time.value
-        val origin = Offset(size.width / 2f, size.height * 0.18f)
+        if (time.value <= 0f || time.value >= 1f) return@Canvas
+        val origin = Offset(size.width / 2f, size.height * 0.2f)
         particles.forEach { p ->
-            val distance = p.speed * size.minDimension * 0.75f * t
-            val x = origin.x + cos(p.angle) * distance * (if (p.drift < 0) -1 else 1) + p.drift * 30f * t
-            val y = origin.y - sin(p.angle) * distance * 0.9f + size.height * 0.9f * t * t
-            val fade = (1f - t).coerceIn(0f, 1f)
-            rotate(p.spin * t, Offset(x, y)) {
-                drawRect(p.color.copy(alpha = fade), Offset(x - p.size, y - p.size / 2f), Size(p.size * 2f, p.size * density / 2.5f))
+            val t = (time.value - p.late) / (1f - p.late)
+            if (t <= 0f) return@forEach
+            // Air drag: a fast pop that brakes, then a slow flutter down.
+            val thrown = (1f - exp(-7f * t)) * p.reach * size.minDimension * 0.62f
+            val x = origin.x + cos(p.angle) * thrown + sin(t * 9f + p.sway) * 14f * density * t
+            val y = origin.y - sin(p.angle) * thrown * 0.8f + size.height * 0.85f * t * t * (0.5f + p.sway * 0.12f)
+            val fade = ((1f - t) / 0.3f).coerceIn(0f, 1f)
+            val grow = p.size * density * 0.62f
+            withTransform({ translate(x, y); rotate(p.turn + p.spin * t, Offset.Zero) }) {
+                // Paper shows its thin side as it tumbles.
+                val flip = abs(cos(t * 14f + p.sway)).coerceAtLeast(0.15f)
+                when (p.shape) {
+                    0 -> drawCircle(p.color, grow * 0.8f, Offset.Zero, fade)
+                    1 -> scale(grow / 5f, grow / 5f, Offset.Zero) { drawPath(star, p.color, fade) }
+                    2 -> drawRoundRect(p.color, Offset(-grow * 0.35f, -grow * 1.9f * flip), Size(grow * 0.7f, grow * 3.8f * flip), CornerRadius(grow * 0.35f), alpha = fade)
+                    else -> drawRect(p.color, Offset(-grow, -grow * 0.65f * flip), Size(grow * 2f, grow * 1.3f * flip), fade)
+                }
             }
         }
     }
+}
+
+/** A five-point star about ten units wide. */
+private fun confettiStar() = Path().apply {
+    for (i in 0 until 10) {
+        val r = if (i % 2 == 0) 6f else 2.7f
+        val a = (-PI / 2 + i * PI / 5).toFloat()
+        if (i == 0) moveTo(cos(a) * r, sin(a) * r) else lineTo(cos(a) * r, sin(a) * r)
+    }
+    close()
 }
 
 /** Gently breathes while [active]; for play buttons during narration. Stops completely when inactive. */

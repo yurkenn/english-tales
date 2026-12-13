@@ -250,6 +250,7 @@ internal fun SceneResult(run: SceneRun, art: SceneArt, padding: PaddingValues, d
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(14.dp, Alignment.CenterVertically)) {
+            TalesMascot(if (run.stars == 3) MascotMood.Proud else MascotMood.Celebrate, Modifier.size(112.dp), animate = true)
             ResultStars(run.stars, Modifier.semantics { liveRegion = LiveRegionMode.Polite })
             Text(run.episode.title[language], fontFamily = TaleDisplay, fontSize = 26.sp, lineHeight = 30.sp,
                 fontWeight = FontWeight.ExtraBold, color = TaleInk, textAlign = TextAlign.Center)

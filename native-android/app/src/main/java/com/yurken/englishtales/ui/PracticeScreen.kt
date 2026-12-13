@@ -324,13 +324,16 @@ private fun PracticeSession(snapshot: LearningSnapshot,onLessonComplete: (Int,St
     val correct=answer==if(drill=="choice") word.translation else spelling
     LaunchedEffect(answer,advanceWrong) {
         if(answer!=null && (correct || advanceWrong)) {
-            delay(if(correct) 700 else 0)
+            delay(if(correct) 950 else 0)
             if(correct) correctCount++
             review(word.id,correct)
             val lastDrill=if(mode=="ladder") ladderModes.count(PracticeLadder::isWordDrill)-1 else words.lastIndex
             if(question==lastDrill) {if(mode=="ladder") nextLadderStep(0) else {finished=true;complete(correctCount)}} else question++
         }
     }
+    val mood=if(answer==null) MascotMood.Thinking else if(correct) MascotMood.Happy else MascotMood.Sad
+    // The choice game has room to spare on a normal phone: Tali asks the question there. Otherwise Tali stays small in the header.
+    val onStage=drill=="choice" && androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp>=740 && androidx.compose.ui.platform.LocalDensity.current.fontScale<1.3f
     // Reserve room for wrapped keys even on a narrow phone. The viewport scrolls as a whole.
     val minimum=if(drill=="choice") 450.dp else 550.dp+56.dp*((letters.size-1)/5)
     GameViewport(padding,minimum) {
@@ -338,10 +341,15 @@ private fun PracticeSession(snapshot: LearningSnapshot,onLessonComplete: (Int,St
         Row(Modifier.fillMaxWidth().padding(vertical=8.dp),verticalAlignment=Alignment.CenterVertically) {
             Text(if(drill=="choice") stringResource(R.string.bir_ceviri_secin) else stringResource(R.string.kelimeyi_olustur_2),fontSize=16.sp,fontWeight=FontWeight.Bold,modifier=Modifier.weight(1f))
             ComboBadge(Modifier.padding(end=8.dp))
-            TalesMascot(if(answer!=null && !correct) MascotMood.Support else MascotMood.Thinking,Modifier.size(52.dp))
+            if(!onStage) TalesMascot(mood,Modifier.size(64.dp),animate=true)
         }
-        Box(Modifier.fillMaxWidth().weight(if(drill=="choice") 1f else 0.6f).background(TalePanel,RoundedCornerShape(12.dp)),contentAlignment=Alignment.Center) {
-            Text(if(drill=="choice") word.word else word.translation,fontSize=20.sp,fontWeight=FontWeight.Bold)
+        BoxWithConstraints(Modifier.fillMaxWidth().weight(if(drill=="choice") 1f else 0.6f).background(TalePanel,RoundedCornerShape(12.dp)),contentAlignment=Alignment.Center) {
+            // The verdict below takes some of the height; Tali shrinks with it instead of being cut.
+            val room=(maxHeight-56.dp).coerceIn(0.dp,150.dp)
+            Column(horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(8.dp)) {
+                if(onStage && room>=48.dp) TalesMascot(mood,Modifier.size(room),animate=true)
+                Text(if(drill=="choice") word.word else word.translation,fontSize=if(onStage) 28.sp else 20.sp,fontFamily=if(onStage) TaleDisplay else null,fontWeight=if(onStage) FontWeight.ExtraBold else FontWeight.Bold)
+            }
         }
         if(drill=="choice") {
             Spacer(Modifier.height(8.dp))
@@ -377,7 +385,7 @@ private fun PracticeSession(snapshot: LearningSnapshot,onLessonComplete: (Int,St
             TextButton(onClick={chosen=emptyList()},enabled=answer==null,modifier=Modifier.align(Alignment.CenterHorizontally)) { Text(stringResource(R.string.temizle),fontSize=12.sp) }
         }
         AnswerFeedback(answer!=null,correct,if(correct) stringResource(R.string.feedback_correct_title)
-            else stringResource(R.string.her_denemede_ogreniyoruz)+" "+stringResource(R.string.dogru_cevap, if(drill=="choice") word.translation else englishArgument(word.word)))
+            else stringResource(R.string.her_denemede_ogreniyoruz)+" "+stringResource(R.string.dogru_cevap, if(drill=="choice") word.translation else englishArgument(word.word)),mascot=false)
         if(answer!=null && !correct) Button(onClick={advanceWrong=true},modifier=Modifier.fillMaxWidth().heightIn(min=50.dp),shape=RoundedCornerShape(14.dp)) {Text(stringResource(R.string.anladim_devam_et))}
         Spacer(Modifier.height(8.dp))
     }

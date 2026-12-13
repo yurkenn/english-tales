@@ -90,9 +90,10 @@ internal fun RewardSpotlightPage(
             }
             Box(Modifier.widthIn(max = 300.dp).fillMaxWidth().aspectRatio(1f), contentAlignment = Alignment.Center) {
                 SpotlightRays(glow, Modifier.matchParentSize())
-                Box(Modifier.fillMaxSize(0.62f).graphicsLayer { scaleX = entrance.value; scaleY = entrance.value; alpha = entrance.value.coerceIn(0f, 1f) },
+                // A see-through layer cuts off what reaches past it, like the waving Tali, so it turns solid early.
+                Box(Modifier.fillMaxSize(0.62f).graphicsLayer { scaleX = entrance.value; scaleY = entrance.value; alpha = (entrance.value * 3f).coerceIn(0f, 1f) },
                     contentAlignment = Alignment.Center, content = hero)
-                confettiKey?.let { ConfettiBurst(Modifier.matchParentSize(), it, pieces = 90) }
+                confettiKey?.let { ConfettiBurst(Modifier.matchParentSize(), it, pieces = 90, delayMillis = if (dark) ChestRattleMillis else 250) }
             }
             if (!dark) {
                 Spacer(Modifier.height(12.dp))
@@ -213,21 +214,37 @@ internal fun WeekFlames(week: List<DailyActivity>, frozenDays: Set<String>, modi
 /** The streak hero of the design: a solid orange flame with the day count inside it. */
 @Composable
 internal fun StreakFlameHero(days: Int, modifier: Modifier = Modifier) {
+    val still = reduceMotion()
+    val time = if (still) rememberUpdatedState(0f) else rememberInfiniteTransition(label = "flame")
+        .animateFloat(0f, 1f, infiniteRepeatable(tween(2_400, easing = LinearEasing)), label = "flameTime")
+    val flame = remember { Path() }
     Box(modifier.size(132.dp, 160.dp), contentAlignment = Alignment.Center) {
         Canvas(Modifier.fillMaxSize()) {
-            fun flame(dy: Float) = Path().apply {
-                val w = size.width; val h = size.height - 8.dp.toPx()
-                moveTo(w * 0.52f, dy)
-                cubicTo(w * 0.62f, h * 0.22f + dy, w, h * 0.38f + dy, w, h * 0.64f + dy)
+            // Whole turns per loop, so the flame never jumps when the clock starts over.
+            val turn = time.value * 2f * Math.PI.toFloat()
+            val w = size.width; val h = size.height - 8.dp.toPx()
+            val tip = w * (0.07f * kotlin.math.sin(turn * 2f) + 0.035f * kotlin.math.sin(turn * 5f + 1f))
+            val lick = h * 0.035f * kotlin.math.sin(turn * 3f)
+            // The base stays put and the tip sways the most, like a real flame.
+            fun shape(dy: Float) = flame.apply {
+                rewind()
+                moveTo(w * 0.52f + tip, dy - lick)
+                cubicTo(w * 0.62f + tip * 0.6f, h * 0.22f + dy, w, h * 0.38f + dy, w, h * 0.64f + dy)
                 cubicTo(w, h * 0.86f + dy, w * 0.78f, h + dy, w * 0.5f, h + dy)
                 cubicTo(w * 0.22f, h + dy, 0f, h * 0.86f + dy, 0f, h * 0.64f + dy)
-                cubicTo(0f, h * 0.44f + dy, w * 0.18f, h * 0.34f + dy, w * 0.3f, h * 0.2f + dy)
+                cubicTo(0f, h * 0.44f + dy, w * 0.18f, h * 0.34f + dy, w * 0.3f - tip * 0.5f, h * 0.2f + dy + lick)
                 cubicTo(w * 0.32f, h * 0.34f + dy, w * 0.4f, h * 0.4f + dy, w * 0.46f, h * 0.38f + dy)
-                cubicTo(w * 0.42f, h * 0.24f + dy, w * 0.44f, h * 0.1f + dy, w * 0.52f, dy)
+                cubicTo(w * 0.42f + tip * 0.4f, h * 0.24f + dy, w * 0.44f + tip * 0.8f, h * 0.1f + dy, w * 0.52f + tip, dy - lick)
                 close()
             }
-            drawPath(flame(8.dp.toPx()), chunkEdge(TaleOrange))
-            drawPath(flame(0f), TaleOrange)
+            drawPath(shape(8.dp.toPx()), chunkEdge(TaleOrange))
+            drawPath(shape(0f), TaleOrange)
+            // Embers drift up from the tip.
+            if (!still) for (i in 0 until 5) {
+                val rise = (time.value + i / 5f) % 1f
+                drawCircle(if (i % 2 == 0) TaleYellow else TaleOrange, w * 0.035f * (1f - rise * 0.6f),
+                    Offset(w * (0.2f + 0.15f * i) + w * 0.06f * kotlin.math.sin(rise * 9f + i), h * (0.3f - 0.5f * rise)), alpha = window(rise, 0f, 1f, 0.25f))
+            }
         }
         Text("$days", Modifier.padding(top = 40.dp), fontFamily = TaleDisplay, fontSize = 52.sp, lineHeight = 54.sp, fontWeight = FontWeight.ExtraBold, color = Color.White)
     }

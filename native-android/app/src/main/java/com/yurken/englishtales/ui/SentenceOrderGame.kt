@@ -41,7 +41,7 @@ fun SentenceOrderGame(questions: List<OrderQuestion>, session: Int, padding: Pad
     val question=questions[index]
     val correct=question.isCorrect(chosen)
     val scroll=rememberScrollState()
-    LaunchedEffect(index) {scroll.scrollTo(0)}
+    QuizScroll(scroll,index,checked)
     Column(Modifier.fillMaxSize().padding(padding).verticalScroll(scroll).centeredWidth(ContentWidth).padding(16.dp),
         verticalArrangement=Arrangement.spacedBy(14.dp)) {
         QuizHeader(index,questions.size,stringResource(R.string.gap_exit),onExit)

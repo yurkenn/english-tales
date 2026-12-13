@@ -649,7 +649,7 @@ private fun StoryWordsPreview(story: Story) {
         verticalArrangement=Arrangement.spacedBy(12.dp)) {
         Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(12.dp)) {
             Text(stringResource(R.string.story_words_title),fontSize=16.sp,fontWeight=FontWeight.Bold,modifier=Modifier.weight(1f))
-            TaleArt(R.drawable.mascot_reading,Modifier.size(56.dp))
+            TalesMascot(MascotMood.Reading,Modifier.size(56.dp))
         }
         FlowRow(horizontalArrangement=Arrangement.spacedBy(8.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
             words.forEachIndexed {i,w ->
