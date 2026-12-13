@@ -12,7 +12,8 @@ import androidx.navigation.NavType
 import androidx.navigation.compose.*
 import androidx.navigation.navArgument
 import com.yurken.englishtales.data.*
-import com.yurken.englishtales.monetization.MonetizationViewModel
+import com.yurken.englishtales.monetization.*
+import com.yurken.englishtales.analytics.PaywallSource
 import com.yurken.englishtales.BuildConfig
 import kotlinx.coroutines.launch
 import androidx.compose.ui.res.stringResource
@@ -33,6 +34,8 @@ data class StoryLinkRequest(val storyId: String,val at: Long) {
 
 @Composable
 fun TalesApp(viewModel: LearningViewModel = viewModel(),dailyPlanRequest: Long=0L,storyLinkRequest: StoryLinkRequest?=null,onStoryLinkHandled: (StoryLinkRequest)->Unit={}) {
+    // The account switch replaces the entire NavHost. Carry only a destination across it.
+    val returnRoute = rememberSaveable { mutableStateOf<String?>(null) }
     val account by viewModel.account.collectAsState()
     // Saved quiz options contain translated text; never restore a previous language's unfinished quiz.
     // The account ViewModel and its pending learning writes remain outside this UI key.
@@ -40,12 +43,12 @@ fun TalesApp(viewModel: LearningViewModel = viewModel(),dailyPlanRequest: Long=0
     val ready by viewModel.ready.collectAsState()
     if (!ready || snapshot.ownerId != (account.userId ?: "guest")) { Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { TaleLoading() }; return }
     FirstLanguageGate(snapshot.onboardingDone) {
-        key(account.scope, SupportLanguage.code) {TalesAccountApp(viewModel,dailyPlanRequest,storyLinkRequest,onStoryLinkHandled)}
+        key(account.scope, SupportLanguage.code) {TalesAccountApp(viewModel,returnRoute,dailyPlanRequest,storyLinkRequest,onStoryLinkHandled)}
     }
 }
 
 @Composable
-private fun TalesAccountApp(viewModel: LearningViewModel,dailyPlanRequest: Long,storyLinkRequest: StoryLinkRequest?,onStoryLinkHandled: (StoryLinkRequest)->Unit) {
+private fun TalesAccountApp(viewModel: LearningViewModel, returnRoute: MutableState<String?>,dailyPlanRequest: Long,storyLinkRequest: StoryLinkRequest?,onStoryLinkHandled: (StoryLinkRequest)->Unit) {
     val account by viewModel.account.collectAsState()
     val content: ContentViewModel = viewModel(key = "content-${SupportLanguage.code}")
     LaunchedEffect(content) { if (content.ready.value) content.restoreLanguage() }
@@ -95,6 +98,26 @@ private fun TalesAccountApp(viewModel: LearningViewModel,dailyPlanRequest: Long,
     if(!ready || !contentReady || snapshot.ownerId!=(account.userId?:"guest")) { Box(Modifier.fillMaxSize(),contentAlignment=Alignment.Center) { TaleLoading() }; return }
     val startDestination=rememberSaveable {if(snapshot.onboardingDone) "main" else if(account.userId==null) "welcome" else "onboarding"}
     val nav=rememberNavController()
+    fun plans(source: PaywallSource, story: String = "", preferred: Plan? = null) =
+        "energy/${source.name}?story=$story&plan=${preferred?.name.orEmpty()}"
+    LaunchedEffect(account.userId, account.needsSignIn, snapshot.onboardingDone, returnRoute.value) {
+        if (account.userId != null && !account.needsSignIn && snapshot.onboardingDone) {
+            returnRoute.value?.let { route ->
+                if (nav.currentDestination?.route == "onboarding") nav.navigate("main") { popUpTo("onboarding") { inclusive = true } }
+                returnRoute.value = null
+                nav.navigate(route)
+            }
+        }
+    }
+    // An approval can arrive after leaving Play or after restarting the app. Never interrupt a reader.
+    val currentEntry by nav.currentBackStackEntryAsState()
+    LaunchedEffect(monetizationUi.receipt, currentEntry, snapshot.onboardingDone) {
+        val receipt = monetizationUi.receipt as? Receipt.Purchased ?: return@LaunchedEffect
+        if (snapshot.onboardingDone && currentEntry?.destination?.route in setOf("main", "account") &&
+            monetizationUi.premium && !account.needsSignIn && account.userId != null && returnRoute.value == null) {
+            nav.navigate(plans(PaywallSource.ACCOUNT, receipt.story.orEmpty()))
+        }
+    }
     fun completedExit(id: String, active: ()->Boolean, next: ()->Unit) {
         val expected=account.scope
         val entry=nav.currentBackStackEntry?.id
@@ -185,15 +208,19 @@ private fun TalesAccountApp(viewModel: LearningViewModel,dailyPlanRequest: Long,
     }
     TaleAlertHost(alerts) {
     LearningWriteHost(writeError,viewModel::retryLearningWrites) {
+        val opensOffline=remember(monetizationUi.energy,monetizationUi.policyEnabled,account.userId) {
+            {story: String -> monetizationUi.opensOffline(story,account.userId==null)}
+        }
+        androidx.compose.runtime.CompositionLocalProvider(LocalOpensOffline provides opensOffline) {
         NavHost(navController=nav,startDestination=startDestination,enterTransition={taleEnter},exitTransition={taleExit},popEnterTransition={talepopEnter},popExitTransition={talePopExit}) {
             composable("welcome") {WelcomeScreen(account,onGuest={nav.navigate("onboarding") {popUpTo("welcome") {inclusive=true}}},onEmail={nav.navigate("account")},onGoogle=::google)}
-            composable("onboarding") { OnboardingScreen { level,genre,goal -> viewModel.completeOnboarding(level,genre,goal); nav.navigate("main") { popUpTo("onboarding") { inclusive=true } };LearningContent.recommendedStory(level,genre)?.let {nav.navigate("reader/${it.id}")} } }
+            composable("onboarding") { OnboardingScreen { level,genre,goal -> viewModel.completeOnboarding(level,genre,goal); nav.navigate("main") { popUpTo("onboarding") { inclusive=true } };if (returnRoute.value == null) LearningContent.recommendedStory(level,genre)?.let {nav.navigate("reader/${it.id}")} } }
             composable("main") {
                 // The column takes the status bar inset, so the tabs' Scaffold does not pad it a second time under the connection bar.
                 val contentStatus by content.status.collectAsState()
                 val library=LibraryActions(refreshing=contentStatus.busy && contentStatus.downloading==null,onRefresh={content.refresh(userInitiated=true)},onDownloads={nav.navigate("downloads")})
                 Column(Modifier.fillMaxSize().statusBarsPadding()) {
-                    if(BuildConfig.MONETIZATION_ENABLED && selectedTab!=2) EnergyStatusButton(monetization) {nav.navigate("energy")}
+                    if(BuildConfig.MONETIZATION_ENABLED && selectedTab!=2) EnergyStatusButton(monetization) {nav.navigate(plans(PaywallSource.BAR))}
                     if(selectedTab==1) ContentConnectionBar(content)
                     Box(Modifier.weight(1f)) {
                         MainTabs(snapshot,selectedTab,{selectedTab=it},onOpenStory={nav.navigate("story/$it")},onOpenWords={nav.navigate("words")},onLessonComplete=viewModel::completeLesson,onWordReviewed={id,correct -> viewModel.reviewWord(id,correct)},onRead={id -> val revision=snapshot.resumeRevision(id); nav.navigate("reader/$id"+(revision?.let {"?revision=$it"}?:""))},onPractice=::practice,onSettings={nav.navigate("settings")},onAccount={nav.navigate("account")},launchId=launchId,launchWords=launchWords,onLaunchConsumed={launchId=null},onDailyPlan=::dailyPlan,onSessionStart={id,kind,count ->viewModel.beginSession(id,kind,count,null)},onCheckpoint=viewModel::checkpointSession,onSessionAbandoned=viewModel::abandonSession,onCompletedExit=::completedExit,library=library,
@@ -218,9 +245,6 @@ private fun TalesAccountApp(viewModel: LearningViewModel,dailyPlanRequest: Long,
             }
             composable("reader/{storyId}?listen={listen}&revision={revision}",arguments=listOf(navArgument("storyId") {type=NavType.StringType},navArgument("listen") {type=NavType.BoolType;defaultValue=false},navArgument("revision") {type=NavType.StringType;defaultValue=""})) { entry ->
                 val storyId = entry.arguments?.getString("storyId")
-                ReaderEnergyAccess(monetization,storyId.orEmpty(),account.userId==null,
-                    onAccount={nav.navigate("account")},onBack={nav.popBackStack()}) {
-
                 val retainedRevision = entry.savedStateHandle.get<String>("reader_revision") ?: entry.arguments?.getString("revision")?.takeIf {it.isNotBlank()}
                 val initial = retainedRevision?.let(LearningContent::revision) ?: LearningContent.storyById[storyId]
                 var selectedStory by remember(entry) { mutableStateOf(initial?.takeIf { it.sentences.isNotEmpty() }) }
@@ -229,6 +253,11 @@ private fun TalesAccountApp(viewModel: LearningViewModel,dailyPlanRequest: Long,
                     ContentDownloadScreen(content,initial,onBack={nav.popBackStack()},onReady={selectedStory=it})
                 }
                 selectedStory?.let { story ->
+                    ReaderEnergyAccess(monetization,story.id,account.userId==null || account.needsSignIn,
+                        onAccount={returnRoute.value="reader/${story.id}"; nav.navigate("account")},
+                        onPlans={nav.navigate(plans(PaywallSource.LIMIT, story.id))},
+                        onOpened={id -> nav.navigate("reader/$id") { popUpTo(entry.destination.id) { inclusive=true } }},
+                        onBack={nav.popBackStack()}) {
                     LaunchedEffect(story.revisionId) {entry.savedStateHandle["reader_revision"]=story.revisionId}
                     DisposableEffect(story) { LearningContent.pin(story); onDispose { LearningContent.unpin(story) } }
                     val sessionId=rememberSaveable(story.revisionId) {java.util.UUID.randomUUID().toString()}
@@ -239,21 +268,63 @@ private fun TalesAccountApp(viewModel: LearningViewModel,dailyPlanRequest: Long,
                 }
             }
             }
-            composable("energy") {EnergyScreen(monetization,account.userId==null,onAccount={nav.navigate("account")},onBack={nav.popBackStack()})}
+            composable("energy/{source}?story={story}&plan={plan}", arguments=listOf(
+                navArgument("story") { defaultValue = "" }, navArgument("plan") { defaultValue = "" }
+            )) { entry ->
+                val source = PaywallSource.valueOf(checkNotNull(entry.arguments?.getString("source")))
+                val story = entry.arguments?.getString("story").orEmpty()
+                val preferred = Plan.entries.find { it.name == entry.arguments?.getString("plan") }
+                EnergyScreen(monetization, account.userId == null || account.needsSignIn, source, preferred,
+                    story.ifBlank { null }, onAccount = { plan ->
+                        returnRoute.value = plans(source, story, plan)
+                        nav.navigate("account")
+                    }, onBack = { nav.popBackStack() }, onRead = { id ->
+                        // Replace the refused reader too, so its saved denial cannot swallow the first tap.
+                        val previous = nav.previousBackStackEntry?.takeIf {
+                            it.destination.route?.startsWith("reader/") == true && it.arguments?.getString("storyId") == id
+                        }
+                        val listen = previous?.arguments?.getBoolean("listen") == true
+                        val revision = previous?.arguments?.getString("revision").orEmpty()
+                        if (id in LearningContent.storyById) nav.navigate("reader/$id?listen=$listen&revision=$revision") {
+                            popUpTo(previous?.destination?.id ?: entry.destination.id) { inclusive = true }
+                        } else dailyPlan()
+                    })
+            }
             composable("reading-result/{storyId}?revision={revision}&session={session}",arguments=listOf(navArgument("session") {type=NavType.StringType;defaultValue=""},navArgument("storyId") {type=NavType.StringType},navArgument("revision") {type=NavType.StringType;defaultValue=""})) {entry ->
                 androidx.activity.compose.BackHandler {dailyPlan()}
                 val play=com.yurken.englishtales.play.LocalPlayStoreFeatures.current
+                val session = entry.arguments?.getString("session").orEmpty()
+                val first by viewModel.firstReadingSession.collectAsState()
+                var dismissed by rememberSaveable(session) { mutableStateOf(false) }
                 val finished=snapshot.storyProgress.values.count {it>=100}
                 LaunchedEffect(finished) {play?.onStoryFinished(finished)}
                 (entry.arguments?.getString("revision")?.let(LearningContent::revision) ?: LearningContent.storyById[entry.arguments?.getString("storyId")])?.let {story -> ReadingResultScreen(story,snapshot,onPractice={ids ->
                     val newWords=ids.filterNot {it in snapshot.savedWordIds}
                     if(newWords.isNotEmpty()) viewModel.saveWords(newWords)
                     practice(ids)
-                },onDailyPlan={completedExit(entry.arguments?.getString("session").orEmpty(),{true},::dailyPlan)},onBack=::dailyPlan) }
+                },onDailyPlan={completedExit(entry.arguments?.getString("session").orEmpty(),{true},::dailyPlan)},onBack=::dailyPlan, invitation = {
+                    if (BuildConfig.MONETIZATION_ENABLED && PremiumBilling.configured && finished <= 1 &&
+                        showInvitation(session, first, dismissed, monetizationUi, System.currentTimeMillis())) {
+                        FirstStoryCard(open = { dismissed = true; nav.navigate(plans(PaywallSource.FIRST_STORY)) },
+                            dismiss = { dismissed = true })
+                    }
+                }) }
             }
             composable("settings") {LearningSettingsScreen(snapshot,onBack={nav.popBackStack()},onSave={level,genre,goal,name ->viewModel.updatePreferences(level,genre,goal,name);nav.popBackStack()})}
             composable("downloads") {ContentDownloadsScreen(content,onBack={nav.popBackStack()})}
-            composable("account") {AccountScreen(account,onBack={nav.popBackStack()},onSignIn=viewModel::signIn,onSignOut=viewModel::signOut,onGoogle=::google,onTransfer=viewModel::transferGuestProgress,onSync=viewModel::syncNow,onResolvePreferences=viewModel::resolvePreferences,onSignUp=viewModel::signUp,onRecovery=viewModel::requestRecovery,onCompleteCode=viewModel::completeEmailCode,onResendCode=viewModel::resendEmailCode,onCancelCode=viewModel::cancelEmailCode,onDeleteAccount={if(!account.busy && !account.needsSignIn && account.userId!=null) {leagues.accountChanged(null);viewModel.deleteAccount()}},onGuest={
+            composable("account") {
+                fun leaveAccount() { returnRoute.value = null; nav.popBackStack() }
+                androidx.activity.compose.BackHandler { leaveAccount() }
+                AccountScreen(account,onBack=::leaveAccount, premium = {
+                    if (BuildConfig.MONETIZATION_ENABLED && returnRoute.value == null) {
+                        PremiumDetails(monetizationUi)
+                        if (monetizationUi.purchasePending)
+                            EnergyButton(R.string.energy_refresh, "check_pending", monetization::verifyPremium, !monetizationUi.busy)
+                        else if (monetizationUi.canOffer && PremiumBilling.configured)
+                            EnergyButton(R.string.p_plans, "account_plans", { nav.navigate(plans(PaywallSource.ACCOUNT)) })
+                    }
+                },onSignIn=viewModel::signIn,onSignOut=viewModel::signOut,onGoogle=::google,onTransfer=viewModel::transferGuestProgress,onSync=viewModel::syncNow,onResolvePreferences=viewModel::resolvePreferences,onSignUp=viewModel::signUp,onRecovery=viewModel::requestRecovery,onCompleteCode=viewModel::completeEmailCode,onResendCode=viewModel::resendEmailCode,onCancelCode=viewModel::cancelEmailCode,onDeleteAccount={if(!account.busy && !account.needsSignIn && account.userId!=null) {leagues.accountChanged(null);viewModel.deleteAccount()}},onGuest={
+                returnRoute.value = null
                 if(snapshot.onboardingDone) nav.popBackStack() else nav.navigate("onboarding") {popUpTo("welcome") {inclusive=true}}
             })}
             composable("league") {LeagueScreen(leagueState,snapshot.displayName,onBack={nav.popBackStack()},onRefresh={leagues.refresh(leagueUser)},
@@ -262,6 +333,7 @@ private fun TalesAccountApp(viewModel: LearningViewModel,dailyPlanRequest: Long,
                 friends=friendState,friendActions=FriendActions({leagues.refreshFriends(leagueUser)},{leagues.createCode(leagueUser)},
                     {leagues.addFriend(leagueUser,it)},{leagues.removeFriend(leagueUser,it)},{leagues.reportName(leagueUser,it)}))}
             composable("words") { SavedWordsScreen(snapshot,onBack={nav.popBackStack()},onRemoveWord=viewModel::removeWord,onBrowse={selectedTab=1;nav.popBackStack("main",false)},onReview=::practice) }
+        }
         }
     }
     }

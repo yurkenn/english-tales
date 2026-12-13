@@ -1,0 +1,10 @@
+<resources>
+    <string name="board_group">Jogos animados</string>
+    <string name="board_undo">Desfazer</string>
+    <string name="board_edit">Corrigir</string>
+    <string name="board_restart">Reiniciar rodada</string>
+    <string name="board_warning">Começar de novo? Seu melhor resultado será mantido.</string>
+    <string name="board_explain">Ganhe uma estrela por tarefa correta na primeira tentativa.</string>
+    <string name="board_first">Primeira tentativa</string>
+    <string name="board_fixed">Após praticar</string>
+</resources>

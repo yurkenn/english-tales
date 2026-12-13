@@ -1,0 +1,397 @@
+{
+  "schemaVersion": 1,
+  "id": "scoops",
+  "engine": "stack",
+  "round": 1,
+  "level": "A1",
+  "locales": [
+    "en",
+    "tr",
+    "es",
+    "pt",
+    "id",
+    "ar",
+    "vi",
+    "hi",
+    "ru",
+    "bn",
+    "ur",
+    "th"
+  ],
+  "title": {
+    "en": "Scoops by the sea",
+    "tr": "Dondurma tezgâhı",
+    "es": "Helados junto al mar",
+    "pt": "Sorvete à beira-mar",
+    "id": "Es krim di tepi laut",
+    "ar": "مثلجات على الشاطئ",
+    "vi": "Kem bên bờ biển",
+    "hi": "समुद्र किनारे आइसक्रीम",
+    "ru": "Мороженое у моря",
+    "bn": "সাগরপাড়ের আইসক্রিম",
+    "ur": "ساحل پر آئس کریم",
+    "th": "ไอศกรีมริมทะเล"
+  },
+  "assets": {
+    "background": "backdrop",
+    "base": "cone",
+    "mascot": "mimo",
+    "hosts": [
+      "ece",
+      "can"
+    ]
+  },
+  "items": [
+    {
+      "id": "berry",
+      "name": {
+        "en": "Strawberry",
+        "tr": "Çilek",
+        "es": "Fresa",
+        "pt": "Morango",
+        "id": "Stroberi",
+        "ar": "فراولة",
+        "vi": "Dâu tây",
+        "hi": "स्ट्रॉबेरी",
+        "ru": "Клубника",
+        "bn": "স্ট্রবেরি",
+        "ur": "اسٹرابیری",
+        "th": "สตรอว์เบอร์รี"
+      }
+    },
+    {
+      "id": "choc",
+      "name": {
+        "en": "Chocolate",
+        "tr": "Çikolata",
+        "es": "Chocolate",
+        "pt": "Chocolate",
+        "id": "Cokelat",
+        "ar": "شوكولاتة",
+        "vi": "Sô cô la",
+        "hi": "चॉकलेट",
+        "ru": "Шоколад",
+        "bn": "চকলেট",
+        "ur": "چاکلیٹ",
+        "th": "ช็อกโกแลต"
+      }
+    },
+    {
+      "id": "lemon",
+      "name": {
+        "en": "Lemon",
+        "tr": "Limon",
+        "es": "Limón",
+        "pt": "Limão",
+        "id": "Lemon",
+        "ar": "ليمون",
+        "vi": "Chanh",
+        "hi": "नींबू",
+        "ru": "Лимон",
+        "bn": "লেবু",
+        "ur": "لیموں",
+        "th": "เลมอน"
+      }
+    }
+  ],
+  "limit": 3,
+  "ui": {
+    "how": {
+      "en": "Tap a flavour for each scoop. Build from the bottom up.",
+      "tr": "Her top için bir tada dokun. Külahı alttan üste doldur.",
+      "es": "Toca un sabor por bola. Llena el cono de abajo arriba.",
+      "pt": "Toque em um sabor por bola. Monte a casquinha de baixo para cima.",
+      "id": "Ketuk satu rasa untuk tiap sendok. Susun dari bawah ke atas.",
+      "ar": "المس نكهة لكل كرة. املأ البوق من الأسفل إلى الأعلى.",
+      "vi": "Chạm vào một vị cho mỗi viên. Xếp từ dưới lên.",
+      "hi": "हर स्कूप के लिए एक स्वाद चुनें। कोन नीचे से ऊपर भरें।",
+      "ru": "Нажимай на вкус для каждого шарика. Собирай рожок снизу вверх.",
+      "bn": "প্রতি স্কুপে একটি স্বাদে ট্যাপ করো। নিচ থেকে ওপরে সাজাও।",
+      "ur": "ہر اسکوپ کے لیے ایک ذائقے پر ٹیپ کریں۔ کون نیچے سے اوپر بھریں۔",
+      "th": "แตะรสชาติสำหรับแต่ละลูก เรียงจากล่างขึ้นบน"
+    },
+    "submit": {
+      "en": "Serve",
+      "tr": "Servis et",
+      "es": "Servir",
+      "pt": "Servir",
+      "id": "Sajikan",
+      "ar": "قدّم المثلجات",
+      "vi": "Phục vụ",
+      "hi": "परोसें",
+      "ru": "Подать",
+      "bn": "পরিবেশন করো",
+      "ur": "پیش کریں",
+      "th": "เสิร์ฟ"
+    },
+    "empty": {
+      "en": "Empty cone",
+      "tr": "Külah boş",
+      "es": "Cono vacío",
+      "pt": "Casquinha vazia",
+      "id": "Kerucut kosong",
+      "ar": "البوق فارغ",
+      "vi": "Ốc quế trống",
+      "hi": "खाली कोन",
+      "ru": "Пустой рожок",
+      "bn": "খালি কোন",
+      "ur": "خالی کون",
+      "th": "โคนว่าง"
+    },
+    "order": {
+      "en": "Bottom to top",
+      "tr": "Alttan üste",
+      "es": "De abajo arriba",
+      "pt": "De baixo para cima",
+      "id": "Bawah ke atas",
+      "ar": "من الأسفل إلى الأعلى",
+      "vi": "Từ dưới lên",
+      "hi": "नीचे से ऊपर",
+      "ru": "Снизу вверх",
+      "bn": "নিচ থেকে ওপরে",
+      "ur": "نیچے سے اوپر",
+      "th": "ล่างขึ้นบน"
+    },
+    "short": {
+      "en": "Still missing {n}!",
+      "tr": "{n} top daha sığar!",
+      "es": "¡Todavía faltan {n}!",
+      "pt": "Ainda faltam {n}!",
+      "id": "Masih kurang {n}!",
+      "ar": "العدد الناقص: {n}!",
+      "vi": "Còn thiếu {n} viên!",
+      "hi": "अभी {n} कम हैं!",
+      "ru": "Не хватает ещё {n}!",
+      "bn": "আরও {n}টি বাকি!",
+      "ur": "ابھی {n} کم ہیں!",
+      "th": "ยังขาดอีก {n} ลูก!"
+    },
+    "extra": {
+      "en": "{n} too many! The tower is leaning.",
+      "tr": "{n} top fazla! Kule yana yattı.",
+      "es": "Sobran {n}. ¡La torre se inclina!",
+      "pt": "Há {n} a mais! A torre está inclinada.",
+      "id": "Kelebihan {n}! Menaranya miring.",
+      "ar": "العدد الزائد: {n}! البرج يميل.",
+      "vi": "Thừa {n} viên! Tháp kem nghiêng rồi.",
+      "hi": "{n} ज़्यादा हैं! मीनार झुक रही है।",
+      "ru": "Лишних шариков: {n}! Башня накренилась.",
+      "bn": "{n}টি বেশি! টাওয়ার হেলে পড়ছে।",
+      "ur": "{n} زیادہ ہیں! مینار جھک رہا ہے۔",
+      "th": "เกินมา {n} ลูก! หอไอศกรีมเอียงแล้ว"
+    },
+    "swap": {
+      "en": "A spare scoop rolled off. Still missing {name}.",
+      "tr": "Fazla top yuvarlandı. {name} eksik kaldı.",
+      "es": "Una bola de más rodó y cayó. Falta este sabor: {name}.",
+      "pt": "Uma bola extra rolou e caiu. Falta o sabor {name}.",
+      "id": "Satu bola berlebih jatuh menggelinding. Rasa yang kurang: {name}.",
+      "ar": "تدحرجت كرة زائدة وسقطت. النكهة الناقصة: {name}.",
+      "vi": "Một viên thừa lăn xuống. Còn thiếu vị {name}.",
+      "hi": "एक अतिरिक्त स्कूप लुढ़क गया। यह स्वाद कम है: {name}।",
+      "ru": "Лишний шарик скатился. Не хватает вкуса «{name}».",
+      "bn": "একটি বাড়তি স্কুপ গড়িয়ে পড়ল। যে স্বাদটি কম: {name}।",
+      "ur": "ایک اضافی اسکوپ لڑھک گیا۔ یہ ذائقہ کم ہے: {name}۔",
+      "th": "ลูกที่เกินกลิ้งตกไป ยังขาดรส{name}"
+    },
+    "layer": {
+      "en": "That scoop is slipping. Check the layers from the bottom up.",
+      "tr": "Bir top kayıyor. Sırayı alttan üste kontrol et.",
+      "es": "Una bola resbala. Revisa las capas de abajo arriba.",
+      "pt": "Uma bola está escorregando. Confira as camadas de baixo para cima.",
+      "id": "Satu bola tergelincir. Periksa urutan dari bawah ke atas.",
+      "ar": "كرة تنزلق. راجع الطبقات من الأسفل إلى الأعلى.",
+      "vi": "Một viên đang trượt. Kiểm tra từ dưới lên.",
+      "hi": "एक स्कूप फिसल रहा है। नीचे से ऊपर क्रम जाँचें।",
+      "ru": "Шарик съезжает. Проверь порядок снизу вверх.",
+      "bn": "একটি স্কুপ পিছলে যাচ্ছে। নিচ থেকে ওপরে ক্রম দেখো।",
+      "ur": "ایک اسکوپ پھسل رہا ہے۔ نیچے سے اوپر ترتیب دیکھیں۔",
+      "th": "ไอศกรีมกำลังลื่น ดูลำดับจากล่างขึ้นบน"
+    }
+  },
+  "steps": [
+    {
+      "speaker": "ece",
+      "cue": {
+        "en": "Two scoops, please. One lemon and one strawberry.",
+        "tr": "İki top lütfen. Biri limonlu, biri çilekli.",
+        "es": "Dos bolas, por favor. Una de limón y una de fresa.",
+        "pt": "Duas bolas, por favor. Uma de limão e uma de morango.",
+        "id": "Dua sendok, ya. Satu lemon dan satu stroberi.",
+        "ar": "كرتان من فضلك. واحدة بالليمون وأخرى بالفراولة.",
+        "vi": "Cho mình hai viên. Một chanh và một dâu tây.",
+        "hi": "कृपया दो स्कूप। एक नींबू और एक स्ट्रॉबेरी।",
+        "ru": "Два шарика, пожалуйста. Один лимонный и один клубничный.",
+        "bn": "দয়া করে দুই স্কুপ। একটি লেবু আর একটি স্ট্রবেরি।",
+        "ur": "براہ کرم دو اسکوپ۔ ایک لیموں اور ایک اسٹرابیری۔",
+        "th": "ขอสองลูก เลมอนหนึ่งลูกและสตรอว์เบอร์รีหนึ่งลูก"
+      },
+      "accent": [
+        "Two",
+        "one",
+        "one"
+      ],
+      "accepted": [
+        [
+          "lemon",
+          "berry"
+        ],
+        [
+          "berry",
+          "lemon"
+        ]
+      ],
+      "hint": {
+        "en": "One yellow scoop and one pink scoop. Either can go first.",
+        "tr": "Bir sarı ve bir pembe top. İstediğinle başla.",
+        "es": "Una amarilla y una rosa, en cualquier orden.",
+        "pt": "Uma amarela e uma rosa, em qualquer ordem.",
+        "id": "Satu kuning dan satu merah muda. Urutannya bebas.",
+        "ar": "كرة صفراء وأخرى وردية. ابدأ بأيهما شئت.",
+        "vi": "Một viên vàng và một viên hồng, thứ tự tùy ý.",
+        "hi": "एक पीला और एक गुलाबी। कोई भी पहले रखें।",
+        "ru": "Один жёлтый и один розовый. Начни с любого.",
+        "bn": "একটি হলুদ আর একটি গোলাপি। যেকোনোটি আগে দাও।",
+        "ur": "ایک پیلا اور ایک گلابی۔ کوئی بھی پہلے رکھیں۔",
+        "th": "สีเหลืองหนึ่งลูก สีชมพูหนึ่งลูก เริ่มสีไหนก็ได้"
+      },
+      "success": {
+        "en": "One of each! That’s my summer cone.",
+        "tr": "İkisinden de birer top! Tam yazlık bir külah.",
+        "es": "¡Una de cada sabor! Mi cono de verano.",
+        "pt": "Uma de cada! Minha casquinha de verão.",
+        "id": "Masing-masing satu! Es krim musim panasku.",
+        "ar": "واحدة من كل نكهة! هذه مثلجاتي الصيفية.",
+        "vi": "Mỗi vị một viên! Kem mùa hè của mình.",
+        "hi": "दोनों का एक-एक! मेरा गर्मियों वाला कोन।",
+        "ru": "По одному каждого вкуса! Мой летний рожок.",
+        "bn": "দুটোরই একটি করে! আমার গরমের আইসক্রিম।",
+        "ur": "دونوں کا ایک ایک! میری گرمیوں کی آئس کریم۔",
+        "th": "อย่างละลูก! ไอศกรีมหน้าร้อนของฉัน"
+      }
+    },
+    {
+      "speaker": "can",
+      "cue": {
+        "en": "Three scoops, please. One scoop of chocolate and two scoops of lemon.",
+        "tr": "Üç top lütfen. Bir top çikolatalı, iki top limonlu.",
+        "es": "Tres bolas, por favor. Una de chocolate y dos de limón.",
+        "pt": "Três bolas, por favor. Uma de chocolate e duas de limão.",
+        "id": "Tiga sendok, ya. Satu cokelat dan dua lemon.",
+        "ar": "ثلاث كرات من فضلك. واحدة بالشوكولاتة واثنتان بالليمون.",
+        "vi": "Cho mình ba viên. Một sô cô la và hai chanh.",
+        "hi": "कृपया तीन स्कूप। एक चॉकलेट और दो नींबू।",
+        "ru": "Три шарика, пожалуйста. Один шоколадный и два лимонных.",
+        "bn": "দয়া করে তিন স্কুপ। এক স্কুপ চকলেট আর দুই স্কুপ লেবু।",
+        "ur": "براہ کرم تین اسکوپ۔ ایک چاکلیٹ اور دو لیموں۔",
+        "th": "ขอสามลูก ช็อกโกแลตหนึ่งลูกและเลมอนสองลูก"
+      },
+      "accent": [
+        "One",
+        "two"
+      ],
+      "accepted": [
+        [
+          "choc",
+          "lemon",
+          "lemon"
+        ],
+        [
+          "lemon",
+          "choc",
+          "lemon"
+        ],
+        [
+          "lemon",
+          "lemon",
+          "choc"
+        ]
+      ],
+      "hint": {
+        "en": "Tap lemon twice and chocolate once, in any order.",
+        "tr": "Sıra serbest. Limona iki kez, çikolataya bir kez dokun.",
+        "es": "Toca limón dos veces y chocolate una vez, en cualquier orden.",
+        "pt": "Toque duas vezes em limão e uma em chocolate, em qualquer ordem.",
+        "id": "Ketuk lemon dua kali dan cokelat sekali, bebas urutannya.",
+        "ar": "المس الليمون مرتين والشوكولاتة مرة بأي ترتيب.",
+        "vi": "Chạm chanh hai lần và sô cô la một lần, thứ tự tùy ý.",
+        "hi": "नींबू दो बार और चॉकलेट एक बार दबाएँ, किसी भी क्रम में।",
+        "ru": "Нажми на лимон дважды, на шоколад один раз. Порядок любой.",
+        "bn": "যেকোনো ক্রমে লেবুতে দুবার আর চকলেটে একবার ট্যাপ করো।",
+        "ur": "کسی بھی ترتیب میں لیموں پر دو بار اور چاکلیٹ پر ایک بار ٹیپ کریں۔",
+        "th": "แตะเลมอนสองครั้งและช็อกโกแลตหนึ่งครั้ง ลำดับใดก็ได้"
+      },
+      "success": {
+        "en": "Two lemon scoops! My tongue is tingling.",
+        "tr": "İki top limonlu! Dilim karıncalandı.",
+        "es": "¡Dos de limón! Me hace cosquillas la lengua.",
+        "pt": "Duas de limão! Minha língua está formigando.",
+        "id": "Dua lemon! Lidahku geli.",
+        "ar": "كرتان بالليمون! أشعر بوخز في لساني.",
+        "vi": "Hai viên chanh! Lưỡi mình tê tê.",
+        "hi": "नींबू के दो स्कूप! मेरी जीभ में झुनझुनी हो रही है।",
+        "ru": "Два лимонных! У меня аж язык щиплет.",
+        "bn": "দুই স্কুপ লেবু! জিভ শিরশির করছে।",
+        "ur": "لیموں کے دو اسکوپ! زبان میں سنسناہٹ ہو رہی ہے۔",
+        "th": "เลมอนสองลูก! ลิ้นยิบ ๆ เลย"
+      }
+    },
+    {
+      "speaker": "mimo",
+      "cue": {
+        "en": "Strawberry on top, chocolate in the middle and lemon at the bottom. Three scoops!",
+        "tr": "En üstte çilek, ortada çikolata ve en altta limon. Üç top!",
+        "es": "Fresa arriba, chocolate en medio y limón abajo. ¡Tres bolas!",
+        "pt": "Morango em cima, chocolate no meio e limão embaixo. Três bolas!",
+        "id": "Stroberi di atas, cokelat di tengah dan lemon di bawah. Tiga sendok!",
+        "ar": "الفراولة في الأعلى والشوكولاتة في الوسط والليمون في الأسفل. ثلاث كرات!",
+        "vi": "Dâu tây trên cùng, sô cô la ở giữa và chanh dưới cùng. Ba viên!",
+        "hi": "ऊपर स्ट्रॉबेरी, बीच में चॉकलेट और नीचे नींबू। तीन स्कूप!",
+        "ru": "Клубника сверху, шоколад посередине, лимон снизу. Три шарика!",
+        "bn": "ওপরে স্ট্রবেরি, মাঝে চকলেট আর নিচে লেবু। তিন স্কুপ!",
+        "ur": "اوپر اسٹرابیری، درمیان میں چاکلیٹ اور نیچے لیموں۔ تین اسکوپ!",
+        "th": "สตรอว์เบอร์รีบนสุด ช็อกโกแลตตรงกลาง เลมอนล่างสุด สามลูก!"
+      },
+      "accent": [
+        "top",
+        "middle",
+        "bottom"
+      ],
+      "accepted": [
+        [
+          "lemon",
+          "choc",
+          "berry"
+        ]
+      ],
+      "hint": {
+        "en": "Start at the bottom. Lemon first, then chocolate, then strawberry.",
+        "tr": "En alttan başla. Önce limon, sonra çikolata, en son çilek.",
+        "es": "Empieza por abajo. Primero limón, luego chocolate y al final fresa.",
+        "pt": "Comece por baixo. Limão, depois chocolate e por último morango.",
+        "id": "Mulai dari bawah. Lemon, lalu cokelat, terakhir stroberi.",
+        "ar": "ابدأ من الأسفل. الليمون ثم الشوكولاتة ثم الفراولة.",
+        "vi": "Bắt đầu từ dưới. Chanh, rồi sô cô la, cuối cùng là dâu tây.",
+        "hi": "नीचे से शुरू करें। पहले नींबू, फिर चॉकलेट, फिर स्ट्रॉबेरी।",
+        "ru": "Начни снизу. Сначала лимон, потом шоколад и клубника.",
+        "bn": "নিচ থেকে শুরু করো। লেবু, তারপর চকলেট, শেষে স্ট্রবেরি।",
+        "ur": "نیچے سے شروع کریں۔ پہلے لیموں، پھر چاکلیٹ، پھر اسٹرابیری۔",
+        "th": "เริ่มจากด้านล่าง เลมอน ตามด้วยช็อกโกแลต แล้วสตรอว์เบอร์รี"
+      },
+      "success": {
+        "en": "A strawberry hat for my tower!",
+        "tr": "Kuleme çilekli bir şapka!",
+        "es": "¡Un sombrero de fresa para mi torre!",
+        "pt": "Um chapéu de morango para a minha torre!",
+        "id": "Topi stroberi untuk menaraku!",
+        "ar": "قبعة فراولة لبرجي!",
+        "vi": "Mũ dâu tây cho tháp kem!",
+        "hi": "मेरी मीनार पर स्ट्रॉबेरी की टोपी!",
+        "ru": "Клубничная шляпа для моей башни!",
+        "bn": "আমার টাওয়ারের জন্য স্ট্রবেরির টুপি!",
+        "ur": "میرے مینار کے لیے اسٹرابیری کی ٹوپی!",
+        "th": "หมวกสตรอว์เบอร์รีบนหอไอศกรีม!"
+      }
+    }
+  ]
+}

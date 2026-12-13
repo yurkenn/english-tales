@@ -1,0 +1,10 @@
+<resources>
+    <string name="board_group">متحرک کھیل</string>
+    <string name="board_undo">واپس لیں</string>
+    <string name="board_edit">درست کریں</string>
+    <string name="board_restart">راؤنڈ دوبارہ شروع کریں</string>
+    <string name="board_warning">دوبارہ شروع کریں؟ بہترین نتیجہ محفوظ رہے گا۔</string>
+    <string name="board_explain">پہلی کوشش میں ہر درست کام پر ایک ستارہ ملتا ہے۔</string>
+    <string name="board_first">پہلی کوشش میں</string>
+    <string name="board_fixed">مشق کے بعد</string>
+</resources>

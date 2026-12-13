@@ -4,7 +4,7 @@ import android.app.Activity
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
-import com.revenuecat.purchases.Package
+import com.revenuecat.purchases.models.GoogleSubscriptionOption
 import com.yurken.englishtales.BuildConfig
 import com.yurken.englishtales.ads.CompletionAds
 import com.yurken.englishtales.ads.EnergyAdOutcome
@@ -28,99 +28,187 @@ class MonetizationViewModel(application: Application): AndroidViewModel(applicat
     private var scope=Long.MIN_VALUE
     private var legacy=emptySet<String>()
     @Volatile private var generation=0L
-    private var lastPremiumCheck=0L
+    @Volatile private var lastPremiumCheck=0L
     private val mutable=MutableStateFlow(MonetizationUi())
-    val state: StateFlow<MonetizationUi> = mutable
-    private fun signal(event: MonetizationEvent) {viewModelScope.launch(Dispatchers.IO) {ProductAnalytics.get(getApplication()).monetization(event)}}
-    fun paywallViewed() {signal(MonetizationEvent.PAYWALL)}
+    internal val state: StateFlow<MonetizationUi> = mutable
+    private var options = emptyMap<PremiumOffer, GoogleSubscriptionOption>()
+    private var checkout: Checkout? = null
+
+    private fun signal(event: MonetizationEvent, source: PaywallSource? = null, plan: Plan? = null) {
+        viewModelScope.launch(Dispatchers.IO) { ProductAnalytics.get(getApplication()).monetization(event, source, plan) }
+    }
+    internal fun paywallViewed(source: PaywallSource) {
+        if (mutable.value.priced) signal(MonetizationEvent.PAYWALL, source)
+    }
+    internal fun select(source: PaywallSource, plan: Plan) = signal(MonetizationEvent.SELECT, source, plan)
+    internal fun dismissReceipt() { mutable.value = mutable.value.copy(receipt = null) }
 
     fun bind(owner: String,scope: Long,legacy: Set<String>) {
         if(this.owner==owner && this.scope==scope) return
         this.owner=owner;this.scope=scope;this.legacy=legacy;generation++;lastPremiumCheck=0
+        checkout = null
+        options = emptyMap()
         mutable.value=MonetizationUi()
         if(owner=="guest") viewModelScope.launch {PremiumBilling.signOut()}
         refresh()
     }
-    private fun applyEnergy(value: EnergyState,enabled: Boolean=mutable.value.policyEnabled) {
-        mutable.value=mutable.value.copy(energy=value,policyEnabled=enabled && value.enabled,
-            adPending=value.pendingAdRewards>0,purchasePending=mutable.value.purchasePending && !value.premium(System.currentTimeMillis()))
+
+    // Called under serial only for a fresh response. A cached entitlement cannot consume a payment.
+    private suspend fun accept(value: EnergyState, enabled: Boolean = mutable.value.policyEnabled, restore: Boolean = false) {
+        val pending = checkout
+        val active = value.premium(System.currentTimeMillis())
+        var receipt = mutable.value.receipt
+        if (active && pending != null) {
+            val request = generation
+            val user = owner
+            withContext(Dispatchers.IO) { runCatching { repository.savePending(user, null) } }
+            if (request != generation) return
+            checkout = null
+            signal(MonetizationEvent.PURCHASE, pending.source, pending.plan)
+            receipt = Receipt.Purchased(pending.story)
+        }
+        if (restore) {
+            if (active) signal(MonetizationEvent.RESTORE)
+            receipt = if (active) Receipt.Restored else Receipt.NoneFound
+        }
+        mutable.value = mutable.value.copy(energy = value, policyEnabled = enabled && value.enabled,
+            adPending = value.pendingAdRewards > 0, purchasePending = checkout != null, receipt = receipt, ready = true)
     }
+
+    /** A payment cancelled in Google Play never reports back. Only when Play itself has no order may the learner buy again. */
+    private suspend fun settlePending(request: Long, user: String) {
+        val order = checkout ?: return
+        val listed = runCatching { playHasOrder(getApplication()) }.getOrNull()
+        if (listed != false || request != generation || checkout !== order || mutable.value.premium) return
+        val saved = withContext(Dispatchers.IO) { runCatching { repository.savePending(user, null) } }
+        if (saved.isFailure || request != generation) return
+        checkout = null
+        mutable.value = mutable.value.copy(purchasePending = false)
+    }
+
+    private fun updateStatus() {
+        val request = generation
+        val user = owner
+        if (user == "guest" || !PremiumBilling.configured) return
+        viewModelScope.launch {
+            val status = runCatching { PremiumBilling.status(getApplication(), user) { request == generation } }
+            if (request == generation) mutable.value = mutable.value.copy(status = status.getOrDefault(BillingStatus()))
+        }
+    }
+
     fun refresh() {
         if(!BuildConfig.MONETIZATION_ENABLED) return
         val request=generation;val user=owner;val old=legacy
+        updateStatus()
         viewModelScope.launch {serial.withLock {
+            if (request != generation) return@withLock
             val local=withContext(Dispatchers.IO) {runCatching {
-                Triple(repository.cached(user,old),repository.cachedPolicy(),repository.purchasePending(user))
+                Triple(repository.cached(user,old),repository.cachedPolicy(),repository.pending(user))
             }.getOrNull()}
             if(request!=generation) return@withLock
+            checkout = checkout ?: local?.third
             mutable.value=mutable.value.copy(energy=local?.first ?: mutable.value.energy,
-                policyEnabled=local?.second ?: mutable.value.policyEnabled,purchasePending=local?.third ?: mutable.value.purchasePending)
+                policyEnabled=local?.second ?: mutable.value.policyEnabled,purchasePending=checkout != null,
+                ready = local != null || mutable.value.ready)
+            val needsVerification = checkout != null
             val result=withContext(Dispatchers.IO) {runCatching {
                 val enabled=repository.policy()
-                val shouldVerify=user!="guest" && PremiumBilling.configured && mutable.value.purchasePending &&
+                val shouldVerify=user!="guest" && PremiumBilling.configured && needsVerification &&
                     System.currentTimeMillis()-lastPremiumCheck>30_000
                 val value=if(shouldVerify) {
                     lastPremiumCheck=System.currentTimeMillis();repository.syncPremium(user,old)
                 } else repository.refresh(user,old)
-                if(value.premium(System.currentTimeMillis())) repository.purchasePending(user,false)
                 value to enabled
             }}
-            if(request==generation) result.onSuccess {(value,enabled) -> applyEnergy(value,enabled)}
+            if(request==generation) result.onSuccess {(value,enabled) ->
+                accept(value,enabled)
+                if (request == generation) settlePending(request,user)
+            }
         }}
     }
-    fun authorize(story: String,onAllowed: ()->Unit) {
+
+    fun authorize(story: String,onDenied: (confirmed: Boolean)->Unit,onAllowed: ()->Unit) {
         if(!BuildConfig.MONETIZATION_ENABLED) {onAllowed();return}
         val request=generation;val user=owner;val old=legacy
         viewModelScope.launch {serial.withLock {
-            if(request!=generation) return@withLock
+            if(request!=generation) {authorize(story,onDenied,onAllowed);return@withLock}
             mutable.value=mutable.value.copy(busy=true,error=false)
             val result=withContext(Dispatchers.IO) {runCatching {
-                // Policy is refreshed in the background; cached/offline unlocks never wait on a network policy call.
                 if(!repository.cachedPolicy()) null to true else repository.open(user,old,story)
             }}
-            if(request!=generation) return@withLock
-            mutable.value=mutable.value.copy(busy=false,error=result.isFailure)
-            result.getOrNull()?.first?.let {applyEnergy(it)}
+            if(request!=generation) {authorize(story,onDenied,onAllowed);return@withLock}
+            val energy = result.getOrNull()?.first
+            mutable.value=mutable.value.copy(busy=false,error=result.isFailure,energy=energy ?: mutable.value.energy)
             if(result.getOrNull()?.second==true) onAllowed()
-            else if(result.isSuccess) signal(MonetizationEvent.LIMIT)
+            else {
+                val confirmed = result.isSuccess && energy?.balance == 0 && energy.enabled
+                if(confirmed) signal(MonetizationEvent.LIMIT)
+                onDenied(confirmed)
+            }
         }}
     }
-    fun offers(force: Boolean=false) {
-        if(owner=="guest" || !PremiumBilling.configured || mutable.value.busy || (mutable.value.offersLoaded && !force)) return
+
+    internal fun offers(force: Boolean=false) {
+        val ui = mutable.value
+        if (!PremiumBilling.configured || ui.busy || ui.loading || !ui.canOffer || (ui.offersLoaded && !force)) return
         val request=generation;val user=owner
         viewModelScope.launch {
-            mutable.value=mutable.value.copy(busy=true,error=false,offersLoaded=true)
-            val result=runCatching {PremiumBilling.packages(getApplication(),user) {request==generation}}
-            if(request==generation) mutable.value=mutable.value.copy(packages=result.getOrDefault(emptyList()),busy=false,error=result.isFailure)
-        }
-    }
-    fun buy(activity: Activity,selected: Package)=billing(activity,selected)
-    fun restore(activity: Activity)=billing(activity,null)
-    private fun billing(activity: Activity,selected: Package?) {
-        if(owner=="guest" || !PremiumBilling.configured || mutable.value.busy) return
-        val request=generation;val user=owner;val old=legacy
-        viewModelScope.launch {
-            mutable.value=mutable.value.copy(busy=true,error=false)
-            val result=runCatching {
-                val outcome=if(selected==null) {
-                    PremiumBilling.restore(activity,user) {request==generation};PurchaseOutcome.Completed
-                } else PremiumBilling.purchase(activity,user,selected) {request==generation}
-                if(request!=generation || outcome==PurchaseOutcome.Cancelled) return@runCatching
-                // Restore cannot clear a pending Play payment before server verification succeeds.
-                if(selected!=null) {
-                    withContext(Dispatchers.IO) {repository.purchasePending(user,true)}
-                    mutable.value=mutable.value.copy(purchasePending=true)
-                }
-                if(outcome==PurchaseOutcome.Pending) return@runCatching
-                val value=serial.withLock {withContext(Dispatchers.IO) {repository.syncPremium(user,old)}}
-                if(request!=generation) return@runCatching
-                applyEnergy(value)
-                if(value.premium(System.currentTimeMillis())) {
-                    withContext(Dispatchers.IO) {repository.purchasePending(user,false)}
-                    signal(if(selected==null) MonetizationEvent.RESTORE else MonetizationEvent.PURCHASE)
+            mutable.value = mutable.value.copy(loading = true, error = false, offers = emptyList())
+            val result = runCatching {
+                if (user == "guest") guestPrices(getApplication())
+                else {
+                    val fetched = PremiumBilling.prices(getApplication(), user) { request == generation }
+                    if (request == generation) options = fetched
+                    fetched.keys.toList()
                 }
             }
-            if(request==generation) mutable.value=mutable.value.copy(busy=false,error=result.isFailure)
+            if (request == generation) mutable.value = mutable.value.copy(offers = result.getOrDefault(emptyList()),
+                offersLoaded = true, loading = false, error = result.isFailure)
+        }
+    }
+
+    internal fun buy(activity: Activity, selected: PremiumOffer, source: PaywallSource, story: String?) {
+        if (!mutable.value.priced || mutable.value.offers.none { it === selected }) return
+        val option = options[selected] ?: return
+        billing(activity, option, Checkout(source, selected.plan, story))
+    }
+    internal fun restore(activity: Activity) = billing(activity, null, null)
+
+    private fun billing(activity: Activity, option: GoogleSubscriptionOption?, order: Checkout?) {
+        if(owner=="guest" || !PremiumBilling.configured || mutable.value.busy || mutable.value.purchasePending) return
+        val request=generation;val user=owner;val old=legacy
+        viewModelScope.launch {
+            mutable.value=mutable.value.copy(busy=true,error=false,receipt=null)
+            if (order != null) signal(MonetizationEvent.START, order.source, order.plan)
+            val result = runCatching {
+                val outcome = if (option == null) {
+                    PremiumBilling.restore(activity, user) { request == generation }
+                    PurchaseOutcome.Completed
+                } else PremiumBilling.purchase(activity, user, option) { request == generation }
+                if (outcome == PurchaseOutcome.Cancelled) {
+                    signal(MonetizationEvent.CANCEL, order?.source, order?.plan)
+                    return@runCatching
+                }
+                serial.withLock {
+                    if (order != null) {
+                        if (request == generation) {
+                            checkout = order
+                            mutable.value = mutable.value.copy(purchasePending = true)
+                        }
+                        withContext(Dispatchers.IO) { repository.savePending(user, order) }
+                    }
+                    if (request != generation || outcome == PurchaseOutcome.Pending) return@withLock
+                    val value = withContext(Dispatchers.IO) { repository.syncPremium(user,old) }
+                    if (request == generation) accept(value, restore = option == null)
+                }
+            }
+            if (request != generation) return@launch
+            if (order != null) {
+                if (checkout != null) signal(MonetizationEvent.PENDING, order.source, order.plan)
+                else if (result.isFailure) signal(MonetizationEvent.FAIL, order.source, order.plan)
+            }
+            mutable.value=mutable.value.copy(busy=false,error=result.isFailure)
+            updateStatus()
         }
     }
     fun verifyPremium() {
@@ -128,19 +216,22 @@ class MonetizationViewModel(application: Application): AndroidViewModel(applicat
         val request=generation;val user=owner;val old=legacy
         viewModelScope.launch {
             mutable.value=mutable.value.copy(busy=true,error=false)
-            val result=serial.withLock {withContext(Dispatchers.IO) {runCatching {
-                lastPremiumCheck=System.currentTimeMillis()
-                repository.syncPremium(user,old).also {if(it.premium(System.currentTimeMillis())) repository.purchasePending(user,false)}
-            }}}
-            if(request==generation) {
-                result.onSuccess {applyEnergy(it)}
-                mutable.value=mutable.value.copy(busy=false,error=result.isFailure)
+            serial.withLock {
+                val result=withContext(Dispatchers.IO) {runCatching {
+                    lastPremiumCheck=System.currentTimeMillis()
+                    repository.syncPremium(user,old)
+                }}
+                if(request==generation) {
+                    result.onSuccess {accept(it); if (request == generation) settlePending(request,user)}
+                    if (request == generation) mutable.value=mutable.value.copy(busy=false,error=result.isFailure)
+                }
             }
+            if (request == generation) updateStatus()
         }
     }
     fun reward(ads: CompletionAds) {
         val energy=mutable.value.energy
-        if(owner=="guest" || mutable.value.busy || mutable.value.adPending || energy==null ||
+        if(owner=="guest" || mutable.value.busy || mutable.value.adPending || mutable.value.premium || energy==null ||
             energy.adCredits+energy.pendingAdRewards>=3) return
         if(!ads.canRewardEnergy()) {mutable.value=mutable.value.copy(error=true);return}
         val request=generation;val user=owner;val old=legacy
@@ -175,9 +266,12 @@ class MonetizationViewModel(application: Application): AndroidViewModel(applicat
             for(wait in listOf(1500L,2000L,3000L,5000L,8000L,13000L,21000L,30000L,30000L)) {
                 delay(wait)
                 if(request!=generation) return@launch
-                val result=serial.withLock {withContext(Dispatchers.IO) {runCatching {repository.refresh(user,old)}}}
+                val result = serial.withLock {
+                    val refreshed = withContext(Dispatchers.IO) { runCatching { repository.refresh(user, old) } }
+                    if (request == generation) refreshed.onSuccess { accept(it) }
+                    refreshed
+                }
                 if(request!=generation) return@launch
-                result.onSuccess {applyEnergy(it)}
                 val value=result.getOrNull() ?: continue
                 if(value.hasNewAdCreditSince(before)) {
                     signal(MonetizationEvent.REWARD_VERIFY);return@launch
@@ -188,8 +282,22 @@ class MonetizationViewModel(application: Application): AndroidViewModel(applicat
     }
 }
 
-data class MonetizationUi(val policyEnabled: Boolean=BuildConfig.DEBUG,val energy: EnergyState?=null,
-    val busy: Boolean=false,val error: Boolean=false,val adPending: Boolean=false,val purchasePending: Boolean=false,
-    val offersLoaded: Boolean=false,val packages: List<Package> = emptyList()) {
-    val pending get()=adPending || purchasePending
+internal data class Checkout(val source: PaywallSource?, val plan: Plan?, val story: String?)
+
+internal sealed interface Receipt {
+    data class Purchased(val story: String?) : Receipt
+    data object Restored : Receipt
+    data object NoneFound : Receipt
+}
+
+internal data class MonetizationUi(
+    val policyEnabled: Boolean = BuildConfig.DEBUG, val energy: EnergyState? = null,
+    val busy: Boolean = false, val error: Boolean = false, val adPending: Boolean = false,
+    val purchasePending: Boolean = false, val offersLoaded: Boolean = false,
+    val offers: List<PremiumOffer> = emptyList(), val loading: Boolean = false,
+    val ready: Boolean = energy != null, val receipt: Receipt? = null, val status: BillingStatus = BillingStatus()
+) {
+    val premium get() = energy?.premium(System.currentTimeMillis()) == true
+    val canOffer get() = ready && policyEnabled && !premium && !purchasePending && !status.issue
+    val priced get() = canOffer && offers.isNotEmpty()
 }

@@ -34,6 +34,19 @@ class EnergyRepositoryDeviceTest {
         })
         try {test(context,accounts)} finally {directory.deleteRecursively()}
     }
+    @Test fun pendingCheckoutSurvivesRestartAndNeverCrossesAccounts() = fixture {context,accounts ->
+        val alice = UUID.randomUUID().toString()
+        val bob = UUID.randomUUID().toString()
+        val checkout = Checkout(com.yurken.englishtales.analytics.PaywallSource.LIMIT, Plan.YEARLY, "wanted")
+        EnergyRepository(context,accounts,null).savePending(alice, checkout)
+        val restarted = EnergyRepository(context,accounts,null)
+        assertEquals(checkout, restarted.pending(alice))
+        assertNull(restarted.pending(bob))
+        assertNull(restarted.pending("guest"))
+        restarted.savePending(alice, null)
+        assertNull(EnergyRepository(context,accounts,null).pending(alice))
+    }
+
     @Test fun guestSpendingIsDurableAndReopenIsFree() = fixture {context,accounts ->
         val now=Instant.parse("2026-10-24T12:00:00Z").toEpochMilli()
         repeat(3) { assertTrue(EnergyRepository(context,accounts,null) {now}.open("guest",emptySet(),"story-$it").second) }
@@ -70,5 +83,21 @@ class EnergyRepositoryDeviceTest {
         val owner=UUID.randomUUID().toString()
         assertTrue(repo.open(owner,setOf("old"),"old").second)
         assertTrue(runCatching {repo.open(owner,setOf("old"),"new")}.isFailure)
+    }
+    @Test fun verifiedPremiumOpensNewStoriesWithoutAConnectionUntilItExpires() = fixture {context,accounts ->
+        val owner=UUID.randomUUID().toString()
+        val start=System.currentTimeMillis();var now=start
+        val server=JSONObject().put("balance",0).put("adCredits",0).put("premium",true)
+            .put("premiumUntil",Instant.ofEpochMilli(start+60_000).toString())
+            .put("resetsAt",Instant.ofEpochMilli(start+86_400_000).toString()).put("unlockedStoryIds",JSONArray())
+        EnergyDisk(context,owner).write(JSONObject().put("legacySeeded",true).put("server",server).put("fetchedAt",start))
+        val repo=EnergyRepository(context,accounts,null) {now}
+        val (state,allowed)=repo.open(owner,emptySet(),"new")
+        assertTrue(allowed)
+        assertFalse("new" in state!!.unlocked)
+        now=start-1_000
+        assertTrue(runCatching {repo.open(owner,emptySet(),"new")}.isFailure)
+        now=start+60_000
+        assertTrue(runCatching {repo.open(owner,emptySet(),"new")}.isFailure)
     }
 }

@@ -63,7 +63,7 @@ fun ContentDownloadAction(content: ContentViewModel, story: Story) {
     val status=downloads[story.revisionId]
     Column(Modifier.fillMaxWidth().padding(horizontal=24.dp,vertical=12.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
         if(content.repository.isDownloaded(story)) {
-            Text(stringResource(R.string.cevrimdisi_okumaya_hazir),color=TaleBlue,fontSize=14.sp)
+            Text(stringResource(if(LocalOpensOffline.current(story.id)) R.string.cevrimdisi_okumaya_hazir else R.string.energy_downloaded_locked),color=TaleBlue,fontSize=14.sp)
             TextButton(onClick={content.removeDownload(story)},enabled=!global.busy) {Text(stringResource(R.string.indirmeyi_kaldir))}
         } else {
             Text(if(story.sentences.isNotEmpty()) stringResource(R.string.metin_cihazinda_hazir_kapagi_da) else stringResource(R.string.okumadan_once_hikaye_ve_kapak),color=TaleMuted,fontSize=12.sp)

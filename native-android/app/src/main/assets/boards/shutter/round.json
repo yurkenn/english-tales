@@ -1,0 +1,849 @@
+{
+  "schemaVersion": 1,
+  "id": "shutter",
+  "engine": "film",
+  "round": 1,
+  "level": "A2",
+  "locales": [
+    "en",
+    "tr",
+    "es",
+    "pt",
+    "id",
+    "ar",
+    "vi",
+    "hi",
+    "ru",
+    "bn",
+    "ur",
+    "th"
+  ],
+  "title": {
+    "en": "The perfect shot",
+    "tr": "Tam o an",
+    "es": "La foto perfecta",
+    "pt": "A foto perfeita",
+    "id": "Foto sempurna",
+    "ar": "اللقطة المثالية",
+    "vi": "Khoảnh khắc hoàn hảo",
+    "hi": "सही तस्वीर",
+    "ru": "Идеальный кадр",
+    "bn": "নিখুঁত ছবি",
+    "ur": "بہترین تصویر",
+    "th": "ภาพที่สมบูรณ์แบบ"
+  },
+  "assets": {
+    "background": "backdrop",
+    "mascot": "mimo",
+    "hosts": [
+      "ece",
+      "can"
+    ]
+  },
+  "items": [
+    {
+      "id": "sun",
+      "name": {
+        "en": "Sun",
+        "tr": "Güneş",
+        "es": "Sol",
+        "pt": "Sol",
+        "id": "Matahari",
+        "ar": "الشمس",
+        "vi": "Mặt trời",
+        "hi": "सूरज",
+        "ru": "Солнце",
+        "bn": "সূর্য",
+        "ur": "سورج",
+        "th": "ดวงอาทิตย์"
+      }
+    },
+    {
+      "id": "boat",
+      "name": {
+        "en": "Boat",
+        "tr": "Tekne",
+        "es": "Barco",
+        "pt": "Barco",
+        "id": "Perahu",
+        "ar": "القارب",
+        "vi": "Thuyền",
+        "hi": "नाव",
+        "ru": "Лодка",
+        "bn": "নৌকা",
+        "ur": "کشتی",
+        "th": "เรือ"
+      }
+    },
+    {
+      "id": "moon",
+      "name": {
+        "en": "Moon",
+        "tr": "Ay",
+        "es": "Luna",
+        "pt": "Lua",
+        "id": "Bulan",
+        "ar": "القمر",
+        "vi": "Mặt trăng",
+        "hi": "चाँद",
+        "ru": "Луна",
+        "bn": "চাঁদ",
+        "ur": "چاند",
+        "th": "ดวงจันทร์"
+      }
+    },
+    {
+      "id": "burst",
+      "name": {
+        "en": "Fireworks",
+        "tr": "Havai fişek",
+        "es": "Fuegos artificiales",
+        "pt": "Fogos de artifício",
+        "id": "Kembang api",
+        "ar": "الألعاب النارية",
+        "vi": "Pháo hoa",
+        "hi": "आतिशबाज़ी",
+        "ru": "Фейерверк",
+        "bn": "আতশবাজি",
+        "ur": "آتش بازی",
+        "th": "ดอกไม้ไฟ"
+      }
+    }
+  ],
+  "frames": [
+    {
+      "shade": 0,
+      "layers": {
+        "sun": [
+          32,
+          25,
+          21
+        ]
+      },
+      "caption": {
+        "en": "The sun is up. No boat yet.",
+        "tr": "Güneş gökyüzünde. Tekne henüz yok.",
+        "es": "El sol está alto. Aún no hay barco.",
+        "pt": "O sol está alto. Ainda não há barco.",
+        "id": "Matahari tinggi. Belum ada perahu.",
+        "ar": "الشمس ساطعة. لا قارب بعد.",
+        "vi": "Mặt trời trên cao. Chưa có thuyền.",
+        "hi": "सूरज ऊपर है। नाव अभी नहीं आई।",
+        "ru": "Солнце высоко. Лодки пока нет.",
+        "bn": "সূর্য ওপরে। নৌকা এখনও আসেনি।",
+        "ur": "سورج اوپر ہے۔ کشتی ابھی نہیں آئی۔",
+        "th": "ดวงอาทิตย์อยู่สูง ยังไม่มีเรือ"
+      }
+    },
+    {
+      "shade": 0.02,
+      "layers": {
+        "sun": [
+          36,
+          37,
+          21
+        ],
+        "boat": [
+          21,
+          74,
+          20
+        ]
+      },
+      "caption": {
+        "en": "The boat enters in daylight.",
+        "tr": "Güneş varken tekne koya giriyor.",
+        "es": "El barco entra de día.",
+        "pt": "O barco chega de dia.",
+        "id": "Perahu masuk saat terang.",
+        "ar": "يدخل القارب نهارًا.",
+        "vi": "Thuyền vào vịnh lúc trời sáng.",
+        "hi": "दिन में नाव आती है।",
+        "ru": "Лодка появляется днём.",
+        "bn": "দিনের আলোয় নৌকা ঢোকে।",
+        "ur": "دن کی روشنی میں کشتی آتی ہے۔",
+        "th": "เรือเข้ามาตอนกลางวัน"
+      }
+    },
+    {
+      "shade": 0.06,
+      "layers": {
+        "sun": [
+          40,
+          55,
+          19
+        ],
+        "boat": [
+          31,
+          74,
+          20
+        ]
+      },
+      "caption": {
+        "en": "The boat passes the low sun.",
+        "tr": "Tekne ilerliyor. Güneş hâlâ görünüyor.",
+        "es": "El barco pasa bajo el sol del atardecer.",
+        "pt": "O barco passa com o sol baixo.",
+        "id": "Perahu lewat saat matahari rendah.",
+        "ar": "يمر القارب والشمس منخفضة.",
+        "vi": "Thuyền đi qua khi mặt trời xuống thấp.",
+        "hi": "ढलते सूरज के पास से नाव गुज़रती है।",
+        "ru": "Лодка плывёт под низким солнцем.",
+        "bn": "সূর্য নিচে নামছে, নৌকা এগোচ্ছে।",
+        "ur": "ڈھلتے سورج کے پاس سے کشتی گزرتی ہے۔",
+        "th": "เรือผ่านดวงอาทิตย์ที่คล้อยต่ำ"
+      }
+    },
+    {
+      "shade": 0.13,
+      "layers": {
+        "boat": [
+          41,
+          74,
+          20
+        ]
+      },
+      "caption": {
+        "en": "The sun has set. Only the boat is visible.",
+        "tr": "Güneş battı. Sadece tekne görünüyor.",
+        "es": "El sol se ocultó. Solo se ve el barco.",
+        "pt": "O sol se pôs. Só se vê o barco.",
+        "id": "Matahari terbenam. Hanya perahu terlihat.",
+        "ar": "غربت الشمس. يظهر القارب وحده.",
+        "vi": "Mặt trời đã lặn. Chỉ thấy thuyền.",
+        "hi": "सूरज डूब गया। सिर्फ़ नाव दिखती है।",
+        "ru": "Солнце село. Видна только лодка.",
+        "bn": "সূর্য ডুবেছে। শুধু নৌকা দেখা যায়।",
+        "ur": "سورج ڈوب گیا۔ صرف کشتی نظر آتی ہے۔",
+        "th": "อาทิตย์ตกแล้ว เห็นแต่เรือ"
+      }
+    },
+    {
+      "shade": 0.18,
+      "layers": {
+        "boat": [
+          51,
+          74,
+          20
+        ]
+      },
+      "caption": {
+        "en": "The boat is halfway across. Still no moon.",
+        "tr": "Tekne koyun ortasında. Ay henüz doğmadı.",
+        "es": "El barco va a mitad de camino. Aún no hay luna.",
+        "pt": "O barco está no meio do caminho. Ainda sem lua.",
+        "id": "Perahu di tengah. Bulan belum muncul.",
+        "ar": "القارب في منتصف الطريق. لم يطلع القمر بعد.",
+        "vi": "Thuyền đi được nửa đường. Trăng chưa lên.",
+        "hi": "नाव आधे रास्ते पर है। अब तक चाँद नहीं निकला।",
+        "ru": "Лодка на полпути. Луны ещё нет.",
+        "bn": "নৌকা মাঝপথে। চাঁদ এখনও ওঠেনি।",
+        "ur": "کشتی آدھے راستے پر ہے۔ چاند ابھی نہیں نکلا۔",
+        "th": "เรือมาครึ่งทาง ยังไม่มีดวงจันทร์"
+      }
+    },
+    {
+      "shade": 0.23,
+      "layers": {
+        "boat": [
+          64,
+          74,
+          20
+        ],
+        "moon": [
+          66,
+          47,
+          19
+        ]
+      },
+      "caption": {
+        "en": "The moon is up above the boat.",
+        "tr": "Ay doğdu. Tekne ayın altında.",
+        "es": "La luna salió sobre el barco.",
+        "pt": "A lua surgiu acima do barco.",
+        "id": "Bulan terbit di atas perahu.",
+        "ar": "طلع القمر فوق القارب.",
+        "vi": "Trăng mọc trên thuyền.",
+        "hi": "नाव के ऊपर चाँद निकला है।",
+        "ru": "Над лодкой взошла луна.",
+        "bn": "নৌকার ওপরে চাঁদ উঠেছে।",
+        "ur": "کشتی کے اوپر چاند نکل آیا۔",
+        "th": "ดวงจันทร์ขึ้นเหนือเรือ"
+      }
+    },
+    {
+      "shade": 0.29,
+      "layers": {
+        "boat": [
+          78,
+          74,
+          20
+        ],
+        "moon": [
+          68,
+          36,
+          19
+        ],
+        "burst": [
+          31,
+          39,
+          28
+        ]
+      },
+      "caption": {
+        "en": "Fireworks begin. The boat and moon are still here.",
+        "tr": "Gösteri başlıyor. Tekne ve ay hâlâ görünüyor.",
+        "es": "Empiezan los fuegos. Aún se ven el barco y la luna.",
+        "pt": "Os fogos começam. Ainda vemos o barco e a lua.",
+        "id": "Kembang api dimulai. Perahu dan bulan masih ada.",
+        "ar": "تبدأ الألعاب النارية. ما زال القارب والقمر ظاهرين.",
+        "vi": "Pháo hoa bắt đầu. Vẫn thấy thuyền và trăng.",
+        "hi": "आतिशबाज़ी शुरू। नाव और चाँद अभी भी हैं।",
+        "ru": "Начался салют. Лодка и луна ещё видны.",
+        "bn": "আতশবাজি শুরু। নৌকা আর চাঁদ এখনও আছে।",
+        "ur": "آتش بازی شروع۔ کشتی اور چاند ابھی موجود ہیں۔",
+        "th": "เริ่มจุดดอกไม้ไฟ ยังเห็นเรือและดวงจันทร์"
+      }
+    },
+    {
+      "shade": 0.33,
+      "layers": {
+        "moon": [
+          69,
+          29,
+          19
+        ],
+        "burst": [
+          36,
+          36,
+          44
+        ]
+      },
+      "caption": {
+        "en": "The boat is gone. Fireworks light up the moonlit bay.",
+        "tr": "Tekne gitti. Havai fişekler ay ışığındaki koyu aydınlatıyor.",
+        "es": "El barco se fue. Los fuegos iluminan la bahía bajo la luna.",
+        "pt": "O barco partiu. Fogos iluminam a baía ao luar.",
+        "id": "Perahu pergi. Kembang api menerangi teluk di bawah bulan.",
+        "ar": "رحل القارب. تضيء الألعاب الخليج تحت القمر.",
+        "vi": "Thuyền đi rồi. Pháo hoa sáng trên vịnh dưới trăng.",
+        "hi": "नाव चली गई। चाँदनी में आतिशबाज़ी से खाड़ी चमकी।",
+        "ru": "Лодка уплыла. Салют освещает залив под луной.",
+        "bn": "নৌকা চলে গেছে। জ্যোৎস্নায় উপসাগর আতশবাজিতে উজ্জ্বল।",
+        "ur": "کشتی چلی گئی۔ چاندنی میں آتش بازی سے خلیج روشن ہے۔",
+        "th": "เรือไปแล้ว ดอกไม้ไฟส่องอ่าวใต้แสงจันทร์"
+      }
+    },
+    {
+      "shade": 0.38,
+      "layers": {
+        "moon": [
+          72,
+          24,
+          19
+        ],
+        "burst": [
+          45,
+          40,
+          34
+        ],
+        "burst2": [
+          17,
+          26,
+          22
+        ]
+      },
+      "caption": {
+        "en": "Two bursts, a crescent moon and an empty bay.",
+        "tr": "İki havai fişek, hilal ve boş koy.",
+        "es": "Dos estallidos, una luna creciente y la bahía vacía.",
+        "pt": "Duas explosões, lua crescente e a baía vazia.",
+        "id": "Dua letupan, bulan sabit dan teluk kosong.",
+        "ar": "ومضتان وهلال وخليج فارغ.",
+        "vi": "Hai chùm pháo hoa, trăng lưỡi liềm và vịnh trống.",
+        "hi": "दो धमाके, हँसिया सा चाँद और खाली खाड़ी।",
+        "ru": "Две вспышки, серп луны и пустой залив.",
+        "bn": "দুটি ঝলক, বাঁকা চাঁদ আর ফাঁকা উপসাগর।",
+        "ur": "دو چمکیں، ہلال اور خالی خلیج۔",
+        "th": "ดอกไม้ไฟสองดอก จันทร์เสี้ยว และอ่าวว่างเปล่า"
+      }
+    },
+    {
+      "shade": 0.42,
+      "layers": {
+        "moon": [
+          75,
+          20,
+          19
+        ]
+      },
+      "caption": {
+        "en": "The show is over. Only the moon remains.",
+        "tr": "Gösteri bitti. Geriye sadece ay kaldı.",
+        "es": "Terminó el espectáculo. Solo queda la luna.",
+        "pt": "O espetáculo acabou. Só resta a lua.",
+        "id": "Pertunjukan usai. Tinggal bulan.",
+        "ar": "انتهى العرض. بقي القمر فقط.",
+        "vi": "Hết buổi diễn. Chỉ còn trăng.",
+        "hi": "खेल खत्म। सिर्फ़ चाँद बचा है।",
+        "ru": "Шоу окончено. Осталась лишь луна.",
+        "bn": "প্রদর্শনী শেষ। শুধু চাঁদ আছে।",
+        "ur": "تماشا ختم۔ صرف چاند باقی ہے۔",
+        "th": "การแสดงจบ เหลือเพียงดวงจันทร์"
+      }
+    }
+  ],
+  "copies": {
+    "burst2": "burst"
+  },
+  "offstage": {
+    "boat": {
+      "split": 2,
+      "before": [
+        -9,
+        74,
+        20
+      ],
+      "after": [
+        109,
+        74,
+        20
+      ]
+    },
+    "sun": {
+      "split": 1,
+      "before": [
+        32,
+        25,
+        21
+      ],
+      "after": [
+        43,
+        72,
+        14
+      ]
+    },
+    "moon": {
+      "split": 6,
+      "before": [
+        64,
+        70,
+        15
+      ],
+      "after": [
+        75,
+        20,
+        19
+      ]
+    },
+    "burst": {
+      "split": 7,
+      "before": [
+        31,
+        52,
+        1
+      ],
+      "after": [
+        45,
+        40,
+        52
+      ]
+    },
+    "burst2": {
+      "split": 9,
+      "before": [
+        17,
+        40,
+        1
+      ],
+      "after": [
+        17,
+        26,
+        35
+      ]
+    }
+  },
+  "ui": {
+    "how": {
+      "en": "Slide through the film. Take a photo when the scene fits.",
+      "tr": "Filmi kaydır. Tarif edilen anın fotoğrafını çek.",
+      "es": "Desliza la película y toma la foto cuando la escena coincida.",
+      "pt": "Deslize o filme e tire a foto quando a cena corresponder ao pedido.",
+      "id": "Geser film. Ambil foto saat adegan sesuai.",
+      "ar": "حرّك شريط الفيلم والتقط صورة عند تطابق المشهد.",
+      "vi": "Vuốt dải phim. Chụp khi cảnh đúng yêu cầu.",
+      "hi": "फ़िल्म खिसकाएँ। सही दृश्य पर फ़ोटो लें।",
+      "ru": "Прокрути плёнку и сделай снимок в подходящий момент.",
+      "bn": "ফিল্ম সরাও। দৃশ্য মিলে গেলে ছবি তোলো।",
+      "ur": "فلم کھسکائیں۔ درست منظر پر تصویر لیں۔",
+      "th": "เลื่อนฟิล์มแล้วถ่ายเมื่อภาพตรงตามคำบอก"
+    },
+    "submit": {
+      "en": "Take photo",
+      "tr": "Fotoğrafı çek",
+      "es": "Tomar foto",
+      "pt": "Tirar foto",
+      "id": "Ambil foto",
+      "ar": "التقط صورة",
+      "vi": "Chụp ảnh",
+      "hi": "फ़ोटो लें",
+      "ru": "Снять",
+      "bn": "ছবি তোলো",
+      "ur": "تصویر لیں",
+      "th": "ถ่ายภาพ"
+    },
+    "frame": {
+      "en": "Frame",
+      "tr": "Kare",
+      "es": "Fotograma",
+      "pt": "Quadro",
+      "id": "Bingkai",
+      "ar": "إطار",
+      "vi": "Khung hình",
+      "hi": "फ़्रेम",
+      "ru": "Кадр",
+      "bn": "ফ্রেম",
+      "ur": "فریم",
+      "th": "เฟรม"
+    },
+    "back": {
+      "en": "Previous frame",
+      "tr": "Önceki kare",
+      "es": "Fotograma anterior",
+      "pt": "Quadro anterior",
+      "id": "Bingkai sebelumnya",
+      "ar": "الإطار السابق",
+      "vi": "Khung trước",
+      "hi": "पिछला फ़्रेम",
+      "ru": "Предыдущий кадр",
+      "bn": "আগের ফ্রেম",
+      "ur": "پچھلا فریم",
+      "th": "เฟรมก่อนหน้า"
+    },
+    "forward": {
+      "en": "Next frame",
+      "tr": "Sonraki kare",
+      "es": "Fotograma siguiente",
+      "pt": "Próximo quadro",
+      "id": "Bingkai berikutnya",
+      "ar": "الإطار التالي",
+      "vi": "Khung sau",
+      "hi": "अगला फ़्रेम",
+      "ru": "Следующий кадр",
+      "bn": "পরের ফ্রেম",
+      "ur": "اگلا فریم",
+      "th": "เฟรมถัดไป"
+    }
+  },
+  "reactions": {
+    "earlyBoat": {
+      "en": "An empty bay. The boat hasn’t arrived yet.",
+      "tr": "Koy boş. Tekne henüz gelmedi.",
+      "es": "La bahía está vacía. El barco aún no llegó.",
+      "pt": "Baía vazia. O barco ainda não chegou.",
+      "id": "Teluk kosong. Perahu belum tiba.",
+      "ar": "الخليج فارغ. لم يصل القارب بعد.",
+      "vi": "Vịnh trống. Thuyền chưa đến.",
+      "hi": "खाड़ी खाली है। नाव अभी नहीं आई।",
+      "ru": "Залив пуст. Лодка ещё не приплыла.",
+      "bn": "উপসাগর ফাঁকা। নৌকা এখনও আসেনি।",
+      "ur": "خلیج خالی ہے۔ کشتی ابھی نہیں آئی۔",
+      "th": "อ่าวว่างเปล่า เรือยังไม่มา"
+    },
+    "sunGone": {
+      "en": "The sun has already set.",
+      "tr": "Güneş çoktan batmış.",
+      "es": "El sol ya se ocultó.",
+      "pt": "O sol já se pôs.",
+      "id": "Matahari sudah terbenam.",
+      "ar": "غربت الشمس بالفعل.",
+      "vi": "Mặt trời đã lặn rồi.",
+      "hi": "सूरज पहले ही डूब गया।",
+      "ru": "Солнце уже зашло.",
+      "bn": "সূর্য আগেই ডুবেছে।",
+      "ur": "سورج پہلے ہی ڈوب گیا۔",
+      "th": "อาทิตย์ตกไปแล้ว"
+    },
+    "day": {
+      "en": "That light is the sun. It hasn’t set yet.",
+      "tr": "O ışık güneşten geliyor. Henüz batmadı.",
+      "es": "Esa luz es el sol. Aún no se ocultó.",
+      "pt": "Essa luz é o sol. Ele ainda não se pôs.",
+      "id": "Itu cahaya matahari. Belum terbenam.",
+      "ar": "هذا نور الشمس. لم تغرب بعد.",
+      "vi": "Đó là mặt trời. Mặt trời chưa lặn.",
+      "hi": "यह सूरज की रोशनी है। वह अभी नहीं डूबा।",
+      "ru": "Это свет солнца. Оно ещё не село.",
+      "bn": "ওটা সূর্যের আলো। এখনও ডোবেনি।",
+      "ur": "یہ سورج کی روشنی ہے۔ ابھی نہیں ڈوبا۔",
+      "th": "นั่นคือแสงอาทิตย์ ยังไม่ตก"
+    },
+    "moonUp": {
+      "en": "The moon got into the photo!",
+      "tr": "Ay da fotoğrafa girmiş!",
+      "es": "¡La luna salió en la foto!",
+      "pt": "A lua saiu na foto!",
+      "id": "Bulan ikut terfoto!",
+      "ar": "ظهر القمر في الصورة!",
+      "vi": "Trăng lọt vào ảnh rồi!",
+      "hi": "चाँद भी फ़ोटो में आ गया!",
+      "ru": "Луна попала в кадр!",
+      "bn": "ছবিতে চাঁদও এসেছে!",
+      "ur": "چاند بھی تصویر میں آ گیا!",
+      "th": "ดวงจันทร์ติดภาพด้วย!"
+    },
+    "away": {
+      "en": "The boat has sailed away.",
+      "tr": "Tekne koydan ayrılmış.",
+      "es": "El barco ya se fue.",
+      "pt": "O barco já partiu.",
+      "id": "Perahu sudah pergi.",
+      "ar": "أبحر القارب بعيدًا.",
+      "vi": "Thuyền đã đi xa.",
+      "hi": "नाव चली गई है।",
+      "ru": "Лодка уже уплыла.",
+      "bn": "নৌকা চলে গেছে।",
+      "ur": "کشتی جا چکی ہے۔",
+      "th": "เรือแล่นไปแล้ว"
+    },
+    "tooSoon": {
+      "en": "The fireworks haven’t started yet.",
+      "tr": "Havai fişek gösterisi henüz başlamadı.",
+      "es": "Aún no empiezan los fuegos artificiales.",
+      "pt": "Os fogos ainda não começaram.",
+      "id": "Kembang api belum dimulai.",
+      "ar": "لم تبدأ الألعاب النارية بعد.",
+      "vi": "Pháo hoa chưa bắt đầu.",
+      "hi": "आतिशबाज़ी अभी शुरू नहीं हुई।",
+      "ru": "Салют ещё не начался.",
+      "bn": "আতশবাজি এখনও শুরু হয়নি।",
+      "ur": "آتش بازی ابھی شروع نہیں ہوئی۔",
+      "th": "ยังไม่เริ่มจุดดอกไม้ไฟ"
+    },
+    "onBoat": {
+      "en": "There’s still a boat under the fireworks.",
+      "tr": "Havai fişeklerin altında hâlâ bir tekne var.",
+      "es": "Aún hay un barco bajo los fuegos.",
+      "pt": "Ainda há um barco sob os fogos.",
+      "id": "Masih ada perahu di bawah kembang api.",
+      "ar": "ما زال القارب تحت الألعاب النارية.",
+      "vi": "Vẫn còn thuyền dưới pháo hoa.",
+      "hi": "आतिशबाज़ी के नीचे अभी नाव है।",
+      "ru": "Под салютом ещё есть лодка.",
+      "bn": "আতশবাজির নিচে এখনও নৌকা আছে।",
+      "ur": "آتش بازی کے نیچے اب بھی کشتی ہے۔",
+      "th": "ยังมีเรือใต้ดอกไม้ไฟ"
+    },
+    "over": {
+      "en": "Just moonlight. The last spark has faded.",
+      "tr": "Sadece ay ışığı kaldı. Son kıvılcım da söndü.",
+      "es": "Solo queda la luz de la luna. Se apagó la última chispa.",
+      "pt": "Só o luar. A última faísca se apagou.",
+      "id": "Hanya sinar bulan. Percikan terakhir padam.",
+      "ar": "ضوء القمر وحده. خمدت آخر شرارة.",
+      "vi": "Chỉ còn ánh trăng. Tia lửa cuối đã tắt.",
+      "hi": "सिर्फ़ चाँदनी। आखिरी चिंगारी बुझ गई।",
+      "ru": "Только лунный свет. Последняя искра погасла.",
+      "bn": "শুধু চাঁদের আলো। শেষ স্ফুলিঙ্গ নিভেছে।",
+      "ur": "صرف چاندنی۔ آخری چنگاری بجھ گئی۔",
+      "th": "เหลือแต่แสงจันทร์ ประกายสุดท้ายดับแล้ว"
+    }
+  },
+  "steps": [
+    {
+      "speaker": "can",
+      "start": 1,
+      "cue": {
+        "en": "Photograph the boat before the sun sets.",
+        "tr": "Güneş batmadan önce teknenin fotoğrafını çek.",
+        "es": "Fotografía el barco antes de que se ponga el sol.",
+        "pt": "Fotografe o barco antes do pôr do sol.",
+        "id": "Foto perahu sebelum matahari terbenam.",
+        "ar": "صوّر القارب قبل غروب الشمس.",
+        "vi": "Chụp thuyền trước khi mặt trời lặn.",
+        "hi": "सूरज डूबने से पहले नाव की फ़ोटो लें।",
+        "ru": "Сфотографируй лодку до заката.",
+        "bn": "সূর্য ডোবার আগে নৌকার ছবি তোলো।",
+        "ur": "سورج ڈوبنے سے پہلے کشتی کی تصویر لیں۔",
+        "th": "ถ่ายรูปเรือก่อนอาทิตย์ตก"
+      },
+      "accent": [
+        "before"
+      ],
+      "accepted": [
+        2,
+        3
+      ],
+      "miss": [
+        "earlyBoat",
+        null,
+        null,
+        "sunGone",
+        "sunGone",
+        "sunGone",
+        "sunGone",
+        "away",
+        "away",
+        "away"
+      ],
+      "hint": {
+        "en": "Move forward until the boat appears. Keep the sun in the sky.",
+        "tr": "Tekne görünene kadar ilerle. Güneş de gökyüzünde kalsın.",
+        "es": "Avanza hasta que aparezca el barco y el sol siga visible.",
+        "pt": "Avance até o barco aparecer, com o sol ainda no céu.",
+        "id": "Maju sampai perahu terlihat saat matahari masih ada.",
+        "ar": "تقدّم حتى يظهر القارب والشمس لا تزال في السماء.",
+        "vi": "Tiến đến khi thấy thuyền và mặt trời vẫn trên trời.",
+        "hi": "नाव आने तक आगे बढ़ें। सूरज भी दिखना चाहिए।",
+        "ru": "Листай до появления лодки, пока солнце ещё в небе.",
+        "bn": "নৌকা দেখা পর্যন্ত এগোও। সূর্য যেন আকাশে থাকে।",
+        "ur": "کشتی نظر آنے تک آگے بڑھیں۔ سورج بھی نظر آئے۔",
+        "th": "เลื่อนไปจนเห็นเรือและยังเห็นดวงอาทิตย์"
+      },
+      "success": {
+        "en": "One boat, one sun. Just in time!",
+        "tr": "Bir tekne, bir güneş. Tam zamanında!",
+        "es": "Un barco y un sol. ¡Justo a tiempo!",
+        "pt": "Um barco e um sol. Bem na hora!",
+        "id": "Satu perahu, satu matahari. Tepat waktu!",
+        "ar": "قارب وشمس. في الوقت المناسب!",
+        "vi": "Một thuyền, một mặt trời. Vừa kịp!",
+        "hi": "एक नाव, एक सूरज। बिल्कुल सही समय!",
+        "ru": "Лодка и солнце. Как раз вовремя!",
+        "bn": "এক নৌকা, এক সূর্য। ঠিক সময়ে!",
+        "ur": "ایک کشتی، ایک سورج۔ عین وقت پر!",
+        "th": "เรือหนึ่งลำ ดวงอาทิตย์หนึ่งดวง ทันเวลาพอดี!"
+      }
+    },
+    {
+      "speaker": "ece",
+      "start": 7,
+      "cue": {
+        "en": "After sunset, photograph the boat before the moon rises.",
+        "tr": "Güneş battıktan sonra, ay doğmadan önce tekneyi fotoğrafla.",
+        "es": "Después de la puesta del sol, fotografía el barco antes de que salga la luna.",
+        "pt": "Após o pôr do sol, fotografe o barco antes de a lua nascer.",
+        "id": "Setelah matahari terbenam, foto perahu sebelum bulan terbit.",
+        "ar": "بعد الغروب صوّر القارب قبل طلوع القمر.",
+        "vi": "Sau khi mặt trời lặn, chụp thuyền trước khi trăng lên.",
+        "hi": "सूरज डूबने के बाद, चाँद निकलने से पहले नाव की फ़ोटो लें।",
+        "ru": "После заката сфотографируй лодку до восхода луны.",
+        "bn": "সূর্য ডোবার পর চাঁদ ওঠার আগে নৌকার ছবি তোলো।",
+        "ur": "سورج ڈوبنے کے بعد چاند نکلنے سے پہلے کشتی کی تصویر لیں۔",
+        "th": "หลังอาทิตย์ตก ถ่ายรูปเรือก่อนดวงจันทร์ขึ้น"
+      },
+      "accent": [
+        "After",
+        "before"
+      ],
+      "accepted": [
+        4,
+        5
+      ],
+      "miss": [
+        "day",
+        "day",
+        "day",
+        null,
+        null,
+        "moonUp",
+        "moonUp",
+        "away",
+        "away",
+        "away"
+      ],
+      "hint": {
+        "en": "Find the boat with neither sun nor moon above it.",
+        "tr": "Tekne kalsın. Gökyüzünde ne güneş ne de ay olsun.",
+        "es": "Busca el barco sin sol ni luna en el cielo.",
+        "pt": "Ache o barco sem sol nem lua no céu.",
+        "id": "Cari perahu tanpa matahari atau bulan di langit.",
+        "ar": "ابحث عن القارب بلا شمس ولا قمر فوقه.",
+        "vi": "Tìm thuyền khi không có mặt trời hay trăng phía trên.",
+        "hi": "नाव खोजें जब ऊपर न सूरज हो न चाँद।",
+        "ru": "Найди лодку без солнца и луны над ней.",
+        "bn": "নৌকা খোঁজো যখন ওপরে সূর্য বা চাঁদ নেই।",
+        "ur": "کشتی تلاش کریں جب اوپر نہ سورج ہو نہ چاند۔",
+        "th": "หาเรือตอนที่ไม่มีทั้งดวงอาทิตย์และดวงจันทร์"
+      },
+      "success": {
+        "en": "A quiet moment between two lights.",
+        "tr": "İki ışık arasında sessiz bir an.",
+        "es": "Un momento de calma entre dos luces.",
+        "pt": "Um momento de paz entre duas luzes.",
+        "id": "Saat tenang di antara dua cahaya.",
+        "ar": "لحظة هدوء بين نورين.",
+        "vi": "Phút yên bình giữa hai nguồn sáng.",
+        "hi": "दो रोशनियों के बीच एक शांत पल।",
+        "ru": "Мгновение тишины между двумя огнями.",
+        "bn": "দুই আলোর মাঝে শান্ত এক মুহূর্ত।",
+        "ur": "دو روشنیوں کے بیچ ایک پرسکون لمحہ۔",
+        "th": "ช่วงสงบระหว่างสองแสง"
+      }
+    },
+    {
+      "speaker": "mimo",
+      "start": 5,
+      "cue": {
+        "en": "Photograph the fireworks after the boat leaves the bay.",
+        "tr": "Tekne koydan ayrıldıktan sonra havai fişekleri fotoğrafla.",
+        "es": "Fotografía los fuegos artificiales después de que el barco salga de la bahía.",
+        "pt": "Fotografe os fogos depois que o barco sair da baía.",
+        "id": "Foto kembang api setelah perahu meninggalkan teluk.",
+        "ar": "صوّر الألعاب النارية بعد مغادرة القارب للخليج.",
+        "vi": "Chụp pháo hoa sau khi thuyền rời vịnh.",
+        "hi": "नाव के खाड़ी छोड़ने के बाद आतिशबाज़ी की फ़ोटो लें।",
+        "ru": "Сфотографируй салют после того, как лодка покинет залив.",
+        "bn": "নৌকা উপসাগর ছাড়ার পর আতশবাজির ছবি তোলো।",
+        "ur": "کشتی کے خلیج سے نکلنے کے بعد آتش بازی کی تصویر لیں۔",
+        "th": "ถ่ายดอกไม้ไฟหลังเรือออกจากอ่าว"
+      },
+      "accent": [
+        "after"
+      ],
+      "accepted": [
+        8,
+        9
+      ],
+      "miss": [
+        "tooSoon",
+        "tooSoon",
+        "tooSoon",
+        "tooSoon",
+        "tooSoon",
+        "tooSoon",
+        "onBoat",
+        null,
+        null,
+        "over"
+      ],
+      "hint": {
+        "en": "Go past the first burst. Keep the fireworks but lose the boat.",
+        "tr": "İlk patlamayı geç. Havai fişekler görünsün, tekne görünmesin.",
+        "es": "Avanza más allá del primer estallido. Que se vean los fuegos sin el barco.",
+        "pt": "Passe da primeira explosão. Deixe os fogos na foto, sem o barco.",
+        "id": "Lewati letupan pertama. Sisakan kembang api tanpa perahu.",
+        "ar": "تجاوز الومضة الأولى. أبق الألعاب النارية دون القارب.",
+        "vi": "Qua chùm đầu tiên. Giữ pháo hoa nhưng không có thuyền.",
+        "hi": "पहले धमाके से आगे जाएँ। आतिशबाज़ी दिखे पर नाव नहीं।",
+        "ru": "Пропусти первую вспышку. Оставь салют без лодки.",
+        "bn": "প্রথম ঝলক পেরিয়ে যাও। আতশবাজি থাকুক, নৌকা নয়।",
+        "ur": "پہلی چمک سے آگے جائیں۔ آتش بازی نظر آئے مگر کشتی نہیں۔",
+        "th": "ผ่านดอกแรกไป ให้เห็นดอกไม้ไฟแต่ไม่มีเรือ"
+      },
+      "success": {
+        "en": "The whole sky is ours!",
+        "tr": "Bütün gökyüzü bizim!",
+        "es": "¡Todo el cielo es nuestro!",
+        "pt": "O céu inteiro é nosso!",
+        "id": "Seluruh langit milik kita!",
+        "ar": "السماء كلها لنا!",
+        "vi": "Cả bầu trời là của chúng ta!",
+        "hi": "सारा आसमान हमारा है!",
+        "ru": "Всё небо наше!",
+        "bn": "পুরো আকাশ আমাদের!",
+        "ur": "سارا آسمان ہمارا ہے!",
+        "th": "ท้องฟ้าทั้งผืนเป็นของเรา!"
+      }
+    }
+  ]
+}

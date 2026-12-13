@@ -1,0 +1,10 @@
+<resources>
+    <string name="board_group">Juegos animados</string>
+    <string name="board_undo">Deshacer</string>
+    <string name="board_edit">Corregir</string>
+    <string name="board_restart">Reiniciar ronda</string>
+    <string name="board_warning">¿Volver a empezar? Se conservará tu mejor resultado.</string>
+    <string name="board_explain">Ganas una estrella por cada reto que aciertes al primer intento.</string>
+    <string name="board_first">Primer intento</string>
+    <string name="board_fixed">Tras practicar</string>
+</resources>

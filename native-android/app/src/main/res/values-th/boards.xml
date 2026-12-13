@@ -1,0 +1,10 @@
+<resources>
+    <string name="board_group">เกมแอนิเมชัน</string>
+    <string name="board_undo">เลิกทำ</string>
+    <string name="board_edit">แก้ไข</string>
+    <string name="board_restart">เริ่มรอบใหม่</string>
+    <string name="board_warning">เริ่มใหม่ไหม? ผลที่ดีที่สุดจะยังอยู่</string>
+    <string name="board_explain">ได้หนึ่งดาวต่อภารกิจที่ทำถูกในครั้งแรก</string>
+    <string name="board_first">ครั้งแรก</string>
+    <string name="board_fixed">หลังฝึก</string>
+</resources>

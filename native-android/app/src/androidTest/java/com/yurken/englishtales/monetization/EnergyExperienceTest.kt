@@ -19,6 +19,7 @@ import java.io.File
 /** Real rendered screens, isolated from production accounts and ad traffic. */
 class EnergyExperienceTest {
     @get:Rule val compose=createEmptyComposeRule()
+    @org.junit.Before fun loadStories() {com.yurken.englishtales.data.LearningContent.initialize(InstrumentationRegistry.getInstrumentation().targetContext)}
     @Test fun readerRespectsConfiguredEnergyPolicy() {
         val instrumentation=InstrumentationRegistry.getInstrumentation()
         val context=instrumentation.targetContext
@@ -53,8 +54,8 @@ class EnergyExperienceTest {
             }
             compose.waitUntil(20000) {compose.onAllNodesWithText(context.getString(R.string.energy_empty)).fetchSemanticsNodes().isNotEmpty()}
             assertFalse(opened)
-            compose.onNodeWithText(context.getString(R.string.energy_sign_in)).assertExists()
-            compose.onNodeWithText(context.getString(R.string.energy_retry_read)).assertIsNotEnabled()
+            compose.onNodeWithText(context.getString(R.string.energy_refresh)).assertExists()
+            compose.onNodeWithText(context.getString(R.string.energy_retry_read)).assertDoesNotExist()
             compose.waitForIdle();assertFalse(opened)
             compose.mainClock.advanceTimeBy(1_000)
             compose.waitForIdle()
@@ -66,6 +67,30 @@ class EnergyExperienceTest {
         } finally {
             scenario.close()
             if(previous==null) EnergyDisk(context,"guest").delete() else file.writeBytes(previous)
+        }
+    }
+    @Test fun anUnlockedStoryOpensWithNoPassesLeft() {
+        if(!com.yurken.englishtales.BuildConfig.MONETIZATION_ENABLED) return
+        val context=InstrumentationRegistry.getInstrumentation().targetContext
+        val file=File(context.filesDir,"energy-guest.json")
+        val previous=if(file.exists()) file.readBytes() else null
+        val now=System.currentTimeMillis()
+        EnergyDisk(context,"guest").write(JSONObject().put("policyEnabled",true).put("legacySeeded",true).put("day",EnergyPolicy.day(now))
+            .put("spent",3).put("lastClock",now).put("unlocked",JSONArray(listOf("fixture-open"))))
+        val scenario=ActivityScenario.launch(MainActivity::class.java)
+        var opened=false
+        try {
+            scenario.onActivity {activity ->
+                val model=MonetizationViewModel(context.applicationContext as Application)
+                // The account binds after the reader asks, as it does when Android restores the screen.
+                activity.setContent {EnglishTalesTheme {ReaderEnergyAccess(model,"fixture-open",true,{}, {}) {opened=true}}}
+                model.bind("guest",123,emptySet())
+            }
+            compose.waitUntil(20000) {opened}
+            compose.onNodeWithTag("energy_summary").assertDoesNotExist()
+        } finally {
+            scenario.close()
+            if(previous==null) file.delete() else file.writeBytes(previous)
         }
     }
 }

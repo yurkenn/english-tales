@@ -58,6 +58,7 @@ object LearningReminders {
     }
     private fun pending(context: Context) = PendingIntent.getBroadcast(context,71,Intent(context,LearningReminderReceiver::class.java).setAction("com.yurken.englishtales.REMIND"),PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
     fun schedule(context: Context) {
+        TrialReminder.schedule(context)
         val manager=context.getSystemService(AlarmManager::class.java)
         manager.cancel(pending(context))
         if(!enabled(context) || !allowed(context)) return
@@ -94,11 +95,11 @@ object LearningReminders {
 
 class LearningReminderReceiver: BroadcastReceiver() {
     override fun onReceive(context: Context,intent: Intent) {
-        if(intent.action!="com.yurken.englishtales.REMIND") {LearningReminders.schedule(context);return}
+        if(intent.action!=TrialReminder.ACTION && intent.action!="com.yurken.englishtales.REMIND") {LearningReminders.schedule(context);return}
         val result=goAsync()
         Thread {
             try {
-                LearningReminders.deliver(context)
+                if (intent.action == TrialReminder.ACTION) TrialReminder.deliver(context) else LearningReminders.deliver(context)
             } catch (_: Exception) {
                 // An unreadable account must not fall back to another owner's goal.
             } finally {

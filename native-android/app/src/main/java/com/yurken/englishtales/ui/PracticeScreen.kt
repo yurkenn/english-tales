@@ -207,14 +207,15 @@ private fun PracticeSession(snapshot: LearningSnapshot,onLessonComplete: (Int,St
     if(mode.isEmpty()) {
         Column(Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState())) {
             GameStatsBar(snapshot)
+            Spacer(Modifier.height(12.dp))
+            SceneCards(snapshot.ownerId) { id ->
+                if(startJob?.isActive!=true && launchId==null) mode="scene:$id"
+            }
             Text(stringResource(R.string.kelimelerle_oyna),fontFamily=TaleDisplay,fontSize=24.sp,lineHeight=28.sp,fontWeight=FontWeight.ExtraBold,modifier=Modifier.padding(start=16.dp,end=16.dp,top=14.dp,bottom=4.dp))
             Text(if(saved.isEmpty()) stringResource(R.string.baslamak_icin_ornek_kelimeler_hazir) else stringResource(R.string.kelimenin_tekrar_zamani_geldi_2, snapshot.dueWordIds.size),fontSize=14.sp,fontWeight=FontWeight.Bold,color=TaleMuted,modifier=Modifier.padding(horizontal=16.dp))
             if(snapshot.weakWordIds.isNotEmpty()) Text(stringResource(R.string.weak_words_count, snapshot.weakWordIds.size),fontSize=14.sp,color=TaleMuted,modifier=Modifier.padding(horizontal=16.dp,vertical=4.dp))
             Spacer(Modifier.height(16.dp))
-            SceneCards(snapshot.ownerId) { id ->
-                if(startJob?.isActive!=true && launchId==null) mode="scene:$id"
-            }
-            // Today's quests sit above the board, as in the design, since every game counts toward them.
+            // Only the practice games below contribute to quests.
             quests?.let { it(Modifier.padding(start=16.dp,end=16.dp,bottom=16.dp)) }
             val listenReady=voice.available(listenPool.orEmpty().map {it.word})
             val dictationReady=voice.available(dictationPool.map {it.sentence})

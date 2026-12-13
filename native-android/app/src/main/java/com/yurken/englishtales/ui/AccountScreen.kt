@@ -23,7 +23,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.Alignment
 
 @Composable
-fun AccountScreen(state: AccountState,onBack: ()->Unit,onSignIn: (String,String)->Unit,onSignOut: ()->Unit,onGoogle: ()->Unit={},onGuest: ()->Unit=onBack,onTransfer: ()->Unit={},onSync: ()->Unit={},onResolvePreferences: (Boolean)->Unit={},onSignUp: (String,String)->Unit={_,_->},onRecovery: (String)->Unit={},onCompleteCode: (String,String)->Unit={_,_->},onResendCode: ()->Unit={},onCancelCode: ()->Unit={},onDeleteAccount: ()->Unit={}) {
+fun AccountScreen(state: AccountState,onBack: ()->Unit,onSignIn: (String,String)->Unit,onSignOut: ()->Unit,onGoogle: ()->Unit={},onGuest: ()->Unit=onBack,onTransfer: ()->Unit={},onSync: ()->Unit={},onResolvePreferences: (Boolean)->Unit={},onSignUp: (String,String)->Unit={_,_->},onRecovery: (String)->Unit={},onCompleteCode: (String,String)->Unit={_,_->},onResendCode: ()->Unit={},onCancelCode: ()->Unit={},onDeleteAccount: ()->Unit={},premium: @Composable ()->Unit={}) {
     var email by remember {mutableStateOf(state.email)}
     // Password is deliberately not rememberSaveable; process/rotation restoration must not persist it.
     var password by remember {mutableStateOf("")}
@@ -134,6 +134,7 @@ fun AccountScreen(state: AccountState,onBack: ()->Unit,onSignIn: (String,String)
                 }
                 if(state.userId==null) OutlinedButton(onClick=onGuest,enabled=!state.busy,modifier=Modifier.fillMaxWidth().heightIn(min=48.dp)) {Text(stringResource(R.string.misafir_olarak_devam_et))}
             }
+            if (state.emailAction.isEmpty()) premium()
             if(state.busy) LinearProgressIndicator(Modifier.fillMaxWidth())
             AccountMessage(state)
             SupportLinks()

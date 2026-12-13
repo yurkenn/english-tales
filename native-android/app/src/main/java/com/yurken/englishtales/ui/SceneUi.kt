@@ -27,7 +27,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 @Composable
-private fun sceneLanguage() = AppLanguage.languageCode(LocalConfiguration.current.locales[0])
+internal fun sceneLanguage() = AppLanguage.languageCode(LocalConfiguration.current.locales[0])
 
 private val english = SpanStyle(localeList = LocaleList("en-US"))
 internal fun englishText(text: String, highlights: List<String> = emptyList(), color: Color = Color.Unspecified) =
@@ -46,37 +46,80 @@ internal fun SceneCards(owner: String, open: (String) -> Unit) {
     val context = LocalContext.current
     val results = remember(owner) { SceneResults(context, owner) }
     val language = sceneLanguage()
-    val cards by produceState<List<Pair<SceneEpisode, SceneArt>>>(emptyList()) {
+    val cards by produceState<List<Pair<SceneContent, SceneArt>>>(emptyList()) {
         value = withContext(Dispatchers.IO) {
-            context.assets.list("scenes").orEmpty().sorted().map { id ->
-                val episode = context.assets.sceneEpisode(id)
-                episode to context.assets.sceneArt(episode, thumbnail = true)
+            with(context.assets) {
+                list("scenes").orEmpty().sorted().map { id ->
+                    val episode = sceneEpisode(id)
+                    episode to sceneArt(episode, thumbnail = true)
+                } + list("boards").orEmpty().map { boardRound(it) }.sortedBy { it.level }.map {
+                    it to boardArt(it, thumbnail = true)
+                }
             }
         }
     }
-    for ((episode, art) in cards) {
-        val best = remember(episode, owner) { results.best(episode) }
-        val resume = remember(episode, owner) { results.resume(episode) }
-        val large = LocalDensity.current.fontScale >= 1.5f
-        ChunkyBox(TalePurple, Modifier.fillMaxWidth().padding(horizontal = 16.dp).padding(bottom = 16.dp),
-            onClick = { open(episode.id) }) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Column(Modifier.weight(1f).padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Text(stringResource(R.string.scene_story), color = TaleOnPurple, style = MaterialTheme.typography.labelLarge)
-                    Text(episode.title[language], fontFamily = TaleDisplay, fontSize = 23.sp, lineHeight = 28.sp,
-                        fontWeight = FontWeight.ExtraBold, color = TaleOnPurple)
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        ReferenceIcon("play_arrow", TaleOnPurple, Modifier.size(18.dp))
-                        Text(if (resume != null) stringResource(R.string.scene_continue) else episode.level,
-                            color = TaleOnPurple, fontWeight = FontWeight.Bold)
-                    }
-                    if (best != null) Text(stringResource(R.string.quiz_best, best, episode.questions.size),
-                        color = TaleOnPurple, style = MaterialTheme.typography.bodySmall)
+    Text(stringResource(R.string.board_group), Modifier.padding(horizontal = 16.dp).semantics { heading() },
+        fontFamily = TaleDisplay, color = TaleInk, fontWeight = FontWeight.ExtraBold, fontSize = 20.sp)
+    // Hold the row's height while the cards load, so the page below does not jump.
+    Row(Modifier.fillMaxWidth().heightIn(min = 152.dp).horizontalScroll(rememberScrollState()).padding(16.dp, 10.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        for ((game, art) in cards) {
+            val board = game is BoardRound
+            val best = remember(game, owner) { results.best(game) }
+            val resume = remember(game, owner) {
+                when (game) {
+                    is SceneEpisode -> results.resume(game) != null
+                    is BoardRound -> results.resume(game) != null
                 }
-                if (!large) SceneStage(episode.nodes.getValue(episode.start), art,
-                    Modifier.width(128.dp).height(130.dp))
+            }
+            val score = stringResource(R.string.quiz_best, best ?: 0, 3)
+            ChunkyBox(TalePurple, Modifier.width(268.dp).semantics { stateDescription = score },
+                onClick = { open(if (board) BOARD_PREFIX + game.id else game.id) }) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f).padding(12.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                        if (!board) Text(stringResource(R.string.scene_story), color = TaleOnPurple, style = MaterialTheme.typography.labelMedium)
+                        Text(game.title[language], fontFamily = TaleDisplay, fontSize = 20.sp, lineHeight = 24.sp,
+                            fontWeight = FontWeight.ExtraBold, color = TaleOnPurple)
+                        Text(if (resume) game.level + " · " + stringResource(R.string.scene_continue) else game.level,
+                            color = TaleOnPurple, fontWeight = FontWeight.Bold)
+                        Row {
+                            repeat(3) { i -> ReferenceIcon("star", if (i < (best ?: 0)) TaleYellow else TaleOnPurple.copy(alpha = .5f), Modifier.size(20.dp)) }
+                        }
+                    }
+                    if (LocalDensity.current.fontScale < 1.5f) {
+                        if (game is SceneEpisode) SceneStage(game.nodes.getValue(game.start), art, Modifier.size(100.dp, 124.dp))
+                        if (game is BoardRound) {
+                            val preview = BoardRun(game).edit(game.steps.first().accepted.first())
+                            BoardStage(preview, art, Modifier.width(120.dp).aspectRatio(4f / 3), true)
+                        }
+                    }
+                }
             }
         }
+    }
+    Spacer(Modifier.height(6.dp))
+}
+
+@Composable
+internal fun SceneHeader(answered: Int, total: Int, sound: Boolean, close: () -> Unit,
+    toggleSound: () -> Unit, actionLabel: String, action: () -> Unit) {
+    Row(Modifier.fillMaxWidth().background(TaleSurface).padding(horizontal = 4.dp, vertical = 2.dp),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        ReferenceIconButton("close", stringResource(R.string.alistirmadan_cik), close, TaleMuted)
+        Box(Modifier.weight(1f)) { QuizProgress(answered.toFloat() / total) }
+        Text(stringResource(R.string.quest_progress, answered, total),
+            color = TaleMuted, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.ExtraBold)
+        SceneSound(sound, toggleSound)
+        ReferenceIconButton("refresh", actionLabel, action)
+    }
+}
+
+@Composable
+private fun SceneSound(sound: Boolean, toggle: () -> Unit) {
+    Box {
+        ReferenceIconButton("volume", stringResource(if (sound) R.string.scene_mute else R.string.scene_unmute),
+            toggle, if (sound) TaleBlue else TaleMuted)
+        if (!sound) ReferenceIcon("close", TaleError, Modifier.align(Alignment.BottomEnd).padding(6.dp).size(14.dp))
     }
 }
 
@@ -89,19 +132,8 @@ internal fun ScenePresentation(run: SceneRun, node: SceneNode, art: SceneArt, pa
     val language = sceneLanguage()
     val large = LocalDensity.current.fontScale >= 1.5f
     Column(Modifier.fillMaxSize().padding(padding).background(TaleSurface)) {
-        Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 2.dp),
-            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            ReferenceIconButton("close", stringResource(R.string.alistirmadan_cik), close, TaleMuted)
-            Box(Modifier.weight(1f)) { QuizProgress(run.answered.toFloat() / run.episode.questions.size) }
-            Text(stringResource(R.string.quest_progress, run.answered, run.episode.questions.size),
-                color = TaleMuted, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.ExtraBold)
-            Box {
-                ReferenceIconButton("volume", stringResource(if (sound) R.string.scene_mute else R.string.scene_unmute),
-                    toggleSound, if (sound) TaleBlue else TaleMuted)
-                if (!sound) ReferenceIcon("close", TaleError, Modifier.align(Alignment.BottomEnd).padding(6.dp).size(14.dp))
-            }
-            ReferenceIconButton("refresh", stringResource(R.string.scene_replay), replay)
-        }
+        SceneHeader(run.answered, run.episode.questions.size, sound, close, toggleSound,
+            stringResource(R.string.scene_replay), replay)
         BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
             val landscape = maxWidth > maxHeight && maxWidth >= 520.dp
             val height = minOf(maxWidth * (if (choice) 0.75f else 1.05f),
@@ -203,7 +235,7 @@ private fun SceneCaption(node: SceneNode, language: String, paused: Boolean, pau
 }
 
 @Composable
-private fun EnglishLine(line: SceneLine, accent: Color, size: TextUnit) {
+internal fun EnglishLine(line: SceneLine, accent: Color, size: TextUnit) {
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
         Text(englishText(line.text["en"], line.highlight, accent), Modifier.fillMaxWidth(),
             fontFamily = TaleDisplay, fontWeight = FontWeight.ExtraBold, fontSize = size, lineHeight = size * 1.2f,

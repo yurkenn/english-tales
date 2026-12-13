@@ -1,0 +1,10 @@
+<resources>
+    <string name="board_group">অ্যানিমেশন গেম</string>
+    <string name="board_undo">পূর্বাবস্থায় ফেরাও</string>
+    <string name="board_edit">ঠিক করো</string>
+    <string name="board_restart">রাউন্ড আবার শুরু করো</string>
+    <string name="board_warning">আবার শুরু করবে? সেরা ফল সংরক্ষিত থাকবে।</string>
+    <string name="board_explain">প্রথম চেষ্টায় সঠিকভাবে করা প্রতিটি কাজের জন্য একটি তারা পাবে।</string>
+    <string name="board_first">প্রথম চেষ্টায়</string>
+    <string name="board_fixed">অনুশীলনের পর</string>
+</resources>

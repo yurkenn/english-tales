@@ -1,0 +1,10 @@
+<resources>
+    <string name="board_group">Animasyonlu oyunlar</string>
+    <string name="board_undo">Geri al</string>
+    <string name="board_edit">Düzelt</string>
+    <string name="board_restart">Turu yeniden başlat</string>
+    <string name="board_warning">Baştan başlansın mı? En iyi sonucun korunacak.</string>
+    <string name="board_explain">İlk denemede tamamladığın her görev bir yıldız.</string>
+    <string name="board_first">İlk deneme</string>
+    <string name="board_fixed">Tekrarla tamamlandı</string>
+</resources>

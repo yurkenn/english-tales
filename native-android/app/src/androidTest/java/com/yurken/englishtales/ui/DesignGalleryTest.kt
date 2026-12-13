@@ -20,6 +20,7 @@ import androidx.compose.ui.unit.dp
 import androidx.test.platform.app.InstrumentationRegistry
 import com.yurken.englishtales.R
 import com.yurken.englishtales.data.*
+import com.yurken.englishtales.monetization.*
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -77,6 +78,44 @@ class DesignGalleryTest {
     @Test fun g22_sceneLine() = scene("22-scene-line", "show")
     @Test fun g23_sceneChoice() = scene("23-scene-choice", "hat")
     @Test fun g24_sceneResult() = scene("24-scene-result", null)
+
+    private val passes = EnergyState(0, 0, System.currentTimeMillis() + 3_600_000)
+    private val monthly = PremiumOffer(Plan.MONTHLY, StorePrice(39_990_000, "TRY", "₺39,99"))
+    private val yearly = PremiumOffer(Plan.YEARLY, StorePrice(309_990_000, "TRY", "₺309,99"))
+    private val plans = MonetizationUi(true, passes, offersLoaded = true, offers = listOf(monthly, yearly))
+    private val member = plans.copy(energy = passes.copy(premiumUntil = System.currentTimeMillis() + 30 * 86_400_000L))
+    private fun premium(name: String, ui: MonetizationUi, guest: Boolean = false, height: Int = 1500) =
+        shot(name, height = height) { EnergyScreenContent(ui, guest, true, EnergyScreenActions(), adAvailable = true) }
+
+    @Test fun g40_premiumPlans() = premium("40-premium-plans", plans)
+    @Test fun g41_premiumTrialGuest() = premium("41-premium-trial-guest",
+        plans.copy(offers = listOf(monthly, yearly.copy(free = java.time.Period.ofDays(7)))), guest = true, height = 1700)
+    @Test fun g42_premiumWelcome() = premium("42-premium-welcome", member.copy(receipt = Receipt.Purchased(null)), height = 844)
+    @Test fun g43_premiumPending() = premium("43-premium-pending", plans.copy(purchasePending = true), height = 844)
+    @Test fun g44_passLimit() = shot("44-pass-limit") {
+        AccessContent(true, false, plans.copy(energy = passes.copy(unlocked = setOf(LearningContent.stories.first().id))),
+            false, true, true, EnergyScreenActions())
+    }
+    @Test fun g45_firstStoryCard() = shot("45-first-story-card", height = 260) { FirstStoryCard({}, {}) }
+
+    @Test fun g25_scoopsStart() = board("25", "scoops", "start")
+    @Test fun g26_scoopsMistake() = board("26", "scoops", "mistake", "choc", "berry")
+    @Test fun g27_scoopsSuccess() = board("27", "scoops", "success", "lemon", "berry")
+    @Test fun g28_shutterStart() = board("28", "shutter", "start")
+    @Test fun g29_shutterMistake() = board("29", "shutter", "mistake", "7")
+    @Test fun g30_shutterSuccess() = board("30", "shutter", "success", "3")
+    @Test fun g31_airmailStart() = board("31", "airmail", "start")
+    @Test fun g32_airmailMistake() = board("32", "airmail", "mistake", "castle", "light")
+    @Test fun g33_airmailSuccess() = board("33", "airmail", "success", "castle", "tent")
+
+    private fun board(number: String, id: String, state: String, vararg answer: String) {
+        val game = context.assets.boardRound(id)
+        val art = context.assets.boardArt(game)
+        val start = BoardRun(game)
+        val run = if (answer.isEmpty()) start else start.edit(answer.toList()).submit()
+        val results = SceneResults(context, "gallery", "gallery_boards").apply { sound = false }
+        shot("$number-$id-$state") { BoardPlayer(run, art, PaddingValues(), results, still = true) {} }
+    }
 
     private fun scene(name: String, target: String?) {
         val episode = context.assets.sceneEpisode("the_magic_box")

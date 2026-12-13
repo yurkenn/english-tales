@@ -1,6 +1,8 @@
 package com.yurken.englishtales.analytics
 
-/** Only these fixed event names and four practice modes can reach the analytics adapter. */
+import com.yurken.englishtales.monetization.Plan
+
+/** Only fixed event names, sources and modes can reach the analytics adapter. */
 internal enum class ProductEvent(val wireName: String) {
     VISIT("learning_visit"), NEXT_DAY_RETURN("next_day_return"), SEVENTH_DAY_RETURN("seventh_day_return"),
     ONBOARDING_COMPLETED("learning_onboarding_completed"), STORY_STARTED("story_started"),
@@ -8,12 +10,21 @@ internal enum class ProductEvent(val wireName: String) {
     PRACTICE_COMPLETED("practice_completed"), WORD_SAVED("word_saved"),
     ENERGY_LIMIT("energy_limit"), PAYWALL_VIEW("premium_view"),
     REWARD_STARTED("energy_ad_started"), REWARD_COMPLETED("energy_ad_completed"), REWARD_VERIFIED("energy_ad_verified"),
+    PLAN_SELECTED("premium_plan_selected"), CHECKOUT_STARTED("premium_checkout_started"),
+    CHECKOUT_CANCELLED("premium_checkout_cancelled"), CHECKOUT_FAILED("premium_checkout_failed"),
+    CHECKOUT_PENDING("premium_checkout_pending"),
     PURCHASE_VERIFIED("premium_verified"), RESTORE_VERIFIED("premium_restored")
+}
+
+internal enum class PaywallSource(val wireName: String) {
+    FIRST_STORY("first_story"), LIMIT("limit"), ACCOUNT("account"), BAR("bar")
 }
 
 internal enum class MonetizationEvent(val event: ProductEvent) {
     LIMIT(ProductEvent.ENERGY_LIMIT), PAYWALL(ProductEvent.PAYWALL_VIEW),
     REWARD_START(ProductEvent.REWARD_STARTED), REWARD_COMPLETE(ProductEvent.REWARD_COMPLETED), REWARD_VERIFY(ProductEvent.REWARD_VERIFIED),
+    SELECT(ProductEvent.PLAN_SELECTED), START(ProductEvent.CHECKOUT_STARTED),
+    CANCEL(ProductEvent.CHECKOUT_CANCELLED), FAIL(ProductEvent.CHECKOUT_FAILED), PENDING(ProductEvent.CHECKOUT_PENDING),
     PURCHASE(ProductEvent.PURCHASE_VERIFIED), RESTORE(ProductEvent.RESTORE_VERIFIED)
 }
 
@@ -47,7 +58,7 @@ internal interface MetricsStorage {
 internal interface MetricsTransport {
     fun setEnabled(enabled: Boolean)
     fun reset()
-    fun log(event: ProductEvent, mode: PracticeMode? = null)
+    fun log(event: ProductEvent, mode: PracticeMode? = null, source: PaywallSource? = null, plan: Plan? = null)
 }
 
 /** Device cohort starts at opt-in, not at installation. Days use UTC to avoid timezone shifts. */
@@ -107,8 +118,9 @@ internal class ProductMetrics(
         }
     }
 
-    @Synchronized fun monetization(event: MonetizationEvent) {
-        if(state.enabled) emit(event.event)
+    @Synchronized fun monetization(event: MonetizationEvent, source: PaywallSource? = null, plan: Plan? = null) {
+        if (event == MonetizationEvent.PAYWALL && source == null) return
+        if (state.enabled) emit(event.event, source = source, plan = plan)
     }
 
     private fun save(next: MetricsState): Boolean {
@@ -116,8 +128,8 @@ internal class ProductMetrics(
         state = next
         return true
     }
-    private fun emit(event: ProductEvent, mode: PracticeMode? = null) {
-        runCatching { transport.log(event, mode) } // Measurement never makes a committed learning write fail.
+    private fun emit(event: ProductEvent, mode: PracticeMode? = null, source: PaywallSource? = null, plan: Plan? = null) {
+        runCatching { transport.log(event, mode, source, plan) } // Measurement never makes a committed learning write fail.
     }
     companion object { const val DAY_MS = 86_400_000L }
 }

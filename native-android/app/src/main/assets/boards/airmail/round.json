@@ -1,0 +1,485 @@
+{
+  "schemaVersion": 1,
+  "id": "airmail",
+  "engine": "route",
+  "round": 1,
+  "level": "B1",
+  "locales": [
+    "en",
+    "tr",
+    "es",
+    "pt",
+    "id",
+    "ar",
+    "vi",
+    "hi",
+    "ru",
+    "bn",
+    "ur",
+    "th"
+  ],
+  "title": {
+    "en": "Island post",
+    "tr": "Ada postası",
+    "es": "Correo entre islas",
+    "pt": "Correio das ilhas",
+    "id": "Pos antarpulau",
+    "ar": "بريد الجزر",
+    "vi": "Bưu điện đảo",
+    "hi": "द्वीपों की डाक",
+    "ru": "Островная почта",
+    "bn": "দ্বীপের ডাক",
+    "ur": "جزیروں کی ڈاک",
+    "th": "ไปรษณีย์เกาะ"
+  },
+  "assets": {
+    "background": "backdrop",
+    "mascot": "mimo",
+    "hosts": [
+      "ece",
+      "can"
+    ]
+  },
+  "items": [
+    {
+      "id": "castle",
+      "name": {
+        "en": "Castle",
+        "tr": "Kale",
+        "es": "Castillo",
+        "pt": "Castelo",
+        "id": "Kastel",
+        "ar": "القلعة",
+        "vi": "Lâu đài",
+        "hi": "किला",
+        "ru": "Замок",
+        "bn": "দুর্গ",
+        "ur": "قلعہ",
+        "th": "ปราสาท"
+      },
+      "at": [
+        24,
+        24
+      ]
+    },
+    {
+      "id": "tent",
+      "name": {
+        "en": "Tent",
+        "tr": "Çadır",
+        "es": "Tienda",
+        "pt": "Barraca",
+        "id": "Tenda",
+        "ar": "الخيمة",
+        "vi": "Lều",
+        "hi": "तंबू",
+        "ru": "Палатка",
+        "bn": "তাঁবু",
+        "ur": "خیمہ",
+        "th": "เต็นท์"
+      },
+      "at": [
+        76,
+        24
+      ]
+    },
+    {
+      "id": "mill",
+      "name": {
+        "en": "Windmill",
+        "tr": "Değirmen",
+        "es": "Molino",
+        "pt": "Moinho",
+        "id": "Kincir angin",
+        "ar": "الطاحونة",
+        "vi": "Cối xay gió",
+        "hi": "पवनचक्की",
+        "ru": "Мельница",
+        "bn": "বায়ুকল",
+        "ur": "ہوا چکی",
+        "th": "กังหันลม"
+      },
+      "at": [
+        24,
+        74
+      ]
+    },
+    {
+      "id": "light",
+      "name": {
+        "en": "Lighthouse",
+        "tr": "Deniz feneri",
+        "es": "Faro",
+        "pt": "Farol",
+        "id": "Mercusuar",
+        "ar": "المنارة",
+        "vi": "Hải đăng",
+        "hi": "प्रकाशस्तंभ",
+        "ru": "Маяк",
+        "bn": "বাতিঘর",
+        "ur": "روشنی کا مینار",
+        "th": "ประภาคาร"
+      },
+      "at": [
+        76,
+        74
+      ]
+    }
+  ],
+  "origin": [
+    50,
+    50
+  ],
+  "ui": {
+    "how": {
+      "en": "Draw a route or tap the islands. One letter per stop, one visit per island.",
+      "tr": "Rotayı çiz veya adalara dokun. Her durakta bir mektup, her adaya tek ziyaret.",
+      "es": "Traza una ruta o toca las islas. Una carta por parada y una visita por isla.",
+      "pt": "Trace a rota ou toque nas ilhas. Uma carta por parada e uma visita por ilha.",
+      "id": "Gambar rute atau ketuk pulau. Satu surat per tujuan, satu kunjungan per pulau.",
+      "ar": "ارسم مسارًا أو المس الجزر. رسالة لكل محطة وزيارة واحدة لكل جزيرة.",
+      "vi": "Vẽ đường hoặc chạm vào đảo. Mỗi điểm một thư, mỗi đảo ghé một lần.",
+      "hi": "रास्ता बनाएँ या द्वीपों पर टैप करें। हर पड़ाव पर एक चिट्ठी, हर द्वीप पर एक बार।",
+      "ru": "Нарисуй маршрут или нажимай на острова. Одно письмо на остановку, один визит на остров.",
+      "bn": "পথ আঁকো বা দ্বীপে ট্যাপ করো। প্রতি গন্তব্যে একটি চিঠি, প্রতি দ্বীপে একবার।",
+      "ur": "راستہ بنائیں یا جزیروں پر ٹیپ کریں۔ ہر پڑاؤ پر ایک خط، ہر جزیرے پر ایک بار۔",
+      "th": "วาดเส้นทางหรือแตะเกาะ ส่งจดหมายจุดละฉบับ แวะเกาะละครั้ง"
+    },
+    "submit": {
+      "en": "Send Mimo",
+      "tr": "Mimo’yu gönder",
+      "es": "Enviar a Mimo",
+      "pt": "Enviar Mimo",
+      "id": "Kirim Mimo",
+      "ar": "أرسل ميمو",
+      "vi": "Gửi Mimo đi",
+      "hi": "मीमो को भेजें",
+      "ru": "Отправить Мимо",
+      "bn": "মিমোকে পাঠাও",
+      "ur": "میمو کو بھیجیں",
+      "th": "ส่งมิโมไป"
+    },
+    "empty": {
+      "en": "No stops yet",
+      "tr": "Henüz durak yok",
+      "es": "Sin paradas",
+      "pt": "Nenhuma parada",
+      "id": "Belum ada tujuan",
+      "ar": "لا محطات بعد",
+      "vi": "Chưa có điểm dừng",
+      "hi": "अभी कोई पड़ाव नहीं",
+      "ru": "Пока нет остановок",
+      "bn": "এখনও গন্তব্য নেই",
+      "ur": "ابھی کوئی پڑاؤ نہیں",
+      "th": "ยังไม่มีจุดแวะ"
+    },
+    "order": {
+      "en": "Route",
+      "tr": "Rota",
+      "es": "Ruta",
+      "pt": "Rota",
+      "id": "Rute",
+      "ar": "المسار",
+      "vi": "Lộ trình",
+      "hi": "रास्ता",
+      "ru": "Маршрут",
+      "bn": "পথ",
+      "ur": "راستہ",
+      "th": "เส้นทาง"
+    },
+    "extra": {
+      "en": "An extra letter landed at {name}.",
+      "tr": "{name} de mektup aldı. Bu durak fazlaydı.",
+      "es": "Llegó una carta de más a este lugar: {name}.",
+      "pt": "Uma carta extra chegou a este local: {name}.",
+      "id": "Surat ekstra sampai di {name}.",
+      "ar": "وصلت رسالة زائدة إلى {name}.",
+      "vi": "Một thư thừa đến {name}.",
+      "hi": "यहाँ एक अतिरिक्त चिट्ठी पहुँची: {name}।",
+      "ru": "Лишнее письмо попало сюда: {name}.",
+      "bn": "বাড়তি চিঠি পৌঁছেছে এখানে: {name}।",
+      "ur": "یہاں ایک اضافی خط پہنچا: {name}۔",
+      "th": "จดหมายเกินไปถึง{name}"
+    },
+    "missing": {
+      "en": "No letter reached {name}.",
+      "tr": "{name} mektupsuz kaldı.",
+      "es": "No llegó ninguna carta a este lugar: {name}.",
+      "pt": "Nenhuma carta chegou a este local: {name}.",
+      "id": "Tak ada surat sampai di {name}.",
+      "ar": "لم تصل رسالة إلى {name}.",
+      "vi": "Không có thư đến {name}.",
+      "hi": "यहाँ चिट्ठी नहीं पहुँची: {name}।",
+      "ru": "Сюда письмо не дошло: {name}.",
+      "bn": "এখানে চিঠি পৌঁছায়নি: {name}।",
+      "ur": "یہاں کوئی خط نہیں پہنچا: {name}۔",
+      "th": "ไม่มีจดหมายถึง{name}"
+    },
+    "first": {
+      "en": "The first letter went to {name}.",
+      "tr": "İlk mektubu alan yer {name}.",
+      "es": "La primera carta llegó a este lugar: {name}.",
+      "pt": "Primeira entrega em: {name}.",
+      "id": "Surat pertama sampai di {name}.",
+      "ar": "ذهبت الرسالة الأولى إلى {name}.",
+      "vi": "Thư đầu đến {name}.",
+      "hi": "पहली चिट्ठी यहाँ गई: {name}।",
+      "ru": "Первое письмо попало сюда: {name}.",
+      "bn": "প্রথম চিঠি গেছে এখানে: {name}।",
+      "ur": "پہلا خط یہاں گیا: {name}۔",
+      "th": "จดหมายแรกไปที่{name}"
+    },
+    "last": {
+      "en": "The last letter went to {name}.",
+      "tr": "Son mektubu alan yer {name}.",
+      "es": "La última carta llegó a este lugar: {name}.",
+      "pt": "Última entrega em: {name}.",
+      "id": "Surat terakhir sampai di {name}.",
+      "ar": "ذهبت الرسالة الأخيرة إلى {name}.",
+      "vi": "Thư cuối đến {name}.",
+      "hi": "आखिरी चिट्ठी यहाँ गई: {name}।",
+      "ru": "Последнее письмо попало сюда: {name}.",
+      "bn": "শেষ চিঠি গেছে এখানে: {name}।",
+      "ur": "آخری خط یہاں گیا: {name}۔",
+      "th": "จดหมายสุดท้ายไปที่{name}"
+    },
+    "sequence": {
+      "en": "The flight reached {name} out of order.",
+      "tr": "{name} mektubunu yanlış sırada aldı.",
+      "es": "Parada fuera de orden: {name}.",
+      "pt": "Parada fora de ordem: {name}.",
+      "id": "Urutan kunjungan ke {name} salah.",
+      "ar": "وصل البريد إلى {name} بترتيب خاطئ.",
+      "vi": "Đến {name} sai thứ tự.",
+      "hi": "इस पड़ाव का क्रम गलत है: {name}।",
+      "ru": "Нарушен порядок на остановке «{name}».",
+      "bn": "এই গন্তব্যের ক্রম ভুল: {name}।",
+      "ur": "اس پڑاؤ کی ترتیب غلط ہے: {name}۔",
+      "th": "ไปถึง{name}ผิดลำดับ"
+    },
+    "both": {
+      "en": "Both got mail. Only one was meant to.",
+      "tr": "İkisi de mektup aldı. Yalnızca birine gidecekti.",
+      "es": "Ambos recibieron correo. Solo debía recibirlo uno.",
+      "pt": "Os dois receberam cartas. Só um deveria receber.",
+      "id": "Keduanya mendapat surat. Seharusnya hanya satu.",
+      "ar": "وصل البريد إلى الاثنين والمطلوب واحد فقط.",
+      "vi": "Cả hai đều nhận thư. Chỉ một nơi được nhận thôi.",
+      "hi": "दोनों को चिट्ठी मिली। सिर्फ़ एक को मिलनी थी।",
+      "ru": "Письма получили оба. А должен был только один.",
+      "bn": "দুটিতেই চিঠি গেছে। একটিতে যাওয়ার কথা ছিল।",
+      "ur": "دونوں کو خط ملا۔ صرف ایک کو ملنا تھا۔",
+      "th": "ทั้งสองที่ได้จดหมาย ต้องส่งที่เดียวเท่านั้น"
+    }
+  },
+  "steps": [
+    {
+      "speaker": "ece",
+      "cue": {
+        "en": "Deliver to both the castle and the tent. No other stops.",
+        "tr": "Hem kaleye hem çadıra teslim et. Başka yerde durma.",
+        "es": "Entrega tanto en el castillo como en la tienda. Sin otras paradas.",
+        "pt": "Entregue tanto no castelo quanto na barraca. Sem outras paradas.",
+        "id": "Antar ke kastel dan tenda. Jangan mampir ke tempat lain.",
+        "ar": "أوصل البريد إلى القلعة والخيمة معًا. لا محطات أخرى.",
+        "vi": "Giao cho cả lâu đài và lều. Không dừng ở nơi khác.",
+        "hi": "किले और तंबू दोनों में डाक दें। कहीं और न रुकें।",
+        "ru": "Доставь почту и в замок, и в палатку. Больше нигде не останавливайся.",
+        "bn": "দুর্গ ও তাঁবু দুটোতেই চিঠি দাও। অন্য কোথাও থেমো না।",
+        "ur": "قلعے اور خیمے دونوں کو ڈاک دیں۔ اور کہیں نہ رکیں۔",
+        "th": "ส่งทั้งที่ปราสาทและเต็นท์ ห้ามแวะที่อื่น"
+      },
+      "accent": [
+        "both",
+        "and",
+        "No other"
+      ],
+      "accepted": [
+        [
+          "castle",
+          "tent"
+        ],
+        [
+          "tent",
+          "castle"
+        ]
+      ],
+      "hint": {
+        "en": "Both means two. Visit the castle and the tent in either order.",
+        "tr": "Both ikisi de demek. Yalnız kale ve çadır, sıra serbest.",
+        "es": "Both significa ambos. Visita solo el castillo y la tienda, en cualquier orden.",
+        "pt": "Both significa ambos. Visite só o castelo e a barraca, em qualquer ordem.",
+        "id": "Both berarti keduanya. Kunjungi kastel dan tenda saja, urutan bebas.",
+        "ar": "Both تعني كليهما. زر القلعة والخيمة فقط بأي ترتيب.",
+        "vi": "Both nghĩa là cả hai. Chỉ ghé lâu đài và lều, thứ tự tùy ý.",
+        "hi": "Both का अर्थ दोनों है। सिर्फ़ किले और तंबू जाएँ, किसी भी क्रम में।",
+        "ru": "Both значит «оба». Посети только замок и палатку в любом порядке.",
+        "bn": "Both মানে দুটোই। শুধু দুর্গ আর তাঁবুতে যাও, যেকোনো ক্রমে।",
+        "ur": "Both کا مطلب دونوں ہے۔ صرف قلعے اور خیمے پر کسی بھی ترتیب سے جائیں۔",
+        "th": "Both แปลว่าทั้งสอง ไปเฉพาะปราสาทและเต็นท์ เริ่มที่ไหนก็ได้"
+      },
+      "success": {
+        "en": "Two letters delivered. Even the campers wrote back!",
+        "tr": "İki mektup ulaştı. Kampçılar cevap bile yazdı!",
+        "es": "¡Dos cartas entregadas! ¡Hasta respondieron los campistas!",
+        "pt": "Duas cartas entregues. Os campistas até responderam!",
+        "id": "Dua surat terkirim. Para pekemah bahkan membalas!",
+        "ar": "وصلت رسالتان. حتى المخيمون ردّوا!",
+        "vi": "Đã giao hai thư. Người cắm trại còn viết thư trả lời!",
+        "hi": "दो चिट्ठियाँ पहुँचीं। तंबू वालों ने जवाब भी दिया!",
+        "ru": "Два письма доставлены. Туристы даже ответили!",
+        "bn": "দুটি চিঠি পৌঁছেছে। তাঁবুর লোকেরা উত্তরও লিখেছে!",
+        "ur": "دو خط پہنچ گئے۔ خیمے والوں نے جواب بھی لکھا!",
+        "th": "ส่งสองฉบับแล้ว คนในเต็นท์เขียนตอบด้วย!"
+      }
+    },
+    {
+      "speaker": "can",
+      "cue": {
+        "en": "Visit every island except the windmill island.",
+        "tr": "Yel değirmeninin olduğu ada hariç bütün adalara uğra.",
+        "es": "Visita todas las islas excepto la del molino.",
+        "pt": "Visite todas as ilhas, exceto a do moinho.",
+        "id": "Kunjungi semua pulau kecuali pulau kincir angin.",
+        "ar": "زر كل الجزر عدا جزيرة الطاحونة.",
+        "vi": "Ghé mọi đảo trừ đảo có cối xay gió.",
+        "hi": "पवनचक्की वाले द्वीप को छोड़कर सभी द्वीपों पर जाएँ।",
+        "ru": "Посети все острова, кроме острова с мельницей.",
+        "bn": "বায়ুকলের দ্বীপ ছাড়া সব দ্বীপে যাও।",
+        "ur": "ہوا چکی والے جزیرے کے سوا ہر جزیرے پر جائیں۔",
+        "th": "ไปทุกเกาะยกเว้นเกาะกังหันลม"
+      },
+      "accent": [
+        "every",
+        "except"
+      ],
+      "accepted": [
+        [
+          "castle",
+          "tent",
+          "light"
+        ],
+        [
+          "castle",
+          "light",
+          "tent"
+        ],
+        [
+          "tent",
+          "castle",
+          "light"
+        ],
+        [
+          "tent",
+          "light",
+          "castle"
+        ],
+        [
+          "light",
+          "castle",
+          "tent"
+        ],
+        [
+          "light",
+          "tent",
+          "castle"
+        ]
+      ],
+      "hint": {
+        "en": "Except leaves one out. Skip the windmill and visit the other three.",
+        "tr": "Except hariç demek. Yel değirmenini atla, diğer üç adaya git.",
+        "es": "Except significa excepto. Omite el molino y visita las otras tres.",
+        "pt": "Except indica uma exceção. Pule o moinho e visite as outras três.",
+        "id": "Except berarti kecuali. Lewati kincir angin dan kunjungi tiga lainnya.",
+        "ar": "Except تعني عدا. تخطّ الطاحونة وزر الجزر الثلاث الأخرى.",
+        "vi": "Except nghĩa là ngoại trừ. Bỏ qua cối xay gió và ghé ba đảo còn lại.",
+        "hi": "Except का अर्थ छोड़कर है। पवनचक्की छोड़ें और बाकी तीन पर जाएँ।",
+        "ru": "Except значит «кроме». Пропусти мельницу и посети три других острова.",
+        "bn": "Except মানে ছাড়া। বায়ুকল বাদ দিয়ে বাকি তিনটিতে যাও।",
+        "ur": "Except یعنی سوائے۔ ہوا چکی چھوڑ کر باقی تین جزیروں پر جائیں۔",
+        "th": "Except แปลว่ายกเว้น ข้ามกังหันลมแล้วไปอีกสามเกาะ"
+      },
+      "success": {
+        "en": "Three letters safe from the spinning blades.",
+        "tr": "Üç mektup da değirmenin kanatlarına takılmadan ulaştı.",
+        "es": "Tres cartas a salvo de las aspas.",
+        "pt": "Três cartas a salvo das pás do moinho.",
+        "id": "Tiga surat selamat dari baling-baling.",
+        "ar": "نجت ثلاث رسائل من أجنحة الطاحونة.",
+        "vi": "Ba thư an toàn qua cánh quạt.",
+        "hi": "तीनों चिट्ठियाँ घूमते पंखों से बच गईं।",
+        "ru": "Все три письма избежали лопастей мельницы.",
+        "bn": "ঘূর্ণায়মান পাখা থেকে তিনটি চিঠিই বেঁচেছে।",
+        "ur": "تینوں خط گھومتے پروں سے بچ گئے۔",
+        "th": "จดหมายสามฉบับรอดจากใบพัด"
+      }
+    },
+    {
+      "speaker": "mimo",
+      "cue": {
+        "en": "Make three stops. Start at the lighthouse, visit either the castle or the tent, then finish at the windmill.",
+        "tr": "Üç durak yap. Deniz fenerinden başla, ya kaleye ya çadıra uğra, sonra yel değirmeninde bitir.",
+        "es": "Haz tres paradas. Empieza en el faro, visita el castillo o la tienda y termina en el molino.",
+        "pt": "Faça três paradas. Comece no farol, visite o castelo ou a barraca e termine no moinho.",
+        "id": "Berhenti tiga kali. Mulai dari mercusuar, kunjungi kastel atau tenda, lalu akhiri di kincir angin.",
+        "ar": "توقّف ثلاث مرات. ابدأ بالمنارة ثم زر إما القلعة أو الخيمة واختم بالطاحونة.",
+        "vi": "Dừng ba lần. Bắt đầu ở hải đăng, ghé lâu đài hoặc lều rồi kết thúc ở cối xay gió.",
+        "hi": "तीन जगह रुकें। प्रकाशस्तंभ से शुरू करें, किले या तंबू पर जाएँ और पवनचक्की पर समाप्त करें।",
+        "ru": "Сделай три остановки. Начни с маяка, посети либо замок, либо палатку и закончи у мельницы.",
+        "bn": "তিন জায়গায় থামো। বাতিঘর থেকে শুরু করে দুর্গ বা তাঁবুতে যাও, শেষে বায়ুকলে যাও।",
+        "ur": "تین جگہ رکیں۔ روشنی کے مینار سے شروع کریں، قلعے یا خیمے پر جائیں اور آخر میں ہوا چکی پر رکیں۔",
+        "th": "แวะสามจุด เริ่มที่ประภาคาร ไปปราสาทหรือเต็นท์ แล้วจบที่กังหันลม"
+      },
+      "accent": [
+        "three",
+        "either",
+        "or",
+        "finish"
+      ],
+      "exclusive": [
+        "castle",
+        "tent"
+      ],
+      "accepted": [
+        [
+          "light",
+          "castle",
+          "mill"
+        ],
+        [
+          "light",
+          "tent",
+          "mill"
+        ]
+      ],
+      "hint": {
+        "en": "Lighthouse first, windmill last. In the middle choose just one, the castle or the tent.",
+        "tr": "İlk durak deniz feneri, son durak yel değirmeni. Ortada sadece kale ya da çadır olsun.",
+        "es": "Primero el faro, al final el molino. En medio elige solo el castillo o la tienda.",
+        "pt": "Farol primeiro, moinho por último. No meio escolha apenas um, castelo ou barraca.",
+        "id": "Mercusuar pertama, kincir angin terakhir. Di tengah pilih satu, kastel atau tenda.",
+        "ar": "المنارة أولًا والطاحونة أخيرًا. بينهما اختر القلعة أو الخيمة فقط.",
+        "vi": "Hải đăng đầu tiên, cối xay gió cuối cùng. Ở giữa chỉ chọn lâu đài hoặc lều.",
+        "hi": "पहले प्रकाशस्तंभ, अंत में पवनचक्की। बीच में किला या तंबू, सिर्फ़ एक चुनें।",
+        "ru": "Сначала маяк, в конце мельница. Между ними только замок или палатка.",
+        "bn": "প্রথমে বাতিঘর, শেষে বায়ুকল। মাঝে শুধু দুর্গ বা তাঁবু বেছে নাও।",
+        "ur": "پہلے روشنی کا مینار، آخر میں ہوا چکی۔ درمیان میں صرف قلعہ یا خیمہ چنیں۔",
+        "th": "เริ่มที่ประภาคาร จบที่กังหันลม ตรงกลางเลือกปราสาทหรือเต็นท์แค่ที่เดียว"
+      },
+      "success": {
+        "en": "Three stops. Two possible routes. One very happy book!",
+        "tr": "Üç durak. İki olası rota. Postacı Mimo pek mutlu!",
+        "es": "Tres paradas. Dos rutas posibles. ¡Mimo está feliz!",
+        "pt": "Três paradas. Duas rotas possíveis. Mimo está muito feliz!",
+        "id": "Tiga tujuan. Dua pilihan rute. Mimo sangat senang!",
+        "ar": "ثلاث محطات ومساران ممكنان. ميمو سعيد جدًا!",
+        "vi": "Ba điểm dừng. Hai lộ trình. Mimo vui quá!",
+        "hi": "तीन पड़ाव। दो रास्ते। मीमो बहुत खुश है!",
+        "ru": "Три остановки. Два маршрута. Мимо очень рад!",
+        "bn": "তিন গন্তব্য। দুটি পথ। মিমো খুব খুশি!",
+        "ur": "تین پڑاؤ۔ دو راستے۔ میمو بہت خوش ہے!",
+        "th": "สามจุด สองเส้นทาง มิโมดีใจมาก!"
+      }
+    }
+  ]
+}

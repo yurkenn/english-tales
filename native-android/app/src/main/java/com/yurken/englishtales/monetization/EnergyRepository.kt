@@ -1,6 +1,7 @@
 package com.yurken.englishtales.monetization
 
 import android.content.Context
+import com.yurken.englishtales.analytics.PaywallSource
 import android.util.AtomicFile
 import com.yurken.englishtales.BuildConfig
 import com.yurken.englishtales.data.*
@@ -14,6 +15,8 @@ import java.util.UUID
 data class EnergyState(val balance: Int, val adCredits: Int, val resetsAt: Long,
     val premiumUntil: Long = 0, val unlocked: Set<String> = emptySet(), val checkedAt: Long = 0, val enabled: Boolean = true, val pendingAdRewards: Int = 0) {
     fun premium(now: Long) = now >= checkedAt && now < premiumUntil
+    /** Whether a downloaded story opens without a connection. A signed-in learner's new story is unlocked by the server. */
+    fun opensOffline(story: String, guest: Boolean, now: Long) = story in unlocked || premium(now) || guest && balance > 0
     /** Balance can also increase at midnight; expired/cancelled tickets are not verified rewards. */
     internal fun hasNewAdCreditSince(previous: EnergyState?): Boolean =
         previous != null && adCredits > previous.adCredits
@@ -106,19 +109,23 @@ internal class EnergyRepository(private val context: Context, private val accoun
             saveGuest(json, value)
             return guestState(value) to allowed
         }
-        val local = read(owner, legacy)
-        val premiumReads = EnergyState.strings(local.optJSONArray("premiumReads") ?: JSONArray())
-        if(cache?.premium(clock())==true && story in premiumReads) return cache to true
+        // Verified Premium lasts until its expiry, also without a connection. It never becomes a permanent unlock.
+        if (cache?.premium(clock()) == true) return cache to true
         val result = server(owner, "unlock_story", JSONObject().put("p_story_id", story))
-        val state = saveServer(owner, legacy, result)
-        if(result.getBoolean("allowed") && result.optString("reason")=="premium") {
-            disk(owner).write(read(owner,legacy).put("premiumReads",JSONArray((premiumReads+story).toList())))
-        }
-        return state to result.getBoolean("allowed")
+        return saveServer(owner, legacy, result) to result.getBoolean("allowed")
     }
     fun cachedPolicy(): Boolean = if(BuildConfig.DEBUG) true else disk("guest").read().optBoolean("policyEnabled",false)
-    fun purchasePending(owner: String)=disk(owner).read().optBoolean("purchasePending")
-    fun purchasePending(owner: String,pending: Boolean) {disk(owner).write(disk(owner).read().put("purchasePending",pending))}
+    fun pending(owner: String): Checkout? {
+        val json = disk(owner).read()
+        if (!json.optBoolean("purchasePending")) return null
+        return Checkout(PaywallSource.entries.find { it.name == json.optString("source") },
+            Plan.entries.find { it.name == json.optString("plan") }, json.optString("story").ifBlank { null })
+    }
+    fun savePending(owner: String, checkout: Checkout?) {
+        val ledger = disk(owner)
+        ledger.write(ledger.read().put("purchasePending", checkout != null)
+            .put("source", checkout?.source?.name).put("plan", checkout?.plan?.name).put("story", checkout?.story))
+    }
     fun policy(): Boolean {
         // Preview builds are local QA; release uses the anonymous server kill switch with a cached fallback.
         if(BuildConfig.DEBUG) return true

@@ -1,0 +1,10 @@
+<resources>
+    <string name="board_group">ألعاب متحركة</string>
+    <string name="board_undo">تراجع</string>
+    <string name="board_edit">عدّل</string>
+    <string name="board_restart">أعد الجولة</string>
+    <string name="board_warning">هل تبدأ من جديد؟ ستبقى أفضل نتيجة لك محفوظة.</string>
+    <string name="board_explain">تحصل على نجمة لكل مهمة تنجح فيها من المحاولة الأولى.</string>
+    <string name="board_first">من المحاولة الأولى</string>
+    <string name="board_fixed">بعد التدريب</string>
+</resources>
