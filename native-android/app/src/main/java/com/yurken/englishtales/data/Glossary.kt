@@ -26,6 +26,10 @@ class Glossary(entries: Map<String, String>, private val forms: Map<String, Stri
 
     val size: Int get() = byLemma.size
 
+    // A published irregular form (e.g. leaves -> leaf) takes precedence over guessed stems.
+    internal fun form(token: String) = forms[token]
+    internal fun defined(token: String) = token in byLemma
+
     fun lookup(token: String): Entry? {
         val key = token.lowercase(Locale.ROOT)
         byLemma[key]?.let { return it }

@@ -98,6 +98,22 @@ class DesignGalleryTest {
     }
     @Test fun g45_firstStoryCard() = shot("45-first-story-card", height = 260) { FirstStoryCard({}, {}) }
 
+    private fun memory(name: String, height: Int = 844, screen: @Composable MemoryFixture.() -> Unit) {
+        val fixture = MemoryFixture()
+        shot(name, height = height) { fixture.screen() }
+    }
+
+    @Test fun g50_pick() = memory("50-trail-words") { TrailScreen(empty, selection, MemoryAccess.Sample, actions) }
+    @Test fun g51_list() = memory("51-trail-list", 1300) { TrailScreen(listed, selection, MemoryAccess.Plans, actions) }
+    @Test fun g52_empty() = memory("52-trail-empty") { TrailScreen(empty, noWords, MemoryAccess.Open, actions) }
+    @Test fun g53_start() = memory("53-memory-ready") { CheckScreen(empty, catalog, questions, now, MemoryAccess.Sample, actions) }
+    @Test fun g54_wait() = memory("54-memory-early") { CheckScreen(empty, catalog, emptyList(), now, MemoryAccess.Open, actions) }
+    @Test fun g55_gap() = memory("55-memory-gap") { MemoryRound(run, actions, fixedMemoryVoice()) }
+    @Test fun g56_audio() = memory("56-memory-listen") { MemoryRound(listening, actions, fixedMemoryVoice()) }
+    @Test fun g57_feedback() = memory("57-memory-feedback", 1080) { MemoryRound(feedback.run!!, actions, fixedMemoryVoice()) }
+    @Test fun g58_result() = memory("58-memory-result", 1720) { CheckScreen(complete, catalog, null, now, MemoryAccess.Plans, actions) }
+    @Test fun g59_compare() = memory("59-memory-compare", 1720) { CheckScreen(compared, catalog, questions, now, MemoryAccess.Open, actions) }
+
     @Test fun g25_scoopsStart() = board("25", "scoops", "start")
     @Test fun g26_scoopsMistake() = board("26", "scoops", "mistake", "choc", "berry")
     @Test fun g27_scoopsSuccess() = board("27", "scoops", "success", "lemon", "berry")

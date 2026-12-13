@@ -1,0 +1,19 @@
+<resources>
+    <string name="memory_trail">Sigue mis palabras</string>
+    <string name="memory_check">Repaso semanal de memoria</string>
+    <string name="memory_trail_benefit">Vuelve a encontrar tus palabras guardadas en historias de tu nivel.</string>
+    <string name="memory_check_benefit">Descubre cada semana qué palabras recuerdas.</string>
+    <string name="memory_trail_sample">Una lista de historias gratis</string>
+    <string name="memory_check_sample">Un repaso de memoria gratis</string>
+    <string name="memory_pick">Elige hasta 5 palabras o deja que las elijamos por ti.</string>
+    <string name="memory_suggested">Te sugerimos</string>
+    <string name="memory_make">Crear mi lista</string>
+    <string name="memory_next">Crear otra lista</string>
+    <string name="memory_none">Guarda una palabra en una historia de tu nivel y seguiremos su pista.</string>
+    <string name="memory_need">Termina una historia o toca palabras al leer. Podrás empezar cuando hayan pasado al menos 7 días desde que viste 6 palabras o más.</string>
+    <string name="memory_start">Empezar el repaso</string>
+    <string name="memory_due">Próximo repaso el %1$s</string>
+    <string name="memory_remembered">Recordaste %1$d de %2$d</string>
+    <string name="memory_compare">Palabras en común en ambos repasos (%1$d)\nRecordaste %2$d la vez anterior y %3$d esta vez.</string>
+    <string name="memory_see">Ver en la historia</string>
+</resources>

@@ -1,0 +1,19 @@
+<resources>
+    <string name="memory_trail">मेरे शब्दों की तलाश</string>
+    <string name="memory_check">साप्ताहिक याददाश्त की जाँच</string>
+    <string name="memory_trail_benefit">अपने स्तर की कहानियों में सहेजे हुए शब्द फिर से खोजें।</string>
+    <string name="memory_check_benefit">हर हफ़्ते देखें कि आपको कौन से शब्द याद हैं।</string>
+    <string name="memory_trail_sample">कहानियों की एक सूची मुफ़्त</string>
+    <string name="memory_check_sample">एक बार याददाश्त की जाँच मुफ़्त</string>
+    <string name="memory_pick">ज़्यादा से ज़्यादा 5 शब्द चुनें या हमें चुनने दें।</string>
+    <string name="memory_suggested">आपके लिए हमारी पसंद</string>
+    <string name="memory_make">मेरी सूची बनाएँ</string>
+    <string name="memory_next">नई सूची बनाएँ</string>
+    <string name="memory_none">अपने स्तर की किसी कहानी में एक शब्द सहेजें ताकि हम उसे साथ मिलकर खोज सकें।</string>
+    <string name="memory_need">एक कहानी पूरी करें या पढ़ते समय शब्दों पर टैप करें। कम से कम 6 शब्दों को देखे एक हफ़्ता हो जाए तो हम शुरू कर सकते हैं।</string>
+    <string name="memory_start">जाँच शुरू करें</string>
+    <string name="memory_due">अगली जाँच %1$s को</string>
+    <string name="memory_remembered">आपको %2$d में से %1$d शब्द याद रहे</string>
+    <string name="memory_compare">दोनों बार आए शब्द (%1$d)\nपिछली बार आपको %2$d याद रहे, इस बार %3$d।</string>
+    <string name="memory_see">कहानी में देखें</string>
+</resources>

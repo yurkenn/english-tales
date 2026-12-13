@@ -1,0 +1,19 @@
+<resources>
+    <string name="memory_trail">میرے الفاظ کی تلاش</string>
+    <string name="memory_check">یادداشت کی ہفتہ وار جانچ</string>
+    <string name="memory_trail_benefit">اپنی سطح کی کہانیوں میں محفوظ کیے ہوئے الفاظ دوبارہ تلاش کریں۔</string>
+    <string name="memory_check_benefit">ہر ہفتے دیکھیں کہ آپ کو کون سے الفاظ یاد ہیں۔</string>
+    <string name="memory_trail_sample">کہانیوں کی ایک فہرست مفت</string>
+    <string name="memory_check_sample">ایک بار یادداشت کی جانچ مفت</string>
+    <string name="memory_pick">زیادہ سے زیادہ 5 الفاظ چنیں یا ہمیں چننے دیں۔</string>
+    <string name="memory_suggested">آپ کے لیے ہمارا انتخاب</string>
+    <string name="memory_make">میری فہرست بنائیں</string>
+    <string name="memory_next">نئی فہرست بنائیں</string>
+    <string name="memory_none">اپنی سطح کی کسی کہانی میں ایک لفظ محفوظ کریں تاکہ ہم مل کر اسے تلاش کریں۔</string>
+    <string name="memory_need">ایک کہانی مکمل کریں یا پڑھتے وقت الفاظ پر ٹیپ کریں۔ جب کم از کم 6 الفاظ دیکھے ہوئے ایک ہفتہ گزر جائے تو ہم شروع کر سکتے ہیں۔</string>
+    <string name="memory_start">جانچ شروع کریں</string>
+    <string name="memory_due">اگلی جانچ %1$s کو</string>
+    <string name="memory_remembered">آپ کو %2$d میں سے %1$d یاد رہے</string>
+    <string name="memory_compare">دونوں بار آنے والے الفاظ (%1$d)\nپچھلی بار آپ کو %2$d یاد رہے اور اس بار %3$d۔</string>
+    <string name="memory_see">کہانی میں دیکھیں</string>
+</resources>

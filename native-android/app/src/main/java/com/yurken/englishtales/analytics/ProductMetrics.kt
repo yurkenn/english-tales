@@ -8,6 +8,7 @@ internal enum class ProductEvent(val wireName: String) {
     ONBOARDING_COMPLETED("learning_onboarding_completed"), STORY_STARTED("story_started"),
     STORY_COMPLETED("story_completed"), FIRST_STORY_COMPLETED("first_story_completed"),
     PRACTICE_COMPLETED("practice_completed"), WORD_SAVED("word_saved"),
+    TRAIL_STORY_COMPLETED("word_trail_story_completed"), MEMORY_COMPLETED("memory_check_completed"),
     ENERGY_LIMIT("energy_limit"), PAYWALL_VIEW("premium_view"),
     REWARD_STARTED("energy_ad_started"), REWARD_COMPLETED("energy_ad_completed"), REWARD_VERIFIED("energy_ad_verified"),
     PLAN_SELECTED("premium_plan_selected"), CHECKOUT_STARTED("premium_checkout_started"),
@@ -17,7 +18,7 @@ internal enum class ProductEvent(val wireName: String) {
 }
 
 internal enum class PaywallSource(val wireName: String) {
-    FIRST_STORY("first_story"), LIMIT("limit"), ACCOUNT("account"), BAR("bar")
+    FIRST_STORY("first_story"), LIMIT("limit"), ACCOUNT("account"), BAR("bar"), TRAIL("word_trail"), MEMORY("memory_check")
 }
 
 internal enum class MonetizationEvent(val event: ProductEvent) {
@@ -36,6 +37,8 @@ internal enum class PracticeMode(val wireName: String) {
 internal sealed interface LearningSignal {
     data object OnboardingCompleted : LearningSignal
     data object StoryStarted : LearningSignal
+    data object TrailStoryCompleted : LearningSignal
+    data object MemoryCompleted : LearningSignal
     data object WordSaved : LearningSignal
     data class StoryCompleted(val firstForLearner: Boolean) : LearningSignal
     data class PracticeCompleted(val mode: PracticeMode) : LearningSignal
@@ -108,6 +111,8 @@ internal class ProductMetrics(
         when (signal) {
             LearningSignal.OnboardingCompleted -> emit(ProductEvent.ONBOARDING_COMPLETED)
             LearningSignal.StoryStarted -> emit(ProductEvent.STORY_STARTED)
+            LearningSignal.TrailStoryCompleted -> emit(ProductEvent.TRAIL_STORY_COMPLETED)
+            LearningSignal.MemoryCompleted -> emit(ProductEvent.MEMORY_COMPLETED)
             LearningSignal.WordSaved -> emit(ProductEvent.WORD_SAVED)
             is LearningSignal.PracticeCompleted -> emit(ProductEvent.PRACTICE_COMPLETED, signal.mode)
             is LearningSignal.StoryCompleted -> {

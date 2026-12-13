@@ -50,6 +50,8 @@ class LearningStore(private val context: Context,val owner: LearningOwner=Learni
     internal fun text(@androidx.annotation.StringRes id: Int) = com.yurken.englishtales.AppLanguage.wrap(context).getString(id)
     internal var onProductSignal: (LearningSignal) -> Unit = { ProductAnalytics.get(context).record(it) }
     private fun productSignal(signal: LearningSignal) { runCatching { onProductSignal(signal) } }
+    internal val memory by lazy { MemoryStore(context, owner.id) }
+    internal fun saveMemory(before: MemoryBook, after: MemoryBook) = memory.save(before, after, ::productSignal)
     private val database=LearningDatabase.acquire(context,owner)
     private val closed=java.util.concurrent.atomic.AtomicBoolean()
     private val dao=database.offline()

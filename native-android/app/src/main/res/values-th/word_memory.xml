@@ -1,0 +1,19 @@
+<resources>
+    <string name="memory_trail">ตามหาคำศัพท์ของฉัน</string>
+    <string name="memory_check">ทดสอบความจำประจำสัปดาห์</string>
+    <string name="memory_trail_benefit">พบคำที่บันทึกไว้อีกครั้งในเรื่องที่เหมาะกับระดับของคุณ</string>
+    <string name="memory_check_benefit">ลองดูทุกสัปดาห์ว่าคุณจำคำไหนได้บ้าง</string>
+    <string name="memory_trail_sample">รับรายการเรื่องอ่านฟรี 1 รายการ</string>
+    <string name="memory_check_sample">ทดสอบความจำฟรี 1 ครั้ง</string>
+    <string name="memory_pick">เลือกได้สูงสุด 5 คำ หรือให้เราเลือกให้คุณ</string>
+    <string name="memory_suggested">คำที่เราแนะนำ</string>
+    <string name="memory_make">สร้างรายการของฉัน</string>
+    <string name="memory_next">สร้างรายการใหม่</string>
+    <string name="memory_none">บันทึกคำจากเรื่องที่เหมาะกับระดับของคุณ แล้วเรามาตามหาคำนั้นด้วยกัน</string>
+    <string name="memory_need">อ่านเรื่องให้จบหรือแตะคำระหว่างอ่าน เริ่มได้เมื่อมีอย่างน้อย 6 คำที่คุณพบมาแล้วไม่น้อยกว่าหนึ่งสัปดาห์</string>
+    <string name="memory_start">เริ่มทดสอบ</string>
+    <string name="memory_due">ทดสอบครั้งถัดไป %1$s</string>
+    <string name="memory_remembered">คุณจำได้ %1$d จาก %2$d คำ</string>
+    <string name="memory_compare">จาก %1$d คำที่พบในทั้งสองครั้ง ครั้งก่อนคุณจำได้ %2$d คำ ครั้งนี้จำได้ %3$d คำ</string>
+    <string name="memory_see">ดูคำนี้ในเรื่อง</string>
+</resources>

@@ -28,11 +28,13 @@ object SentenceGap {
     private fun wordKey(text: String) = PhraseMatcher.tokens(text).joinToString(" ")
     private fun meaningKey(text: String) = text.trim().lowercase(Locale.ROOT)
 
+    internal fun usable(text: String) = text.length in 12..240 && "____" !in text && PhraseMatcher.tokens(text).size >= 4
+
     fun prompts(stories: List<Story>, dictionary: List<WordInfo>): List<GapPrompt> {
         val bundledIndex = PhraseMatcher.Index(dictionary)
         return stories.flatMap { story ->
             story.sentences.flatMap sentenceLoop@ { sentence ->
-                if (sentence.english.length !in 12..240 || sentence.english.contains("____") || PhraseMatcher.tokens(sentence.english).size < 4) return@sentenceLoop emptyList()
+                if (!usable(sentence.english)) return@sentenceLoop emptyList()
                 val allowed = story.vocabulary?.filter { it.id in story.sentenceWordIds.orEmpty()[sentence.id].orEmpty() }
                 val matches = PhraseMatcher.find(sentence.english, allowed?.let { PhraseMatcher.Index(it) } ?: bundledIndex)
                 matches.groupBy { wordKey(it.word.word) }.values.mapNotNull { hits ->

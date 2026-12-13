@@ -93,7 +93,7 @@ class PremiumPlansTest {
         metrics.monetization(MonetizationEvent.PAYWALL)
         assertTrue(sent.isEmpty())
         PaywallSource.entries.forEach { metrics.monetization(MonetizationEvent.PAYWALL, it) }
-        assertEquals(listOf("first_story","limit","account","bar"), sent.map { it.second!!.wireName })
+        assertEquals(listOf("first_story","limit","account","bar","word_trail","memory_check"), sent.map { it.second!!.wireName })
         sent.clear()
         listOf(MonetizationEvent.SELECT, MonetizationEvent.START, MonetizationEvent.CANCEL,
             MonetizationEvent.FAIL, MonetizationEvent.PENDING, MonetizationEvent.PURCHASE).forEach {

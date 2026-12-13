@@ -274,7 +274,7 @@ internal fun EnergyScreenContent(ui: MonetizationUi, guest: Boolean, restoreAvai
                     if (celebrate) PremiumFriends(200.dp)
                     Heading(if (celebrate) R.string.p_ready else R.string.p_name)
                     if (ui.receipt == Receipt.Restored) Text(stringResource(R.string.p_restored), Modifier.testTag("restored"))
-                    PremiumBenefits()
+                    PremiumBenefits(ui)
                 }
                 ui.status.issue -> {
                     Friend(MascotMood.Support)
@@ -283,7 +283,7 @@ internal fun EnergyScreenContent(ui: MonetizationUi, guest: Boolean, restoreAvai
                 else -> {
                     PremiumFriends()
                     Heading(R.string.energy_premium)
-                    PremiumBenefits()
+                    PremiumBenefits(ui)
                     if (ui.adPending) Text(stringResource(R.string.energy_pending))
                     if (ui.receipt == Receipt.NoneFound) Text(stringResource(R.string.p_missing))
                     if (ui.priced) {

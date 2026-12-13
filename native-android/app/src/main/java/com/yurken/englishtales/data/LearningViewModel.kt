@@ -134,6 +134,62 @@ class LearningViewModel(application: Application,private val auth: AccountServic
 
     fun recordLookup(word: WordInfo) = mutate {store.recordLookup(word)}
 
+    // A follow-up runs outside LearningWriteRecovery. Its failure can neither queue a
+    // committed learning write for retry nor suppress the learning snapshot or sync.
+    private fun noteMemory(change: (MemoryBook) -> MemoryBook) {
+        if (switching) return
+        enqueue(refresh = false) {
+            if (!switching) runCatching {
+                val before = store.memory.read()
+                val after = change(before)
+                store.saveMemory(before, after)
+                localMemory.value = localMemory.value?.copy(book = after)
+            }
+        }
+    }
+
+    internal fun lookupInStory(word: WordInfo, sentence: String) = mutate {
+        store.recordLookup(word)
+        val at = System.currentTimeMillis()
+        noteMemory { it.lookup(word.id, sentence, at) }
+    }
+
+    private val localMemory = MutableStateFlow<MemoryData?>(null)
+    internal val memory: StateFlow<MemoryData?> = localMemory
+    private val trailSession = MutableStateFlow<String?>(null)
+    internal val trailCompletion: StateFlow<String?> = trailSession
+    internal val memoryCatalog = MemoryCatalogCache()
+
+    internal fun loadMemory(owner: String, visit: Any, trail: Boolean) = enqueue(refresh = false) {
+        if (!switching && store.owner.id == owner) {
+            val book = store.memory.read()
+            // A frozen run needs neither the cloud snapshot nor the current catalog.
+            val met = when {
+                trail -> runCatching { Encounters(finishes = store.readableDatabase.finishCounts()) }
+                book.run != null -> null
+                else -> runCatching { store.encounters() }
+            }
+            val encounters = met?.getOrNull() ?: Encounters()
+            val current = book.mark(encounters.finishes)
+            runCatching { store.saveMemory(book, current) }
+            localMemory.value = MemoryData(current, encounters, visit, met?.isFailure == true)
+        }
+    }
+
+    internal fun editMemory(expected: MemoryBook, generation: Long, edit: (MemoryBook) -> MemoryBook) = enqueue(refresh = false) {
+        val data = localMemory.value
+        if (!switching && data != null && generation == account.value.scope && expected.owner == store.owner.id) {
+            localMemory.value = try {
+                val book = store.memory.read()
+                val next = if (book.accepts(store.owner.id, expected)) edit(book) else book
+                store.saveMemory(book, next)
+                data.copy(book = next)
+            } catch (_: Exception) {
+                data.copy(failed = true)
+            }
+        }
+    }
+
     fun toggleFavorite(storyId: String) {
         var favorite: Boolean?=null
         mutate {
@@ -162,7 +218,14 @@ class LearningViewModel(application: Application,private val auth: AccountServic
         mutate {
             val completed=store.sessionCompleted(sessionId)
             if (store.completeReading(storyId,sessionId,activeMillis,source)) firstReading.value = sessionId
-            if(!completed && store.sessionCompleted(sessionId)) mutableCompletions.value=(mutableCompletions.value+sessionId).toList().takeLast(256).toSet()
+            if (!completed && store.sessionCompleted(sessionId)) {
+                mutableCompletions.value = (mutableCompletions.value + sessionId).toList().takeLast(256).toSet()
+                noteMemory { book ->
+                    if (book.trail?.stories?.any { it.id == storyId && !it.done } == true)
+                        book.mark(store.readableDatabase.finishCounts()).also { if (it != book) trailSession.value = sessionId }
+                    else book
+                }
+            }
         }
     }
     fun beginSession(id: String,kind: String,questionCount: Int,storyId: String?) {
@@ -320,6 +383,9 @@ class LearningViewModel(application: Application,private val auth: AccountServic
         finally {switching=false;unscoped.forEach {mutations.trySend(it)}}
         syncEpoch++
         writes.reset()
+        localMemory.value = null
+        memoryCatalog.clear()
+        trailSession.value = null
         firstReading.value = null
         mutableCompletions.value=emptySet()
         onOwnerChanged(owner)

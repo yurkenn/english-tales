@@ -43,6 +43,12 @@ class MonetizationViewModel(application: Application): AndroidViewModel(applicat
     internal fun select(source: PaywallSource, plan: Plan) = signal(MonetizationEvent.SELECT, source, plan)
     internal fun dismissReceipt() { mutable.value = mutable.value.copy(receipt = null) }
 
+    internal fun accessFor(owner: String, scope: Long, used: Boolean): MemoryAccess {
+        val ui = mutable.value
+        return memoryAccess(BuildConfig.MONETIZATION_ENABLED, ui.ready && this.owner == owner && this.scope == scope,
+            ui.policyEnabled && ui.energy?.enabled != false, ui.premium, used)
+    }
+
     fun bind(owner: String,scope: Long,legacy: Set<String>) {
         if(this.owner==owner && this.scope==scope) return
         this.owner=owner;this.scope=scope;this.legacy=legacy;generation++;lastPremiumCheck=0

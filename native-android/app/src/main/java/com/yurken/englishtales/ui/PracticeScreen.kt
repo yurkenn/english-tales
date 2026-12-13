@@ -45,20 +45,20 @@ private const val VOICE_PROBE_WAIT_MS=2_000L
 private val LocalRetryAction=staticCompositionLocalOf<(@Composable ()->Unit)?> {null}
 
 @Composable
-fun PracticeScreen(snapshot: LearningSnapshot,onLessonComplete: (Int,String,String,Int,Long)->Unit,onWordReviewed: (String,Boolean)->Unit,padding: PaddingValues,onSessionStart: (String,String,Int)->Unit,onCheckpoint: (String,Long)->Unit,onSessionAbandoned: (String)->Unit,onSessionActive: (Boolean)->Unit={}, launchId: String?=null, launchWordIds: List<String> = emptyList(), onLaunchConsumed: ()->Unit={}, onDailyPlan: ()->Unit={},onCompletedExit: (String,()->Boolean,()->Unit)->Unit={_,active,next ->if(active()) next()},quests: (@Composable (Modifier)->Unit)?=null,launchMode: String="ladder") {
+fun PracticeScreen(snapshot: LearningSnapshot,onLessonComplete: (Int,String,String,Int,Long)->Unit,onWordReviewed: (String,Boolean)->Unit,padding: PaddingValues,onSessionStart: (String,String,Int)->Unit,onCheckpoint: (String,Long)->Unit,onSessionAbandoned: (String)->Unit,onSessionActive: (Boolean)->Unit={}, launchId: String?=null, launchWordIds: List<String> = emptyList(), onLaunchConsumed: ()->Unit={}, onDailyPlan: ()->Unit={},onCompletedExit: (String,()->Boolean,()->Unit)->Unit={_,active,next ->if(active()) next()},quests: (@Composable (Modifier)->Unit)?=null,launchMode: String="ladder",onMemoryCheck: ()->Unit={}) {
     // One combo per session: games record their checked answers, the result screen and today's quest read the best run.
     val context=androidx.compose.ui.platform.LocalContext.current
     val owner=snapshot.ownerId
     val onBest: (String,Int)->Unit = {day,best -> GameRecords.noteCombo(context,owner,day,best)}
     val combo=rememberSaveable(owner,saver=ComboState.saver(onBest)) {ComboState(onBest=onBest)}
     CompositionLocalProvider(LocalCombo provides combo) {
-        PracticeSession(snapshot,onLessonComplete,onWordReviewed,padding,onSessionStart,onCheckpoint,onSessionAbandoned,onSessionActive,launchId,launchWordIds,onLaunchConsumed,onDailyPlan,onCompletedExit,quests,launchMode)
+        PracticeSession(snapshot,onLessonComplete,onWordReviewed,padding,onSessionStart,onCheckpoint,onSessionAbandoned,onSessionActive,launchId,launchWordIds,onLaunchConsumed,onDailyPlan,onCompletedExit,quests,launchMode,onMemoryCheck)
     }
 }
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun PracticeSession(snapshot: LearningSnapshot,onLessonComplete: (Int,String,String,Int,Long)->Unit,onWordReviewed: (String,Boolean)->Unit,padding: PaddingValues,onSessionStart: (String,String,Int)->Unit,onCheckpoint: (String,Long)->Unit,onSessionAbandoned: (String)->Unit,onSessionActive: (Boolean)->Unit, launchId: String?, launchWordIds: List<String>, onLaunchConsumed: ()->Unit, onDailyPlan: ()->Unit,onCompletedExit: (String,()->Boolean,()->Unit)->Unit,quests: (@Composable (Modifier)->Unit)?,launchMode: String) {
+private fun PracticeSession(snapshot: LearningSnapshot,onLessonComplete: (Int,String,String,Int,Long)->Unit,onWordReviewed: (String,Boolean)->Unit,padding: PaddingValues,onSessionStart: (String,String,Int)->Unit,onCheckpoint: (String,Long)->Unit,onSessionAbandoned: (String)->Unit,onSessionActive: (Boolean)->Unit, launchId: String?, launchWordIds: List<String>, onLaunchConsumed: ()->Unit, onDailyPlan: ()->Unit,onCompletedExit: (String,()->Boolean,()->Unit)->Unit,quests: (@Composable (Modifier)->Unit)?,launchMode: String,onMemoryCheck: ()->Unit) {
     val combo=LocalCombo.current
     val saved=snapshot.savedWordList()
     val supplemental=LearningContent.words.filter {it.id !in snapshot.savedWordIds}
@@ -215,6 +215,10 @@ private fun PracticeSession(snapshot: LearningSnapshot,onLessonComplete: (Int,St
             Text(if(saved.isEmpty()) stringResource(R.string.baslamak_icin_ornek_kelimeler_hazir) else stringResource(R.string.kelimenin_tekrar_zamani_geldi_2, snapshot.dueWordIds.size),fontSize=14.sp,fontWeight=FontWeight.Bold,color=TaleMuted,modifier=Modifier.padding(horizontal=16.dp))
             if(snapshot.weakWordIds.isNotEmpty()) Text(stringResource(R.string.weak_words_count, snapshot.weakWordIds.size),fontSize=14.sp,color=TaleMuted,modifier=Modifier.padding(horizontal=16.dp,vertical=4.dp))
             Spacer(Modifier.height(16.dp))
+            // Below the heading: on a small phone the word games must stay in sight under the animated ones.
+            MemoryCard(false, Modifier.padding(start=16.dp, end=16.dp, bottom=16.dp)) {
+                if (startJob?.isActive != true && launchId == null) onMemoryCheck()
+            }
             // Only the practice games below contribute to quests.
             quests?.let { it(Modifier.padding(start=16.dp,end=16.dp,bottom=16.dp)) }
             val listenReady=voice.available(listenPool.orEmpty().map {it.word})
