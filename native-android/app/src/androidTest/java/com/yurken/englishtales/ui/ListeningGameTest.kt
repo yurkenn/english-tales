@@ -1,8 +1,12 @@
 package com.yurken.englishtales.ui
 
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.size
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.unit.dp
 import com.yurken.englishtales.data.ListeningQuestion
 import org.junit.Assert.assertEquals
 import org.junit.Rule
@@ -32,6 +36,15 @@ class ListeningGameTest {
         compose.onNodeWithText("Sonucu gör").performClick()
         assertEquals(listOf("quiet" to true,"river" to false),answers)
         assertEquals(1,completed)
+    }
+
+    @Test fun theVerdictAndTheNextButtonAreBothInSightOnASmallPhone() {
+        compose.setContent {EnglishTalesTheme {Box(Modifier.size(320.dp,520.dp)) {ListeningGame(questions,1,PaddingValues(),{_,_->},{},{})}}}
+        compose.onNode(hasText("sessiz") and isSelectable()).performClick()
+        compose.onNodeWithText("Kontrol et").performScrollTo().performClick()
+        compose.onNodeWithText("Doğru! Duyduğun kelime: quiet").assertIsDisplayed()
+        compose.onNodeWithText("Sonraki kelime").assertIsDisplayed().performClick()
+        compose.onNodeWithText("Kelime 2 / 2").assertIsDisplayed()
     }
 
     @Test fun replayButtonIsAnnouncedAsAButton() {

@@ -2,10 +2,9 @@ package com.yurken.englishtales.ui
 
 import androidx.compose.animation.*
 import androidx.compose.animation.core.*
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.relocation.BringIntoViewRequester
-import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.selection.selectable
@@ -29,6 +28,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.yurken.englishtales.R
+import kotlinx.coroutines.flow.collectLatest
 
 /** How an answer choice looks: untouched, picked, or graded. */
 enum class OptionState { Idle, Selected, Correct, Wrong }
@@ -94,7 +94,6 @@ private fun OptionBadge(state: OptionState, color: Color) {
  * Tali jumps for a right answer and cheers the learner up after a wrong one, unless the screen already has a [mascot].
  * It is a polite live region, so TalkBack reads the result without moving focus.
  */
-@OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
 @Composable
 internal fun AnswerFeedback(visible: Boolean, correct: Boolean, message: String, modifier: Modifier = Modifier, mascot: Boolean = true) {
     val c = LocalTaleColors.current
@@ -111,11 +110,8 @@ internal fun AnswerFeedback(visible: Boolean, correct: Boolean, message: String,
         var pops by remember { mutableIntStateOf(0) }
         val haptics = LocalHapticFeedback.current
         // A short confirm or reject tick lets the verdict land even before the eyes reach the panel.
-        val reveal = remember { BringIntoViewRequester() }
         LaunchedEffect(Unit) { pops++; haptics.performHapticFeedback(if (correct) HapticFeedbackType.Confirm else HapticFeedbackType.Reject) }
-        // In a scrolling game the panel can open below the fold; scroll it in once it has its full height.
-        LaunchedEffect(Unit) { kotlinx.coroutines.delay(TaleMotion.standard.toLong()); reveal.bringIntoView() }
-        Row(Modifier.fillMaxWidth().bringIntoViewRequester(reveal).background(if (correct) c.tileGreen else c.error.copy(alpha = 0.10f), RoundedCornerShape(16.dp))
+        Row(Modifier.fillMaxWidth().background(if (correct) c.tileGreen else c.error.copy(alpha = 0.10f), RoundedCornerShape(16.dp))
             .border(1.5.dp, accent.copy(alpha = 0.5f), RoundedCornerShape(16.dp)).padding(14.dp)
             .semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite },
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -163,6 +159,17 @@ internal fun QuizHeader(index: Int, total: Int, exitLabel: String, onExit: () ->
 internal data class QuizButtonLabels(val check: Int, val next: Int, val finish: Int)
 
 internal val GapButtonLabels = QuizButtonLabels(R.string.gap_check, R.string.gap_next, R.string.gap_finish)
+
+/**
+ * Keeps a scrolling quiz page on what matters now: each new question starts at the top, and after the check the page
+ * follows the opening verdict down to its end, so the verdict and the "next" button under it are not left below the fold.
+ */
+@Composable
+internal fun QuizScroll(scroll: ScrollState, index: Int, checked: Boolean) {
+    LaunchedEffect(index) { scroll.scrollTo(0) }
+    // The panel grows while it opens, so follow the page's end instead of guessing when the animation is over.
+    LaunchedEffect(index, checked) { if (checked) snapshotFlow { scroll.maxValue }.collectLatest { scroll.animateScrollTo(it) } }
+}
 
 /** The "check, then next" button of a quiz game; it turns green once a correct answer is checked. */
 @Composable

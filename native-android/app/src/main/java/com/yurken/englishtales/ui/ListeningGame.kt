@@ -53,8 +53,7 @@ internal fun ListeningGame(
     // Each new word is played once on arrival; the learner can replay it as often as needed.
     LaunchedEffect(session, index) { narrator.speak(question.word) }
     val scroll = rememberScrollState()
-    // The verdict scrolls the page down; each new word starts again from the top.
-    LaunchedEffect(index) { scroll.scrollTo(0) }
+    QuizScroll(scroll, index, checked)
     Column(Modifier.fillMaxSize().padding(padding).verticalScroll(scroll).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp)) {
         QuizHeader(index, questions.size, stringResource(R.string.listen_exit), { narrator.stop(); onExit() }, R.string.listen_progress)

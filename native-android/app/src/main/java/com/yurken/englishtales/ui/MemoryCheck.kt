@@ -1,5 +1,6 @@
 package com.yurken.englishtales.ui
 
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -23,9 +24,9 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withTimeoutOrNull
 
 @Composable
-private fun MemoryPage(content: @Composable ColumnScope.() -> Unit) {
+private fun MemoryPage(scroll: ScrollState = rememberScrollState(), content: @Composable ColumnScope.() -> Unit) {
     Column(Modifier.fillMaxSize().background(TaleBackground).safeDrawingPadding().centeredWidth(ContentWidth)
-        .verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+        .verticalScroll(scroll).padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
         CompositionLocalProvider(LocalContentColor provides TaleInk) { content() }
     }
 }
@@ -131,7 +132,9 @@ private fun MemoryQuestionPage(run: CheckRun, actions: MemoryActions, narrator: 
     val selected = checked?.index ?: pick
     val answer = q.correct(audio)
     val correct = selected == answer
-    MemoryPage {
+    val scroll = rememberScrollState()
+    QuizScroll(scroll, run.index, checked != null)
+    MemoryPage(scroll) {
         MemoryHeading(false, run.sample, actions.back)
         Text(stringResource(R.string.listen_progress, run.index + 1, run.questions.size),
             Modifier.semantics { liveRegion = LiveRegionMode.Polite }, color = TaleMuted)
