@@ -525,7 +525,7 @@ private fun ProfilePanel(modifier: Modifier = Modifier, index: Int = 0, color: C
 }
 
 @Composable
-fun SavedWordsScreen(snapshot: LearningSnapshot, onBack: () -> Unit, onRemoveWord: (String) -> Unit, onBrowse: (() -> Unit)? = null, onReview: ((List<String>) -> Unit)? = null) {
+fun SavedWordsScreen(snapshot: LearningSnapshot, onBack: () -> Unit, onRemoveWord: (String) -> Unit, onBrowse: (() -> Unit)? = null, onReview: ((List<String>) -> Unit)? = null, onTrail: () -> Unit = {}) {
     var selectedStage by rememberSaveable { mutableStateOf("learning") }
     val stages=listOf(Triple("learning",stringResource(R.string.ogreniyorum),TaleBlue),Triple("reviewing",stringResource(R.string.tekrar_ediyorum),TaleGreen),Triple("known",stringResource(R.string.biliyorum),TalePurple))
     val words=snapshot.savedWordList().filter { (snapshot.wordStates[it.id]?:"learning")==selectedStage }
@@ -550,11 +550,14 @@ fun SavedWordsScreen(snapshot: LearningSnapshot, onBack: () -> Unit, onRemoveWor
                 Text(label,fontSize=12.sp,lineHeight=15.sp,fontWeight=FontWeight.ExtraBold,color=ink,textAlign=androidx.compose.ui.text.style.TextAlign.Center)
             }
         }
-        if(large) Column(track,verticalArrangement=Arrangement.spacedBy(4.dp)) { stages.forEach { (stage,label,color) -> stage(stage,label,color,Modifier.fillMaxWidth()) } }
-        else Row(track.height(IntrinsicSize.Min),horizontalArrangement=Arrangement.spacedBy(4.dp)) { stages.forEach { (stage,label,color) -> stage(stage,label,color,Modifier.weight(1f).fillMaxHeight()) } }
-        narrator.error?.let { Text(it,color=TaleMuted,fontSize=12.sp,modifier=Modifier.padding(horizontal=14.dp)) }
-        Text(stringResource(R.string.kelime, words.size),fontFamily=TaleDisplay,fontSize=20.sp,fontWeight=FontWeight.ExtraBold,modifier=Modifier.padding(horizontal=14.dp,vertical=6.dp))
         LazyColumn(Modifier.weight(1f),contentPadding=PaddingValues(12.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
+            item {
+                if(large) Column(track,verticalArrangement=Arrangement.spacedBy(4.dp)) { stages.forEach { (stage,label,color) -> stage(stage,label,color,Modifier.fillMaxWidth()) } }
+                else Row(track.height(IntrinsicSize.Min),horizontalArrangement=Arrangement.spacedBy(4.dp)) { stages.forEach { (stage,label,color) -> stage(stage,label,color,Modifier.weight(1f).fillMaxHeight()) } }
+                narrator.error?.let { Text(it,color=TaleMuted,fontSize=12.sp,modifier=Modifier.padding(horizontal=14.dp)) }
+                Text(stringResource(R.string.kelime, words.size),fontFamily=TaleDisplay,fontSize=20.sp,fontWeight=FontWeight.ExtraBold,modifier=Modifier.padding(horizontal=14.dp,vertical=6.dp))
+            }
+            item { MemoryCard(true, Modifier, onTrail) }
             items(words,key={it.id}) { word ->
                 ChunkyBox(TaleSurface,Modifier.fillMaxWidth().animateItem(),RoundedCornerShape(18.dp),depth=4.dp,border=TaleLine) {
                 Row(Modifier.fillMaxWidth().padding(start=10.dp,end=8.dp,top=10.dp,bottom=10.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(12.dp)) {
@@ -581,7 +584,6 @@ fun SavedWordsScreen(snapshot: LearningSnapshot, onBack: () -> Unit, onRemoveWor
                 else TaleEmptyState(stringResource(R.string.bu_asamada_henuz_kelime_yok))
             }
         }
-        // The design's purple key at the bottom: the words that are due, straight into a review.
         if(onReview!=null && snapshot.dueWordIds.isNotEmpty()) {
             val batch=snapshot.dueWordIds.take(5)
             ChunkyButton(stringResource(R.string.kelimeyi_hatirla,batch.size),{onReview(batch)},Modifier.fillMaxWidth().padding(horizontal=14.dp,vertical=10.dp),color=TalePurple,onColor=TaleOnPurple)

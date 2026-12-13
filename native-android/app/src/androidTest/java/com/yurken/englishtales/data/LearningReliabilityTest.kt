@@ -60,6 +60,65 @@ class LearningReliabilityTest {
         finally {instrumentation.runOnMainSync {holder.clear()}}
     }
 
+    @Test fun damagedMemoryNeverBlocksCompletionsLookupsOrSubsequentWrites() = exercise { vm, context ->
+        val prefs = context.getSharedPreferences(MemoryStore.FILE, Context.MODE_PRIVATE)
+        val book = MemoryBook("guest", sampledTrail=true, sampledCheck=true)
+        val newer = android.util.Base64.encodeToString(MemoryCodec.encode(book).apply { this[3] = 2 }, android.util.Base64.NO_WRAP)
+        val word = LearningContent.wordById.getValue("morning")
+        val story = LearningContent.stories.first()
+        listOf("broken", newer, newer + "X".repeat(2 * MemoryCodec.MAX_BYTES)).forEachIndexed { i, raw ->
+            check(prefs.edit().putString("guest", raw).commit())
+            val session = UUID.randomUUID().toString()
+            vm.beginSession(session, "reading", 0, story.id)
+            vm.completeReading(story.id, session, 5000)
+            await { session in vm.completedSessions.value }
+            vm.lookupInStory(word, "line-$i")
+            await { MemoryStore(context, "guest").read().lookups.singleOrNull()?.line == "line-$i" }
+            assertEquals(i > 0, MemoryStore(context, "guest").read().sampledCheck)
+            assertNull(vm.writeError.value)
+        }
+        vm.toggleWord("quiet")
+        await { "quiet" in vm.state.value.savedWordIds }
+        LearningStore(context).use {
+            assertTrue("morning" in it.encounters().lookedUp)
+            assertEquals(3, it.encounters().finishes[story.revisionId])
+            assertTrue(story.revisionId in it.encounters().finishedRevision)
+        }
+    }
+
+    @Test fun memoryEditsDoNotRefreshLearningAndCannotCrossOwnerGeneration() {
+        val reads = java.util.concurrent.atomic.AtomicInteger()
+        exercise(read={ reads.incrementAndGet(); it.snapshot() }) { vm, context ->
+            val visit = Any()
+            vm.loadMemory("guest", visit, false)
+            await { vm.memory.value?.visit === visit }
+            val count = reads.get()
+            val scope = vm.account.value.scope
+            val initial = vm.memory.value!!.book
+            val questions = com.yurken.englishtales.ui.MemoryFixture().questions
+            vm.editMemory(initial,scope) { it.start(1_800_000_000_000L, "tr", true, questions) }
+            await { vm.memory.value?.book?.run != null }
+            val started = vm.memory.value!!.book
+            vm.editMemory(started,scope) { it.answer(0,Attempt(1,false)) }
+            await { vm.memory.value?.book?.run?.checked != null }
+            assertEquals(count, reads.get())
+            val answered = vm.memory.value!!.book
+            vm.signIn("fixture@example.invalid","fixture-password")
+            await { vm.account.value.userId != null && !vm.account.value.busy }
+            val owner = LearningOwner.Account(vm.account.value.userId!!)
+            vm.editMemory(answered,scope) { it.next(0,1_800_000_000_001L) }
+            val newVisit = Any()
+            vm.loadMemory(owner.id,newVisit,false)
+            await { vm.memory.value?.visit === newVisit }
+            assertEquals(MemoryBook(owner.id),vm.memory.value!!.book)
+            val account = MemoryStore(context, owner.id)
+            account.save(account.read(),account.read().copy(sampledCheck=true)) {}
+            DeletedAccountPreferences.erase(context,owner)
+            assertEquals(MemoryBook(owner.id),account.read())
+            assertEquals(answered,MemoryStore(context,"guest").read())
+        }
+    }
+
     @Test fun resolvingPreferencesBehindAHeldWriteStillResumesBackgroundSync() {
         LearningSyncRuntime.resetForTest {Memory()}
         var user: String?=null

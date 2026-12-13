@@ -6,15 +6,14 @@ import androidx.sqlite.db.SupportSQLiteDatabase
 import com.yurken.englishtales.analytics.LearningSignal
 import org.json.JSONObject
 
-internal data class MemoryData(val book: MemoryBook, val met: Encounters)
+internal data class MemoryData(val book: MemoryBook, val met: Encounters, val visit: Any, val failed: Boolean = false)
 
 /** Called by the learning actor only. One committed value per owner, outside Room and guest transfer. */
 internal class MemoryStore(context: Context, private val owner: String) {
     private val prefs = context.getSharedPreferences(FILE, Context.MODE_PRIVATE)
     fun read(): MemoryBook {
-        val raw = prefs.getString(owner, null) ?: return MemoryBook(owner)
-        check(raw.length <= MemoryCodec.MAX_BYTES * 2)
-        return MemoryCodec.decode(owner, Base64.decode(raw, Base64.NO_WRAP))
+        val raw = try { prefs.getString(owner, null) } catch (_: ClassCastException) { null }
+        return MemoryCodec.recover(owner, raw) { Base64.decode(it, Base64.NO_WRAP) }
     }
 
     fun save(before: MemoryBook, after: MemoryBook, signal: (LearningSignal) -> Unit) {
@@ -60,7 +59,9 @@ internal fun LearningStore.encounters(): Encounters {
     }
     db.query("SELECT snapshot_json FROM learning_cloud_state WHERE id=1").use { c ->
         if (c.moveToFirst()) {
-            val cloud = LearningCloudSnapshot.decode(JSONObject(c.getString(0)), owner.id)
+            // A broken optional cache must not conceal local history or local evidence.
+            val cloud = runCatching { LearningCloudSnapshot.decode(JSONObject(c.getString(0)), owner.id) }
+                .getOrNull() ?: return@use
             cloud.sessions.forEach { s -> if (s.kind == "reading" && s.revisionId != null) finished.firstAt(s.revisionId, s.finishedAt) }
             cloud.words.forEach { w -> if (w.saved) saved.firstAt(w.id, w.updatedAt) }
         }

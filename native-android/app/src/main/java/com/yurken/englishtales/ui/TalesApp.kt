@@ -223,7 +223,7 @@ private fun TalesAccountApp(viewModel: LearningViewModel, returnRoute: MutableSt
                     if(BuildConfig.MONETIZATION_ENABLED && selectedTab!=2) EnergyStatusButton(monetization) {nav.navigate(plans(PaywallSource.BAR))}
                     if(selectedTab==1) ContentConnectionBar(content)
                     Box(Modifier.weight(1f)) {
-                        MainTabs(snapshot,selectedTab,{selectedTab=it},onOpenStory={nav.navigate("story/$it")},onOpenWords={nav.navigate("words")},onLessonComplete=viewModel::completeLesson,onWordReviewed={id,correct -> viewModel.reviewWord(id,correct)},onRead={id -> val revision=snapshot.resumeRevision(id); nav.navigate("reader/$id"+(revision?.let {"?revision=$it"}?:""))},onPractice=::practice,onSettings={nav.navigate("settings")},onAccount={nav.navigate("account")},launchId=launchId,launchWords=launchWords,onLaunchConsumed={launchId=null},onDailyPlan=::dailyPlan,onSessionStart={id,kind,count ->viewModel.beginSession(id,kind,count,null)},onCheckpoint=viewModel::checkpointSession,onSessionAbandoned=viewModel::abandonSession,onCompletedExit=::completedExit,library=library,
+                        MainTabs(snapshot,selectedTab,{selectedTab=it},onOpenStory={nav.navigate("story/$it")},onOpenWords={nav.navigate("words")},onLessonComplete=viewModel::completeLesson,onWordReviewed={id,correct -> viewModel.reviewWord(id,correct)},onRead={id -> val revision=snapshot.resumeRevision(id); nav.navigate("reader/$id"+(revision?.let {"?revision=$it"}?:""))},onPractice=::practice,onSettings={nav.navigate("settings")},onAccount={nav.navigate("account")},launchId=launchId,launchWords=launchWords,onLaunchConsumed={launchId=null},onDailyPlan=::dailyPlan,onSessionStart={id,kind,count ->viewModel.beginSession(id,kind,count,null)},onCheckpoint=viewModel::checkpointSession,onSessionAbandoned=viewModel::abandonSession,onCompletedExit=::completedExit,library=library,onMemoryCheck={nav.navigate("memory-check")},
                             league={modifier -> LeagueCard(leagueState,onOpen={nav.navigate("league")},onAccount={nav.navigate("account")},modifier=modifier)},
                             quests={modifier -> DailyQuestsCard(snapshot,chestState,onOpenChest={leagues.openChest(snapshot.ownerId,leagueUser,LearningPolicy.dayKey(System.currentTimeMillis())) {
                                     // A queued rerun completes before retrying; a sync that cannot be requested gives a timely failure.
@@ -243,8 +243,9 @@ private fun TalesAccountApp(viewModel: LearningViewModel, returnRoute: MutableSt
                         newWords=if(snapshot.knownWordCount>0) remember(story.revisionId,snapshot.wordStages) {StoryDifficulty.estimate(story,snapshot.wordStages)}?.newWords else null)
                 }
             }
-            composable("reader/{storyId}?listen={listen}&revision={revision}",arguments=listOf(navArgument("storyId") {type=NavType.StringType},navArgument("listen") {type=NavType.BoolType;defaultValue=false},navArgument("revision") {type=NavType.StringType;defaultValue=""})) { entry ->
+            composable("reader/{storyId}?listen={listen}&revision={revision}&line={line}",arguments=listOf(navArgument("line") {defaultValue=""},navArgument("storyId") {type=NavType.StringType},navArgument("listen") {type=NavType.BoolType;defaultValue=false},navArgument("revision") {type=NavType.StringType;defaultValue=""})) { entry ->
                 val storyId = entry.arguments?.getString("storyId")
+                val requestedLine = entry.arguments?.getString("line")?.takeIf { it.isNotEmpty() }
                 val retainedRevision = entry.savedStateHandle.get<String>("reader_revision") ?: entry.arguments?.getString("revision")?.takeIf {it.isNotBlank()}
                 val initial = retainedRevision?.let(LearningContent::revision) ?: LearningContent.storyById[storyId]
                 var selectedStory by remember(entry) { mutableStateOf(initial?.takeIf { it.sentences.isNotEmpty() }) }
@@ -254,7 +255,7 @@ private fun TalesAccountApp(viewModel: LearningViewModel, returnRoute: MutableSt
                 }
                 selectedStory?.let { story ->
                     ReaderEnergyAccess(monetization,story.id,account.userId==null || account.needsSignIn,
-                        onAccount={returnRoute.value="reader/${story.id}"; nav.navigate("account")},
+                        onAccount={returnRoute.value="reader/${story.id}?revision=${story.revisionId}&line=${android.net.Uri.encode(requestedLine.orEmpty())}"; nav.navigate("account")},
                         onPlans={nav.navigate(plans(PaywallSource.LIMIT, story.id))},
                         onOpened={id -> nav.navigate("reader/$id") { popUpTo(entry.destination.id) { inclusive=true } }},
                         onBack={nav.popBackStack()}) {
@@ -264,7 +265,7 @@ private fun TalesAccountApp(viewModel: LearningViewModel, returnRoute: MutableSt
                     LaunchedEffect(sessionId) {viewModel.startReading(story.id);viewModel.beginSession(sessionId,"reading",0,story.id)}
                     fun exit() {viewModel.abandonSession(sessionId);nav.popBackStack()}
                     androidx.activity.compose.BackHandler {exit()}
-                    ReaderScreen(story,snapshot,onBack={exit()},onSaveWord=viewModel::toggleWord,onProgress={percent,sentence ->viewModel.updateProgress(story.id,percent,sentence)},autoListen=entry.arguments?.getBoolean("listen")==true && entry.savedStateHandle.get<Boolean>("reader_listen_handled")!=true,onComplete={millis ->viewModel.completeReading(story.id,sessionId,millis);nav.navigate("reading-result/${story.id}?revision=${story.revisionId}&session=$sessionId") {popUpTo(entry.destination.id) {inclusive=true}}},onHintDismiss={viewModel.dismissReaderHint()},sessionId=sessionId,onCheckpoint=viewModel::checkpointSession,onOpenWords={entry.savedStateHandle["reader_listen_handled"]=true;nav.navigate("words")},onSaveGlossaryWord=viewModel::toggleGlossaryWord,onLookup=viewModel::recordLookup)
+                    ReaderScreen(story,snapshot,onBack={exit()},onSaveWord=viewModel::toggleWord,onProgress={percent,sentence ->viewModel.updateProgress(story.id,percent,sentence)},autoListen=entry.arguments?.getBoolean("listen")==true && entry.savedStateHandle.get<Boolean>("reader_listen_handled")!=true,onComplete={millis ->viewModel.completeReading(story.id,sessionId,millis);nav.navigate("reading-result/${story.id}?revision=${story.revisionId}&session=$sessionId") {popUpTo(entry.destination.id) {inclusive=true}}},onHintDismiss={viewModel.dismissReaderHint()},sessionId=sessionId,onCheckpoint=viewModel::checkpointSession,onOpenWords={entry.savedStateHandle["reader_listen_handled"]=true;nav.navigate("words")},onSaveGlossaryWord=viewModel::toggleGlossaryWord,focusLine=requestedLine, onStoryLookup=viewModel::lookupInStory)
                 }
             }
             }
@@ -285,7 +286,8 @@ private fun TalesAccountApp(viewModel: LearningViewModel, returnRoute: MutableSt
                         }
                         val listen = previous?.arguments?.getBoolean("listen") == true
                         val revision = previous?.arguments?.getString("revision").orEmpty()
-                        if (id in LearningContent.storyById) nav.navigate("reader/$id?listen=$listen&revision=$revision") {
+                        val line = android.net.Uri.encode(previous?.arguments?.getString("line").orEmpty())
+                        if (id in LearningContent.storyById) nav.navigate("reader/$id?listen=$listen&revision=$revision&line=$line") {
                             popUpTo(previous?.destination?.id ?: entry.destination.id) { inclusive = true }
                         } else dailyPlan()
                     })
@@ -303,6 +305,12 @@ private fun TalesAccountApp(viewModel: LearningViewModel, returnRoute: MutableSt
                     if(newWords.isNotEmpty()) viewModel.saveWords(newWords)
                     practice(ids)
                 },onDailyPlan={completedExit(entry.arguments?.getString("session").orEmpty(),{true},::dailyPlan)},onBack=::dailyPlan, invitation = {
+                    val trailSession by viewModel.trailCompletion.collectAsState()
+                    if (trailSession == session) ChunkyButton(stringResource(R.string.memory_trail), {
+                        if (!nav.popBackStack("word-trail", false)) nav.navigate("word-trail") {
+                            popUpTo(entry.destination.id) { inclusive = true }
+                        }
+                    }, Modifier.fillMaxWidth())
                     if (BuildConfig.MONETIZATION_ENABLED && PremiumBilling.configured && finished <= 1 &&
                         showInvitation(session, first, dismissed, monetizationUi, System.currentTimeMillis())) {
                         FirstStoryCard(open = { dismissed = true; nav.navigate(plans(PaywallSource.FIRST_STORY)) },
@@ -332,7 +340,18 @@ private fun TalesAccountApp(viewModel: LearningViewModel, returnRoute: MutableSt
                 onSaveName={name -> viewModel.updatePreferences(snapshot.level,snapshot.preferredGenre,snapshot.dailyGoal,name)},
                 friends=friendState,friendActions=FriendActions({leagues.refreshFriends(leagueUser)},{leagues.createCode(leagueUser)},
                     {leagues.addFriend(leagueUser,it)},{leagues.removeFriend(leagueUser,it)},{leagues.reportName(leagueUser,it)}))}
-            composable("words") { SavedWordsScreen(snapshot,onBack={nav.popBackStack()},onRemoveWord=viewModel::removeWord,onBrowse={selectedTab=1;nav.popBackStack("main",false)},onReview=::practice) }
+            for (trail in listOf(true, false)) {
+                composable(if (trail) "word-trail" else "memory-check") {
+                    MemoryScreen(trail, snapshot, account.scope, viewModel, monetization, monetizationUi,
+                        onBack = { nav.popBackStack() },
+                        onBrowse = { selectedTab = 1; nav.popBackStack("main", false) },
+                        onPlans = { nav.navigate(plans(if (trail) PaywallSource.TRAIL else PaywallSource.MEMORY)) },
+                        onRead = { story, line ->
+                            nav.navigate("reader/${story.id}?revision=${story.revisionId}&line=${android.net.Uri.encode(line.orEmpty())}")
+                        })
+                }
+            }
+            composable("words") { SavedWordsScreen(snapshot,onBack={nav.popBackStack()},onRemoveWord=viewModel::removeWord,onBrowse={selectedTab=1;nav.popBackStack("main",false)},onReview=::practice,onTrail={nav.navigate("word-trail")}) }
         }
         }
     }
@@ -340,7 +359,7 @@ private fun TalesAccountApp(viewModel: LearningViewModel, returnRoute: MutableSt
 }
 
 @Composable
-internal fun MainTabs(snapshot: LearningSnapshot, selectedTab: Int, onTabSelected: (Int)->Unit, onOpenStory: (String)->Unit,onOpenWords: ()->Unit,onLessonComplete: (Int,String,String,Int,Long)->Unit,onWordReviewed: (String,Boolean)->Unit,onRead: (String)->Unit,onPractice: (List<String>)->Unit,onSettings: ()->Unit,onAccount: ()->Unit,launchId: String?,launchWords: List<String>,onLaunchConsumed: ()->Unit,onDailyPlan: ()->Unit,onSessionStart: (String,String,Int)->Unit,onCheckpoint: (String,Long)->Unit,onSessionAbandoned: (String)->Unit,onCompletedExit: (String,()->Boolean,()->Unit)->Unit,library: LibraryActions?=null,league: (@Composable (Modifier)->Unit)?=null,quests: (@Composable (Modifier)->Unit)?=null) {
+internal fun MainTabs(snapshot: LearningSnapshot, selectedTab: Int, onTabSelected: (Int)->Unit, onOpenStory: (String)->Unit,onOpenWords: ()->Unit,onLessonComplete: (Int,String,String,Int,Long)->Unit,onWordReviewed: (String,Boolean)->Unit,onRead: (String)->Unit,onPractice: (List<String>)->Unit,onSettings: ()->Unit,onAccount: ()->Unit,launchId: String?,launchWords: List<String>,onLaunchConsumed: ()->Unit,onDailyPlan: ()->Unit,onSessionStart: (String,String,Int)->Unit,onCheckpoint: (String,Long)->Unit,onSessionAbandoned: (String)->Unit,onCompletedExit: (String,()->Boolean,()->Unit)->Unit,library: LibraryActions?=null,league: (@Composable (Modifier)->Unit)?=null,quests: (@Composable (Modifier)->Unit)?=null,onMemoryCheck: ()->Unit={}) {
     var matchLaunch by rememberSaveable {mutableStateOf<String?>(null)}
     var practicing by remember { mutableStateOf(false) }
     // Each tab keeps its saved state while another tab is shown: a reminder or widget tap mid-practice must not drop the session.
@@ -350,7 +369,7 @@ internal fun MainTabs(snapshot: LearningSnapshot, selectedTab: Int, onTabSelecte
         TaleSwitch(selectedTab) { tab -> tabs.SaveableStateProvider(tab) { when(tab) {
             0 -> StudyScreen(snapshot,onOpenStory,onOpenWords,padding,onRead,onPractice,league,quests,onPlay={matchLaunch=java.util.UUID.randomUUID().toString();onTabSelected(2)})
             1 -> CatalogScreen(snapshot,onOpenStory,padding,library)
-            2 -> PracticeScreen(snapshot,onLessonComplete,onWordReviewed,padding,onSessionStart,onCheckpoint,onSessionAbandoned,onSessionActive={practicing=it},launchId=matchLaunch?:launchId,launchMode=if(matchLaunch!=null) "match" else "ladder",launchWordIds=launchWords,onLaunchConsumed={matchLaunch=null;onLaunchConsumed()},onDailyPlan=onDailyPlan,onCompletedExit=onCompletedExit,quests=quests)
+            2 -> PracticeScreen(snapshot,onLessonComplete,onWordReviewed,padding,onSessionStart,onCheckpoint,onSessionAbandoned,onSessionActive={practicing=it},launchId=matchLaunch?:launchId,launchMode=if(matchLaunch!=null) "match" else "ladder",launchWordIds=launchWords,onLaunchConsumed={matchLaunch=null;onLaunchConsumed()},onDailyPlan=onDailyPlan,onCompletedExit=onCompletedExit,quests=quests,onMemoryCheck=onMemoryCheck)
             else -> ProfileScreen(snapshot,onOpenWords,padding,onSettings,onAccount,league)
         } } }
     }

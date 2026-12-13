@@ -69,6 +69,27 @@ internal object MemoryCodec {
         return bytes.toByteArray()
     }
 
+    // The owner and sample flags form the stable prefix, even when the payload version changes.
+    // Never parse an unbounded preference or borrow flags from a different owner.
+    fun recover(owner: String, raw: String?, decodeBase64: (String) -> ByteArray): MemoryBook {
+        val empty = MemoryBook(owner)
+        if (raw == null) return empty
+        if (raw.length <= (MAX_BYTES + 2) / 3 * 4) {
+            runCatching { decode(owner, decodeBase64(raw)) }.getOrNull()?.let { return it }
+        }
+        // V1 uses modified UTF. Owners are ASCII UUIDs or "guest".
+        val length = ((8 + owner.length + 2) / 3) * 4
+        val prefix = raw.take(length).takeWhile { it.isLetterOrDigit() || it == '+' || it == '/' }
+        return runCatching {
+            val bytes = decodeBase64(if (prefix.length % 4 == 1) prefix.dropLast(1) else prefix)
+            DataInputStream(bytes.inputStream()).use {
+                it.readInt()
+                if (it.readUTF() != owner) return empty
+                MemoryBook(owner, sampledTrail = it.read() == 1, sampledCheck = it.read() == 1)
+            }
+        }.getOrDefault(empty)
+    }
+
     fun decode(owner: String, bytes: ByteArray): MemoryBook = DataInputStream(bytes.inputStream()).use {
         with(it) {
             check(bytes.size <= MAX_BYTES && readInt() == VERSION && readUTF() == owner)
@@ -103,7 +124,8 @@ internal object MemoryCodec {
                     val listen = if (readBoolean()) ListeningQuestion(id, word, meaning.trim(), List(4) { readUTF() }) else null
                     MemoryQuestion(story, word, gap, listen)
                 }
-                check(index in questions.indices)
+                check(index in questions.indices && questions.distinctBy { q -> q.prompt.wordId }.size == questions.size)
+                check(questions.all { q -> q.correct(false) >= 0 && (q.listen == null || q.correct(true) >= 0) })
                 val attempts = List(size(index..index + 1)) { i ->
                     Attempt(size(0..3), readBoolean()).also { a -> check(!a.audio || questions[i].listen != null) }
                 }

@@ -14,6 +14,6 @@
     <string name="memory_start">जाँच शुरू करें</string>
     <string name="memory_due">अगली जाँच %1$s को</string>
     <string name="memory_remembered">आपको %2$d में से %1$d शब्द याद रहे</string>
-    <string name="memory_compare">दोनों बार आए %1$d शब्दों में से आपको पिछली बार %2$d और इस बार %3$d याद रहे।</string>
+    <string name="memory_compare">दोनों बार आए शब्द (%1$d)\nपिछली बार आपको %2$d याद रहे, इस बार %3$d।</string>
     <string name="memory_see">कहानी में देखें</string>
 </resources>

@@ -102,12 +102,14 @@ private fun readerTextStyle(fontSize: Int,lineSpacing: Float,font: ReadingFont,c
 
 @OptIn(ExperimentalMaterial3Api::class,ExperimentalLayoutApi::class)
 @Composable
-internal fun ReaderScreen(story: Story, snapshot: LearningSnapshot, onBack: () -> Unit, onSaveWord: (String) -> Unit, onProgress: (Int,String) -> Unit, autoListen: Boolean=false, onComplete: (Long)->Unit, onHintDismiss: ()->Unit,sessionId: String,onCheckpoint: (String,Long)->Unit,onOpenWords: ()->Unit={},appearanceStore: ReadingPreferencesStore?=null,onSaveGlossaryWord: (WordInfo)->Unit={},onLookup: (WordInfo)->Unit={},narratorFactory: (Context)->Narrator=::Narrator,pageFits: ((from: Int,to: Int)->Boolean)?=null) {
+internal fun ReaderScreen(story: Story, snapshot: LearningSnapshot, onBack: () -> Unit, onSaveWord: (String) -> Unit, onProgress: (Int,String) -> Unit, autoListen: Boolean=false, onComplete: (Long)->Unit, onHintDismiss: ()->Unit,sessionId: String,onCheckpoint: (String,Long)->Unit,onOpenWords: ()->Unit={},appearanceStore: ReadingPreferencesStore?=null,onSaveGlossaryWord: (WordInfo)->Unit={},onLookup: (WordInfo)->Unit={},narratorFactory: (Context)->Narrator=::Narrator,pageFits: ((from: Int,to: Int)->Boolean)?=null,
+    focusLine: String? = null, onStoryLookup: ((WordInfo, String) -> Unit)? = null) {
     val context=LocalContext.current
     val narrator=rememberNarrator(narratorFactory)
     // The reader keeps its place by sentence, not by page: a new font size or a rotation repaginates and the
     // page holding this sentence stays on screen.
-    var anchor by rememberSaveable(story.revisionId) { mutableIntStateOf(initialReaderSentence(story,snapshot)) }
+    var anchor by rememberSaveable(story.revisionId) { mutableIntStateOf(
+        story.sentences.indexOfFirst { it.id == focusLine }.takeIf { it >= 0 } ?: initialReaderSentence(story,snapshot)) }
     // Scrubbing the slider only moves the page on screen; the position is reported once the drag ends,
     // so a long scrub writes one progress event instead of one per page crossed.
     var reportedAnchor by rememberSaveable(story.revisionId) { mutableIntStateOf(anchor) }
@@ -176,7 +178,12 @@ internal fun ReaderScreen(story: Story, snapshot: LearningSnapshot, onBack: () -
             balancedPageStarts(story.sentences.size,room) {from,to,slack -> below[to]-below[from]-gap<=(if(from==0) firstRoom else room)-slack}
         }
     }
-    val starts=pageStarts?:listOf(0)
+    // Make the requested sentence the first line of its page, even at large type.
+    val starts = remember(pageStarts, focusLine) {
+        val target = story.sentences.indexOfFirst { it.id == focusLine }
+        if (pageStarts == null) listOf(0)
+        else if (target > 0 && target !in pageStarts) (pageStarts + target).sorted() else pageStarts
+    }
     val pageCount=starts.size
     val page=starts.indexOfLast {it<=anchor}.coerceAtLeast(0)
     val pageStart=starts[page]
@@ -259,10 +266,10 @@ internal fun ReaderScreen(story: Story, snapshot: LearningSnapshot, onBack: () -
                                     fontSize,foreground,Modifier.weight(1f).semantics {customActions=listOf(CustomAccessibilityAction(listenLabel) { listen(index); true })},
                                     LearningContent.glossary,lineSpacing=appearance.spacing.multiplier,font=appearance.font,
                                     saved=snapshot.savedWordIds,underlineStudyWords=curated,savedTint=accent.copy(alpha=0.14f),
-                                    reading=reading,readingTint=accent.copy(alpha=0.18f),selected=selectedLink.takeIf {selectedWord!=null},selectedTint=accent.copy(alpha=0.28f),
+                                    reading=reading ?: focusLine,readingTint=accent.copy(alpha=0.18f),selected=selectedLink.takeIf {selectedWord!=null},selectedTint=accent.copy(alpha=0.28f),
                                     // Long press translates the sentence; while the page is being read aloud it moves the reading there instead.
                                     onPress={touchY=it},onLongPress={if(narrator.speaking || narrator.preparing) listen(index) else toggleTranslation(sentence.id)}) { word,link ->
-                                    selectedWord=word; selectedLink=link; selectedSentence=sentence; more=false; onLookup(word)
+                                    selectedWord=word; selectedLink=link; selectedSentence=sentence; more=false; onStoryLookup?.invoke(word, sentence.id) ?: onLookup(word)
                                 }
                                 Spacer(Modifier.width(SentenceButtonGap))
                                 Box(Modifier.size(SentenceButtonSize).clip(RoundedCornerShape(12.dp)).background(if(translated) accent.copy(alpha=0.14f) else Color.Transparent)

@@ -14,6 +14,6 @@
     <string name="memory_start">جانچ شروع کریں</string>
     <string name="memory_due">اگلی جانچ %1$s کو</string>
     <string name="memory_remembered">آپ کو %2$d میں سے %1$d یاد رہے</string>
-    <string name="memory_compare">دونوں بار آنے والے %1$d الفاظ میں سے آپ کو پچھلی بار %2$d اور اس بار %3$d یاد رہے۔</string>
+    <string name="memory_compare">دونوں بار آنے والے الفاظ (%1$d)\nپچھلی بار آپ کو %2$d یاد رہے اور اس بار %3$d۔</string>
     <string name="memory_see">کہانی میں دیکھیں</string>
 </resources>

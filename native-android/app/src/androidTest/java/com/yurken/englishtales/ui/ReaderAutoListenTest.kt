@@ -19,6 +19,20 @@ class ReaderAutoListenTest {
         override fun speakAll(texts: List<String>) {calls+=texts}
     }
 
+    @Test fun missedWordOpensAtTheExactSentenceEvenForAFinishedStory() {
+        LearningContent.initialize(InstrumentationRegistry.getInstrumentation().targetContext)
+        val story = LearningContent.stories.first { it.sentences.size > 8 }
+        val calls = mutableListOf<List<String>>()
+        val target = story.sentences[5]
+        compose.setContent { EnglishTalesTheme {
+            ReaderScreen(story, LearningSnapshot(readerHintSeen=true,storyProgress=mapOf(story.id to 100)),
+                onBack={}, onSaveWord={}, onProgress={_,_->}, autoListen=true, onComplete={}, onHintDismiss={},
+                sessionId="memory-line", onCheckpoint={_,_->}, narratorFactory={ CountingNarrator(it,calls) },
+                pageFits={from,to -> to-from <= 4}, focusLine=target.id)
+        } }
+        compose.runOnIdle { assertEquals(target.english, calls.single().first()) }
+    }
+
     @Test fun recreatingTheReaderDoesNotRestartAutoListen() {
         LearningContent.initialize(InstrumentationRegistry.getInstrumentation().targetContext)
         val story=LearningContent.stories.first {it.sentences.size>8}

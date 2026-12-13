@@ -68,7 +68,8 @@ internal data class MemoryBook(
     }
 
     fun list(value: Trail): MemoryBook {
-        if (value.sample && sampledTrail || value.words.distinct().size !in 1..5 || value.stories.size !in 1..3) return this
+        if (value.sample && sampledTrail || value.words.size !in 1..5 || value.stories.size !in 1..3 ||
+            value.words.distinct().size != value.words.size || value.stories.distinctBy { it.id }.size != value.stories.size) return this
         return copy(trail = value, sampledTrail = sampledTrail || value.sample)
     }
 
@@ -78,6 +79,9 @@ internal data class MemoryBook(
             if ((finishes[it.revision] ?: 0) > it.baseline) it.copy(done = true) else it
         }))
     }
+
+    // Access governs creation only. An admitted run owns its questions through the final answer.
+    fun checkAccess(access: MemoryAccess) = if (run != null) MemoryAccess.Open else access
 
     fun due(now: Long) = history.isEmpty() || weekPassed(history.first().at, now)
 

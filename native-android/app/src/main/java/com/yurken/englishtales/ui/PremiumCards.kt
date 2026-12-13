@@ -47,9 +47,19 @@ internal fun PremiumFriends(height: Dp = 148.dp) {
 
 /** Only what Premium gives today. */
 @Composable
-internal fun PremiumBenefits() {
+internal fun PremiumBenefits(ui: MonetizationUi) {
     Column(Modifier.fillMaxWidth(), verticalArrangement=Arrangement.spacedBy(10.dp)) {
-        for ((icon, text) in listOf("read" to R.string.p_benefit_stories, "check" to R.string.p_benefit_ads, "bolt" to R.string.p_benefit_offline))
+        val benefits = buildList {
+            add("read" to R.string.p_benefit_stories)
+            if (com.yurken.englishtales.BuildConfig.MONETIZATION_ENABLED && ui.ready &&
+                ui.policyEnabled && ui.energy?.enabled != false) {
+                add("read" to R.string.memory_trail_benefit)
+                add("clock" to R.string.memory_check_benefit)
+            }
+            add("check" to R.string.p_benefit_ads)
+            add("bolt" to R.string.p_benefit_offline)
+        }
+        for ((icon, text) in benefits)
             Row(verticalAlignment=Alignment.CenterVertically, horizontalArrangement=Arrangement.spacedBy(12.dp)) {
                 Box(Modifier.size(38.dp).background(TalePurple, RoundedCornerShape(12.dp)), contentAlignment=Alignment.Center) {
                     ReferenceIcon(icon, TaleOnPurple, Modifier.size(22.dp))

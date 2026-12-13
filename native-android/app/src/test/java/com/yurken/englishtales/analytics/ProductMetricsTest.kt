@@ -27,6 +27,18 @@ class ProductMetricsTest {
     private var now = 100 * ProductMetrics.DAY_MS
     private fun metrics() = ProductMetrics(storage, sink) { now }
 
+    @Test fun memoryCompletionsCarryNoPayloadAndRespectConsent() {
+        val metrics = metrics()
+        metrics.record(LearningSignal.MemoryCompleted)
+        metrics.record(LearningSignal.TrailStoryCompleted)
+        assertTrue(sink.events.isEmpty())
+        metrics.setConsent(true)
+        metrics.record(LearningSignal.MemoryCompleted)
+        metrics.record(LearningSignal.TrailStoryCompleted)
+        assertEquals(listOf(ProductEvent.MEMORY_COMPLETED to null, ProductEvent.TRAIL_STORY_COMPLETED to null),
+            sink.events.takeLast(2))
+    }
+
     @Test fun noConsentMeansNoEventsOrCohortHistory() {
         val metrics = metrics()
         metrics.onForeground(); metrics.record(LearningSignal.StoryCompleted(true)); metrics.record(LearningSignal.WordSaved)

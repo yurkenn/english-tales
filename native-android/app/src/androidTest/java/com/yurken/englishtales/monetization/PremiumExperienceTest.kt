@@ -29,6 +29,24 @@ class PremiumExperienceTest {
     private fun text(id: Int) = compose.onNodeWithText(context.getString(id))
     @Before fun setup() { LearningContent.initialize(context) }
 
+    @Test fun memoryBenefitsFollowBuildAndPolicyOnPlansAndCelebration() {
+        var ui by mutableStateOf(state)
+        compose.setContent { EnglishTalesTheme { EnergyScreenContent(ui,false,true,EnergyScreenActions()) } }
+        fun benefits(enabled: Boolean) {
+            listOf(R.string.memory_trail_benefit,R.string.memory_check_benefit).forEach {
+                if (enabled && com.yurken.englishtales.BuildConfig.MONETIZATION_ENABLED) text(it).assertExists()
+                else text(it).assertDoesNotExist()
+            }
+        }
+        benefits(true)
+        compose.runOnIdle { ui = active.copy(receipt=Receipt.Purchased(null)) }
+        benefits(true)
+        compose.runOnIdle { ui = ui.copy(policyEnabled=false) }
+        benefits(false)
+        compose.runOnIdle { ui = state.copy(energy=state.energy!!.copy(enabled=false)) }
+        benefits(false)
+    }
+
     @Test fun checkingAndConnectionFailureNeverPitchEvenWithCachedZero() {
         var checking by mutableStateOf(true)
         var retry = false

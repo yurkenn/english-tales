@@ -14,6 +14,6 @@
     <string name="memory_start">Começar o teste</string>
     <string name="memory_due">Próximo teste em %1$s</string>
     <string name="memory_remembered">Você lembrou %1$d de %2$d</string>
-    <string name="memory_compare">Das %1$d palavras dos dois testes, você lembrou %2$d da última vez e %3$d desta vez.</string>
+    <string name="memory_compare">Palavras em comum nos dois testes (%1$d)\nVocê se lembrou de %2$d da última vez e de %3$d desta vez.</string>
     <string name="memory_see">Ver na história</string>
 </resources>
