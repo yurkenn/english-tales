@@ -4,6 +4,8 @@ import androidx.compose.animation.*
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.selection.selectable
@@ -92,6 +94,7 @@ private fun OptionBadge(state: OptionState, color: Color) {
  * Tali jumps for a right answer and cheers the learner up after a wrong one, unless the screen already has a [mascot].
  * It is a polite live region, so TalkBack reads the result without moving focus.
  */
+@OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
 @Composable
 internal fun AnswerFeedback(visible: Boolean, correct: Boolean, message: String, modifier: Modifier = Modifier, mascot: Boolean = true) {
     val c = LocalTaleColors.current
@@ -108,8 +111,11 @@ internal fun AnswerFeedback(visible: Boolean, correct: Boolean, message: String,
         var pops by remember { mutableIntStateOf(0) }
         val haptics = LocalHapticFeedback.current
         // A short confirm or reject tick lets the verdict land even before the eyes reach the panel.
+        val reveal = remember { BringIntoViewRequester() }
         LaunchedEffect(Unit) { pops++; haptics.performHapticFeedback(if (correct) HapticFeedbackType.Confirm else HapticFeedbackType.Reject) }
-        Row(Modifier.fillMaxWidth().background(if (correct) c.tileGreen else c.error.copy(alpha = 0.10f), RoundedCornerShape(16.dp))
+        // In a scrolling game the panel can open below the fold; scroll it in once it has its full height.
+        LaunchedEffect(Unit) { kotlinx.coroutines.delay(TaleMotion.standard.toLong()); reveal.bringIntoView() }
+        Row(Modifier.fillMaxWidth().bringIntoViewRequester(reveal).background(if (correct) c.tileGreen else c.error.copy(alpha = 0.10f), RoundedCornerShape(16.dp))
             .border(1.5.dp, accent.copy(alpha = 0.5f), RoundedCornerShape(16.dp)).padding(14.dp)
             .semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite },
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
