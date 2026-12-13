@@ -245,6 +245,8 @@ dependencies {
     implementation("androidx.compose.ui:ui")
     // Stable implementation; native ELF alignment is checked before publication.
     implementation("androidx.graphics:graphics-path:1.1.0")
+    // Pilot: animated mascot (art/rive/tali). Adds about 3 MB per ABI to the download.
+    implementation("app.rive:rive-android:11.17.2")
     implementation("androidx.compose.foundation:foundation")
     implementation("androidx.compose.material3:material3")
     implementation("androidx.compose.ui:ui-tooling-preview")

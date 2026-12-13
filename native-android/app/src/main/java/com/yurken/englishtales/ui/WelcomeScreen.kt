@@ -52,7 +52,7 @@ fun WelcomeScreen(state: AccountState,onGuest: ()->Unit,onEmail: ()->Unit,onGoog
                 Text(stringResource(R.string.her_hikayede_nbiraz_daha_ingilizce),fontFamily=TaleDisplay,fontSize=32.sp,lineHeight=36.sp,
                     fontWeight=FontWeight.ExtraBold,color=TaleOnBlue,textAlign=TextAlign.Center,modifier=Modifier.fillMaxWidth())
                 Spacer(Modifier.height(8.dp))
-                TalesMascot(MascotMood.Welcome,Modifier.size(200.dp,230.dp).offset(y=10.dp),animate=true)
+                RiveMascot(Modifier.size(200.dp,230.dp).offset(y=10.dp))
             }
         }
         Column(Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal=22.dp,vertical=24.dp),
