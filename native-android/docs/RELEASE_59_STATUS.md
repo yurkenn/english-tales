@@ -1,6 +1,6 @@
 # 59 / 2.5.0
 
-13 Aralık 2026. Uygulama kaynak commit'i: `e0026859` (master).
+**Canlıda.** 13 Aralık 2026'da %100 dağıtımla üretime gönderildi, incelemeden geçti; herkese açık Play sayfası 2.5.0 gösteriyor. Uygulama kaynak commit'i: `e0026859` (master).
 
 ## İçerik
 
@@ -16,4 +16,7 @@ Sihirli Kutu animasyonlu hikâyesi, üç yeni oyun, A1 hikâyeleri ve kelimeler 
 
 - Gerçek satın alma, deneme süresi ve iptal. Uygulama sahibi bunu canlıda denemeye karar verdi.
 - Hesapla giriş yapmış bir kullanıcının güncellemesi ve gerçek telefon.
-- Play'e yükleme ve yayın bu kayıt yazıldığında yapılmamıştı.
+
+## Satıcı durumu (trader status)
+
+13 Aralık'ta hesap “trader” olarak beyan edildi. Uygulama beyanı, kullanım koşulları olarak `https://englishtales-app.web.app/subscription-terms.html` ile incelemeye gönderildi; bu kayıt yazıldığında sonucu bekleniyordu.
