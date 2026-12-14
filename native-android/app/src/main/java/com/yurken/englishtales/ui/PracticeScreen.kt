@@ -213,11 +213,13 @@ private fun PracticeSession(snapshot: LearningSnapshot,onLessonComplete: (Int,St
         Column(Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState())) {
             GameStatsBar(snapshot)
             Spacer(Modifier.height(12.dp))
-            SceneCards(snapshot.ownerId) { id ->
+            // Pip's game opens the animated row, so the word games below stay in sight on a small phone.
+            SceneCards(snapshot.ownerId,{ id ->
                 if(startJob?.isActive!=true && launchId==null) mode="scene:$id"
-            }
-            PipGameCard(snapshot.ownerId,Modifier.padding(horizontal=16.dp).padding(bottom=6.dp)) {
-                if(startJob?.isActive!=true && launchId==null) mode="pip"
+            }) {
+                PipGameCard(snapshot.ownerId,Modifier.width(268.dp)) {
+                    if(startJob?.isActive!=true && launchId==null) mode="pip"
+                }
             }
             Text(stringResource(R.string.kelimelerle_oyna),fontFamily=TaleDisplay,fontSize=24.sp,lineHeight=28.sp,fontWeight=FontWeight.ExtraBold,modifier=Modifier.padding(start=16.dp,end=16.dp,top=14.dp,bottom=4.dp))
             Text(if(saved.isEmpty()) stringResource(R.string.baslamak_icin_ornek_kelimeler_hazir) else stringResource(R.string.kelimenin_tekrar_zamani_geldi_2, snapshot.dueWordIds.size),fontSize=14.sp,fontWeight=FontWeight.Bold,color=TaleMuted,modifier=Modifier.padding(horizontal=16.dp))

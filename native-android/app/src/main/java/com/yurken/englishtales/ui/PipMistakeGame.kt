@@ -74,7 +74,7 @@ internal fun PipGameCard(owner: String, modifier: Modifier = Modifier, open: () 
     val context = LocalContext.current
     val best = remember(owner) { PipResults(context, owner).best() }
     val score = stringResource(R.string.quiz_best, best ?: 0, 3)
-    ChunkyBox(PipPurple, modifier.fillMaxWidth().semantics { stateDescription = score }, onClick = open) {
+    ChunkyBox(PipPurple, modifier.semantics { stateDescription = score }, onClick = open) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f).padding(14.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                 Text(stringResource(R.string.pip_game_badge), color = Color.White.copy(alpha = .85f), style = MaterialTheme.typography.labelMedium)
@@ -83,7 +83,7 @@ internal fun PipGameCard(owner: String, modifier: Modifier = Modifier, open: () 
                 Text(stringResource(R.string.pip_game_subtitle), color = Color.White, fontWeight = FontWeight.Bold, fontSize = 14.sp, lineHeight = 18.sp)
                 Row { repeat(3) { i -> ReferenceIcon("star", if (i < (best ?: 0)) TaleYellow else Color.White.copy(alpha = .5f), Modifier.size(20.dp)) } }
             }
-            Image(painterResource(R.drawable.mascot_wave_friends), null, Modifier.size(112.dp).padding(end = 6.dp), contentScale = ContentScale.Fit)
+            Image(painterResource(R.drawable.mascot_wave_friends), null, Modifier.size(100.dp).padding(end = 6.dp), contentScale = ContentScale.Fit)
         }
     }
 }

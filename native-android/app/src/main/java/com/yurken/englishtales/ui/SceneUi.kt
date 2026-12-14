@@ -42,7 +42,7 @@ internal fun englishText(text: String, highlights: List<String> = emptyList(), c
     }
 
 @Composable
-internal fun SceneCards(owner: String, open: (String) -> Unit) {
+internal fun SceneCards(owner: String, open: (String) -> Unit, first: (@Composable () -> Unit)? = null) {
     val context = LocalContext.current
     val results = remember(owner) { SceneResults(context, owner) }
     val language = sceneLanguage()
@@ -63,6 +63,7 @@ internal fun SceneCards(owner: String, open: (String) -> Unit) {
     // Hold the row's height while the cards load, so the page below does not jump.
     Row(Modifier.fillMaxWidth().heightIn(min = 152.dp).horizontalScroll(rememberScrollState()).padding(16.dp, 10.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        first?.invoke()
         for ((game, art) in cards) {
             val board = game is BoardRound
             val best = remember(game, owner) { results.best(game) }
