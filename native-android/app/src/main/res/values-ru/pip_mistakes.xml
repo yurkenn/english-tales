@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- "Pip's mistake" game: Pip says a common English mistake, the player fixes it, Tali gives the rule. -->
+    <string name="pip_game_badge">Новая игра · Зима</string>
+    <string name="pip_game_title">Ошибка Пипа</string>
+    <string name="pip_game_subtitle">Пип говорит неправильно. Найди ошибку и исправь её с Тали!</string>
+    <string name="pip_says">Пип говорит:</string>
+    <string name="pip_listen">Послушать Пипа</string>
+    <string name="pip_find">Пип ошибся! Нажми на неправильное слово.</string>
+    <string name="pip_fix">Как правильно?</string>
+    <string name="pip_try_again">Не это. Попробуй ещё!</string>
+    <string name="pip_correct">Отлично, ты исправил Пипа!</string>
+    <string name="pip_wrong">Не совсем, но Тали объяснит:</string>
+    <string name="pip_rule_title">Правило Тали</string>
+    <string name="pip_result_title">Теперь Пип говорит лучше!</string>
+    <string name="pip_play_again">Играть снова</string>
+    <string name="pip_back">К играм</string>
+    <string name="pip_rule_bored">-ed — что ты чувствуешь (I\'m bored — мне скучно). -ing — какой предмет (the film is boring — фильм скучный).</string>
+    <string name="pip_rule_snowing">Для снега хватит одного слова: It\'s snowing. «Raining snow» не говорят.</string>
+    <string name="pip_rule_wish">По-английски make a wish, а не do a wish.</string>
+    <string name="pip_rule_excited">Если ты волнуешься, скажи I\'m excited. I\'m exciting значит, что ты волнуешь других.</string>
+    <string name="pip_rule_lend">Lend — давать взаймы, borrow — брать взаймы. «Дай мне» — это lend.</string>
+    <string name="pip_rule_funny">Fun — весёлый, приятный (занятие). Funny — смешной (кто-то или что-то).</string>
+    <string name="pip_rule_homework">Говорят do homework. Make — когда что-то создаёшь (make a cake).</string>
+    <string name="pip_rule_agree">Agree — уже глагол, am не нужен: I agree.</string>
+    <string name="pip_rule_light">Для света и приборов — turn on / turn off. Open — для дверей и окон.</string>
+    <string name="pip_rule_tell">Tell — рассказать кому-то: tell me a story. После say человек сразу не ставится.</string>
+    <string name="pip_rule_wait">После wait нужен for: wait for the bus.</string>
+    <string name="pip_rule_many">Many — для исчисляемых (people, apples), much — для неисчисляемых (water, time).</string>
+    <string name="pip_rule_listen">После listen нужен to: listen to me, listen to music.</string>
+    <string name="pip_rule_age">Возраст по-английски — с be: He is six years old. Не have.</string>
+</resources>

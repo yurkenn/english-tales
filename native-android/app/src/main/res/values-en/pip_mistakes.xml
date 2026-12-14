@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- "Pip's mistake" game: Pip says a common English mistake, the player fixes it, Tali gives the rule. -->
+    <string name="pip_game_badge">New game · Winter</string>
+    <string name="pip_game_title">Pip\'s Mistake</string>
+    <string name="pip_game_subtitle">Pip says it wrong. Find the mistake and fix it with Tali!</string>
+    <string name="pip_says">Pip says:</string>
+    <string name="pip_listen">Listen to Pip</string>
+    <string name="pip_find">Pip made a mistake! Tap the wrong word.</string>
+    <string name="pip_fix">Which one is right?</string>
+    <string name="pip_try_again">Not that one. Try again!</string>
+    <string name="pip_correct">Great, you fixed Pip\'s sentence!</string>
+    <string name="pip_wrong">Not quite, but Tali explains:</string>
+    <string name="pip_rule_title">Tali\'s rule</string>
+    <string name="pip_result_title">Pip speaks better now!</string>
+    <string name="pip_play_again">Play again</string>
+    <string name="pip_back">Back to games</string>
+    <string name="pip_rule_bored">-ed tells how you feel (I\'m bored). -ing tells what something is like (the film is boring).</string>
+    <string name="pip_rule_snowing">For snow, one word is enough: It\'s snowing. We don\'t say \"raining snow\".</string>
+    <string name="pip_rule_wish">In English you make a wish, not do a wish.</string>
+    <string name="pip_rule_excited">If you feel it, say I\'m excited. I\'m exciting means other people find you exciting.</string>
+    <string name="pip_rule_lend">Lend = give for a while, borrow = take for a while. \"Give me\" means lend.</string>
+    <string name="pip_rule_funny">Fun = enjoyable (an activity). Funny = makes you laugh (a person or thing).</string>
+    <string name="pip_rule_homework">We do homework. Make is for creating something (make a cake).</string>
+    <string name="pip_rule_agree">Agree is already a verb, so no am: I agree.</string>
+    <string name="pip_rule_light">For lights and machines say turn on / turn off. Open is for doors and windows.</string>
+    <string name="pip_rule_tell">Tell someone something: tell me a story. Say does not take a person right after it.</string>
+    <string name="pip_rule_wait">Wait needs for before the thing you wait for: wait for the bus.</string>
+    <string name="pip_rule_many">Many is for things you can count (people, apples); much is for things you can\'t (water, time).</string>
+    <string name="pip_rule_listen">Listen needs to before what you hear: listen to me, listen to music.</string>
+    <string name="pip_rule_age">In English, age uses be: He is six years old. Not have.</string>
+</resources>

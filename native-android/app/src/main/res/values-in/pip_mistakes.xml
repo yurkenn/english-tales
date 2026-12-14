@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- "Pip's mistake" game: Pip says a common English mistake, the player fixes it, Tali gives the rule. -->
+    <string name="pip_game_badge">Game baru · Musim dingin</string>
+    <string name="pip_game_title">Kesalahan Pip</string>
+    <string name="pip_game_subtitle">Pip salah bicara. Temukan kesalahannya dan perbaiki bersama Tali!</string>
+    <string name="pip_says">Pip berkata:</string>
+    <string name="pip_listen">Dengarkan Pip</string>
+    <string name="pip_find">Pip membuat kesalahan! Ketuk kata yang salah.</string>
+    <string name="pip_fix">Mana yang benar?</string>
+    <string name="pip_try_again">Bukan itu. Coba lagi!</string>
+    <string name="pip_correct">Hebat, kamu memperbaiki Pip!</string>
+    <string name="pip_wrong">Belum tepat, tapi Tali menjelaskan:</string>
+    <string name="pip_rule_title">Aturan Tali</string>
+    <string name="pip_result_title">Pip sekarang bicara lebih baik!</string>
+    <string name="pip_play_again">Main lagi</string>
+    <string name="pip_back">Kembali ke game</string>
+    <string name="pip_rule_bored">-ed menyatakan perasaanmu (I\'m bored = aku bosan). -ing menyatakan sifat sesuatu (the film is boring = filmnya membosankan).</string>
+    <string name="pip_rule_snowing">Untuk salju cukup satu kata: It\'s snowing. Jangan bilang \"raining snow\".</string>
+    <string name="pip_rule_wish">Dalam bahasa Inggris: make a wish, bukan do a wish.</string>
+    <string name="pip_rule_excited">Kalau kamu yang merasa, bilang I\'m excited. I\'m exciting berarti kamu membuat orang lain bersemangat.</string>
+    <string name="pip_rule_lend">Lend = meminjamkan, borrow = meminjam. Kalau \"pinjamkan aku\", pakai lend.</string>
+    <string name="pip_rule_funny">Fun = menyenangkan (kegiatan). Funny = lucu, bikin tertawa (orang atau sesuatu).</string>
+    <string name="pip_rule_homework">Kita bilang do homework. Make untuk membuat sesuatu (make a cake).</string>
+    <string name="pip_rule_agree">Agree sudah kata kerja, tanpa am: I agree.</string>
+    <string name="pip_rule_light">Untuk lampu dan alat pakai turn on / turn off. Open untuk pintu dan jendela.</string>
+    <string name="pip_rule_tell">Tell = menceritakan sesuatu kepada seseorang: tell me a story. Setelah say tidak langsung orang.</string>
+    <string name="pip_rule_wait">Wait perlu for sebelum yang ditunggu: wait for the bus.</string>
+    <string name="pip_rule_many">Many untuk yang bisa dihitung (people, apples); much untuk yang tidak (water, time).</string>
+    <string name="pip_rule_listen">Listen perlu to: listen to me, listen to music.</string>
+    <string name="pip_rule_age">Dalam bahasa Inggris umur memakai be: He is six years old. Bukan have.</string>
+</resources>
