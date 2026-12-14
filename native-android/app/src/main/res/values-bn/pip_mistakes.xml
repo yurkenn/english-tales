@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- "Pip's mistake" game: Pip says a common English mistake, the player fixes it, Tali gives the rule. -->
+    <string name="pip_game_badge">নতুন খেলা · শীত</string>
+    <string name="pip_game_title">পিপের ভুল</string>
+    <string name="pip_game_subtitle">পিপ ভুল বলছে। ভুলটা খুঁজে টালির সঙ্গে ঠিক করো!</string>
+    <string name="pip_says">পিপ বলছে:</string>
+    <string name="pip_listen">পিপের কথা শোনো</string>
+    <string name="pip_find">পিপ ভুল করেছে! ভুল শব্দে ট্যাপ করো।</string>
+    <string name="pip_fix">কোনটা ঠিক?</string>
+    <string name="pip_try_again">এটা নয়। আবার চেষ্টা করো!</string>
+    <string name="pip_correct">দারুণ, তুমি পিপকে ঠিক করেছ!</string>
+    <string name="pip_wrong">হয়নি, তবে টালি বুঝিয়ে দিচ্ছে:</string>
+    <string name="pip_rule_title">টালির নিয়ম</string>
+    <string name="pip_result_title">পিপ এখন আরও ভালো বলে!</string>
+    <string name="pip_play_again">আবার খেলো</string>
+    <string name="pip_back">খেলায় ফিরে যাও</string>
+    <string name="pip_rule_bored">-ed তোমার অনুভূতি বোঝায় (I\'m bored)। -ing কোনো কিছু কেমন তা বোঝায় (the film is boring)।</string>
+    <string name="pip_rule_snowing">তুষারের জন্য একটি শব্দই যথেষ্ট: It\'s snowing। \"raining snow\" বলা হয় না।</string>
+    <string name="pip_rule_wish">ইংরেজিতে make a wish বলা হয়, do a wish নয়।</string>
+    <string name="pip_rule_excited">তুমি উত্তেজিত হলে বলো I\'m excited। I\'m exciting মানে তুমি অন্যদের উত্তেজিত করো।</string>
+    <string name="pip_rule_lend">Lend = ধার দেওয়া, borrow = ধার নেওয়া। \"আমাকে দাও\" বললে lend।</string>
+    <string name="pip_rule_funny">Fun = মজার (কোনো কাজ)। Funny = হাসির (কেউ বা কিছু)।</string>
+    <string name="pip_rule_homework">হোমওয়ার্কের জন্য do: do homework। Make কিছু তৈরি করার জন্য (make a cake)।</string>
+    <string name="pip_rule_agree">Agree নিজেই ক্রিয়া, am লাগে না: I agree।</string>
+    <string name="pip_rule_light">আলো ও যন্ত্রের জন্য turn on / turn off। Open দরজা-জানালার জন্য।</string>
+    <string name="pip_rule_tell">Tell মানে কাউকে কিছু বলা: tell me a story। say-এর ঠিক পরে মানুষ আসে না।</string>
+    <string name="pip_rule_wait">Wait-এর পরে for লাগে: wait for the bus।</string>
+    <string name="pip_rule_many">গোনা যায় এমন জিনিসে many (people, apples), না গোনা গেলে much (water, time)।</string>
+    <string name="pip_rule_listen">Listen-এর পরে to লাগে: listen to me, listen to music।</string>
+    <string name="pip_rule_age">ইংরেজিতে বয়স be দিয়ে বলা হয়: He is six years old। have নয়।</string>
+</resources>

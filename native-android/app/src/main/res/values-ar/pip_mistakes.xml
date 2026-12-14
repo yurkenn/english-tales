@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- "Pip's mistake" game: Pip says a common English mistake, the player fixes it, Tali gives the rule. -->
+    <string name="pip_game_badge">لعبة جديدة · الشتاء</string>
+    <string name="pip_game_title">خطأ بيب</string>
+    <string name="pip_game_subtitle">بيب يقولها خطأ. اعثر على الخطأ وصحّحه مع تالي!</string>
+    <string name="pip_says">بيب يقول:</string>
+    <string name="pip_listen">استمع إلى بيب</string>
+    <string name="pip_find">أخطأ بيب! المس الكلمة الخاطئة.</string>
+    <string name="pip_fix">أيّها الصحيح؟</string>
+    <string name="pip_try_again">ليست هذه. حاول مرة أخرى!</string>
+    <string name="pip_correct">رائع، صحّحت جملة بيب!</string>
+    <string name="pip_wrong">ليس تمامًا، لكن تالي يشرح:</string>
+    <string name="pip_rule_title">قاعدة تالي</string>
+    <string name="pip_result_title">بيب يتكلم أفضل الآن!</string>
+    <string name="pip_play_again">العب مرة أخرى</string>
+    <string name="pip_back">العودة إلى الألعاب</string>
+    <string name="pip_rule_bored">-ed تصف شعورك (I\'m bored). و-ing تصف الشيء نفسه (the film is boring).</string>
+    <string name="pip_rule_snowing">للثلج تكفي كلمة واحدة: It\'s snowing. لا نقول \"raining snow\".</string>
+    <string name="pip_rule_wish">في الإنجليزية نقول make a wish وليس do a wish.</string>
+    <string name="pip_rule_excited">إذا كنت متحمسًا قل I\'m excited. أما I\'m exciting فمعناها أنك تثير حماس الآخرين.</string>
+    <string name="pip_rule_lend">Lend = تُعير، borrow = تستعير. عندما تطلب \"أعطني\" استخدم lend.</string>
+    <string name="pip_rule_funny">Fun = ممتع (نشاط). Funny = مضحك (شخص أو شيء).</string>
+    <string name="pip_rule_homework">نقول do homework. أما make فللصنع (make a cake).</string>
+    <string name="pip_rule_agree">Agree فعل بالفعل، فلا نحتاج am: I agree.</string>
+    <string name="pip_rule_light">للأضواء والأجهزة نقول turn on / turn off. أما open فللأبواب والنوافذ.</string>
+    <string name="pip_rule_tell">Tell someone something: tell me a story. لا يأتي الشخص مباشرة بعد say.</string>
+    <string name="pip_rule_wait">بعد wait نضع for قبل ما ننتظره: wait for the bus.</string>
+    <string name="pip_rule_many">Many للأشياء المعدودة (people, apples)، وmuch لغير المعدودة (water, time).</string>
+    <string name="pip_rule_listen">بعد listen نضع to: listen to me, listen to music.</string>
+    <string name="pip_rule_age">في الإنجليزية يُقال العمر مع be: He is six years old، وليس have.</string>
+</resources>

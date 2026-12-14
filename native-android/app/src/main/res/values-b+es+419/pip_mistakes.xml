@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- "Pip's mistake" game: Pip says a common English mistake, the player fixes it, Tali gives the rule. -->
+    <string name="pip_game_badge">Juego nuevo · Invierno</string>
+    <string name="pip_game_title">El error de Pip</string>
+    <string name="pip_game_subtitle">Pip lo dice mal. ¡Encuentra el error y corrígelo con Tali!</string>
+    <string name="pip_says">Pip dice:</string>
+    <string name="pip_listen">Escuchar a Pip</string>
+    <string name="pip_find">¡Pip se equivocó! Toca la palabra incorrecta.</string>
+    <string name="pip_fix">¿Cuál es la correcta?</string>
+    <string name="pip_try_again">Esa no. ¡Inténtalo de nuevo!</string>
+    <string name="pip_correct">¡Genial, corregiste a Pip!</string>
+    <string name="pip_wrong">Casi, pero Tali te lo explica:</string>
+    <string name="pip_rule_title">La regla de Tali</string>
+    <string name="pip_result_title">¡Pip ya habla mejor!</string>
+    <string name="pip_play_again">Jugar otra vez</string>
+    <string name="pip_back">Volver a los juegos</string>
+    <string name="pip_rule_bored">-ed dice cómo te sientes (I\'m bored = estoy aburrido). -ing dice cómo es algo (the film is boring = es aburrida).</string>
+    <string name="pip_rule_snowing">Para la nieve basta una palabra: It\'s snowing. No se dice \"raining snow\".</string>
+    <string name="pip_rule_wish">En inglés se dice make a wish, no do a wish.</string>
+    <string name="pip_rule_excited">Si tú lo sientes, di I\'m excited. I\'m exciting significa que tú emocionas a otros.</string>
+    <string name="pip_rule_lend">Lend = prestar, borrow = pedir prestado. Si es \"préstame\", usa lend.</string>
+    <string name="pip_rule_funny">Fun = divertido (una actividad). Funny = gracioso, da risa (alguien o algo).</string>
+    <string name="pip_rule_homework">Se dice do homework. Make es para crear algo (make a cake).</string>
+    <string name="pip_rule_agree">Agree ya es un verbo, sin am: I agree.</string>
+    <string name="pip_rule_light">Para luces y aparatos se dice turn on / turn off. Open es para puertas y ventanas.</string>
+    <string name="pip_rule_tell">Tell es contarle algo a alguien: tell me a story. Después de say no va la persona directamente.</string>
+    <string name="pip_rule_wait">Wait necesita for antes de lo que esperas: wait for the bus.</string>
+    <string name="pip_rule_many">Many es para lo que se cuenta (people, apples); much para lo que no (water, time).</string>
+    <string name="pip_rule_listen">Listen necesita to: listen to me, listen to music.</string>
+    <string name="pip_rule_age">En inglés la edad va con be: He is six years old. No con have.</string>
+</resources>

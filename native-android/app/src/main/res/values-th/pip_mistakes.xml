@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- "Pip's mistake" game: Pip says a common English mistake, the player fixes it, Tali gives the rule. -->
+    <string name="pip_game_badge">เกมใหม่ · ฤดูหนาว</string>
+    <string name="pip_game_title">ข้อผิดพลาดของพิพ</string>
+    <string name="pip_game_subtitle">พิพพูดผิด หาจุดผิดแล้วแก้กับทาลิกัน!</string>
+    <string name="pip_says">พิพพูดว่า:</string>
+    <string name="pip_listen">ฟังพิพ</string>
+    <string name="pip_find">พิพพูดผิด! แตะคำที่ผิด</string>
+    <string name="pip_fix">ข้อไหนถูก?</string>
+    <string name="pip_try_again">ไม่ใช่คำนี้ ลองอีกครั้ง!</string>
+    <string name="pip_correct">เยี่ยม แก้ประโยคของพิพได้แล้ว!</string>
+    <string name="pip_wrong">ยังไม่ถูก แต่ทาลิอธิบายให้:</string>
+    <string name="pip_rule_title">กฎของทาลิ</string>
+    <string name="pip_result_title">ตอนนี้พิพพูดเก่งขึ้นแล้ว!</string>
+    <string name="pip_play_again">เล่นอีกครั้ง</string>
+    <string name="pip_back">กลับไปที่เกม</string>
+    <string name="pip_rule_bored">-ed บอกความรู้สึกของเรา (I\'m bored) ส่วน -ing บอกลักษณะของสิ่งนั้น (the film is boring)</string>
+    <string name="pip_rule_snowing">หิมะตกใช้คำเดียวพอ: It\'s snowing ไม่พูดว่า \"raining snow\"</string>
+    <string name="pip_rule_wish">ภาษาอังกฤษใช้ make a wish ไม่ใช่ do a wish</string>
+    <string name="pip_rule_excited">ถ้าเราตื่นเต้นให้พูด I\'m excited ส่วน I\'m exciting แปลว่าเราทำให้คนอื่นตื่นเต้น</string>
+    <string name="pip_rule_lend">Lend = ให้ยืม, borrow = ขอยืม ถ้าจะพูดว่า \"ให้ฉันยืม\" ใช้ lend</string>
+    <string name="pip_rule_funny">Fun = สนุก (กิจกรรม) ส่วน Funny = ตลก ทำให้หัวเราะ (คนหรือสิ่งของ)</string>
+    <string name="pip_rule_homework">การบ้านใช้ do: do homework ส่วน make ใช้กับการสร้างสิ่งของ (make a cake)</string>
+    <string name="pip_rule_agree">Agree เป็นกริยาอยู่แล้ว ไม่ต้องมี am: I agree</string>
+    <string name="pip_rule_light">ไฟและเครื่องใช้ใช้ turn on / turn off ส่วน open ใช้กับประตูและหน้าต่าง</string>
+    <string name="pip_rule_tell">Tell คือเล่าบางอย่างให้ใครฟัง: tell me a story หลัง say จะไม่ตามด้วยคนทันที</string>
+    <string name="pip_rule_wait">หลัง wait ต้องมี for: wait for the bus</string>
+    <string name="pip_rule_many">Many ใช้กับสิ่งที่นับได้ (people, apples) much ใช้กับสิ่งที่นับไม่ได้ (water, time)</string>
+    <string name="pip_rule_listen">หลัง listen ต้องมี to: listen to me, listen to music</string>
+    <string name="pip_rule_age">ภาษาอังกฤษบอกอายุด้วย be: He is six years old ไม่ใช้ have</string>
+</resources>

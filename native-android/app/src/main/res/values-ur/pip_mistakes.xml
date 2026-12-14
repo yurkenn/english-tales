@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- "Pip's mistake" game: Pip says a common English mistake, the player fixes it, Tali gives the rule. -->
+    <string name="pip_game_badge">نیا کھیل · سردی</string>
+    <string name="pip_game_title">پِپ کی غلطی</string>
+    <string name="pip_game_subtitle">پِپ غلط بول رہا ہے۔ غلطی ڈھونڈو اور ٹالی کے ساتھ ٹھیک کرو!</string>
+    <string name="pip_says">پِپ کہتا ہے:</string>
+    <string name="pip_listen">پِپ کو سنو</string>
+    <string name="pip_find">پِپ نے غلطی کی! غلط لفظ پر ٹیپ کرو۔</string>
+    <string name="pip_fix">صحیح کون سا ہے؟</string>
+    <string name="pip_try_again">یہ نہیں۔ دوبارہ کوشش کرو!</string>
+    <string name="pip_correct">زبردست، تم نے پِپ کو ٹھیک کر دیا!</string>
+    <string name="pip_wrong">نہیں ہوا، لیکن ٹالی سمجھاتا ہے:</string>
+    <string name="pip_rule_title">ٹالی کا اصول</string>
+    <string name="pip_result_title">پِپ اب بہتر بولتا ہے!</string>
+    <string name="pip_play_again">دوبارہ کھیلو</string>
+    <string name="pip_back">کھیلوں پر واپس</string>
+    <string name="pip_rule_bored">-ed بتاتا ہے تم کیسا محسوس کرتے ہو (I\'m bored)۔ -ing بتاتا ہے کوئی چیز کیسی ہے (the film is boring)۔</string>
+    <string name="pip_rule_snowing">برف کے لیے ایک لفظ کافی ہے: It\'s snowing۔ \"raining snow\" نہیں کہتے۔</string>
+    <string name="pip_rule_wish">انگریزی میں make a wish کہتے ہیں، do a wish نہیں۔</string>
+    <string name="pip_rule_excited">اگر تم پُرجوش ہو تو I\'m excited کہو۔ I\'m exciting کا مطلب ہے تم دوسروں کو پُرجوش کرتے ہو۔</string>
+    <string name="pip_rule_lend">Lend = ادھار دینا، borrow = ادھار لینا۔ \"مجھے دو\" کے لیے lend۔</string>
+    <string name="pip_rule_funny">Fun = مزے دار (کوئی کام)۔ Funny = ہنسانے والا (کوئی یا کچھ)۔</string>
+    <string name="pip_rule_homework">ہوم ورک کے لیے do: do homework۔ Make کچھ بنانے کے لیے ہے (make a cake)۔</string>
+    <string name="pip_rule_agree">Agree پہلے سے فعل ہے، am نہیں چاہیے: I agree۔</string>
+    <string name="pip_rule_light">روشنی اور مشینوں کے لیے turn on / turn off۔ Open دروازے اور کھڑکی کے لیے ہے۔</string>
+    <string name="pip_rule_tell">Tell یعنی کسی کو کچھ بتانا: tell me a story۔ say کے فوراً بعد شخص نہیں آتا۔</string>
+    <string name="pip_rule_wait">Wait کے بعد for چاہیے: wait for the bus۔</string>
+    <string name="pip_rule_many">گنی جانے والی چیزوں کے لیے many (people, apples)، باقی کے لیے much (water, time)۔</string>
+    <string name="pip_rule_listen">Listen کے بعد to چاہیے: listen to me, listen to music۔</string>
+    <string name="pip_rule_age">انگریزی میں عمر be سے بتاتے ہیں: He is six years old۔ have نہیں۔</string>
+</resources>

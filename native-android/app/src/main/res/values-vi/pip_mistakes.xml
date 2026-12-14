@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- "Pip's mistake" game: Pip says a common English mistake, the player fixes it, Tali gives the rule. -->
+    <string name="pip_game_badge">Trò chơi mới · Mùa đông</string>
+    <string name="pip_game_title">Lỗi sai của Pip</string>
+    <string name="pip_game_subtitle">Pip nói sai rồi. Tìm lỗi và sửa cùng Tali!</string>
+    <string name="pip_says">Pip nói:</string>
+    <string name="pip_listen">Nghe Pip</string>
+    <string name="pip_find">Pip nói sai! Chạm vào từ sai.</string>
+    <string name="pip_fix">Câu nào đúng?</string>
+    <string name="pip_try_again">Không phải từ đó. Thử lại nhé!</string>
+    <string name="pip_correct">Tuyệt, bạn đã sửa câu của Pip!</string>
+    <string name="pip_wrong">Chưa đúng, nhưng Tali giải thích:</string>
+    <string name="pip_rule_title">Quy tắc của Tali</string>
+    <string name="pip_result_title">Giờ Pip nói giỏi hơn rồi!</string>
+    <string name="pip_play_again">Chơi lại</string>
+    <string name="pip_back">Quay lại trò chơi</string>
+    <string name="pip_rule_bored">-ed nói cảm xúc của bạn (I\'m bored = tôi chán). -ing nói tính chất của sự vật (the film is boring = phim chán).</string>
+    <string name="pip_rule_snowing">Tuyết rơi chỉ cần một từ: It\'s snowing. Không nói \"raining snow\".</string>
+    <string name="pip_rule_wish">Tiếng Anh nói make a wish, không phải do a wish.</string>
+    <string name="pip_rule_excited">Nếu bạn háo hức, nói I\'m excited. I\'m exciting nghĩa là bạn làm người khác háo hức.</string>
+    <string name="pip_rule_lend">Lend = cho mượn, borrow = mượn. Muốn nói \"cho tôi mượn\" thì dùng lend.</string>
+    <string name="pip_rule_funny">Fun = vui (một hoạt động). Funny = buồn cười (người hoặc vật).</string>
+    <string name="pip_rule_homework">Bài tập về nhà dùng do: do homework. Make là để tạo ra thứ gì đó (make a cake).</string>
+    <string name="pip_rule_agree">Agree đã là động từ, không cần am: I agree.</string>
+    <string name="pip_rule_light">Đèn và thiết bị dùng turn on / turn off. Open dùng cho cửa và cửa sổ.</string>
+    <string name="pip_rule_tell">Tell là kể gì đó cho ai: tell me a story. Sau say không đặt người ngay.</string>
+    <string name="pip_rule_wait">Sau wait cần for: wait for the bus.</string>
+    <string name="pip_rule_many">Many cho thứ đếm được (people, apples), much cho thứ không đếm được (water, time).</string>
+    <string name="pip_rule_listen">Sau listen cần to: listen to me, listen to music.</string>
+    <string name="pip_rule_age">Tiếng Anh nói tuổi bằng be: He is six years old. Không dùng have.</string>
+</resources>

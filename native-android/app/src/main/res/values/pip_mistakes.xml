@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- "Pip's mistake" game: Pip says a common English mistake, the player fixes it, Tali gives the rule. -->
+    <string name="pip_game_badge">Yeni oyun · Kış</string>
+    <string name="pip_game_title">Pip\'in Hatası</string>
+    <string name="pip_game_subtitle">Pip yanlış konuşuyor. Hatayı bul, Tali ile düzelt!</string>
+    <string name="pip_says">Pip diyor ki:</string>
+    <string name="pip_listen">Pip\'i dinle</string>
+    <string name="pip_find">Pip bir hata yaptı! Yanlış kelimeye dokun.</string>
+    <string name="pip_fix">Doğrusu hangisi?</string>
+    <string name="pip_try_again">Bu değil. Bir daha dene!</string>
+    <string name="pip_correct">Harika, Pip\'i düzelttin!</string>
+    <string name="pip_wrong">Olmadı ama Tali açıklıyor:</string>
+    <string name="pip_rule_title">Tali\'nin kuralı</string>
+    <string name="pip_result_title">Pip artık daha iyi konuşuyor!</string>
+    <string name="pip_play_again">Tekrar oyna</string>
+    <string name="pip_back">Oyunlara dön</string>
+    <string name="pip_rule_bored">-ed duyguyu anlatır (ben sıkıldım: bored). -ing bir şeyin nasıl olduğunu anlatır (film sıkıcı: boring).</string>
+    <string name="pip_rule_snowing">Kar yağıyorsa tek kelime yeter: It\'s snowing. \"Raining snow\" denmez.</string>
+    <string name="pip_rule_wish">Dilek tutmak İngilizcede make a wish\'tir, do değil.</string>
+    <string name="pip_rule_excited">Heyecanlıysan I\'m excited dersin. I\'m exciting, \"ben heyecan verici biriyim\" demek olur.</string>
+    <string name="pip_rule_lend">Lend = ödünç vermek, borrow = ödünç almak. \"Bana ver\" diyorsan lend kullan.</string>
+    <string name="pip_rule_funny">Fun = eğlenceli (bir etkinlik). Funny = komik, güldüren (biri ya da bir şey).</string>
+    <string name="pip_rule_homework">Ödev için do kullanılır: do homework. Make, bir şey üretmek içindir (make a cake).</string>
+    <string name="pip_rule_agree">Agree zaten bir fiil, am gerekmez: I agree.</string>
+    <string name="pip_rule_light">Işık, TV gibi cihazlar açılırken turn on, kapanırken turn off denir. Open kapı ve pencere içindir.</string>
+    <string name="pip_rule_tell">Tell birine bir şey anlatmaktır: tell me a story. Say\'den sonra kişi doğrudan gelmez.</string>
+    <string name="pip_rule_wait">Wait\'ten sonra beklenen şey gelirse for gerekir: wait for the bus.</string>
+    <string name="pip_rule_many">Sayılabilen şeyler (people, apples) için many, sayılamayanlar (water, time) için much.</string>
+    <string name="pip_rule_listen">Birini ya da bir şeyi dinlerken to gerekir: listen to me, listen to music.</string>
+    <string name="pip_rule_age">İngilizcede yaş be ile söylenir: He is six years old. Have kullanılmaz.</string>
+</resources>
