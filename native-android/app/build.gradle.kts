@@ -211,7 +211,7 @@ android {
     // Lists the res/values-* languages in the system per-app language picker (Android 13+).
     androidResources {
         generateLocaleConfig = true
-        noCompress += "m4a" // AssetManager.openFd reads each recording directly from the APK.
+        noCompress += listOf("m4a", "mp4") // AssetManager.openFd reads each recording directly from the APK.
     }
     // Every language remains available offline when selected inside a Play-installed app.
     bundle { language { enableSplit = false } }

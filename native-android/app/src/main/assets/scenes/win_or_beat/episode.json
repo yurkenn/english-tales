@@ -1,0 +1,1025 @@
+{
+  "schemaVersion": 1,
+  "id": "win_or_beat",
+  "order": 3,
+  "title": {
+    "en": "Win or beat?",
+    "tr": "Kazanmak mı, yenmek mi?",
+    "es": "¿Ganar o vencer?",
+    "pt": "Ganhar ou vencer?",
+    "id": "Memenangkan atau mengalahkan?",
+    "ar": "تفوز أم تهزم؟",
+    "vi": "Thắng hay đánh bại?",
+    "hi": "जीतना या हराना?",
+    "ru": "Выиграть или победить?",
+    "bn": "জেতা নাকি হারানো?",
+    "ur": "جیتنا یا ہرانا؟",
+    "th": "ชนะเกมหรือเอาชนะคู่แข่ง?"
+  },
+  "level": "A2",
+  "language": "en",
+  "locales": [
+    "tr",
+    "es",
+    "pt",
+    "id",
+    "ar",
+    "vi",
+    "hi",
+    "ru",
+    "bn",
+    "ur",
+    "th"
+  ],
+  "targets": [
+    "win",
+    "beat"
+  ],
+  "start": "pip_won",
+  "assets": {
+    "root": "art/",
+    "video": "scene.mp4",
+    "durationMs": 15000,
+    "cover": "cover.webp",
+    "characters": {
+      "tali": {
+        "name": "Tali",
+        "pitch": 0.96
+      },
+      "pip": {
+        "name": "Pip",
+        "pitch": 1.12
+      }
+    }
+  },
+  "nodes": [
+    {
+      "id": "pip_won",
+      "clip": [
+        0,
+        2500
+      ],
+      "description": {
+        "en": "Pip raises a fist. Tali has snow on his head.",
+        "tr": "Pip yumruğunu kaldırıyor. Tali’nin başında kar var.",
+        "es": "Pip levanta el puño. Tali tiene nieve en la cabeza.",
+        "pt": "Pip levanta o punho. Tali tem neve na cabeça.",
+        "id": "Pip mengangkat kepalan tangan. Ada salju di kepala Tali.",
+        "ar": "يرفع بيب قبضته. على رأس تالي ثلج.",
+        "vi": "Pip giơ nắm tay lên. Trên đầu Tali có tuyết.",
+        "hi": "पिप मुट्ठी उठाता है। टाली के सिर पर बर्फ़ है।",
+        "ru": "Пип поднимает кулак. У Тали на голове снег.",
+        "bn": "পিপ হাত মুঠো করে তোলে। টালির মাথায় বরফ।",
+        "ur": "پپ مٹھی اٹھاتا ہے۔ ٹالی کے سر پر برف ہے۔",
+        "th": "พิปชูกำปั้น มีหิมะบนหัวทาลี"
+      },
+      "text": "Tali, I won you! I won you!",
+      "highlight": [
+        "won"
+      ],
+      "translation": {
+        "tr": "Tali, seni kazandım! Seni kazandım!",
+        "es": "¡Tali, te gané! ¡Te gané!",
+        "pt": "Tali, ganhei você! Ganhei você!",
+        "id": "Tali, aku memenangkanmu! Aku memenangkanmu!",
+        "ar": "تالي، فزت بك! فزت بك!",
+        "vi": "Tali ơi, tớ giành được cậu rồi! Tớ giành được cậu rồi!",
+        "hi": "टाली, मैंने तुम्हें जीत लिया! मैंने तुम्हें जीत लिया!",
+        "ru": "Тали, я тебя выиграл! Я тебя выиграл!",
+        "bn": "টালি, আমি তোমাকে জিতেছি! আমি তোমাকে জিতেছি!",
+        "ur": "ٹالی، میں نے تمہیں جیت لیا! میں نے تمہیں جیت لیا!",
+        "th": "ทาลี ฉันได้เธอมาเป็นรางวัลแล้ว ฉันได้เธอมาแล้ว"
+      },
+      "feedback": "none",
+      "next": "tali_prize",
+      "mistake": true,
+      "speaker": "pip"
+    },
+    {
+      "id": "tali_prize",
+      "clip": [
+        2500,
+        5292
+      ],
+      "description": {
+        "en": "Snow sticks to Tali’s blue cover.",
+        "tr": "Tali’nin mavi kapağına kar yapışmış.",
+        "es": "Hay nieve pegada a la tapa azul de Tali.",
+        "pt": "Há neve grudada na capa azul de Tali.",
+        "id": "Salju menempel di sampul biru Tali.",
+        "ar": "يلتصق الثلج بغلاف تالي الأزرق.",
+        "vi": "Tuyết bám trên bìa sách màu xanh của Tali.",
+        "hi": "टाली के नीले कवर पर बर्फ़ चिपकी है।",
+        "ru": "На синюю обложку Тали налип снег.",
+        "bn": "টালির নীল মলাটে বরফ লেগে আছে।",
+        "ur": "ٹالی کے نیلے سرورق پر برف چپکی ہے۔",
+        "th": "หิมะติดอยู่บนปกสีฟ้าของทาลี"
+      },
+      "text": "You won me? Am I a prize?",
+      "highlight": [
+        "won"
+      ],
+      "translation": {
+        "tr": "Beni mi kazandın? Ben ödül müyüm?",
+        "es": "¿Me ganaste a mí? ¿Soy un premio?",
+        "pt": "Você me ganhou? Eu sou um prêmio?",
+        "id": "Kamu memenangkanku? Aku ini hadiah?",
+        "ar": "فزت بي؟ هل أنا جائزة؟",
+        "vi": "Cậu giành được tớ à? Tớ là phần thưởng sao?",
+        "hi": "तुमने मुझे जीत लिया? क्या मैं कोई इनाम हूँ?",
+        "ru": "Ты меня выиграл? Я что, приз?",
+        "bn": "তুমি আমাকে জিতেছ? আমি কি পুরস্কার?",
+        "ur": "تم نے مجھے جیت لیا؟ کیا میں کوئی انعام ہوں؟",
+        "th": "เธอได้ฉันมาเหรอ ฉันเป็นรางวัลหรือไง"
+      },
+      "feedback": "none",
+      "next": "q1",
+      "speaker": "tali"
+    },
+    {
+      "id": "q1",
+      "still": "q1.webp",
+      "at": 5250,
+      "description": {
+        "en": "Snow sticks to Tali’s blue cover.",
+        "tr": "Tali’nin mavi kapağına kar yapışmış.",
+        "es": "Hay nieve pegada a la tapa azul de Tali.",
+        "pt": "Há neve grudada na capa azul de Tali.",
+        "id": "Salju menempel di sampul biru Tali.",
+        "ar": "يلتصق الثلج بغلاف تالي الأزرق.",
+        "vi": "Tuyết bám trên bìa sách màu xanh của Tali.",
+        "hi": "टाली के नीले कवर पर बर्फ़ चिपकी है।",
+        "ru": "На синюю обложку Тали налип снег.",
+        "bn": "টালির নীল মলাটে বরফ লেগে আছে।",
+        "ur": "ٹالی کے نیلے سرورق پر برف چپکی ہے۔",
+        "th": "หิมะติดอยู่บนปกสีฟ้าของทาลี"
+      },
+      "speaker": "player",
+      "text": "What does Pip mean?",
+      "highlight": [],
+      "translation": {
+        "tr": "Pip ne demek istiyor?",
+        "es": "¿Qué quiere decir Pip?",
+        "pt": "O que Pip quer dizer?",
+        "id": "Apa maksud Pip?",
+        "ar": "ماذا يقصد بيب؟",
+        "vi": "Ý Pip là gì?",
+        "hi": "पिप क्या कहना चाहता है?",
+        "ru": "Что Пип хочет сказать?",
+        "bn": "পিপ কী বলতে চায়?",
+        "ur": "پپ کیا کہنا چاہتا ہے؟",
+        "th": "พิปหมายความว่าอะไร?"
+      },
+      "feedback": "none",
+      "next": null,
+      "goal": {
+        "en": "Pip did better than Tali in the snowball fight. What should Pip say?",
+        "tr": "Kartopu savaşında Pip, Tali’den daha iyiydi. Pip ne desin?",
+        "es": "A Pip le fue mejor que a Tali en la pelea de bolas de nieve. ¿Qué debe decir Pip?",
+        "pt": "Pip se saiu melhor que Tali na guerra de bolas de neve. O que Pip deve dizer?",
+        "id": "Pip lebih unggul dari Tali dalam perang bola salju. Apa yang sebaiknya Pip katakan?",
+        "ar": "كان بيب أفضل من تالي في معركة كرات الثلج. ماذا يقول بيب؟",
+        "vi": "Pip chơi ném tuyết giỏi hơn Tali. Pip nên nói gì?",
+        "hi": "बर्फ़ के गोलों की लड़ाई में पिप ने टाली से बेहतर खेला। पिप क्या कहे?",
+        "ru": "В снежки Пип сыграл лучше Тали. Что ему сказать?",
+        "bn": "বরফের গোলার লড়াইয়ে পিপ টালির চেয়ে ভালো খেলেছে। পিপ কী বলবে?",
+        "ur": "برف کے گولوں کی لڑائی میں پپ ٹالی سے بہتر کھیلا۔ پپ کیا کہے؟",
+        "th": "พิปเล่นปาหิมะได้ดีกว่าทาลี พิปควรพูดว่าอะไร"
+      },
+      "choices": [
+        {
+          "id": "q1_0",
+          "text": "I beat you!",
+          "highlight": [
+            "beat"
+          ],
+          "translation": {
+            "tr": "Seni yendim!",
+            "es": "¡Te vencí!",
+            "pt": "Eu venci você!",
+            "id": "Aku mengalahkanmu!",
+            "ar": "هزمتك!",
+            "vi": "Tớ thắng cậu rồi!",
+            "hi": "मैंने तुम्हें हरा दिया!",
+            "ru": "Я тебя победил!",
+            "bn": "আমি তোমাকে হারিয়েছি!",
+            "ur": "میں نے تمہیں ہرا دیا!",
+            "th": "ฉันชนะเธอแล้ว"
+          },
+          "correct": true,
+          "next": "answer1"
+        },
+        {
+          "id": "q1_1",
+          "text": "I won you!",
+          "highlight": [
+            "won"
+          ],
+          "translation": {
+            "tr": "Seni yendim!",
+            "es": "¡Te vencí!",
+            "pt": "Eu venci você!",
+            "id": "Aku mengalahkanmu!",
+            "ar": "هزمتك!",
+            "vi": "Tớ thắng cậu rồi!",
+            "hi": "मैंने तुम्हें हरा दिया!",
+            "ru": "Я тебя победил!",
+            "bn": "আমি তোমাকে হারিয়েছি!",
+            "ur": "میں نے تمہیں ہرا دیا!",
+            "th": "ฉันชนะเธอแล้ว"
+          },
+          "correct": false,
+          "next": "q1_retry1"
+        },
+        {
+          "id": "q1_2",
+          "text": "I win you!",
+          "highlight": [
+            "win"
+          ],
+          "translation": {
+            "tr": "Seni yendim!",
+            "es": "¡Te vencí!",
+            "pt": "Eu venci você!",
+            "id": "Aku mengalahkanmu!",
+            "ar": "هزمتك!",
+            "vi": "Tớ thắng cậu rồi!",
+            "hi": "मैंने तुम्हें हरा दिया!",
+            "ru": "Я тебя победил!",
+            "bn": "আমি তোমাকে হারিয়েছি!",
+            "ur": "میں نے تمہیں ہرا دیا!",
+            "th": "ฉันชนะเธอแล้ว"
+          },
+          "correct": false,
+          "next": "q1_retry2"
+        }
+      ]
+    },
+    {
+      "id": "q1_retry1",
+      "clip": [
+        8292,
+        9500
+      ],
+      "description": {
+        "en": "Snow covers part of Tali’s red scarf.",
+        "tr": "Tali’nin kırmızı atkısının bir kısmı karla kaplı.",
+        "es": "La nieve cubre parte de la bufanda roja de Tali.",
+        "pt": "A neve cobre parte do cachecol vermelho de Tali.",
+        "id": "Salju menutupi sebagian syal merah Tali.",
+        "ar": "يغطي الثلج جزءًا من وشاح تالي الأحمر.",
+        "vi": "Tuyết phủ một phần khăn đỏ của Tali.",
+        "hi": "टाली के लाल मफ़लर के एक हिस्से पर बर्फ़ है।",
+        "ru": "Часть красного шарфа Тали покрыта снегом.",
+        "bn": "টালির লাল মাফলারের এক অংশে বরফ জমেছে।",
+        "ur": "ٹالی کے سرخ مفلر کے ایک حصے پر برف ہے۔",
+        "th": "หิมะปกคลุมผ้าพันคอสีแดงของทาลีบางส่วน"
+      },
+      "text": "No.",
+      "highlight": [],
+      "translation": {
+        "tr": "Hayır.",
+        "es": "No.",
+        "pt": "Não.",
+        "id": "Bukan.",
+        "ar": "لا.",
+        "vi": "Không.",
+        "hi": "नहीं।",
+        "ru": "Нет.",
+        "bn": "না।",
+        "ur": "نہیں۔",
+        "th": "ไม่ใช่"
+      },
+      "feedback": "retry",
+      "next": "q1",
+      "hint": {
+        "en": "“I won you” sounds like Tali was the prize.",
+        "tr": "“I won you” deyince Tali ödülmüş gibi oluyor.",
+        "es": "“I won you” suena como si Tali fuera el premio.",
+        "pt": "“I won you” dá a entender que Tali era o prêmio.",
+        "id": "“I won you” terdengar seolah Tali adalah hadiahnya.",
+        "ar": "تبدو عبارة “I won you” كأن تالي كان الجائزة.",
+        "vi": "“I won you” nghe như Tali là phần thưởng.",
+        "hi": "“I won you” से लगता है कि टाली इनाम था।",
+        "ru": "“I won you” звучит так, будто Тали был призом.",
+        "bn": "“I won you” শুনলে মনে হয় টালিই পুরস্কার ছিল।",
+        "ur": "“I won you” سے لگتا ہے جیسے ٹالی انعام تھا۔",
+        "th": "“I won you” ฟังเหมือนทาลีเป็นรางวัล"
+      },
+      "speaker": "tali",
+      "durationMs": 1800
+    },
+    {
+      "id": "q1_retry2",
+      "clip": [
+        8292,
+        9500
+      ],
+      "description": {
+        "en": "Snow covers part of Tali’s red scarf.",
+        "tr": "Tali’nin kırmızı atkısının bir kısmı karla kaplı.",
+        "es": "La nieve cubre parte de la bufanda roja de Tali.",
+        "pt": "A neve cobre parte do cachecol vermelho de Tali.",
+        "id": "Salju menutupi sebagian syal merah Tali.",
+        "ar": "يغطي الثلج جزءًا من وشاح تالي الأحمر.",
+        "vi": "Tuyết phủ một phần khăn đỏ của Tali.",
+        "hi": "टाली के लाल मफ़लर के एक हिस्से पर बर्फ़ है।",
+        "ru": "Часть красного шарфа Тали покрыта снегом.",
+        "bn": "টালির লাল মাফলারের এক অংশে বরফ জমেছে।",
+        "ur": "ٹالی کے سرخ مفلر کے ایک حصے پر برف ہے۔",
+        "th": "หิมะปกคลุมผ้าพันคอสีแดงของทาลีบางส่วน"
+      },
+      "text": "No.",
+      "highlight": [],
+      "translation": {
+        "tr": "Hayır.",
+        "es": "No.",
+        "pt": "Não.",
+        "id": "Bukan.",
+        "ar": "لا.",
+        "vi": "Không.",
+        "hi": "नहीं।",
+        "ru": "Нет.",
+        "bn": "না।",
+        "ur": "نہیں۔",
+        "th": "ไม่ใช่"
+      },
+      "feedback": "retry",
+      "next": "q1",
+      "hint": {
+        "en": "“Win” goes with the game. “You” means the other player.",
+        "tr": "“Win” oyunla kullanılır. “You” ise diğer oyuncu.",
+        "es": "“Win” va con el juego. “You” es el otro jugador.",
+        "pt": "“Win” combina com o jogo. “You” é o outro jogador.",
+        "id": "“Win” untuk permainan. “You” adalah pemain lain.",
+        "ar": "نستخدم “win” مع اللعبة. أما “you” فتعني اللاعب الآخر.",
+        "vi": "Dùng “win” với trò chơi. “You” là người chơi kia.",
+        "hi": "“Win” खेल के साथ आता है। “You” दूसरा खिलाड़ी है।",
+        "ru": "“Win” относится к игре. “You” — другой игрок.",
+        "bn": "“Win” খেলার সঙ্গে বসে। “You” হলো অন্য খেলোয়াড়।",
+        "ur": "“Win” کھیل کے ساتھ آتا ہے۔ “You” دوسرا کھلاڑی ہے۔",
+        "th": "ใช้ “win” กับเกม ส่วน “you” คือผู้เล่นอีกคน"
+      },
+      "speaker": "tali",
+      "durationMs": 1800
+    },
+    {
+      "id": "answer1",
+      "clip": [
+        5292,
+        6250
+      ],
+      "description": {
+        "en": "Pip smiles under his green hat.",
+        "tr": "Yeşil bereli Pip gülümsüyor.",
+        "es": "Pip sonríe con su gorro verde puesto.",
+        "pt": "Pip sorri com seu gorro verde.",
+        "id": "Pip tersenyum memakai topi hijaunya.",
+        "ar": "يبتسم بيب وهو يرتدي قبعته الخضراء.",
+        "vi": "Pip đội mũ xanh lá và mỉm cười.",
+        "hi": "हरी टोपी पहने पिप मुस्कुराता है।",
+        "ru": "Пип в зелёной шапке улыбается.",
+        "bn": "সবুজ টুপি পরা পিপ হাসছে।",
+        "ur": "سبز ٹوپی پہنے پپ مسکراتا ہے۔",
+        "th": "พิปสวมหมวกสีเขียวและยิ้ม"
+      },
+      "text": "Oh, got it!",
+      "highlight": [],
+      "translation": {
+        "tr": "Aa, anladım!",
+        "es": "¡Ah, ya entiendo!",
+        "pt": "Ah, entendi!",
+        "id": "Oh, aku paham!",
+        "ar": "آه، فهمت!",
+        "vi": "À, tớ hiểu rồi!",
+        "hi": "ओह, समझ गया!",
+        "ru": "А, понял!",
+        "bn": "ওহ, বুঝেছি!",
+        "ur": "اوہ، سمجھ گیا!",
+        "th": "อ๋อ เข้าใจแล้ว!"
+      },
+      "feedback": "correct",
+      "next": "pip_beat",
+      "speaker": "pip",
+      "durationMs": 1800
+    },
+    {
+      "id": "pip_beat",
+      "clip": [
+        6250,
+        8292
+      ],
+      "description": {
+        "en": "Pip smiles under his green hat.",
+        "tr": "Yeşil bereli Pip gülümsüyor.",
+        "es": "Pip sonríe con su gorro verde puesto.",
+        "pt": "Pip sorri com seu gorro verde.",
+        "id": "Pip tersenyum memakai topi hijaunya.",
+        "ar": "يبتسم بيب وهو يرتدي قبعته الخضراء.",
+        "vi": "Pip đội mũ xanh lá và mỉm cười.",
+        "hi": "हरी टोपी पहने पिप मुस्कुराता है।",
+        "ru": "Пип в зелёной шапке улыбается.",
+        "bn": "সবুজ টুপি পরা পিপ হাসছে।",
+        "ur": "سبز ٹوپی پہنے پپ مسکراتا ہے۔",
+        "th": "พิปสวมหมวกสีเขียวและยิ้ม"
+      },
+      "text": "So I beat the snowball fight?",
+      "highlight": [
+        "beat"
+      ],
+      "translation": {
+        "tr": "Yani kartopu savaşını mı yendim?",
+        "es": "¿Entonces vencí a la pelea de bolas de nieve?",
+        "pt": "Então eu derrotei a guerra de bolas de neve?",
+        "id": "Jadi aku mengalahkan perang bola salju?",
+        "ar": "إذًا هزمتُ معركة كرات الثلج؟",
+        "vi": "Vậy là tớ đánh bại trận ném tuyết à?",
+        "hi": "तो मैंने बर्फ़ के गोलों की लड़ाई को हरा दिया?",
+        "ru": "Значит, я победил саму игру в снежки?",
+        "bn": "তাহলে আমি বরফের গোলার লড়াইকে হারিয়েছি?",
+        "ur": "تو میں نے برف کے گولوں کی لڑائی کو ہرا دیا؟",
+        "th": "งั้นฉันเอาชนะศึกปาหิมะเหรอ"
+      },
+      "feedback": "none",
+      "next": "q2",
+      "mistake": true,
+      "speaker": "pip"
+    },
+    {
+      "id": "q2",
+      "still": "q2.webp",
+      "at": 8250,
+      "description": {
+        "en": "Pip smiles under his green hat.",
+        "tr": "Yeşil bereli Pip gülümsüyor.",
+        "es": "Pip sonríe con su gorro verde puesto.",
+        "pt": "Pip sorri com seu gorro verde.",
+        "id": "Pip tersenyum memakai topi hijaunya.",
+        "ar": "يبتسم بيب وهو يرتدي قبعته الخضراء.",
+        "vi": "Pip đội mũ xanh lá và mỉm cười.",
+        "hi": "हरी टोपी पहने पिप मुस्कुराता है।",
+        "ru": "Пип в зелёной шапке улыбается.",
+        "bn": "সবুজ টুপি পরা পিপ হাসছে।",
+        "ur": "سبز ٹوپی پہنے پپ مسکراتا ہے۔",
+        "th": "พิปสวมหมวกสีเขียวและยิ้ม"
+      },
+      "speaker": "player",
+      "text": "What does Tali answer?",
+      "highlight": [],
+      "translation": {
+        "tr": "Tali ne cevap veriyor?",
+        "es": "¿Qué responde Tali?",
+        "pt": "O que Tali responde?",
+        "id": "Apa jawaban Tali?",
+        "ar": "بماذا يجيب تالي؟",
+        "vi": "Tali trả lời thế nào?",
+        "hi": "टाली क्या जवाब देता है?",
+        "ru": "Что отвечает Тали?",
+        "bn": "টালি কী উত্তর দেয়?",
+        "ur": "ٹالی کیا جواب دیتا ہے؟",
+        "th": "ทาลีตอบว่าอะไร?"
+      },
+      "feedback": "none",
+      "next": null,
+      "goal": {
+        "en": "Give the rule for a game or a fight.",
+        "tr": "Oyun veya mücadele için kuralı söyle.",
+        "es": "Di la regla para un juego o una pelea.",
+        "pt": "Diga a regra para um jogo ou uma luta.",
+        "id": "Sebutkan aturan untuk permainan atau pertarungan.",
+        "ar": "اذكر القاعدة للعبة أو معركة.",
+        "vi": "Nêu quy tắc khi nói về một trò chơi hoặc một trận đấu.",
+        "hi": "खेल या मुकाबले के लिए नियम बताओ।",
+        "ru": "Назови правило для игры или поединка.",
+        "bn": "খেলা বা লড়াইয়ের ক্ষেত্রে নিয়মটা বলো।",
+        "ur": "کھیل یا مقابلے کے لیے اصول بتاؤ۔",
+        "th": "บอกหลักการใช้คำเมื่อพูดถึงเกมหรือการต่อสู้"
+      },
+      "choices": [
+        {
+          "id": "q2_0",
+          "text": "You win a game.",
+          "highlight": [
+            "win"
+          ],
+          "translation": {
+            "tr": "Oyunu kazanırsın.",
+            "es": "Ganas una partida.",
+            "pt": "Você ganha uma partida.",
+            "id": "Kamu memenangkan permainan.",
+            "ar": "تفوز باللعبة.",
+            "vi": "Cậu thắng một trò chơi.",
+            "hi": "तुम खेल जीतते हो।",
+            "ru": "Ты выигрываешь игру.",
+            "bn": "তুমি খেলায় জেতো।",
+            "ur": "تم کھیل جیتتے ہو۔",
+            "th": "เธอชนะเกม"
+          },
+          "correct": true,
+          "next": "answer2"
+        },
+        {
+          "id": "q2_1",
+          "text": "You win to a game.",
+          "highlight": [
+            "win"
+          ],
+          "translation": {
+            "tr": "Oyunu kazanırsın.",
+            "es": "Ganas una partida.",
+            "pt": "Você ganha uma partida.",
+            "id": "Kamu memenangkan permainan.",
+            "ar": "تفوز باللعبة.",
+            "vi": "Cậu thắng một trò chơi.",
+            "hi": "तुम खेल जीतते हो।",
+            "ru": "Ты выигрываешь игру.",
+            "bn": "তুমি খেলায় জেতো।",
+            "ur": "تم کھیل جیتتے ہو۔",
+            "th": "เธอชนะเกม"
+          },
+          "correct": false,
+          "next": "q2_retry1"
+        },
+        {
+          "id": "q2_2",
+          "text": "You beat to a game.",
+          "highlight": [
+            "beat"
+          ],
+          "translation": {
+            "tr": "Oyunu kazanırsın.",
+            "es": "Ganas una partida.",
+            "pt": "Você ganha uma partida.",
+            "id": "Kamu memenangkan permainan.",
+            "ar": "تفوز باللعبة.",
+            "vi": "Cậu thắng một trò chơi.",
+            "hi": "तुम खेल जीतते हो।",
+            "ru": "Ты выигрываешь игру.",
+            "bn": "তুমি খেলায় জেতো।",
+            "ur": "تم کھیل جیتتے ہو۔",
+            "th": "เธอชนะเกม"
+          },
+          "correct": false,
+          "next": "q2_retry2"
+        }
+      ]
+    },
+    {
+      "id": "q2_retry1",
+      "clip": [
+        8292,
+        9500
+      ],
+      "description": {
+        "en": "Snow covers part of Tali’s red scarf.",
+        "tr": "Tali’nin kırmızı atkısının bir kısmı karla kaplı.",
+        "es": "La nieve cubre parte de la bufanda roja de Tali.",
+        "pt": "A neve cobre parte do cachecol vermelho de Tali.",
+        "id": "Salju menutupi sebagian syal merah Tali.",
+        "ar": "يغطي الثلج جزءًا من وشاح تالي الأحمر.",
+        "vi": "Tuyết phủ một phần khăn đỏ của Tali.",
+        "hi": "टाली के लाल मफ़लर के एक हिस्से पर बर्फ़ है।",
+        "ru": "Часть красного шарфа Тали покрыта снегом.",
+        "bn": "টালির লাল মাফলারের এক অংশে বরফ জমেছে।",
+        "ur": "ٹالی کے سرخ مفلر کے ایک حصے پر برف ہے۔",
+        "th": "หิมะปกคลุมผ้าพันคอสีแดงของทาลีบางส่วน"
+      },
+      "text": "No.",
+      "highlight": [],
+      "translation": {
+        "tr": "Hayır.",
+        "es": "No.",
+        "pt": "Não.",
+        "id": "Bukan.",
+        "ar": "لا.",
+        "vi": "Không.",
+        "hi": "नहीं।",
+        "ru": "Нет.",
+        "bn": "না।",
+        "ur": "نہیں۔",
+        "th": "ไม่ใช่"
+      },
+      "feedback": "retry",
+      "next": "q2",
+      "hint": {
+        "en": "“A game” comes right after “win”. Leave out “to”.",
+        "tr": "“A game” doğrudan “win”den sonra gelir. “To”yu çıkar.",
+        "es": "“A game” va justo después de “win”. Quita “to”.",
+        "pt": "“A game” vem logo depois de “win”. Tire o “to”.",
+        "id": "“A game” langsung mengikuti “win”. Hilangkan “to”.",
+        "ar": "تأتي “a game” بعد “win” مباشرة. احذف “to”.",
+        "vi": "“A game” đứng ngay sau “win”. Bỏ “to” nhé.",
+        "hi": "“Win” के ठीक बाद “a game” आता है। “To” हटा दो।",
+        "ru": "“A game” идёт сразу после “win”. Убери “to”.",
+        "bn": "“Win” এর ঠিক পরেই “a game” বসে। “To” বাদ দাও।",
+        "ur": "“Win” کے فوراً بعد “a game” آتا ہے۔ “To” ہٹا دو۔",
+        "th": "“A game” ตามหลัง “win” ได้เลย ตัด “to” ออก"
+      },
+      "speaker": "tali",
+      "durationMs": 1800
+    },
+    {
+      "id": "q2_retry2",
+      "clip": [
+        8292,
+        9500
+      ],
+      "description": {
+        "en": "Snow covers part of Tali’s red scarf.",
+        "tr": "Tali’nin kırmızı atkısının bir kısmı karla kaplı.",
+        "es": "La nieve cubre parte de la bufanda roja de Tali.",
+        "pt": "A neve cobre parte do cachecol vermelho de Tali.",
+        "id": "Salju menutupi sebagian syal merah Tali.",
+        "ar": "يغطي الثلج جزءًا من وشاح تالي الأحمر.",
+        "vi": "Tuyết phủ một phần khăn đỏ của Tali.",
+        "hi": "टाली के लाल मफ़लर के एक हिस्से पर बर्फ़ है।",
+        "ru": "Часть красного шарфа Тали покрыта снегом.",
+        "bn": "টালির লাল মাফলারের এক অংশে বরফ জমেছে।",
+        "ur": "ٹالی کے سرخ مفلر کے ایک حصے پر برف ہے۔",
+        "th": "หิมะปกคลุมผ้าพันคอสีแดงของทาลีบางส่วน"
+      },
+      "text": "No.",
+      "highlight": [],
+      "translation": {
+        "tr": "Hayır.",
+        "es": "No.",
+        "pt": "Não.",
+        "id": "Bukan.",
+        "ar": "لا.",
+        "vi": "Không.",
+        "hi": "नहीं।",
+        "ru": "Нет.",
+        "bn": "না।",
+        "ur": "نہیں۔",
+        "th": "ไม่ใช่"
+      },
+      "feedback": "retry",
+      "next": "q2",
+      "hint": {
+        "en": "After “beat”, name the other player directly, like “beat Tali”.",
+        "tr": "“Beat”ten sonra doğrudan rakibi söyle. Örneğin “beat Tali”.",
+        "es": "Después de “beat” nombra al rival directamente, como en “beat Tali”.",
+        "pt": "Depois de “beat”, diga o nome do adversário, como em “beat Tali”.",
+        "id": "Setelah “beat”, langsung sebut lawan, misalnya “beat Tali”.",
+        "ar": "اذكر الخصم بعد “beat” مباشرة، مثل “beat Tali”.",
+        "vi": "Sau “beat”, nói ngay tên đối thủ, như “beat Tali”.",
+        "hi": "“Beat” के बाद सीधे दूसरे खिलाड़ी का नाम कहो, जैसे “beat Tali”।",
+        "ru": "После “beat” сразу назови соперника, например “beat Tali”.",
+        "bn": "“Beat” এর পর সরাসরি প্রতিপক্ষের নাম বলো, যেমন “beat Tali”।",
+        "ur": "“Beat” کے بعد سیدھا مخالف کا نام لو، جیسے “beat Tali”۔",
+        "th": "หลัง “beat” ให้บอกชื่อคู่แข่งได้เลย เช่น “beat Tali”"
+      },
+      "speaker": "tali",
+      "durationMs": 1800
+    },
+    {
+      "id": "answer2",
+      "clip": [
+        8292,
+        11583
+      ],
+      "description": {
+        "en": "Snow covers part of Tali’s red scarf.",
+        "tr": "Tali’nin kırmızı atkısının bir kısmı karla kaplı.",
+        "es": "La nieve cubre parte de la bufanda roja de Tali.",
+        "pt": "A neve cobre parte do cachecol vermelho de Tali.",
+        "id": "Salju menutupi sebagian syal merah Tali.",
+        "ar": "يغطي الثلج جزءًا من وشاح تالي الأحمر.",
+        "vi": "Tuyết phủ một phần khăn đỏ của Tali.",
+        "hi": "टाली के लाल मफ़लर के एक हिस्से पर बर्फ़ है।",
+        "ru": "Часть красного шарфа Тали покрыта снегом.",
+        "bn": "টালির লাল মাফলারের এক অংশে বরফ জমেছে।",
+        "ur": "ٹالی کے سرخ مفلر کے ایک حصے پر برف ہے۔",
+        "th": "หิมะปกคลุมผ้าพันคอสีแดงของทาลีบางส่วน"
+      },
+      "text": "No. You win a game.",
+      "highlight": [
+        "win"
+      ],
+      "translation": {
+        "tr": "Hayır. Oyunu kazanırsın.",
+        "es": "No. Ganas una partida.",
+        "pt": "Não. Você ganha uma partida.",
+        "id": "Bukan. Kamu memenangkan permainan.",
+        "ar": "لا. تفوز باللعبة.",
+        "vi": "Không. Cậu thắng một trò chơi.",
+        "hi": "नहीं। तुम खेल जीतते हो।",
+        "ru": "Нет. Ты выигрываешь игру.",
+        "bn": "না। তুমি খেলায় জেতো।",
+        "ur": "نہیں۔ تم کھیل جیتتے ہو۔",
+        "th": "ไม่ใช่เธอชนะเกม"
+      },
+      "feedback": "correct",
+      "next": "q3",
+      "speaker": "tali"
+    },
+    {
+      "id": "q3",
+      "still": "q3.webp",
+      "at": 11542,
+      "description": {
+        "en": "Snow covers part of Tali’s red scarf.",
+        "tr": "Tali’nin kırmızı atkısının bir kısmı karla kaplı.",
+        "es": "La nieve cubre parte de la bufanda roja de Tali.",
+        "pt": "A neve cobre parte do cachecol vermelho de Tali.",
+        "id": "Salju menutupi sebagian syal merah Tali.",
+        "ar": "يغطي الثلج جزءًا من وشاح تالي الأحمر.",
+        "vi": "Tuyết phủ một phần khăn đỏ của Tali.",
+        "hi": "टाली के लाल मफ़लर के एक हिस्से पर बर्फ़ है।",
+        "ru": "Часть красного шарфа Тали покрыта снегом.",
+        "bn": "টালির লাল মাফলারের এক অংশে বরফ জমেছে।",
+        "ur": "ٹالی کے سرخ مفلر کے ایک حصے پر برف ہے۔",
+        "th": "หิมะปกคลุมผ้าพันคอสีแดงของทาลีบางส่วน"
+      },
+      "speaker": "player",
+      "text": "Which rule is right?",
+      "highlight": [],
+      "translation": {
+        "tr": "Hangi kural doğru?",
+        "es": "¿Qué regla es correcta?",
+        "pt": "Qual regra está certa?",
+        "id": "Aturan mana yang benar?",
+        "ar": "ما القاعدة الصحيحة؟",
+        "vi": "Quy tắc nào đúng?",
+        "hi": "कौन सा नियम सही है?",
+        "ru": "Какое правило верное?",
+        "bn": "কোন নিয়মটা ঠিক?",
+        "ur": "کون سا اصول درست ہے؟",
+        "th": "กฎข้อไหนถูกต้อง?"
+      },
+      "feedback": "none",
+      "next": null,
+      "goal": {
+        "en": "Now talk about the person you play against.",
+        "tr": "Şimdi karşındaki oyuncudan söz et.",
+        "es": "Ahora habla de la persona contra la que juegas.",
+        "pt": "Agora fale da pessoa contra quem você joga.",
+        "id": "Sekarang bicarakan orang yang menjadi lawanmu.",
+        "ar": "تحدث الآن عن الشخص الذي تلعب ضده.",
+        "vi": "Giờ hãy nói về người chơi đối đầu với bạn.",
+        "hi": "अब उस व्यक्ति की बात करो जिसके ख़िलाफ़ तुम खेलते हो।",
+        "ru": "Теперь скажи о том, против кого играешь.",
+        "bn": "এবার যার বিরুদ্ধে খেলছ তার কথা বলো।",
+        "ur": "اب اس کی بات کرو جس کے خلاف تم کھیلتے ہو۔",
+        "th": "คราวนี้พูดถึงคนที่เล่นแข่งกับเธอ"
+      },
+      "choices": [
+        {
+          "id": "q3_0",
+          "text": "You beat a person.",
+          "highlight": [
+            "beat"
+          ],
+          "translation": {
+            "tr": "Birini yenersin.",
+            "es": "Vences a una persona.",
+            "pt": "Você derrota uma pessoa.",
+            "id": "Kamu mengalahkan seseorang.",
+            "ar": "تهزم شخصًا.",
+            "vi": "Cậu đánh bại một người.",
+            "hi": "तुम किसी को हराते हो।",
+            "ru": "Ты побеждаешь человека.",
+            "bn": "তুমি কাউকে হারাও।",
+            "ur": "تم کسی کو ہراتے ہو۔",
+            "th": "เธอเอาชนะคนอื่น"
+          },
+          "correct": true,
+          "next": "answer3"
+        },
+        {
+          "id": "q3_1",
+          "text": "You win a person.",
+          "highlight": [
+            "win"
+          ],
+          "translation": {
+            "tr": "Birini yenersin.",
+            "es": "Vences a una persona.",
+            "pt": "Você derrota uma pessoa.",
+            "id": "Kamu mengalahkan seseorang.",
+            "ar": "تهزم شخصًا.",
+            "vi": "Cậu đánh bại một người.",
+            "hi": "तुम किसी को हराते हो।",
+            "ru": "Ты побеждаешь человека.",
+            "bn": "তুমি কাউকে হারাও।",
+            "ur": "تم کسی کو ہراتے ہو۔",
+            "th": "เธอเอาชนะคนอื่น"
+          },
+          "correct": false,
+          "next": "q3_retry1"
+        },
+        {
+          "id": "q3_2",
+          "text": "You beat with a person.",
+          "highlight": [
+            "beat"
+          ],
+          "translation": {
+            "tr": "Birini yenersin.",
+            "es": "Vences a una persona.",
+            "pt": "Você derrota uma pessoa.",
+            "id": "Kamu mengalahkan seseorang.",
+            "ar": "تهزم شخصًا.",
+            "vi": "Cậu đánh bại một người.",
+            "hi": "तुम किसी को हराते हो।",
+            "ru": "Ты побеждаешь человека.",
+            "bn": "তুমি কাউকে হারাও।",
+            "ur": "تم کسی کو ہراتے ہو۔",
+            "th": "เธอเอาชนะคนอื่น"
+          },
+          "correct": false,
+          "next": "q3_retry2"
+        }
+      ]
+    },
+    {
+      "id": "q3_retry1",
+      "clip": [
+        8292,
+        9500
+      ],
+      "description": {
+        "en": "Snow covers part of Tali’s red scarf.",
+        "tr": "Tali’nin kırmızı atkısının bir kısmı karla kaplı.",
+        "es": "La nieve cubre parte de la bufanda roja de Tali.",
+        "pt": "A neve cobre parte do cachecol vermelho de Tali.",
+        "id": "Salju menutupi sebagian syal merah Tali.",
+        "ar": "يغطي الثلج جزءًا من وشاح تالي الأحمر.",
+        "vi": "Tuyết phủ một phần khăn đỏ của Tali.",
+        "hi": "टाली के लाल मफ़लर के एक हिस्से पर बर्फ़ है।",
+        "ru": "Часть красного шарфа Тали покрыта снегом.",
+        "bn": "টালির লাল মাফলারের এক অংশে বরফ জমেছে।",
+        "ur": "ٹالی کے سرخ مفلر کے ایک حصے پر برف ہے۔",
+        "th": "หิมะปกคลุมผ้าพันคอสีแดงของทาลีบางส่วน"
+      },
+      "text": "No.",
+      "highlight": [],
+      "translation": {
+        "tr": "Hayır.",
+        "es": "No.",
+        "pt": "Não.",
+        "id": "Bukan.",
+        "ar": "لا.",
+        "vi": "Không.",
+        "hi": "नहीं।",
+        "ru": "Нет.",
+        "bn": "না।",
+        "ur": "نہیں۔",
+        "th": "ไม่ใช่"
+      },
+      "feedback": "retry",
+      "next": "q3",
+      "hint": {
+        "en": "You win a prize. Here the person is your opponent.",
+        "tr": "Ödülü kazanırsın. Buradaki kişi ise rakibin.",
+        "es": "Ganas un premio. Aquí la persona es tu rival.",
+        "pt": "Você ganha um prêmio. Aqui a pessoa é seu adversário.",
+        "id": "Kamu memenangkan hadiah. Di sini orang itu lawanmu.",
+        "ar": "تفوز بجائزة. الشخص هنا هو خصمك.",
+        "vi": "Bạn giành được giải thưởng. Ở đây người kia là đối thủ.",
+        "hi": "तुम इनाम जीतते हो। यहाँ वह व्यक्ति तुम्हारा विरोधी है।",
+        "ru": "Выиграть можно приз. Здесь человек — твой соперник.",
+        "bn": "তুমি পুরস্কার জেতো। এখানে মানুষটি তোমার প্রতিপক্ষ।",
+        "ur": "تم انعام جیتتے ہو۔ یہاں وہ شخص تمہارا حریف ہے۔",
+        "th": "เธอชนะได้รางวัล แต่คนนี้เป็นคู่แข่งของเธอ"
+      },
+      "speaker": "tali",
+      "durationMs": 1800
+    },
+    {
+      "id": "q3_retry2",
+      "clip": [
+        8292,
+        9500
+      ],
+      "description": {
+        "en": "Snow covers part of Tali’s red scarf.",
+        "tr": "Tali’nin kırmızı atkısının bir kısmı karla kaplı.",
+        "es": "La nieve cubre parte de la bufanda roja de Tali.",
+        "pt": "A neve cobre parte do cachecol vermelho de Tali.",
+        "id": "Salju menutupi sebagian syal merah Tali.",
+        "ar": "يغطي الثلج جزءًا من وشاح تالي الأحمر.",
+        "vi": "Tuyết phủ một phần khăn đỏ của Tali.",
+        "hi": "टाली के लाल मफ़लर के एक हिस्से पर बर्फ़ है।",
+        "ru": "Часть красного шарфа Тали покрыта снегом.",
+        "bn": "টালির লাল মাফলারের এক অংশে বরফ জমেছে।",
+        "ur": "ٹالی کے سرخ مفلر کے ایک حصے پر برف ہے۔",
+        "th": "หิมะปกคลุมผ้าพันคอสีแดงของทาลีบางส่วน"
+      },
+      "text": "No.",
+      "highlight": [],
+      "translation": {
+        "tr": "Hayır.",
+        "es": "No.",
+        "pt": "Não.",
+        "id": "Bukan.",
+        "ar": "لا.",
+        "vi": "Không.",
+        "hi": "नहीं।",
+        "ru": "Нет.",
+        "bn": "না।",
+        "ur": "نہیں۔",
+        "th": "ไม่ใช่"
+      },
+      "feedback": "retry",
+      "next": "q3",
+      "hint": {
+        "en": "Skip “with”. The opponent comes right after “beat”.",
+        "tr": "“With” gerekmez. Rakibi doğrudan “beat”ten sonra söyle.",
+        "es": "“With” indica compañía aquí. Pon al rival justo después de “beat”.",
+        "pt": "“With” indica companhia aqui. Coloque o adversário logo depois de “beat”.",
+        "id": "“With” di sini berarti bersama. Sebut lawan tepat setelah “beat”.",
+        "ar": "تعني “with” هنا معًا. اذكر الخصم بعد “beat” مباشرة.",
+        "vi": "“With” ở đây nghĩa là cùng nhau. Đặt đối thủ ngay sau “beat”.",
+        "hi": "यहाँ “with” का मतलब साथ है। “Beat” के ठीक बाद विरोधी का नाम लो।",
+        "ru": "“With” здесь значит «вместе». Назови соперника сразу после “beat”.",
+        "bn": "“With” এখানে একসঙ্গে বোঝায়। “Beat” এর ঠিক পরেই প্রতিপক্ষের নাম বলো।",
+        "ur": "یہاں “with” کا مطلب ساتھ ہے۔ “Beat” کے فوراً بعد حریف کا نام لو۔",
+        "th": "“With” ในที่นี้แปลว่าด้วยกัน ให้บอกคู่แข่งทันทีหลัง “beat”"
+      },
+      "speaker": "tali",
+      "durationMs": 1800
+    },
+    {
+      "id": "answer3",
+      "clip": [
+        11583,
+        13458
+      ],
+      "description": {
+        "en": "Snow covers part of Tali’s red scarf.",
+        "tr": "Tali’nin kırmızı atkısının bir kısmı karla kaplı.",
+        "es": "La nieve cubre parte de la bufanda roja de Tali.",
+        "pt": "A neve cobre parte do cachecol vermelho de Tali.",
+        "id": "Salju menutupi sebagian syal merah Tali.",
+        "ar": "يغطي الثلج جزءًا من وشاح تالي الأحمر.",
+        "vi": "Tuyết phủ một phần khăn đỏ của Tali.",
+        "hi": "टाली के लाल मफ़लर के एक हिस्से पर बर्फ़ है।",
+        "ru": "Часть красного шарфа Тали покрыта снегом.",
+        "bn": "টালির লাল মাফলারের এক অংশে বরফ জমেছে।",
+        "ur": "ٹالی کے سرخ مفلر کے ایک حصے پر برف ہے۔",
+        "th": "หิมะปกคลุมผ้าพันคอสีแดงของทาลีบางส่วน"
+      },
+      "text": "You beat a person.",
+      "highlight": [
+        "beat"
+      ],
+      "translation": {
+        "tr": "Birini yenersin.",
+        "es": "Vences a una persona.",
+        "pt": "Você derrota uma pessoa.",
+        "id": "Kamu mengalahkan seseorang.",
+        "ar": "تهزم شخصًا.",
+        "vi": "Cậu đánh bại một người.",
+        "hi": "तुम किसी को हराते हो।",
+        "ru": "Ты побеждаешь человека.",
+        "bn": "তুমি কাউকে হারাও।",
+        "ur": "تم کسی کو ہراتے ہو۔",
+        "th": "เธอเอาชนะคนอื่น"
+      },
+      "feedback": "correct",
+      "next": "ending",
+      "speaker": "tali"
+    },
+    {
+      "id": "ending",
+      "clip": [
+        13458,
+        15000
+      ],
+      "description": {
+        "en": "A snowball lands on Pip’s hat. They both laugh.",
+        "tr": "Pip’in beresine bir kartopu düşüyor. İkisi de gülüyor.",
+        "es": "Una bola de nieve cae en el gorro de Pip. Los dos se ríen.",
+        "pt": "Uma bola de neve cai no gorro de Pip. Os dois riem.",
+        "id": "Bola salju jatuh di topi Pip. Keduanya tertawa.",
+        "ar": "تسقط كرة ثلج على قبعة بيب. يضحكان معًا.",
+        "vi": "Một quả cầu tuyết rơi trúng mũ Pip. Cả hai cùng cười.",
+        "hi": "बर्फ़ का गोला पिप की टोपी पर गिरता है। दोनों हँसते हैं।",
+        "ru": "На шапку Пипа падает снежок. Оба смеются.",
+        "bn": "পিপের টুপিতে বরফের গোলা পড়ে। দুজনেই হেসে ওঠে।",
+        "ur": "پپ کی ٹوپی پر برف کا گولا گرتا ہے۔ دونوں ہنستے ہیں۔",
+        "th": "ลูกบอลหิมะตกลงบนหมวกของพิป ทั้งคู่หัวเราะ"
+      },
+      "text": "They both laugh.",
+      "highlight": [],
+      "translation": {
+        "tr": "İkisi de gülüyor.",
+        "es": "Los dos se ríen.",
+        "pt": "Os dois riem.",
+        "id": "Keduanya tertawa.",
+        "ar": "يضحكان معًا.",
+        "vi": "Cả hai cùng cười.",
+        "hi": "दोनों हँसते हैं।",
+        "ru": "Оба смеются.",
+        "bn": "দুজনেই হেসে ওঠে।",
+        "ur": "دونوں ہنستے ہیں۔",
+        "th": "ทั้งคู่หัวเราะ"
+      },
+      "feedback": "none",
+      "next": null,
+      "durationMs": 1800
+    }
+  ],
+  "revision": "1"
+}

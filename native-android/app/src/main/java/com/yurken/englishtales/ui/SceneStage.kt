@@ -24,7 +24,7 @@ internal typealias SceneArt = Map<String, ImageBitmap>
 
 internal fun AssetManager.sceneArt(episode: SceneEpisode, thumbnail: Boolean = false): SceneArt {
     val first = episode.nodes.getValue(episode.start)
-    val files = if (!thumbnail) episode.files else buildSet {
+    val files = if (!thumbnail) episode.files else if (episode.video != null) setOf(episode.video.cover) else buildSet {
         add(first.background)
         first.hosts.forEach { add(it.actor.image(it.pose)) }
         first.layers.forEach { add(it.file) }

@@ -1,0 +1,1024 @@
+{
+  "schemaVersion": 1,
+  "id": "fun_or_funny",
+  "order": 4,
+  "title": {
+    "en": "Fun or funny?",
+    "tr": "Eğlenceli mi, komik mi?",
+    "es": "¿Divertido o gracioso?",
+    "pt": "Divertido ou engraçado?",
+    "id": "Seru atau lucu?",
+    "ar": "ممتع أم مضحك؟",
+    "vi": "Vui hay buồn cười?",
+    "hi": "मज़ेदार या हँसाने वाला?",
+    "ru": "Весело или смешно?",
+    "bn": "আনন্দের নাকি হাসির?",
+    "ur": "مزے دار یا ہنسانے والا؟",
+    "th": "สนุกหรือตลก?"
+  },
+  "level": "A2",
+  "language": "en",
+  "locales": [
+    "tr",
+    "es",
+    "pt",
+    "id",
+    "ar",
+    "vi",
+    "hi",
+    "ru",
+    "bn",
+    "ur",
+    "th"
+  ],
+  "targets": [
+    "fun",
+    "funny"
+  ],
+  "start": "pip_funny",
+  "assets": {
+    "root": "art/",
+    "video": "scene.mp4",
+    "durationMs": 15000,
+    "cover": "cover.webp",
+    "characters": {
+      "tali": {
+        "name": "Tali",
+        "pitch": 0.96
+      },
+      "pip": {
+        "name": "Pip",
+        "pitch": 1.12
+      }
+    }
+  },
+  "nodes": [
+    {
+      "id": "pip_funny",
+      "clip": [
+        0,
+        3125
+      ],
+      "description": {
+        "en": "Tali and Pip sit at a round table in the café.",
+        "tr": "Tali ile Pip kafede yuvarlak bir masada oturuyor.",
+        "es": "Tali y Pip están sentados a una mesa redonda en la cafetería.",
+        "pt": "Tali e Pip estão sentados a uma mesa redonda no café.",
+        "id": "Tali dan Pip duduk di meja bundar di kafe.",
+        "ar": "يجلس تالي وبيب إلى طاولة مستديرة في المقهى.",
+        "vi": "Tali và Pip ngồi bên chiếc bàn tròn trong quán cà phê.",
+        "hi": "टाली और पिप कैफ़े में गोल मेज़ पर बैठे हैं।",
+        "ru": "Тали и Пип сидят за круглым столом в кафе.",
+        "bn": "টালি আর পিপ ক্যাফেতে গোল টেবিলে বসে আছে।",
+        "ur": "ٹالی اور پپ کیفے میں گول میز پر بیٹھے ہیں۔",
+        "th": "ทาลีกับพิปนั่งที่โต๊ะกลมในคาเฟ่"
+      },
+      "text": "Tali, your birthday party was so funny!",
+      "highlight": [
+        "funny"
+      ],
+      "translation": {
+        "tr": "Tali, doğum günü partin çok komikti!",
+        "es": "¡Tali, tu fiesta de cumpleaños fue muy graciosa!",
+        "pt": "Tali, sua festa de aniversário foi tão engraçada!",
+        "id": "Tali, pesta ulang tahunmu lucu sekali!",
+        "ar": "تالي، كانت حفلة عيد ميلادك مضحكة جدًا!",
+        "vi": "Tali ơi, tiệc sinh nhật của cậu buồn cười quá!",
+        "hi": "टाली, तुम्हारी जन्मदिन की पार्टी में तो बहुत हँसी आई!",
+        "ru": "Тали, у тебя на дне рождения было так смешно!",
+        "bn": "টালি, তোমার জন্মদিনের পার্টিতে খুব হাসি পেয়েছে!",
+        "ur": "ٹالی، تمہاری سالگرہ کی پارٹی میں تو بہت ہنسی آئی!",
+        "th": "ทาลี งานวันเกิดของเธอตลกมากเลย"
+      },
+      "feedback": "none",
+      "next": "tali_laugh",
+      "mistake": true,
+      "speaker": "pip"
+    },
+    {
+      "id": "tali_laugh",
+      "clip": [
+        3125,
+        4417
+      ],
+      "description": {
+        "en": "Tali looks at Pip. Steam rises from a cup.",
+        "tr": "Tali, Pip’e bakıyor. Fincandan buhar yükseliyor.",
+        "es": "Tali mira a Pip. Sale vapor de una taza.",
+        "pt": "Tali olha para Pip. Sai vapor de uma xícara.",
+        "id": "Tali menatap Pip. Uap mengepul dari cangkir.",
+        "ar": "ينظر تالي إلى بيب. يتصاعد البخار من فنجان.",
+        "vi": "Tali nhìn Pip. Hơi nóng bốc lên từ chiếc cốc.",
+        "hi": "टाली पिप की ओर देखता है। कप से भाप उठ रही है।",
+        "ru": "Тали смотрит на Пипа. Над чашкой поднимается пар.",
+        "bn": "টালি পিপের দিকে তাকায়। কাপ থেকে বাষ্প উঠছে।",
+        "ur": "ٹالی پپ کی طرف دیکھتا ہے۔ کپ سے بھاپ اٹھ رہی ہے۔",
+        "th": "ทาลีมองพิป มีไอน้ำลอยขึ้นจากถ้วย"
+      },
+      "text": "Did people laugh at me?",
+      "highlight": [],
+      "translation": {
+        "tr": "İnsanlar bana mı güldü?",
+        "es": "¿La gente se rio de mí?",
+        "pt": "As pessoas riram de mim?",
+        "id": "Orang-orang menertawakanku?",
+        "ar": "هل ضحك الناس عليّ؟",
+        "vi": "Mọi người cười tớ à?",
+        "hi": "क्या लोग मुझ पर हँसे?",
+        "ru": "Люди смеялись надо мной?",
+        "bn": "লোকজন কি আমাকে দেখে হেসেছিল?",
+        "ur": "کیا لوگ مجھ پر ہنسے؟",
+        "th": "คนอื่นหัวเราะฉันเหรอ"
+      },
+      "feedback": "none",
+      "next": "q1",
+      "speaker": "tali",
+      "durationMs": 1800
+    },
+    {
+      "id": "q1",
+      "still": "q1.webp",
+      "at": 4375,
+      "description": {
+        "en": "Tali looks at Pip. Steam rises from a cup.",
+        "tr": "Tali, Pip’e bakıyor. Fincandan buhar yükseliyor.",
+        "es": "Tali mira a Pip. Sale vapor de una taza.",
+        "pt": "Tali olha para Pip. Sai vapor de uma xícara.",
+        "id": "Tali menatap Pip. Uap mengepul dari cangkir.",
+        "ar": "ينظر تالي إلى بيب. يتصاعد البخار من فنجان.",
+        "vi": "Tali nhìn Pip. Hơi nóng bốc lên từ chiếc cốc.",
+        "hi": "टाली पिप की ओर देखता है। कप से भाप उठ रही है।",
+        "ru": "Тали смотрит на Пипа. Над чашкой поднимается пар.",
+        "bn": "টালি পিপের দিকে তাকায়। কাপ থেকে বাষ্প উঠছে।",
+        "ur": "ٹالی پپ کی طرف دیکھتا ہے۔ کپ سے بھاپ اٹھ رہی ہے۔",
+        "th": "ทาลีมองพิป มีไอน้ำลอยขึ้นจากถ้วย"
+      },
+      "speaker": "player",
+      "text": "What does Pip mean?",
+      "highlight": [],
+      "translation": {
+        "tr": "Pip ne demek istiyor?",
+        "es": "¿Qué quiere decir Pip?",
+        "pt": "O que Pip quer dizer?",
+        "id": "Apa maksud Pip?",
+        "ar": "ماذا يقصد بيب؟",
+        "vi": "Ý Pip là gì?",
+        "hi": "पिप क्या कहना चाहता है?",
+        "ru": "Что Пип хочет сказать?",
+        "bn": "পিপ কী বলতে চায়?",
+        "ur": "پپ کیا کہنا چاہتا ہے؟",
+        "th": "พิปหมายความว่าอะไร?"
+      },
+      "feedback": "none",
+      "next": null,
+      "goal": {
+        "en": "Pip means he had a great time at the party. He isn’t talking about laughter.",
+        "tr": "Pip partide çok iyi vakit geçirdiğini söylemek istiyor. Gülmekten söz etmiyor.",
+        "es": "Pip quiere decir que la pasó muy bien en la fiesta. No habla de risas.",
+        "pt": "Pip quer dizer que adorou a festa. Ele não está falando de risadas.",
+        "id": "Pip ingin bilang dia sangat menikmati pesta itu. Dia tidak membahas tawa.",
+        "ar": "يقصد بيب أنه استمتع كثيرًا بالحفلة. لا يتحدث عن الضحك.",
+        "vi": "Pip muốn nói cậu rất thích bữa tiệc. Cậu không nói đến tiếng cười.",
+        "hi": "पिप कहना चाहता है कि पार्टी में उसे बहुत मज़ा आया। वह हँसी की बात नहीं कर रहा।",
+        "ru": "Пип хочет сказать, что отлично провёл время на празднике. Речь не о смехе.",
+        "bn": "পিপ বলতে চায় পার্টিতে ওর দারুণ সময় কেটেছে। ও হাসির কথা বলছে না।",
+        "ur": "پپ کہنا چاہتا ہے کہ پارٹی میں اس نے بہت اچھا وقت گزارا۔ وہ ہنسی کی بات نہیں کر رہا۔",
+        "th": "พิปอยากบอกว่าเขามีความสุขมากในงาน เขาไม่ได้พูดถึงเสียงหัวเราะ"
+      },
+      "choices": [
+        {
+          "id": "q1_0",
+          "text": "Your party was so fun!",
+          "highlight": [
+            "fun"
+          ],
+          "translation": {
+            "tr": "Partin çok eğlenceliydi!",
+            "es": "¡Tu fiesta fue muy divertida!",
+            "pt": "Sua festa foi muito divertida!",
+            "id": "Pestamu seru sekali!",
+            "ar": "كانت حفلتك ممتعة جدًا!",
+            "vi": "Bữa tiệc của cậu vui quá!",
+            "hi": "तुम्हारी पार्टी में बहुत मज़ा आया!",
+            "ru": "На твоей вечеринке было так весело!",
+            "bn": "তোমার পার্টিতে খুব আনন্দ হয়েছে!",
+            "ur": "تمہاری پارٹی میں بہت مزہ آیا!",
+            "th": "งานของเธอสนุกมากเลย"
+          },
+          "correct": true,
+          "next": "answer1"
+        },
+        {
+          "id": "q1_1",
+          "text": "Your party was so funny!",
+          "highlight": [
+            "funny"
+          ],
+          "translation": {
+            "tr": "Partin çok eğlenceliydi!",
+            "es": "¡Tu fiesta fue muy divertida!",
+            "pt": "Sua festa foi muito divertida!",
+            "id": "Pestamu seru sekali!",
+            "ar": "كانت حفلتك ممتعة جدًا!",
+            "vi": "Bữa tiệc của cậu vui quá!",
+            "hi": "तुम्हारी पार्टी में बहुत मज़ा आया!",
+            "ru": "На твоей вечеринке было так весело!",
+            "bn": "তোমার পার্টিতে খুব আনন্দ হয়েছে!",
+            "ur": "تمہاری پارٹی میں بہت مزہ آیا!",
+            "th": "งานของเธอสนุกมากเลย"
+          },
+          "correct": false,
+          "next": "q1_retry1"
+        },
+        {
+          "id": "q1_2",
+          "text": "Your party was so funnily!",
+          "highlight": [
+            "funnily"
+          ],
+          "translation": {
+            "tr": "Partin çok eğlenceliydi!",
+            "es": "¡Tu fiesta fue muy divertida!",
+            "pt": "Sua festa foi muito divertida!",
+            "id": "Pestamu seru sekali!",
+            "ar": "كانت حفلتك ممتعة جدًا!",
+            "vi": "Bữa tiệc của cậu vui quá!",
+            "hi": "तुम्हारी पार्टी में बहुत मज़ा आया!",
+            "ru": "На твоей вечеринке было так весело!",
+            "bn": "তোমার পার্টিতে খুব আনন্দ হয়েছে!",
+            "ur": "تمہاری پارٹی میں بہت مزہ آیا!",
+            "th": "งานของเธอสนุกมากเลย"
+          },
+          "correct": false,
+          "next": "q1_retry2"
+        }
+      ]
+    },
+    {
+      "id": "q1_retry1",
+      "clip": [
+        8292,
+        10208
+      ],
+      "description": {
+        "en": "Tali looks at Pip. Steam rises from a cup.",
+        "tr": "Tali, Pip’e bakıyor. Fincandan buhar yükseliyor.",
+        "es": "Tali mira a Pip. Sale vapor de una taza.",
+        "pt": "Tali olha para Pip. Sai vapor de uma xícara.",
+        "id": "Tali menatap Pip. Uap mengepul dari cangkir.",
+        "ar": "ينظر تالي إلى بيب. يتصاعد البخار من فنجان.",
+        "vi": "Tali nhìn Pip. Hơi nóng bốc lên từ chiếc cốc.",
+        "hi": "टाली पिप की ओर देखता है। कप से भाप उठ रही है।",
+        "ru": "Тали смотрит на Пипа. Над чашкой поднимается пар.",
+        "bn": "টালি পিপের দিকে তাকায়। কাপ থেকে বাষ্প উঠছে।",
+        "ur": "ٹالی پپ کی طرف دیکھتا ہے۔ کپ سے بھاپ اٹھ رہی ہے۔",
+        "th": "ทาลีมองพิป มีไอน้ำลอยขึ้นจากถ้วย"
+      },
+      "text": "No.",
+      "highlight": [],
+      "translation": {
+        "tr": "Hayır.",
+        "es": "No.",
+        "pt": "Não.",
+        "id": "Bukan.",
+        "ar": "لا.",
+        "vi": "Không.",
+        "hi": "नहीं।",
+        "ru": "Нет.",
+        "bn": "না।",
+        "ur": "نہیں۔",
+        "th": "ไม่ใช่"
+      },
+      "feedback": "retry",
+      "next": "q1",
+      "hint": {
+        "en": "“Funny” suggests laughter. Pip just means he enjoyed the party.",
+        "tr": "“Funny” gülmeyi çağrıştırır. Pip sadece partiden keyif aldığını söylüyor.",
+        "es": "“Funny” sugiere risas. Pip solo quiere decir que disfrutó la fiesta.",
+        "pt": "“Funny” sugere risadas. Pip só quer dizer que curtiu a festa.",
+        "id": "“Funny” mengarah pada tawa. Pip hanya ingin bilang dia menikmati pestanya.",
+        "ar": "توحي “funny” بالضحك. يقصد بيب فقط أنه استمتع بالحفلة.",
+        "vi": "“Funny” gợi tiếng cười. Pip chỉ muốn nói cậu thích bữa tiệc.",
+        "hi": "“Funny” से हँसी का खयाल आता है। पिप बस पार्टी में मिले मज़े की बात करता है।",
+        "ru": "“Funny” намекает на смех. Пип просто хочет сказать, что ему понравился праздник.",
+        "bn": "“Funny” শুনলে হাসির কথা মনে হয়। পিপ শুধু বলতে চায় পার্টি ভালো লেগেছে।",
+        "ur": "“Funny” سے ہنسی کا خیال آتا ہے۔ پپ بس کہنا چاہتا ہے کہ پارٹی میں مزہ آیا۔",
+        "th": "“Funny” ชวนให้นึกถึงเสียงหัวเราะ พิปแค่อยากบอกว่าชอบงานนี้"
+      },
+      "speaker": "tali"
+    },
+    {
+      "id": "q1_retry2",
+      "clip": [
+        8292,
+        10208
+      ],
+      "description": {
+        "en": "Tali looks at Pip. Steam rises from a cup.",
+        "tr": "Tali, Pip’e bakıyor. Fincandan buhar yükseliyor.",
+        "es": "Tali mira a Pip. Sale vapor de una taza.",
+        "pt": "Tali olha para Pip. Sai vapor de uma xícara.",
+        "id": "Tali menatap Pip. Uap mengepul dari cangkir.",
+        "ar": "ينظر تالي إلى بيب. يتصاعد البخار من فنجان.",
+        "vi": "Tali nhìn Pip. Hơi nóng bốc lên từ chiếc cốc.",
+        "hi": "टाली पिप की ओर देखता है। कप से भाप उठ रही है।",
+        "ru": "Тали смотрит на Пипа. Над чашкой поднимается пар.",
+        "bn": "টালি পিপের দিকে তাকায়। কাপ থেকে বাষ্প উঠছে।",
+        "ur": "ٹالی پپ کی طرف دیکھتا ہے۔ کپ سے بھاپ اٹھ رہی ہے۔",
+        "th": "ทาลีมองพิป มีไอน้ำลอยขึ้นจากถ้วย"
+      },
+      "text": "No.",
+      "highlight": [],
+      "translation": {
+        "tr": "Hayır.",
+        "es": "No.",
+        "pt": "Não.",
+        "id": "Bukan.",
+        "ar": "لا.",
+        "vi": "Không.",
+        "hi": "नहीं।",
+        "ru": "Нет.",
+        "bn": "না।",
+        "ur": "نہیں۔",
+        "th": "ไม่ใช่"
+      },
+      "feedback": "retry",
+      "next": "q1",
+      "hint": {
+        "en": "“Funnily” tells how someone acts. Here we describe the party.",
+        "tr": "“Funnily” birinin nasıl davrandığını anlatır. Burada partiyi anlatıyoruz.",
+        "es": "“Funnily” dice cómo actúa alguien. Aquí describimos la fiesta.",
+        "pt": "“Funnily” diz como alguém age. Aqui descrevemos a festa.",
+        "id": "“Funnily” menjelaskan cara seseorang bertindak. Di sini kita menggambarkan pesta.",
+        "ar": "تصف “funnily” كيف يتصرف شخص ما. هنا نصف الحفلة.",
+        "vi": "“Funnily” chỉ cách ai đó hành động. Ở đây ta tả bữa tiệc.",
+        "hi": "“Funnily” बताता है कि कोई कैसे पेश आता है। यहाँ हम पार्टी का वर्णन कर रहे हैं।",
+        "ru": "“Funnily” описывает, как кто-то себя ведёт. Здесь мы описываем праздник.",
+        "bn": "“Funnily” বলে কেউ কেমন আচরণ করে। এখানে আমরা পার্টির বর্ণনা দিচ্ছি।",
+        "ur": "“Funnily” بتاتا ہے کہ کوئی کیسے پیش آتا ہے۔ یہاں ہم پارٹی کی بات کر رہے ہیں۔",
+        "th": "“Funnily” บอกว่าคนทำอะไรอย่างไร ตรงนี้เราต้องบอกว่างานเป็นอย่างไร"
+      },
+      "speaker": "tali"
+    },
+    {
+      "id": "answer1",
+      "clip": [
+        4417,
+        5583
+      ],
+      "description": {
+        "en": "Tali looks at Pip. Steam rises from a cup.",
+        "tr": "Tali, Pip’e bakıyor. Fincandan buhar yükseliyor.",
+        "es": "Tali mira a Pip. Sale vapor de una taza.",
+        "pt": "Tali olha para Pip. Sai vapor de uma xícara.",
+        "id": "Tali menatap Pip. Uap mengepul dari cangkir.",
+        "ar": "ينظر تالي إلى بيب. يتصاعد البخار من فنجان.",
+        "vi": "Tali nhìn Pip. Hơi nóng bốc lên từ chiếc cốc.",
+        "hi": "टाली पिप की ओर देखता है। कप से भाप उठ रही है।",
+        "ru": "Тали смотрит на Пипа. Над чашкой поднимается пар.",
+        "bn": "টালি পিপের দিকে তাকায়। কাপ থেকে বাষ্প উঠছে।",
+        "ur": "ٹالی پپ کی طرف دیکھتا ہے۔ کپ سے بھاپ اٹھ رہی ہے۔",
+        "th": "ทาลีมองพิป มีไอน้ำลอยขึ้นจากถ้วย"
+      },
+      "text": "You mean fun!",
+      "highlight": [
+        "fun"
+      ],
+      "translation": {
+        "tr": "Eğlenceli demek istiyorsun!",
+        "es": "¡Quieres decir divertida!",
+        "pt": "Você quer dizer divertida!",
+        "id": "Maksudmu seru!",
+        "ar": "تقصد ممتعة!",
+        "vi": "Ý cậu là vui!",
+        "hi": "तुम्हारा मतलब है मज़ा आया!",
+        "ru": "Ты хочешь сказать «весело»!",
+        "bn": "তুমি বলতে চাইছ খুব আনন্দ হয়েছে!",
+        "ur": "تمہارا مطلب ہے مزہ آیا!",
+        "th": "เธอหมายถึงสนุกสินะ"
+      },
+      "feedback": "correct",
+      "next": "pip_fun",
+      "speaker": "tali",
+      "durationMs": 1800
+    },
+    {
+      "id": "pip_fun",
+      "clip": [
+        5583,
+        8292
+      ],
+      "description": {
+        "en": "An open book lies on the table in front of Pip.",
+        "tr": "Pip’in önünde masanın üstünde açık bir kitap var.",
+        "es": "Hay un libro abierto en la mesa delante de Pip.",
+        "pt": "Há um livro aberto na mesa em frente a Pip.",
+        "id": "Ada buku terbuka di meja di depan Pip.",
+        "ar": "على الطاولة أمام بيب كتاب مفتوح.",
+        "vi": "Một cuốn sách mở trên bàn trước mặt Pip.",
+        "hi": "पिप के सामने मेज़ पर एक खुली किताब है।",
+        "ru": "Перед Пипом на столе лежит раскрытая книга.",
+        "bn": "পিপের সামনে টেবিলে একটা বই খোলা আছে।",
+        "ur": "پپ کے سامنے میز پر ایک کھلی کتاب ہے۔",
+        "th": "มีหนังสือเปิดอยู่บนโต๊ะตรงหน้าพิป"
+      },
+      "text": "Oh, got it! You're a really fun clown!",
+      "highlight": [
+        "fun"
+      ],
+      "translation": {
+        "tr": "Aa, anladım! Sen çok eğlenceli bir palyaçosun!",
+        "es": "¡Ah, ya entiendo! ¡Eres un payaso muy divertido!",
+        "pt": "Ah, entendi! Você é um palhaço muito divertido!",
+        "id": "Oh, aku paham! Kamu badut yang seru sekali!",
+        "ar": "آه، فهمت! أنت مهرج ممتع جدًا!",
+        "vi": "À, tớ hiểu rồi! Cậu là một chú hề rất vui tính!",
+        "hi": "ओह, समझ गया! तुम बहुत मज़ेदार जोकर हो!",
+        "ru": "А, понял! Ты очень весёлый клоун!",
+        "bn": "ওহ, বুঝেছি! তুমি খুব মজার ভাঁড়!",
+        "ur": "اوہ، سمجھ گیا! تم بہت مزے دار جوکر ہو!",
+        "th": "อ๋อ เข้าใจแล้ว เธอเป็นตัวตลกที่สนุกมากเลย"
+      },
+      "feedback": "none",
+      "next": "q2",
+      "mistake": true,
+      "speaker": "pip"
+    },
+    {
+      "id": "q2",
+      "still": "q2.webp",
+      "at": 8250,
+      "description": {
+        "en": "An open book lies on the table in front of Pip.",
+        "tr": "Pip’in önünde masanın üstünde açık bir kitap var.",
+        "es": "Hay un libro abierto en la mesa delante de Pip.",
+        "pt": "Há um livro aberto na mesa em frente a Pip.",
+        "id": "Ada buku terbuka di meja di depan Pip.",
+        "ar": "على الطاولة أمام بيب كتاب مفتوح.",
+        "vi": "Một cuốn sách mở trên bàn trước mặt Pip.",
+        "hi": "पिप के सामने मेज़ पर एक खुली किताब है।",
+        "ru": "Перед Пипом на столе лежит раскрытая книга.",
+        "bn": "পিপের সামনে টেবিলে একটা বই খোলা আছে।",
+        "ur": "پپ کے سامنے میز پر ایک کھلی کتاب ہے۔",
+        "th": "มีหนังสือเปิดอยู่บนโต๊ะตรงหน้าพิป"
+      },
+      "speaker": "player",
+      "text": "What does Tali answer?",
+      "highlight": [],
+      "translation": {
+        "tr": "Tali ne cevap veriyor?",
+        "es": "¿Qué responde Tali?",
+        "pt": "O que Tali responde?",
+        "id": "Apa jawaban Tali?",
+        "ar": "بماذا يجيب تالي؟",
+        "vi": "Tali trả lời thế nào?",
+        "hi": "टाली क्या जवाब देता है?",
+        "ru": "Что отвечает Тали?",
+        "bn": "টালি কী উত্তর দেয়?",
+        "ur": "ٹالی کیا جواب دیتا ہے؟",
+        "th": "ทาลีตอบว่าอะไร?"
+      },
+      "feedback": "none",
+      "next": null,
+      "goal": {
+        "en": "Tali dressed as a clown. Which word says he made everyone laugh?",
+        "tr": "Tali palyaço kılığına girdi. Herkesi güldürdüğünü hangi kelime anlatır?",
+        "es": "Tali se disfrazó de payaso. ¿Qué palabra indica que hizo reír a todos?",
+        "pt": "Tali se vestiu de palhaço. Qual palavra indica que ele fez todo mundo rir?",
+        "id": "Tali berdandan sebagai badut. Kata mana yang berarti dia membuat semua orang tertawa?",
+        "ar": "تنكّر تالي بزي مهرج. أي كلمة تدل على أنه أضحك الجميع؟",
+        "vi": "Tali hóa trang thành chú hề. Từ nào cho biết cậu làm mọi người cười?",
+        "hi": "टाली जोकर बना था। कौन सा शब्द बताता है कि उसने सबको हँसाया?",
+        "ru": "Тали нарядился клоуном. Какое слово говорит, что он всех рассмешил?",
+        "bn": "টালি ভাঁড় সেজেছিল। কোন শব্দটা বোঝায় যে ও সবাইকে হাসিয়েছে?",
+        "ur": "ٹالی جوکر بنا تھا۔ کون سا لفظ بتاتا ہے کہ اس نے سب کو ہنسایا؟",
+        "th": "ทาลีแต่งเป็นตัวตลก คำไหนบอกว่าเขาทำให้ทุกคนหัวเราะ"
+      },
+      "choices": [
+        {
+          "id": "q2_0",
+          "text": "No, a funny clown!",
+          "highlight": [
+            "funny"
+          ],
+          "translation": {
+            "tr": "Hayır, komik bir palyaço!",
+            "es": "¡No, un payaso gracioso!",
+            "pt": "Não, um palhaço engraçado!",
+            "id": "Bukan, badut yang lucu!",
+            "ar": "لا، مهرج مضحك!",
+            "vi": "Không, một chú hề gây cười!",
+            "hi": "नहीं, हँसाने वाला जोकर!",
+            "ru": "Нет, смешной клоун!",
+            "bn": "না, হাসায় এমন ভাঁড়!",
+            "ur": "نہیں، ہنسانے والا جوکر۔!",
+            "th": "ไม่ใช่ ตัวตลกที่ทำให้คนหัวเราะ"
+          },
+          "correct": true,
+          "next": "answer2"
+        },
+        {
+          "id": "q2_1",
+          "text": "No, a fun clown!",
+          "highlight": [
+            "fun"
+          ],
+          "translation": {
+            "tr": "Hayır, komik bir palyaço!",
+            "es": "¡No, un payaso gracioso!",
+            "pt": "Não, um palhaço engraçado!",
+            "id": "Bukan, badut yang lucu!",
+            "ar": "لا، مهرج مضحك!",
+            "vi": "Không, một chú hề gây cười!",
+            "hi": "नहीं, हँसाने वाला जोकर!",
+            "ru": "Нет, смешной клоун!",
+            "bn": "না, হাসায় এমন ভাঁড়!",
+            "ur": "نہیں، ہنسانے والا جوکر۔!",
+            "th": "ไม่ใช่ ตัวตลกที่ทำให้คนหัวเราะ"
+          },
+          "correct": false,
+          "next": "q2_retry1"
+        },
+        {
+          "id": "q2_2",
+          "text": "No, a funnily clown!",
+          "highlight": [
+            "funnily"
+          ],
+          "translation": {
+            "tr": "Hayır, komik bir palyaço!",
+            "es": "¡No, un payaso gracioso!",
+            "pt": "Não, um palhaço engraçado!",
+            "id": "Bukan, badut yang lucu!",
+            "ar": "لا، مهرج مضحك!",
+            "vi": "Không, một chú hề gây cười!",
+            "hi": "नहीं, हँसाने वाला जोकर!",
+            "ru": "Нет, смешной клоун!",
+            "bn": "না, হাসায় এমন ভাঁড়!",
+            "ur": "نہیں، ہنسانے والا جوکر۔!",
+            "th": "ไม่ใช่ ตัวตลกที่ทำให้คนหัวเราะ"
+          },
+          "correct": false,
+          "next": "q2_retry2"
+        }
+      ]
+    },
+    {
+      "id": "q2_retry1",
+      "clip": [
+        8292,
+        10208
+      ],
+      "description": {
+        "en": "Tali looks at Pip. Steam rises from a cup.",
+        "tr": "Tali, Pip’e bakıyor. Fincandan buhar yükseliyor.",
+        "es": "Tali mira a Pip. Sale vapor de una taza.",
+        "pt": "Tali olha para Pip. Sai vapor de uma xícara.",
+        "id": "Tali menatap Pip. Uap mengepul dari cangkir.",
+        "ar": "ينظر تالي إلى بيب. يتصاعد البخار من فنجان.",
+        "vi": "Tali nhìn Pip. Hơi nóng bốc lên từ chiếc cốc.",
+        "hi": "टाली पिप की ओर देखता है। कप से भाप उठ रही है।",
+        "ru": "Тали смотрит на Пипа. Над чашкой поднимается пар.",
+        "bn": "টালি পিপের দিকে তাকায়। কাপ থেকে বাষ্প উঠছে।",
+        "ur": "ٹالی پپ کی طرف دیکھتا ہے۔ کپ سے بھاپ اٹھ رہی ہے۔",
+        "th": "ทาลีมองพิป มีไอน้ำลอยขึ้นจากถ้วย"
+      },
+      "text": "No.",
+      "highlight": [],
+      "translation": {
+        "tr": "Hayır.",
+        "es": "No.",
+        "pt": "Não.",
+        "id": "Bukan.",
+        "ar": "لا.",
+        "vi": "Không.",
+        "hi": "नहीं।",
+        "ru": "Нет.",
+        "bn": "না।",
+        "ur": "نہیں۔",
+        "th": "ไม่ใช่"
+      },
+      "feedback": "retry",
+      "next": "q2",
+      "hint": {
+        "en": "“Fun” means good company. It doesn’t say the clown makes people laugh.",
+        "tr": "“Fun” palyaçoyla vakit geçirmenin keyifli olduğunu anlatır. Herkesi güldürdüğünü söylemez.",
+        "es": "Con un payaso “fun” la pasas bien. ¿Se rieron todos?",
+        "pt": "É gostoso estar com um palhaço “fun”. Mas todos riram?",
+        "id": "Badut yang “fun” asyik diajak bermain. Apakah semua tertawa?",
+        "ar": "تستمتع بصحبة مهرج يوصف بأنه “fun”. هل ضحك الجميع؟",
+        "vi": "Ở bên chú hề “fun” rất vui. Nhưng mọi người có cười không?",
+        "hi": "“Fun” जोकर के साथ मज़ा आता है। क्या सब हँसे भी?",
+        "ru": "С клоуном “fun” приятно проводить время. А все ли смеялись?",
+        "bn": "“Fun” মানে ভাঁড়ের সঙ্গে সময় কাটাতে ভালো লাগে। সবাই কি হেসেছিল?",
+        "ur": "“Fun” جوکر کے ساتھ مزہ آتا ہے۔ کیا سب ہنسے بھی؟",
+        "th": "อยู่กับตัวตลกที่ “fun” แล้วสนุก แต่ทุกคนหัวเราะไหม"
+      },
+      "speaker": "tali"
+    },
+    {
+      "id": "q2_retry2",
+      "clip": [
+        8292,
+        10208
+      ],
+      "description": {
+        "en": "Tali looks at Pip. Steam rises from a cup.",
+        "tr": "Tali, Pip’e bakıyor. Fincandan buhar yükseliyor.",
+        "es": "Tali mira a Pip. Sale vapor de una taza.",
+        "pt": "Tali olha para Pip. Sai vapor de uma xícara.",
+        "id": "Tali menatap Pip. Uap mengepul dari cangkir.",
+        "ar": "ينظر تالي إلى بيب. يتصاعد البخار من فنجان.",
+        "vi": "Tali nhìn Pip. Hơi nóng bốc lên từ chiếc cốc.",
+        "hi": "टाली पिप की ओर देखता है। कप से भाप उठ रही है।",
+        "ru": "Тали смотрит на Пипа. Над чашкой поднимается пар.",
+        "bn": "টালি পিপের দিকে তাকায়। কাপ থেকে বাষ্প উঠছে।",
+        "ur": "ٹالی پپ کی طرف دیکھتا ہے۔ کپ سے بھاپ اٹھ رہی ہے۔",
+        "th": "ทาลีมองพิป มีไอน้ำลอยขึ้นจากถ้วย"
+      },
+      "text": "No.",
+      "highlight": [],
+      "translation": {
+        "tr": "Hayır.",
+        "es": "No.",
+        "pt": "Não.",
+        "id": "Bukan.",
+        "ar": "لا.",
+        "vi": "Không.",
+        "hi": "नहीं।",
+        "ru": "Нет.",
+        "bn": "না।",
+        "ur": "نہیں۔",
+        "th": "ไม่ใช่"
+      },
+      "feedback": "retry",
+      "next": "q2",
+      "hint": {
+        "en": "“Funnily” can describe how a clown walks, not the clown.",
+        "tr": "“Funnily” palyaçonun nasıl yürüdüğünü anlatabilir. Palyaçoyu anlatmaz.",
+        "es": "“Funnily” puede describir cómo camina el payaso, pero no al payaso.",
+        "pt": "“Funnily” pode descrever como o palhaço anda, mas não o palhaço.",
+        "id": "“Funnily” bisa menjelaskan cara badut berjalan, bukan sifat badutnya.",
+        "ar": "تصف “funnily” طريقة مشي المهرج، ولا تصف المهرج نفسه.",
+        "vi": "“Funnily” có thể tả dáng đi của chú hề, không tả chú hề.",
+        "hi": "“Funnily” जोकर के चलने का ढंग बता सकता है, जोकर की खूबी नहीं।",
+        "ru": "“Funnily” может описать походку клоуна, но не самого клоуна.",
+        "bn": "“Funnily” ভাঁড়ের হাঁটার ধরন বোঝাতে পারে, ভাঁড়কে নয়।",
+        "ur": "“Funnily” جوکر کے چلنے کا انداز بتا سکتا ہے، جوکر کی خوبی نہیں۔",
+        "th": "“Funnily” ใช้บอกว่าตัวตลกเดินอย่างไร ใช้ขยายตัวตลกโดยตรงไม่ได้"
+      },
+      "speaker": "tali"
+    },
+    {
+      "id": "answer2",
+      "clip": [
+        8292,
+        11417
+      ],
+      "description": {
+        "en": "Tali looks at Pip. Steam rises from a cup.",
+        "tr": "Tali, Pip’e bakıyor. Fincandan buhar yükseliyor.",
+        "es": "Tali mira a Pip. Sale vapor de una taza.",
+        "pt": "Tali olha para Pip. Sai vapor de uma xícara.",
+        "id": "Tali menatap Pip. Uap mengepul dari cangkir.",
+        "ar": "ينظر تالي إلى بيب. يتصاعد البخار من فنجان.",
+        "vi": "Tali nhìn Pip. Hơi nóng bốc lên từ chiếc cốc.",
+        "hi": "टाली पिप की ओर देखता है। कप से भाप उठ रही है।",
+        "ru": "Тали смотрит на Пипа. Над чашкой поднимается пар.",
+        "bn": "টালি পিপের দিকে তাকায়। কাপ থেকে বাষ্প উঠছে।",
+        "ur": "ٹالی پپ کی طرف دیکھتا ہے۔ کپ سے بھاپ اٹھ رہی ہے۔",
+        "th": "ทาลีมองพิป มีไอน้ำลอยขึ้นจากถ้วย"
+      },
+      "text": "No, a funny clown.",
+      "highlight": [
+        "funny"
+      ],
+      "translation": {
+        "tr": "Hayır, komik bir palyaço.",
+        "es": "No, un payaso gracioso.",
+        "pt": "Não, um palhaço engraçado.",
+        "id": "Bukan, badut yang lucu.",
+        "ar": "لا، مهرج مضحك.",
+        "vi": "Không, một chú hề gây cười.",
+        "hi": "नहीं, हँसाने वाला जोकर।",
+        "ru": "Нет, смешной клоун.",
+        "bn": "না, হাসায় এমন ভাঁড়।",
+        "ur": "نہیں، ہنسانے والا جوکر۔",
+        "th": "ไม่ใช่ ตัวตลกที่ทำให้คนหัวเราะ"
+      },
+      "feedback": "correct",
+      "next": "q3",
+      "speaker": "tali"
+    },
+    {
+      "id": "q3",
+      "still": "q3.webp",
+      "at": 11375,
+      "description": {
+        "en": "Tali looks at Pip. Steam rises from a cup.",
+        "tr": "Tali, Pip’e bakıyor. Fincandan buhar yükseliyor.",
+        "es": "Tali mira a Pip. Sale vapor de una taza.",
+        "pt": "Tali olha para Pip. Sai vapor de uma xícara.",
+        "id": "Tali menatap Pip. Uap mengepul dari cangkir.",
+        "ar": "ينظر تالي إلى بيب. يتصاعد البخار من فنجان.",
+        "vi": "Tali nhìn Pip. Hơi nóng bốc lên từ chiếc cốc.",
+        "hi": "टाली पिप की ओर देखता है। कप से भाप उठ रही है।",
+        "ru": "Тали смотрит на Пипа. Над чашкой поднимается пар.",
+        "bn": "টালি পিপের দিকে তাকায়। কাপ থেকে বাষ্প উঠছে।",
+        "ur": "ٹالی پپ کی طرف دیکھتا ہے۔ کپ سے بھاپ اٹھ رہی ہے۔",
+        "th": "ทาลีมองพิป มีไอน้ำลอยขึ้นจากถ้วย"
+      },
+      "speaker": "player",
+      "text": "Which rule is right?",
+      "highlight": [],
+      "translation": {
+        "tr": "Hangi kural doğru?",
+        "es": "¿Qué regla es correcta?",
+        "pt": "Qual regra está certa?",
+        "id": "Aturan mana yang benar?",
+        "ar": "ما القاعدة الصحيحة؟",
+        "vi": "Quy tắc nào đúng?",
+        "hi": "कौन सा नियम सही है?",
+        "ru": "Какое правило верное?",
+        "bn": "কোন নিয়মটা ঠিক?",
+        "ur": "کون سا اصول درست ہے؟",
+        "th": "กฎข้อไหนถูกต้อง?"
+      },
+      "feedback": "none",
+      "next": null,
+      "goal": {
+        "en": "Help Pip remember the difference.",
+        "tr": "Pip’in aradaki farkı hatırlamasına yardım et.",
+        "es": "Ayuda a Pip a recordar la diferencia.",
+        "pt": "Ajude Pip a lembrar a diferença.",
+        "id": "Bantu Pip mengingat perbedaannya.",
+        "ar": "ساعد بيب على تذكّر الفرق.",
+        "vi": "Giúp Pip nhớ điểm khác nhau.",
+        "hi": "फ़र्क याद रखने में पिप की मदद करो।",
+        "ru": "Помоги Пипу запомнить разницу.",
+        "bn": "পার্থক্যটা মনে রাখতে পিপকে সাহায্য করো।",
+        "ur": "فرق یاد رکھنے میں پپ کی مدد کرو۔",
+        "th": "ช่วยพิปจำความแตกต่างหน่อย"
+      },
+      "choices": [
+        {
+          "id": "q3_0",
+          "text": "Fun is enjoyable. Funny makes you laugh.",
+          "highlight": [
+            "Fun",
+            "Funny"
+          ],
+          "translation": {
+            "tr": "“Fun” keyif veren demek. “Funny” seni güldürür.",
+            "es": "“Fun” es algo que disfrutas. “Funny” te hace reír.",
+            "pt": "“Fun” é algo de que você gosta. “Funny” faz você rir.",
+            "id": "“Fun” itu menyenangkan. “Funny” membuatmu tertawa.",
+            "ar": "“Fun” يعني شيئًا تستمتع به. “Funny” يجعلك تضحك.",
+            "vi": "“Fun” là điều bạn thích. “Funny” làm bạn cười.",
+            "hi": "“Fun” में मज़ा आता है। “Funny” तुम्हें हँसाता है।",
+            "ru": "“Fun” — то, что тебе в радость. “Funny” вызывает смех.",
+            "bn": "“Fun” মানে যা আনন্দ দেয়। “Funny” তোমাকে হাসায়।",
+            "ur": "“Fun” میں مزہ آتا ہے۔ “Funny” تمہیں ہنساتا ہے۔",
+            "th": "“Fun” คือสิ่งที่ทำให้เพลิดเพลิน “Funny” ทำให้หัวเราะ"
+          },
+          "correct": true,
+          "next": "answer3"
+        },
+        {
+          "id": "q3_1",
+          "text": "Funny is enjoyable. Fun makes you laugh.",
+          "highlight": [
+            "Funny",
+            "Fun"
+          ],
+          "translation": {
+            "tr": "“Funny” keyif veren demek. “Fun” seni güldürür.",
+            "es": "“Funny” es algo que disfrutas. “Fun” te hace reír.",
+            "pt": "“Funny” é algo de que você gosta. “Fun” faz você rir.",
+            "id": "“Funny” itu menyenangkan. “Fun” membuatmu tertawa.",
+            "ar": "“Funny” يعني شيئًا تستمتع به. “Fun” يجعلك تضحك.",
+            "vi": "“Funny” là điều bạn thích. “Fun” làm bạn cười.",
+            "hi": "“Funny” में मज़ा आता है। “Fun” तुम्हें हँसाता है।",
+            "ru": "“Funny” — то, что тебе в радость. “Fun” вызывает смех.",
+            "bn": "“Funny” মানে যা আনন্দ দেয়। “Fun” তোমাকে হাসায়।",
+            "ur": "“Funny” میں مزہ آتا ہے۔ “Fun” تمہیں ہنساتا ہے۔",
+            "th": "“Funny” คือสิ่งที่ทำให้เพลิดเพลิน “Fun” ทำให้หัวเราะ"
+          },
+          "correct": false,
+          "next": "q3_retry1"
+        },
+        {
+          "id": "q3_2",
+          "text": "Fun and funny mean the same.",
+          "highlight": [
+            "Fun",
+            "funny"
+          ],
+          "translation": {
+            "tr": "“Fun” ve “funny” aynı anlama gelir.",
+            "es": "“Fun” y “funny” significan lo mismo.",
+            "pt": "“Fun” e “funny” têm o mesmo significado.",
+            "id": "“Fun” dan “funny” artinya sama.",
+            "ar": "“Fun” و“funny” لهما المعنى نفسه.",
+            "vi": "“Fun” và “funny” có cùng nghĩa.",
+            "hi": "“Fun” और “funny” का मतलब एक ही है।",
+            "ru": "“Fun” и “funny” означают одно и то же.",
+            "bn": "“Fun” আর “funny” একই অর্থ বোঝায়।",
+            "ur": "“Fun” اور “funny” کا ایک ہی مطلب ہے۔",
+            "th": "“Fun” กับ “funny” มีความหมายเหมือนกัน"
+          },
+          "correct": false,
+          "next": "q3_retry2"
+        }
+      ]
+    },
+    {
+      "id": "q3_retry1",
+      "clip": [
+        8292,
+        10208
+      ],
+      "description": {
+        "en": "Tali looks at Pip. Steam rises from a cup.",
+        "tr": "Tali, Pip’e bakıyor. Fincandan buhar yükseliyor.",
+        "es": "Tali mira a Pip. Sale vapor de una taza.",
+        "pt": "Tali olha para Pip. Sai vapor de uma xícara.",
+        "id": "Tali menatap Pip. Uap mengepul dari cangkir.",
+        "ar": "ينظر تالي إلى بيب. يتصاعد البخار من فنجان.",
+        "vi": "Tali nhìn Pip. Hơi nóng bốc lên từ chiếc cốc.",
+        "hi": "टाली पिप की ओर देखता है। कप से भाप उठ रही है।",
+        "ru": "Тали смотрит на Пипа. Над чашкой поднимается пар.",
+        "bn": "টালি পিপের দিকে তাকায়। কাপ থেকে বাষ্প উঠছে।",
+        "ur": "ٹالی پپ کی طرف دیکھتا ہے۔ کپ سے بھاپ اٹھ رہی ہے۔",
+        "th": "ทาลีมองพิป มีไอน้ำลอยขึ้นจากถ้วย"
+      },
+      "text": "No.",
+      "highlight": [],
+      "translation": {
+        "tr": "Hayır.",
+        "es": "No.",
+        "pt": "Não.",
+        "id": "Bukan.",
+        "ar": "لا.",
+        "vi": "Không.",
+        "hi": "नहीं।",
+        "ru": "Нет.",
+        "bn": "না।",
+        "ur": "نہیں۔",
+        "th": "ไม่ใช่"
+      },
+      "feedback": "retry",
+      "next": "q3",
+      "hint": {
+        "en": "The words are swapped. A funny joke makes you laugh.",
+        "tr": "Kelimeler yer değiştirmiş. Seni güldüren bir şakaya “funny” dersin.",
+        "es": "Las palabras están al revés. Un chiste “funny” te hace reír.",
+        "pt": "As palavras estão trocadas. Uma piada “funny” faz você rir.",
+        "id": "Katanya terbalik. Lelucon yang “funny” membuatmu tertawa.",
+        "ar": "الكلمتان معكوستان. النكتة التي توصف بأنها “funny” تضحكك.",
+        "vi": "Hai từ bị đảo rồi. Một câu chuyện “funny” làm bạn cười.",
+        "hi": "दोनों शब्द उलट गए हैं। “Funny” चुटकुला तुम्हें हँसाता है।",
+        "ru": "Слова поменялись местами. Шутка, над которой ты смеёшься, — “funny”.",
+        "bn": "শব্দ দুটো উল্টে গেছে। “Funny” কৌতুক তোমাকে হাসায়।",
+        "ur": "دونوں لفظ الٹ گئے ہیں۔ “Funny” لطیفہ تمہیں ہنساتا ہے۔",
+        "th": "สองคำสลับกันอยู่ มุกที่ “funny” ทำให้หัวเราะ"
+      },
+      "speaker": "tali"
+    },
+    {
+      "id": "q3_retry2",
+      "clip": [
+        8292,
+        10208
+      ],
+      "description": {
+        "en": "Tali looks at Pip. Steam rises from a cup.",
+        "tr": "Tali, Pip’e bakıyor. Fincandan buhar yükseliyor.",
+        "es": "Tali mira a Pip. Sale vapor de una taza.",
+        "pt": "Tali olha para Pip. Sai vapor de uma xícara.",
+        "id": "Tali menatap Pip. Uap mengepul dari cangkir.",
+        "ar": "ينظر تالي إلى بيب. يتصاعد البخار من فنجان.",
+        "vi": "Tali nhìn Pip. Hơi nóng bốc lên từ chiếc cốc.",
+        "hi": "टाली पिप की ओर देखता है। कप से भाप उठ रही है।",
+        "ru": "Тали смотрит на Пипа. Над чашкой поднимается пар.",
+        "bn": "টালি পিপের দিকে তাকায়। কাপ থেকে বাষ্প উঠছে।",
+        "ur": "ٹالی پپ کی طرف دیکھتا ہے۔ کپ سے بھاپ اٹھ رہی ہے۔",
+        "th": "ทาลีมองพิป มีไอน้ำลอยขึ้นจากถ้วย"
+      },
+      "text": "No.",
+      "highlight": [],
+      "translation": {
+        "tr": "Hayır.",
+        "es": "No.",
+        "pt": "Não.",
+        "id": "Bukan.",
+        "ar": "لا.",
+        "vi": "Không.",
+        "hi": "नहीं।",
+        "ru": "Нет.",
+        "bn": "না।",
+        "ur": "نہیں۔",
+        "th": "ไม่ใช่"
+      },
+      "feedback": "retry",
+      "next": "q3",
+      "hint": {
+        "en": "Swimming can be fun even if nobody laughs.",
+        "tr": "Kimse gülmese de yüzmek eğlenceli olabilir.",
+        "es": "Nadar puede ser divertido aunque nadie se ría.",
+        "pt": "Nadar pode ser divertido mesmo que ninguém ria.",
+        "id": "Berenang bisa seru meski tidak ada yang tertawa.",
+        "ar": "قد تكون السباحة ممتعة حتى لو لم يضحك أحد.",
+        "vi": "Bơi lội có thể rất vui dù chẳng ai cười.",
+        "hi": "किसी के हँसे बिना भी तैरने में मज़ा आ सकता है।",
+        "ru": "Плавать может быть весело, даже если никто не смеётся.",
+        "bn": "কেউ না হাসলেও সাঁতার কাটতে আনন্দ হতে পারে।",
+        "ur": "کوئی نہ بھی ہنسے تو تیرنے میں مزہ آ سکتا ہے۔",
+        "th": "ว่ายน้ำก็สนุกได้แม้ไม่มีใครหัวเราะ"
+      },
+      "speaker": "tali"
+    },
+    {
+      "id": "answer3",
+      "clip": [
+        11417,
+        13917
+      ],
+      "description": {
+        "en": "Tali raises a hand toward Pip.",
+        "tr": "Tali bir elini Pip’e doğru kaldırıyor.",
+        "es": "Tali levanta una mano hacia Pip.",
+        "pt": "Tali levanta uma das mãos em direção a Pip.",
+        "id": "Tali mengangkat tangan ke arah Pip.",
+        "ar": "يرفع تالي يده نحو بيب.",
+        "vi": "Tali giơ tay về phía Pip.",
+        "hi": "टाली पिप की ओर हाथ उठाता है।",
+        "ru": "Тали поднимает руку в сторону Пипа.",
+        "bn": "টালি পিপের দিকে হাত তোলে।",
+        "ur": "ٹالی پپ کی طرف ہاتھ اٹھاتا ہے۔",
+        "th": "ทาลียกมือไปทางพิป"
+      },
+      "text": "Fun is enjoyable. Funny makes you laugh.",
+      "highlight": [
+        "Fun",
+        "Funny"
+      ],
+      "translation": {
+        "tr": "“Fun” keyif veren demek. “Funny” seni güldürür.",
+        "es": "“Fun” es algo que disfrutas. “Funny” te hace reír.",
+        "pt": "“Fun” é algo de que você gosta. “Funny” faz você rir.",
+        "id": "“Fun” itu menyenangkan. “Funny” membuatmu tertawa.",
+        "ar": "“Fun” يعني شيئًا تستمتع به. “Funny” يجعلك تضحك.",
+        "vi": "“Fun” là điều bạn thích. “Funny” làm bạn cười.",
+        "hi": "“Fun” में मज़ा आता है। “Funny” तुम्हें हँसाता है।",
+        "ru": "“Fun” — то, что тебе в радость. “Funny” вызывает смех.",
+        "bn": "“Fun” মানে যা আনন্দ দেয়। “Funny” তোমাকে হাসায়।",
+        "ur": "“Fun” میں مزہ آتا ہے۔ “Funny” تمہیں ہنساتا ہے۔",
+        "th": "“Fun” คือสิ่งที่ทำให้เพลิดเพลิน “Funny” ทำให้หัวเราะ"
+      },
+      "feedback": "correct",
+      "next": "ending",
+      "speaker": "tali"
+    },
+    {
+      "id": "ending",
+      "clip": [
+        13917,
+        15000
+      ],
+      "description": {
+        "en": "Pip covers his mouth and laughs.",
+        "tr": "Pip ağzını kapatıp gülüyor.",
+        "es": "Pip se tapa la boca y se ríe.",
+        "pt": "Pip cobre a boca e ri.",
+        "id": "Pip menutup mulutnya dan tertawa.",
+        "ar": "يغطي بيب فمه ويضحك.",
+        "vi": "Pip che miệng cười.",
+        "hi": "पिप मुँह ढककर हँसता है।",
+        "ru": "Пип прикрывает рот рукой и смеётся.",
+        "bn": "পিপ মুখ ঢেকে হাসে।",
+        "ur": "پپ منہ ڈھانپ کر ہنستا ہے۔",
+        "th": "พิปปิดปากหัวเราะ"
+      },
+      "text": "Pip laughs.",
+      "highlight": [],
+      "translation": {
+        "tr": "Pip gülüyor.",
+        "es": "Pip se ríe.",
+        "pt": "Pip dá risada.",
+        "id": "Pip tertawa.",
+        "ar": "يضحك بيب.",
+        "vi": "Pip bật cười.",
+        "hi": "पिप हँसता है।",
+        "ru": "Пип смеётся.",
+        "bn": "পিপ হাসে।",
+        "ur": "پپ ہنستا ہے۔",
+        "th": "พิปหัวเราะ"
+      },
+      "feedback": "none",
+      "next": null,
+      "durationMs": 1800
+    }
+  ],
+  "revision": "1"
+}

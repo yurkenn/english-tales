@@ -40,6 +40,46 @@ class ScenePlayerTest {
     private fun order() = compose.onAllNodes(isSelectable()).fetchSemanticsNodes()
         .map { it.config[SemanticsProperties.Text].single().text }
 
+    @Test fun packagedVideoDurationMatchesClips() {
+        for (id in context.assets.list("scenes").orEmpty()) {
+            if ("episode.json" !in context.assets.list("scenes/$id").orEmpty()) continue
+            val video = context.assets.sceneEpisode(id).video ?: continue
+            val metadata = android.media.MediaMetadataRetriever()
+            try {
+                context.assets.openFd("scenes/$id/${video.file}").use {
+                    metadata.setDataSource(it.fileDescriptor, it.startOffset, it.length)
+                }
+                assertEquals(video.durationMs.toString(),
+                    metadata.extractMetadata(android.media.MediaMetadataRetriever.METADATA_KEY_DURATION))
+            } finally { metadata.release() }
+        }
+    }
+
+    @Test fun missingVideoShowsHintAndCanFinish() {
+        val game = context.assets.sceneEpisode("bored_or_boring")
+        val broken = game.copy(video = requireNotNull(game.video).copy(file = "missing.mp4"))
+        val images = context.assets.sceneArt(broken)
+        val start = SceneRun(broken, 42).advance().advance()
+        lateinit var language: String
+        compose.setContent {
+            language = sceneLanguage()
+            EnglishTalesTheme { ScenePlayer(start, images, PaddingValues(), false, { steps += it }, {}, true) {} }
+        }
+        click("I'm so boring!")
+        compose.onNodeWithText(broken.nodes.getValue("q1_retry1").hint!![language]).assertExists()
+        tap(R.string.tekrar_dene)
+        compose.onNodeWithText("I'm so boring!").assertIsNotEnabled()
+        click("I'm so bored!")
+        repeat(2) { tap(R.string.scene_continue) }
+        click("No, the party is boring.")
+        tap(R.string.scene_continue)
+        click("Boring things make you bored.")
+        tap(R.string.scene_continue)
+        compose.onNodeWithText("Pip laughs.").assertExists()
+        tap(R.string.scene_continue)
+        compose.runOnIdle { assertTrue(steps.last().finished); assertEquals(2, steps.last().stars) }
+    }
+
     @Test fun perfectRunRecapAndRestart() {
         compose.setContent { Player() }
         progress(0)
@@ -114,7 +154,7 @@ class ScenePlayerTest {
                     PaddingValues(), { _,_,_ -> fail() }, { _,_ -> fail() }, { fail() }, onSessionActive = { active = it })
             } }
             fun openCard() {
-                val title = context.getString(R.string.scene_story)
+                val title = episode.title[com.yurken.englishtales.AppLanguage.languageCode(context.resources.configuration.locales[0])]
                 compose.waitUntil(10_000) { compose.onAllNodesWithText(title).fetchSemanticsNodes().isNotEmpty() }
                 click(title)
                 compose.waitUntil(10_000) { compose.onAllNodesWithText("Get in the box!").fetchSemanticsNodes().isNotEmpty() }
