@@ -49,8 +49,10 @@ class ScenePlayerTest {
                 context.assets.openFd("scenes/$id/${video.file}").use {
                     metadata.setDataSource(it.fileDescriptor, it.startOffset, it.length)
                 }
-                assertEquals(video.durationMs.toString(),
-                    metadata.extractMetadata(android.media.MediaMetadataRetriever.METADATA_KEY_DURATION))
+                // Some Android images count the AAC encoder's priming frame (1024 samples, about 23 ms) in the duration
+                // although the file's edit list trims it; anything longer than one audio frame is a real mismatch.
+                val measured = requireNotNull(metadata.extractMetadata(android.media.MediaMetadataRetriever.METADATA_KEY_DURATION)).toLong()
+                assertTrue("$id: $measured ms vs ${video.durationMs} ms", kotlin.math.abs(measured - video.durationMs) <= 30)
             } finally { metadata.release() }
         }
     }
