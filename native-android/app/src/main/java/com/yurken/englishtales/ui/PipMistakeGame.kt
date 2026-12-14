@@ -23,13 +23,16 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
-import androidx.compose.ui.BiasAlignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.painter.BitmapPainter
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.res.imageResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -40,18 +43,22 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.yurken.englishtales.R
 import com.yurken.englishtales.data.GameRewards
+import com.yurken.englishtales.data.PipChip
 import com.yurken.englishtales.data.PipMistake
 import com.yurken.englishtales.data.PipMistakes
 import com.yurken.englishtales.data.PipResults
 
 private val PipPurple = Color(0xFF7B3FD0)
 private val PipRed = Color(0xFFD93A40)
-private val PipGreen = Color(0xFF1E9E5A)
 
 /**
  * Pip, Tali's purple book friend. A still picture for now (cropped from the friends art);
@@ -62,10 +69,13 @@ internal fun PipFigure(modifier: Modifier = Modifier, shakes: Int = 0) {
     val still = reduceMotion()
     val bob = if (still) rememberUpdatedState(0f) else rememberInfiniteTransition(label = "pip")
         .animateFloat(-1f, 1f, infiniteRepeatable(tween(1_300, easing = FastOutSlowInEasing), RepeatMode.Reverse), label = "pipBob")
-    Box(modifier.aspectRatio(0.62f).shakeOn(shakes).graphicsLayer { translationY = bob.value * 3f * density; rotationZ = bob.value * 2f }.clip(RoundedCornerShape(8.dp))) {
-        Image(painterResource(R.drawable.mascot_wave_friends), null, Modifier.fillMaxSize(),
-            contentScale = ContentScale.Crop, alignment = BiasAlignment(0.92f, 0.1f))
+    // Pip is the right half of the friends art; the cut runs through the gap between the two waving hands.
+    val art = ImageBitmap.imageResource(R.drawable.mascot_wave_friends)
+    val pip = remember(art) {
+        BitmapPainter(art, IntOffset((art.width * .5f).toInt(), (art.height * .285f).toInt()), IntSize((art.width * .44f).toInt(), (art.height * .515f).toInt()))
     }
+    Image(pip, null, modifier.aspectRatio(.44f / .515f).shakeOn(shakes)
+        .graphicsLayer { translationY = bob.value * 3f * density; rotationZ = bob.value * 2f }, contentScale = ContentScale.Fit)
 }
 
 /** The tile on the games page that opens the Pip game, with the best stars so far. */
@@ -112,7 +122,7 @@ internal fun PipMistakeGame(owner: String, padding: PaddingValues, exit: () -> U
     val line = lines[index]
     var step by rememberSaveable(round, index) { mutableStateOf(PipStep.Find) }
     var misses by rememberSaveable(round, index) { mutableIntStateOf(0) }
-    var missed by rememberSaveable(round, index) { mutableStateOf<String?>(null) }
+    var missed by rememberSaveable(round, index) { mutableStateOf<Int?>(null) }
     var selected by rememberSaveable(round, index) { mutableStateOf<String?>(null) }
     var checked by rememberSaveable(round, index) { mutableStateOf(false) }
     val options = remember(round, index) { line.options.shuffled() }
@@ -130,19 +140,22 @@ internal fun PipMistakeGame(owner: String, padding: PaddingValues, exit: () -> U
             PipFigure(Modifier.height(116.dp), pipShakes)
         }
         // Pip's speech bubble: the words are the buttons while the player looks for the mistake.
-        Column(Modifier.fillMaxWidth().background(TaleSurface, RoundedCornerShape(20.dp)).border(2.dp, PipPurple, RoundedCornerShape(20.dp)).padding(14.dp),
+        Column(Modifier.fillMaxWidth().background(TaleSurface, RoundedCornerShape(20.dp)).border(2.dp, TalePurple, RoundedCornerShape(20.dp)).padding(14.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(stringResource(R.string.pip_says), Modifier.weight(1f), color = PipPurple, fontWeight = FontWeight.ExtraBold, style = MaterialTheme.typography.labelLarge)
-                ReferenceIconButton("volume", stringResource(R.string.pip_listen), { narrator.speakScene(line.sentence, "pip", 1.35f) }, PipPurple)
+                Text(stringResource(R.string.pip_says), Modifier.weight(1f), color = TalePurple, fontWeight = FontWeight.ExtraBold, style = MaterialTheme.typography.labelLarge)
+                ReferenceIconButton("volume", stringResource(R.string.pip_listen), { narrator.speakScene(line.sentence, "pip", 1.35f) }, TalePurple)
             }
-            if (checked) CorrectedSentence(line)
-            else PipChips(line, step == PipStep.Find, if (step == PipStep.Fix) line.wrong else null, missed) { chip ->
-                if (chip == line.wrong) { step = PipStep.Fix; missed = null }
-                else {
-                    missed = chip; misses++; pipShakes++
-                    // After two misses the mistake shows itself, so nobody gets stuck.
-                    if (misses >= 2) step = PipStep.Fix
+            // The sentence is English, so it reads left to right in Arabic and Urdu menus too.
+            CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+                if (checked) CorrectedSentence(line)
+                else PipChips(line, step == PipStep.Find, step == PipStep.Fix, missed) { i, chip ->
+                    if (chip.mistake) { step = PipStep.Fix; missed = null }
+                    else {
+                        missed = i; misses++; pipShakes++
+                        // After two misses the mistake shows itself, so nobody gets stuck.
+                        if (misses >= 2) step = PipStep.Fix
+                    }
                 }
             }
         }
@@ -169,25 +182,25 @@ internal fun PipMistakeGame(owner: String, padding: PaddingValues, exit: () -> U
     }
 }
 
-/** Pip's words as chips; the found mistake turns red, a wrong guess flashes red outline. */
+/** Pip's words as chips; the found mistake turns red, a wrong guess ([missed], by place: a word can appear twice) gets a red outline. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun PipChips(line: PipMistake, active: Boolean, found: String?, missed: String?, tap: (String) -> Unit) {
+private fun PipChips(line: PipMistake, active: Boolean, found: Boolean, missed: Int?, tap: (Int, PipChip) -> Unit) {
     FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        PipMistakes.chips(line).forEach { chip ->
+        PipMistakes.chips(line).forEachIndexed { i, chip ->
             if (!chip.tappable) {
                 Text(chip.text, Modifier.align(Alignment.CenterVertically), fontSize = 20.sp, fontWeight = FontWeight.Bold, color = TaleInk)
-                return@forEach
+                return@forEachIndexed
             }
-            val isFound = chip.mistake && found != null
-            val isMissed = !chip.mistake && chip.text == missed
+            val isFound = chip.mistake && found
+            val isMissed = i == missed
             val shape = RoundedCornerShape(12.dp)
             val face = if (isFound) PipRed else TaleSurface
-            val edge = if (isFound || isMissed) PipRed else TaleLine
+            val edge = if (isFound) PipRed else if (isMissed) TaleError else TaleLine
             var shakes by remember { mutableIntStateOf(0) }
             LaunchedEffect(isMissed) { if (isMissed) shakes++ }
             Text(englishText(chip.text), Modifier.shakeOn(shakes).clip(shape).background(face, shape).border(2.dp, edge, shape)
-                .clickable(enabled = active, role = Role.Button) { tap(chip.text) }.padding(horizontal = 10.dp, vertical = 6.dp),
+                .clickable(enabled = active, role = Role.Button) { tap(i, chip) }.padding(horizontal = 10.dp, vertical = 6.dp),
                 fontSize = 20.sp, fontWeight = FontWeight.Bold, color = if (isFound) Color.White else TaleInk,
                 textDecoration = if (isFound) TextDecoration.LineThrough else null)
         }
@@ -200,9 +213,9 @@ private fun CorrectedSentence(line: PipMistake) {
     Text(buildAnnotatedString {
         withStyle(SpanStyle(localeList = androidx.compose.ui.text.intl.LocaleList("en-US"))) {
             append(line.before)
-            withStyle(SpanStyle(color = PipRed, textDecoration = TextDecoration.LineThrough)) { append(line.wrong) }
+            withStyle(SpanStyle(color = TaleError, textDecoration = TextDecoration.LineThrough)) { append(line.wrong) }
             append(" ")
-            withStyle(SpanStyle(color = PipGreen, fontWeight = FontWeight.ExtraBold)) { append(line.right) }
+            withStyle(SpanStyle(color = TaleSuccess, fontWeight = FontWeight.ExtraBold)) { append(line.right) }
             append(line.after)
         }
     }, fontSize = 20.sp, lineHeight = 28.sp, fontWeight = FontWeight.Bold, color = TaleInk)
@@ -212,11 +225,12 @@ private fun CorrectedSentence(line: PipMistake) {
 @Composable
 private fun RuleCard(line: PipMistake, correct: Boolean) {
     Column(Modifier.fillMaxWidth().background(if (correct) LocalTaleColors.current.tileGreen else TaleSurface, RoundedCornerShape(16.dp))
-        .border(2.dp, if (correct) PipGreen else TaleLine, RoundedCornerShape(16.dp)).padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Text(stringResource(if (correct) R.string.pip_correct else R.string.pip_wrong), color = if (correct) PipGreen else PipRed,
+        .border(2.dp, if (correct) TaleSuccess else TaleLine, RoundedCornerShape(16.dp)).padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Text(stringResource(if (correct) R.string.pip_correct else R.string.pip_wrong), color = if (correct) TaleSuccess else TaleError,
             fontWeight = FontWeight.ExtraBold, style = MaterialTheme.typography.titleMedium)
-        Text(englishText("✗ " + line.sentence), color = PipRed, style = MaterialTheme.typography.bodyLarge)
-        Text(englishText("✓ " + line.corrected), color = PipGreen, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.bodyLarge)
+        val english = MaterialTheme.typography.bodyLarge.copy(textDirection = TextDirection.Ltr)
+        Text(englishText("✗ " + line.sentence), Modifier.fillMaxWidth(), color = TaleError, style = english)
+        Text(englishText("✓ " + line.corrected), Modifier.fillMaxWidth(), color = TaleSuccess, fontWeight = FontWeight.Bold, style = english)
         Text(stringResource(R.string.pip_rule_title), color = TaleMuted, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.ExtraBold)
         Text(stringResource(line.rule), color = TaleInk, style = MaterialTheme.typography.bodyLarge)
     }
