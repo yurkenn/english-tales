@@ -8,6 +8,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
@@ -49,10 +50,11 @@ internal fun SceneCards(owner: String, open: (String) -> Unit, first: (@Composab
     val cards by produceState<List<Pair<SceneContent, SceneArt>>>(emptyList()) {
         value = withContext(Dispatchers.IO) {
             with(context.assets) {
-                list("scenes").orEmpty().sorted().map { id ->
-                    val episode = sceneEpisode(id)
-                    episode to sceneArt(episode, thumbnail = true)
-                } + list("boards").orEmpty().map { boardRound(it) }.sortedBy { it.level }.map {
+                val episodes = list("scenes").orEmpty().sorted().filter { "episode.json" in list("scenes/$it").orEmpty() }
+                    .map { sceneEpisode(it) }.sortedBy { it.order }.map { episode ->
+                        episode to sceneArt(episode, thumbnail = true)
+                    }
+                episodes + list("boards").orEmpty().map { boardRound(it) }.sortedBy { it.level }.map {
                     it to boardArt(it, thumbnail = true)
                 }
             }
@@ -88,7 +90,11 @@ internal fun SceneCards(owner: String, open: (String) -> Unit, first: (@Composab
                         }
                     }
                     if (LocalDensity.current.fontScale < 1.5f) {
-                        if (game is SceneEpisode) SceneStage(game.nodes.getValue(game.start), art, Modifier.size(100.dp, 124.dp))
+                        if (game is SceneEpisode) {
+                            val size = Modifier.size(100.dp, 124.dp)
+                            if (game.video != null) VideoStill(art.getValue(game.video.cover), size.clip(RoundedCornerShape(16.dp)))
+                            else SceneStage(game.nodes.getValue(game.start), art, size)
+                        }
                         if (game is BoardRound) {
                             val preview = BoardRun(game).edit(game.steps.first().accepted.first())
                             BoardStage(preview, art, Modifier.width(120.dp).aspectRatio(4f / 3), true)
@@ -127,7 +133,7 @@ private fun SceneSound(sound: Boolean, toggle: () -> Unit) {
 @Composable
 internal fun ScenePresentation(run: SceneRun, node: SceneNode, art: SceneArt, padding: PaddingValues,
     still: Boolean = true, running: Boolean = false, elapsed: Long = 0L, speaking: Boolean = false,
-    paused: Boolean = false, sound: Boolean = false, close: () -> Unit = {}, toggleSound: () -> Unit = {},
+    video: SceneVideoPlayer? = null, paused: Boolean = false, sound: Boolean = false, close: () -> Unit = {}, toggleSound: () -> Unit = {},
     replay: () -> Unit = {}, pause: () -> Unit = {}, advance: () -> Unit = {}, choose: (String) -> Unit = {}) {
     val choice = node.choices.isNotEmpty()
     val language = sceneLanguage()
@@ -137,20 +143,26 @@ internal fun ScenePresentation(run: SceneRun, node: SceneNode, art: SceneArt, pa
             stringResource(R.string.scene_replay), replay)
         BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
             val landscape = maxWidth > maxHeight && maxWidth >= 520.dp
-            val height = minOf(maxWidth * (if (choice) 0.75f else 1.05f),
+            // Show as much of the 4:5 video as the three answers leave room for.
+            val height = if (video != null) minOf(maxWidth * 1.25f, maxOf(maxHeight * .38f, maxHeight - (if (large) 520.dp else 380.dp)))
+            else minOf(maxWidth * (if (choice) 0.75f else 1.05f),
                 maxHeight * (if (large) 0.29f else if (choice) 0.44f else 0.58f))
             val stage: @Composable (Modifier) -> Unit = { modifier ->
                 CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
-                    SceneStage(node, art, modifier, still || choice, running && !choice, elapsed, speaking)
+                    if (video != null) VideoStage(video, node, art, modifier)
+                    else SceneStage(node, art, modifier, still || choice, running && !choice, elapsed, speaking)
                 }
             }
             val panel: @Composable (Modifier) -> Unit = { modifier ->
+                val scroll = key(run.seed, node.id) { rememberScrollState() }
                 Column(modifier.background(if (choice) TaleBackground else TaleSurface)
-                    .verticalScroll(rememberScrollState()).padding(16.dp),
+                    .verticalScroll(scroll).padding(16.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterVertically)) {
-                    if (choice) SceneQuestion(run, node, language, choose)
-                    else SceneCaption(node, language, paused, pause, advance)
+                    key(run.seed, node.id) {
+                        if (choice) SceneQuestion(run, node, language, choose)
+                        else SceneCaption(node, language, paused, pause, advance)
+                    }
                 }
             }
             if (landscape) {
@@ -206,10 +218,14 @@ private fun SceneDescription(node: SceneNode, language: String) {
 private fun SceneCaption(node: SceneNode, language: String, paused: Boolean, pause: () -> Unit, advance: () -> Unit) {
     val correct = node.feedback == "correct"
     val retry = node.feedback == "retry"
-    val accent = if (correct) TaleSuccess else if (retry) TaleError else TaleBlue
+    val accent = when {
+        retry || node.mistake -> TaleError
+        correct || node.video != null -> TaleSuccess
+        else -> TaleBlue
+    }
     val colors = LocalTaleColors.current
     val verdict = stringResource(if (correct) R.string.feedback_correct_title else R.string.feedback_wrong_title)
-    Row(Modifier.background(if (retry) colors.wrongAnswerFill() else TaleMint, RoundedCornerShape(18.dp))
+    if (node.speaker.isNotEmpty()) Row(Modifier.background(if (retry) colors.wrongAnswerFill() else TaleMint, RoundedCornerShape(18.dp))
         .padding(horizontal = 14.dp, vertical = 5.dp).semantics(mergeDescendants = true) {
             traversalIndex = -1f
             if (correct || retry) stateDescription = verdict
@@ -223,6 +239,9 @@ private fun SceneCaption(node: SceneNode, language: String, paused: Boolean, pau
     SceneDescription(node, language)
     if (language != "en") Text(node.line.text[language], style = MaterialTheme.typography.titleMedium,
         color = TaleMuted, textAlign = TextAlign.Center, modifier = Modifier.semantics { traversalIndex = 2f })
+    node.hint?.let {
+        Text(it[language], color = TaleInk, style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center)
+    }
     Row(Modifier.fillMaxWidth().semantics { traversalIndex = 3f; isTraversalGroup = true },
         horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
         ChunkyBox(TaleMint, Modifier.size(52.dp, 56.dp).contentLabel(
@@ -260,7 +279,9 @@ internal fun SceneResult(run: SceneRun, art: SceneArt, padding: PaddingValues, d
                 val picture = run.episode.nodes.getValue(command.next)
                 ChunkyBox(TaleSurface, Modifier.fillMaxWidth(), border = TaleLine) {
                     Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Canvas(Modifier.size(64.dp, 80.dp).contentLabel(picture.description[language])) {
+                        val still = question.video as? VideoFrame.Still
+                        if (still != null) VideoStill(art.getValue(still.file), Modifier.size(64.dp, 80.dp).clip(RoundedCornerShape(12.dp)), question.description[language])
+                        else Canvas(Modifier.size(64.dp, 80.dp).contentLabel(picture.description[language])) {
                             drawProps(picture, art, size.width * 0.74f, size.height * 0.96f, Int.MAX_VALUE)
                         }
                         Column(Modifier.weight(1f).padding(horizontal = 6.dp), horizontalAlignment = Alignment.CenterHorizontally) {

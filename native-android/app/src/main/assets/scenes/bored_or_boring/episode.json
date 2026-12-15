@@ -1,0 +1,1027 @@
+{
+  "schemaVersion": 1,
+  "id": "bored_or_boring",
+  "order": 1,
+  "title": {
+    "en": "Bored or boring?",
+    "tr": "Sıkılmış mı, sıkıcı mı?",
+    "es": "¿Estar aburrido o ser aburrido?",
+    "pt": "Entediado ou entediante?",
+    "id": "Bosan atau membosankan?",
+    "ar": "ضجران أم مملّ؟",
+    "vi": "Chán hay gây chán?",
+    "hi": "ऊब गए या उबाऊ हो?",
+    "ru": "Скучно или скучный?",
+    "bn": "বিরক্ত নাকি বিরক্তিকর?",
+    "ur": "بور ہو یا بور کرتے ہو؟",
+    "th": "รู้สึกเบื่อหรือน่าเบื่อ?"
+  },
+  "level": "A2",
+  "language": "en",
+  "locales": [
+    "tr",
+    "es",
+    "pt",
+    "id",
+    "ar",
+    "vi",
+    "hi",
+    "ru",
+    "bn",
+    "ur",
+    "th"
+  ],
+  "targets": [
+    "bored",
+    "boring"
+  ],
+  "start": "pip_boring",
+  "assets": {
+    "root": "art/",
+    "video": "scene.mp4",
+    "durationMs": 15000,
+    "cover": "cover.webp",
+    "characters": {
+      "tali": {
+        "name": "Tali",
+        "pitch": 0.96
+      },
+      "pip": {
+        "name": "Pip",
+        "pitch": 1.12
+      }
+    }
+  },
+  "nodes": [
+    {
+      "id": "pip_boring",
+      "clip": [
+        0,
+        2500
+      ],
+      "description": {
+        "en": "Tali and Pip sit in a café on New Year's Eve.",
+        "tr": "Yılbaşı gecesi Tali ve Pip bir kafede oturuyor.",
+        "es": "Tali y Pip están en una cafetería en Nochevieja.",
+        "pt": "Tali e Pip estão num café na noite de Ano-Novo.",
+        "id": "Tali dan Pip duduk di kafe pada malam tahun baru.",
+        "ar": "يجلس تالي وبيب في مقهى ليلة رأس السنة.",
+        "vi": "Tali và Pip ngồi trong quán cà phê đêm giao thừa.",
+        "hi": "साल की आखिरी रात टाली और पिप एक कैफ़े में बैठे हैं।",
+        "ru": "В новогоднюю ночь Тали и Пип сидят в кафе.",
+        "bn": "বছরের শেষ রাতে টালি আর পিপ ক্যাফেতে বসে আছে।",
+        "ur": "سال کی آخری رات ٹالی اور پپ ایک کیفے میں بیٹھے ہیں۔",
+        "th": "ทาลีกับพิปนั่งอยู่ในคาเฟ่คืนส่งท้ายปี"
+      },
+      "text": "Tali, I am so boring!",
+      "highlight": [
+        "boring"
+      ],
+      "translation": {
+        "tr": "Tali, ben çok sıkıcıyım!",
+        "es": "¡Tali, soy muy aburrido!",
+        "pt": "Tali, sou tão chato!",
+        "id": "Tali, aku membosankan sekali!",
+        "ar": "تالي، أنا مملّ جدًا!",
+        "vi": "Tali ơi, tớ tẻ nhạt quá!",
+        "hi": "टाली, मैं कितना उबाऊ हूँ!",
+        "ru": "Тали, я такой скучный!",
+        "bn": "টালি, আমি খুব বিরক্তিকর!",
+        "ur": "ٹالی، میں کتنا بور کرتا ہوں!",
+        "th": "ทาลี ฉันน่าเบื่อมากเลย!"
+      },
+      "feedback": "none",
+      "next": "tali_not",
+      "mistake": true,
+      "speaker": "pip"
+    },
+    {
+      "id": "tali_not",
+      "clip": [
+        2500,
+        4167
+      ],
+      "description": {
+        "en": "Tali, the blue book, looks at Pip.",
+        "tr": "Mavi kitap Tali, Pip’e bakıyor.",
+        "es": "Tali, el libro azul, mira a Pip.",
+        "pt": "Tali, o livro azul, olha para Pip.",
+        "id": "Tali, si buku biru, menatap Pip.",
+        "ar": "ينظر تالي، الكتاب الأزرق، إلى بيب.",
+        "vi": "Tali, cuốn sách màu xanh dương, nhìn Pip.",
+        "hi": "नीली किताब टाली की नज़र पिप पर है।",
+        "ru": "Синяя книжка Тали смотрит на Пипа.",
+        "bn": "নীল বই টালি পিপের দিকে তাকায়।",
+        "ur": "نیلی کتاب ٹالی کی نظر پپ پر ہے۔",
+        "th": "ทาลี หนังสือสีฟ้า มองไปที่พิป"
+      },
+      "text": "You're not boring.",
+      "highlight": [
+        "boring"
+      ],
+      "translation": {
+        "tr": "Sen sıkıcı değilsin.",
+        "es": "No eres aburrido.",
+        "pt": "Você não é chato.",
+        "id": "Kamu tidak membosankan.",
+        "ar": "أنت لست مملًّا.",
+        "vi": "Cậu đâu có tẻ nhạt.",
+        "hi": "तुम उबाऊ नहीं हो।",
+        "ru": "Ты не скучный.",
+        "bn": "তুমি বিরক্তিকর নও।",
+        "ur": "تم بور نہیں کرتے۔",
+        "th": "เธอไม่ได้น่าเบื่อสักหน่อย"
+      },
+      "feedback": "none",
+      "next": "q1",
+      "speaker": "tali",
+      "durationMs": 1800
+    },
+    {
+      "id": "q1",
+      "still": "q1.webp",
+      "at": 4125,
+      "description": {
+        "en": "Tali, the blue book, looks at Pip.",
+        "tr": "Mavi kitap Tali, Pip’e bakıyor.",
+        "es": "Tali, el libro azul, mira a Pip.",
+        "pt": "Tali, o livro azul, olha para Pip.",
+        "id": "Tali, si buku biru, menatap Pip.",
+        "ar": "ينظر تالي، الكتاب الأزرق، إلى بيب.",
+        "vi": "Tali, cuốn sách màu xanh dương, nhìn Pip.",
+        "hi": "नीली किताब टाली की नज़र पिप पर है।",
+        "ru": "Синяя книжка Тали смотрит на Пипа.",
+        "bn": "নীল বই টালি পিপের দিকে তাকায়।",
+        "ur": "نیلی کتاب ٹالی کی نظر پپ پر ہے۔",
+        "th": "ทาลี หนังสือสีฟ้า มองไปที่พิป"
+      },
+      "speaker": "player",
+      "text": "What does Pip mean?",
+      "highlight": [],
+      "translation": {
+        "tr": "Pip ne demek istiyor?",
+        "es": "¿Qué quiere decir Pip?",
+        "pt": "O que Pip quer dizer?",
+        "id": "Apa maksud Pip?",
+        "ar": "ماذا يقصد بيب؟",
+        "vi": "Ý Pip là gì?",
+        "hi": "पिप क्या कहना चाहता है?",
+        "ru": "Что Пип хочет сказать?",
+        "bn": "পিপ কী বলতে চায়?",
+        "ur": "پپ کیا کہنا چاہتا ہے؟",
+        "th": "พิปหมายความว่าอะไร?"
+      },
+      "feedback": "none",
+      "next": null,
+      "goal": {
+        "en": "Pip has nothing to do. Pick the line Pip should say.",
+        "tr": "Pip’in yapacak bir şeyi yok. Pip’in söylemesi gereken cümleyi seç.",
+        "es": "Pip no tiene nada que hacer. Elige lo que debería decir.",
+        "pt": "Pip não tem nada para fazer. Escolha o que ele deve dizer.",
+        "id": "Pip tidak punya kegiatan. Pilih kalimat yang sebaiknya Pip ucapkan.",
+        "ar": "ليس لدى بيب ما يفعله. اختر ما ينبغي أن يقوله.",
+        "vi": "Pip chẳng có gì để làm. Chọn câu Pip nên nói.",
+        "hi": "पिप के पास करने को कुछ नहीं है। चुनो कि उसे क्या कहना चाहिए।",
+        "ru": "Пипу нечем заняться. Выбери подходящую фразу для Пипа.",
+        "bn": "পিপের কিছু করার নেই। পিপের কী বলা উচিত, বেছে নাও।",
+        "ur": "پپ کے پاس کرنے کو کچھ نہیں۔ چنو کہ اسے کیا کہنا چاہیے۔",
+        "th": "พิปไม่มีอะไรทำ เลือกประโยคที่พิปควรพูด"
+      },
+      "choices": [
+        {
+          "id": "q1_0",
+          "text": "I'm so bored!",
+          "highlight": [
+            "bored"
+          ],
+          "translation": {
+            "tr": "Çok sıkıldım!",
+            "es": "¡Estoy muy aburrido!",
+            "pt": "Estou tão entediado!",
+            "id": "Aku bosan sekali!",
+            "ar": "أشعر بملل شديد!",
+            "vi": "Tớ chán quá!",
+            "hi": "मैं बहुत ऊब गया हूँ!",
+            "ru": "Мне так скучно!",
+            "bn": "আমার খুব একঘেয়ে লাগছে!",
+            "ur": "میں بہت بور ہو رہا ہوں!",
+            "th": "ฉันเบื่อมากเลย!"
+          },
+          "correct": true,
+          "next": "answer1"
+        },
+        {
+          "id": "q1_1",
+          "text": "I'm so boring!",
+          "highlight": [
+            "boring"
+          ],
+          "translation": {
+            "tr": "Çok sıkıcıyım!",
+            "es": "¡Soy muy aburrido!",
+            "pt": "Sou tão chato!",
+            "id": "Aku sangat membosankan!",
+            "ar": "أنا مملّ جدًا!",
+            "vi": "Tớ tẻ nhạt quá!",
+            "hi": "मैं बहुत उबाऊ हूँ!",
+            "ru": "Я такой скучный!",
+            "bn": "আমি খুব বিরক্তিকর!",
+            "ur": "میں بہت بور کرتا ہوں!",
+            "th": "ฉันน่าเบื่อมากเลย!"
+          },
+          "correct": false,
+          "next": "q1_retry1"
+        },
+        {
+          "id": "q1_2",
+          "text": "I'm so bore!",
+          "highlight": [],
+          "translation": {
+            "tr": "Çok sıkılıyorum!",
+            "es": "¡Me aburro mucho!",
+            "pt": "Que tédio!",
+            "id": "Aku bosan banget!",
+            "ar": "يا للملل!",
+            "vi": "Chán quá đi!",
+            "hi": "मुझे बहुत बोरियत हो रही है!",
+            "ru": "Как же скучно!",
+            "bn": "কী একঘেয়ে লাগছে!",
+            "ur": "مجھے بہت بوریت ہو رہی ہے!",
+            "th": "เบื่อจังเลย!"
+          },
+          "correct": false,
+          "next": "q1_retry2"
+        }
+      ]
+    },
+    {
+      "id": "q1_retry1",
+      "clip": [
+        8250,
+        9500
+      ],
+      "description": {
+        "en": "Tali rolls his eyes.",
+        "tr": "Tali gözlerini deviriyor.",
+        "es": "Tali pone los ojos en blanco.",
+        "pt": "Tali revira os olhos.",
+        "id": "Tali memutar bola mata.",
+        "ar": "يدير تالي عينيه بضيق.",
+        "vi": "Tali đảo mắt.",
+        "hi": "टाली आँखें घुमाता है।",
+        "ru": "Тали закатывает глаза.",
+        "bn": "টালি চোখ ঘোরায়।",
+        "ur": "ٹالی آنکھیں گھماتا ہے۔",
+        "th": "ทาลีกลอกตา"
+      },
+      "text": "No.",
+      "highlight": [],
+      "translation": {
+        "tr": "Hayır.",
+        "es": "No.",
+        "pt": "Não.",
+        "id": "Bukan.",
+        "ar": "لا.",
+        "vi": "Không.",
+        "hi": "नहीं।",
+        "ru": "Нет.",
+        "bn": "না।",
+        "ur": "نہیں۔",
+        "th": "ไม่ใช่"
+      },
+      "feedback": "retry",
+      "next": "q1",
+      "hint": {
+        "en": "“I'm boring” means other people find me dull.",
+        "tr": "“I'm boring” başkaları beni sıkıcı buluyor demek.",
+        "es": "“I'm boring” significa que los demás se aburren conmigo.",
+        "pt": "“I'm boring” quer dizer que os outros me acham chato.",
+        "id": "“I'm boring” berarti orang lain menganggapku membosankan.",
+        "ar": "تعني “I'm boring” أن الآخرين يجدونني مملًّا.",
+        "vi": "“I'm boring” nghĩa là người khác thấy mình tẻ nhạt.",
+        "hi": "“I'm boring” का मतलब है कि दूसरों को मैं उबाऊ लगता हूँ।",
+        "ru": "“I'm boring” значит, что другим со мной скучно.",
+        "bn": "“I'm boring” মানে অন্যরা আমাকে বিরক্তিকর মনে করে।",
+        "ur": "“I'm boring” کا مطلب ہے کہ دوسروں کو میری باتوں سے بوریت ہوتی ہے۔",
+        "th": "“I'm boring” หมายถึงคนอื่นมองว่าฉันน่าเบื่อ"
+      },
+      "speaker": "tali",
+      "durationMs": 1800
+    },
+    {
+      "id": "q1_retry2",
+      "clip": [
+        8250,
+        9500
+      ],
+      "description": {
+        "en": "Tali rolls his eyes.",
+        "tr": "Tali gözlerini deviriyor.",
+        "es": "Tali pone los ojos en blanco.",
+        "pt": "Tali revira os olhos.",
+        "id": "Tali memutar bola mata.",
+        "ar": "يدير تالي عينيه بضيق.",
+        "vi": "Tali đảo mắt.",
+        "hi": "टाली आँखें घुमाता है।",
+        "ru": "Тали закатывает глаза.",
+        "bn": "টালি চোখ ঘোরায়।",
+        "ur": "ٹالی آنکھیں گھماتا ہے۔",
+        "th": "ทาลีกลอกตา"
+      },
+      "text": "No.",
+      "highlight": [],
+      "translation": {
+        "tr": "Hayır.",
+        "es": "No.",
+        "pt": "Não.",
+        "id": "Bukan.",
+        "ar": "لا.",
+        "vi": "Không.",
+        "hi": "नहीं।",
+        "ru": "Нет.",
+        "bn": "না।",
+        "ur": "نہیں۔",
+        "th": "ไม่ใช่"
+      },
+      "feedback": "retry",
+      "next": "q1",
+      "hint": {
+        "en": "“Bore” is a verb. For a feeling, say “bored”.",
+        "tr": "“Bore” bir fiil. Nasıl hissettiğini anlatmak için “bored” de.",
+        "es": "“Bore” es un verbo. Para decir cómo te sientes, usa “bored”.",
+        "pt": "“Bore” é um verbo. Para dizer como se sente, use “bored”.",
+        "id": "“Bore” itu kata kerja. Untuk perasaan, pakai “bored”.",
+        "ar": "“Bore” فعل. لوصف شعورك قل “bored”.",
+        "vi": "“Bore” là động từ. Nói về cảm giác thì dùng “bored”.",
+        "hi": "“Bore” क्रिया है। अपनी भावना बताने के लिए “bored” कहो।",
+        "ru": "“Bore” — глагол. Для чувства используй “bored”.",
+        "bn": "“Bore” একটা ক্রিয়া। অনুভূতি বোঝাতে “bored” বলো।",
+        "ur": "“Bore” فعل ہے۔ اپنے احساس کے لیے “bored” کہو۔",
+        "th": "“Bore” เป็นคำกริยา ถ้าบอกความรู้สึกให้ใช้ “bored”"
+      },
+      "speaker": "tali",
+      "durationMs": 1800
+    },
+    {
+      "id": "answer1",
+      "clip": [
+        4167,
+        5292
+      ],
+      "description": {
+        "en": "Tali, the blue book, looks at Pip.",
+        "tr": "Mavi kitap Tali, Pip’e bakıyor.",
+        "es": "Tali, el libro azul, mira a Pip.",
+        "pt": "Tali, o livro azul, olha para Pip.",
+        "id": "Tali, si buku biru, menatap Pip.",
+        "ar": "ينظر تالي، الكتاب الأزرق، إلى بيب.",
+        "vi": "Tali, cuốn sách màu xanh dương, nhìn Pip.",
+        "hi": "नीली किताब टाली की नज़र पिप पर है।",
+        "ru": "Синяя книжка Тали смотрит на Пипа.",
+        "bn": "নীল বই টালি পিপের দিকে তাকায়।",
+        "ur": "نیلی کتاب ٹالی کی نظر پپ پر ہے۔",
+        "th": "ทาลี หนังสือสีฟ้า มองไปที่พิป"
+      },
+      "text": "You're bored!",
+      "highlight": [
+        "bored"
+      ],
+      "translation": {
+        "tr": "Sen sıkıldın!",
+        "es": "¡Estás aburrido!",
+        "pt": "Você está entediado!",
+        "id": "Kamu bosan!",
+        "ar": "أنت تشعر بالملل!",
+        "vi": "Cậu đang thấy chán!",
+        "hi": "तुम ऊब गए हो!",
+        "ru": "Тебе скучно!",
+        "bn": "তোমার একঘেয়ে লাগছে!",
+        "ur": "تم بور ہو رہے ہو!",
+        "th": "เธอรู้สึกเบื่อต่างหาก!"
+      },
+      "feedback": "correct",
+      "next": "pip_party",
+      "speaker": "tali",
+      "durationMs": 1800
+    },
+    {
+      "id": "pip_party",
+      "clip": [
+        5292,
+        8250
+      ],
+      "description": {
+        "en": "Pip, the purple book, raises a finger.",
+        "tr": "Mor kitap Pip bir parmağını kaldırıyor.",
+        "es": "Pip, el libro morado, levanta un dedo.",
+        "pt": "Pip, o livro roxo, levanta um dedo.",
+        "id": "Pip, si buku ungu, mengangkat satu jari.",
+        "ar": "يرفع بيب، الكتاب البنفسجي، إصبعًا.",
+        "vi": "Pip, cuốn sách màu tím, giơ một ngón tay.",
+        "hi": "बैंगनी किताब पिप एक उँगली उठाती है।",
+        "ru": "Фиолетовая книжка Пип поднимает палец.",
+        "bn": "বেগুনি বই পিপ একটা আঙুল তোলে।",
+        "ur": "جامنی کتاب پپ ایک انگلی اٹھاتی ہے۔",
+        "th": "พิป หนังสือสีม่วง ชูนิ้วขึ้นหนึ่งนิ้ว"
+      },
+      "text": "Oh! So... this party is bored?",
+      "highlight": [
+        "bored"
+      ],
+      "translation": {
+        "tr": "Aa! Yani… bu parti mi sıkıldı?",
+        "es": "¡Ah! Entonces… ¿esta fiesta está aburrida?",
+        "pt": "Ah! Então… a festa está entediada?",
+        "id": "Oh! Jadi… pesta ini merasa bosan?",
+        "ar": "آه! إذن… هل تشعر الحفلة بالملل؟",
+        "vi": "Ồ! Vậy… bữa tiệc này thấy chán à?",
+        "hi": "ओह! तो… यह पार्टी ऊब गई है?",
+        "ru": "А! Значит… вечеринке скучно?",
+        "bn": "ও! তাহলে… পার্টির একঘেয়ে লাগছে?",
+        "ur": "اوہ! تو… یہ پارٹی بور ہو رہی ہے؟",
+        "th": "อ๋อ! งั้น… งานเลี้ยงนี้รู้สึกเบื่อเหรอ?"
+      },
+      "feedback": "none",
+      "next": "q2",
+      "mistake": true,
+      "speaker": "pip"
+    },
+    {
+      "id": "q2",
+      "still": "q2.webp",
+      "at": 8208,
+      "description": {
+        "en": "Pip, the purple book, raises a finger.",
+        "tr": "Mor kitap Pip bir parmağını kaldırıyor.",
+        "es": "Pip, el libro morado, levanta un dedo.",
+        "pt": "Pip, o livro roxo, levanta um dedo.",
+        "id": "Pip, si buku ungu, mengangkat satu jari.",
+        "ar": "يرفع بيب، الكتاب البنفسجي، إصبعًا.",
+        "vi": "Pip, cuốn sách màu tím, giơ một ngón tay.",
+        "hi": "बैंगनी किताब पिप एक उँगली उठाती है।",
+        "ru": "Фиолетовая книжка Пип поднимает палец.",
+        "bn": "বেগুনি বই পিপ একটা আঙুল তোলে।",
+        "ur": "جامنی کتاب پپ ایک انگلی اٹھاتی ہے۔",
+        "th": "พิป หนังสือสีม่วง ชูนิ้วขึ้นหนึ่งนิ้ว"
+      },
+      "speaker": "player",
+      "text": "What does Tali answer?",
+      "highlight": [],
+      "translation": {
+        "tr": "Tali ne cevap veriyor?",
+        "es": "¿Qué responde Tali?",
+        "pt": "O que Tali responde?",
+        "id": "Apa jawaban Tali?",
+        "ar": "بماذا يجيب تالي؟",
+        "vi": "Tali trả lời thế nào?",
+        "hi": "टाली क्या जवाब देता है?",
+        "ru": "Что отвечает Тали?",
+        "bn": "টালি কী উত্তর দেয়?",
+        "ur": "ٹالی کیا جواب دیتا ہے؟",
+        "th": "ทาลีตอบว่าอะไร?"
+      },
+      "feedback": "none",
+      "next": null,
+      "goal": {
+        "en": "Nothing happens at this party. Describe the party.",
+        "tr": "Bu partide hiçbir şey olmuyor. Partiyi anlat.",
+        "es": "En esta fiesta no pasa nada. Describe la fiesta.",
+        "pt": "Nada acontece nessa festa. Descreva a festa.",
+        "id": "Tidak ada kegiatan di pesta ini. Gambarkan pestanya.",
+        "ar": "لا يحدث شيء في هذه الحفلة. صِف الحفلة.",
+        "vi": "Bữa tiệc chẳng có hoạt động gì. Hãy tả bữa tiệc.",
+        "hi": "इस पार्टी में कुछ नहीं हो रहा। बताओ पार्टी कैसी है।",
+        "ru": "На вечеринке ничего не происходит. Опиши вечеринку.",
+        "bn": "এই পার্টিতে কিছুই হচ্ছে না। বলো পার্টিটা কেমন।",
+        "ur": "اس پارٹی میں کچھ نہیں ہو رہا۔ بتاؤ پارٹی کیسی ہے۔",
+        "th": "งานนี้ไม่มีกิจกรรมอะไรเลย ลองบอกว่างานเป็นอย่างไร"
+      },
+      "choices": [
+        {
+          "id": "q2_0",
+          "text": "No, the party is boring.",
+          "highlight": [
+            "boring"
+          ],
+          "translation": {
+            "tr": "Hayır, parti sıkıcı.",
+            "es": "No, la fiesta es aburrida.",
+            "pt": "Não, a festa é chata.",
+            "id": "Bukan, pestanya membosankan.",
+            "ar": "لا، الحفلة مملّة.",
+            "vi": "Không, bữa tiệc tẻ nhạt.",
+            "hi": "नहीं, पार्टी उबाऊ है।",
+            "ru": "Нет, вечеринка скучная.",
+            "bn": "না, পার্টিটা একঘেয়ে।",
+            "ur": "نہیں، پارٹی بور کر رہی ہے۔",
+            "th": "ไม่ใช่ งานเลี้ยงน่าเบื่อ"
+          },
+          "correct": true,
+          "next": "answer2"
+        },
+        {
+          "id": "q2_1",
+          "text": "Yes, the party is bored.",
+          "highlight": [
+            "bored"
+          ],
+          "translation": {
+            "tr": "Evet, parti sıkıldı.",
+            "es": "Sí, la fiesta está aburrida.",
+            "pt": "Sim, a festa está entediada.",
+            "id": "Ya, pesta ini merasa bosan.",
+            "ar": "نعم، الحفلة تشعر بالملل.",
+            "vi": "Đúng, bữa tiệc thấy chán.",
+            "hi": "हाँ, पार्टी ऊब गई है।",
+            "ru": "Да, вечеринке скучно.",
+            "bn": "হ্যাঁ, পার্টির একঘেয়ে লাগছে।",
+            "ur": "ہاں، پارٹی بور ہو رہی ہے۔",
+            "th": "ใช่ งานเลี้ยงรู้สึกเบื่อ"
+          },
+          "correct": false,
+          "next": "q2_retry1"
+        },
+        {
+          "id": "q2_2",
+          "text": "No, the party is bore.",
+          "highlight": [],
+          "translation": {
+            "tr": "Hayır, parti sıkıcı.",
+            "es": "No, la fiesta es aburrida.",
+            "pt": "Não, a festa é chata.",
+            "id": "Bukan, pestanya membosankan.",
+            "ar": "لا، الحفلة مملّة.",
+            "vi": "Không, bữa tiệc tẻ nhạt.",
+            "hi": "नहीं, पार्टी उबाऊ है।",
+            "ru": "Нет, вечеринка скучная.",
+            "bn": "না, পার্টিটা একঘেয়ে।",
+            "ur": "نہیں، پارٹی بور کر رہی ہے۔",
+            "th": "ไม่ใช่ งานเลี้ยงน่าเบื่อ"
+          },
+          "correct": false,
+          "next": "q2_retry2"
+        }
+      ]
+    },
+    {
+      "id": "q2_retry1",
+      "clip": [
+        8250,
+        9500
+      ],
+      "description": {
+        "en": "Tali rolls his eyes.",
+        "tr": "Tali gözlerini deviriyor.",
+        "es": "Tali pone los ojos en blanco.",
+        "pt": "Tali revira os olhos.",
+        "id": "Tali memutar bola mata.",
+        "ar": "يدير تالي عينيه بضيق.",
+        "vi": "Tali đảo mắt.",
+        "hi": "टाली आँखें घुमाता है।",
+        "ru": "Тали закатывает глаза.",
+        "bn": "টালি চোখ ঘোরায়।",
+        "ur": "ٹالی آنکھیں گھماتا ہے۔",
+        "th": "ทาลีกลอกตา"
+      },
+      "text": "No.",
+      "highlight": [],
+      "translation": {
+        "tr": "Hayır.",
+        "es": "No.",
+        "pt": "Não.",
+        "id": "Bukan.",
+        "ar": "لا.",
+        "vi": "Không.",
+        "hi": "नहीं।",
+        "ru": "Нет.",
+        "bn": "না।",
+        "ur": "نہیں۔",
+        "th": "ไม่ใช่"
+      },
+      "feedback": "retry",
+      "next": "q2",
+      "hint": {
+        "en": "“Bored” describes a feeling. A party has no feelings.",
+        "tr": "“Bored” bir duyguyu anlatır. Partinin duyguları yok ki!",
+        "es": "“Bored” describe cómo te sientes. Una fiesta no siente nada.",
+        "pt": "“Bored” descreve um sentimento. Uma festa não tem sentimentos.",
+        "id": "“Bored” itu perasaan. Pesta tidak punya perasaan.",
+        "ar": "تصف “bored” شعورًا. والحفلة لا تشعر بشيء.",
+        "vi": "“Bored” chỉ cảm giác. Bữa tiệc đâu có cảm giác.",
+        "hi": "“Bored” एक एहसास है। पार्टी को कुछ महसूस नहीं होता।",
+        "ru": "“Bored” описывает чувство. У вечеринки нет чувств.",
+        "bn": "“Bored” একটা অনুভূতি বোঝায়। পার্টির তো অনুভূতি নেই।",
+        "ur": "“Bored” ایک احساس ہے۔ پارٹی کے تو احساسات نہیں ہوتے۔",
+        "th": "“Bored” บอกความรู้สึก แต่งานเลี้ยงไม่มีความรู้สึก"
+      },
+      "speaker": "tali",
+      "durationMs": 1800
+    },
+    {
+      "id": "q2_retry2",
+      "clip": [
+        8250,
+        9500
+      ],
+      "description": {
+        "en": "Tali rolls his eyes.",
+        "tr": "Tali gözlerini deviriyor.",
+        "es": "Tali pone los ojos en blanco.",
+        "pt": "Tali revira os olhos.",
+        "id": "Tali memutar bola mata.",
+        "ar": "يدير تالي عينيه بضيق.",
+        "vi": "Tali đảo mắt.",
+        "hi": "टाली आँखें घुमाता है।",
+        "ru": "Тали закатывает глаза.",
+        "bn": "টালি চোখ ঘোরায়।",
+        "ur": "ٹالی آنکھیں گھماتا ہے۔",
+        "th": "ทาลีกลอกตา"
+      },
+      "text": "No.",
+      "highlight": [],
+      "translation": {
+        "tr": "Hayır.",
+        "es": "No.",
+        "pt": "Não.",
+        "id": "Bukan.",
+        "ar": "لا.",
+        "vi": "Không.",
+        "hi": "नहीं।",
+        "ru": "Нет.",
+        "bn": "না।",
+        "ur": "نہیں۔",
+        "th": "ไม่ใช่"
+      },
+      "feedback": "retry",
+      "next": "q2",
+      "hint": {
+        "en": "“Bore” is a verb. Describe the party with “boring”.",
+        "tr": "“Bore” bir fiil. Partiyi anlatmak için “boring” kullan.",
+        "es": "“Bore” es un verbo. Usa “boring” para describir la fiesta.",
+        "pt": "“Bore” é um verbo. Descreva a festa com “boring”.",
+        "id": "“Bore” itu kata kerja. Pakai “boring” untuk menggambarkan pesta.",
+        "ar": "“Bore” فعل. استخدم “boring” لوصف الحفلة.",
+        "vi": "“Bore” là động từ. Dùng “boring” để tả bữa tiệc.",
+        "hi": "“Bore” क्रिया है। पार्टी कैसी है, यह बताने के लिए “boring” कहो।",
+        "ru": "“Bore” — глагол. Для описания вечеринки используй “boring”.",
+        "bn": "“Bore” একটা ক্রিয়া। পার্টি কেমন তা বোঝাতে “boring” বলো।",
+        "ur": "“Bore” فعل ہے۔ پارٹی کیسی ہے یہ بتانے کے لیے “boring” کہو۔",
+        "th": "“Bore” เป็นคำกริยา ใช้ “boring” เพื่อบอกว่างานเป็นอย่างไร"
+      },
+      "speaker": "tali",
+      "durationMs": 1800
+    },
+    {
+      "id": "answer2",
+      "clip": [
+        8250,
+        10958
+      ],
+      "description": {
+        "en": "Tali, the blue book, looks at Pip.",
+        "tr": "Mavi kitap Tali, Pip’e bakıyor.",
+        "es": "Tali, el libro azul, mira a Pip.",
+        "pt": "Tali, o livro azul, olha para Pip.",
+        "id": "Tali, si buku biru, menatap Pip.",
+        "ar": "ينظر تالي، الكتاب الأزرق، إلى بيب.",
+        "vi": "Tali, cuốn sách màu xanh dương, nhìn Pip.",
+        "hi": "नीली किताब टाली की नज़र पिप पर है।",
+        "ru": "Синяя книжка Тали смотрит на Пипа.",
+        "bn": "নীল বই টালি পিপের দিকে তাকায়।",
+        "ur": "نیلی کتاب ٹالی کی نظر پپ پر ہے۔",
+        "th": "ทาลี หนังสือสีฟ้า มองไปที่พิป"
+      },
+      "text": "No, the party is boring.",
+      "highlight": [
+        "boring"
+      ],
+      "translation": {
+        "tr": "Hayır, parti sıkıcı.",
+        "es": "No, la fiesta es aburrida.",
+        "pt": "Não, a festa é chata.",
+        "id": "Bukan, pestanya membosankan.",
+        "ar": "لا، الحفلة مملّة.",
+        "vi": "Không, bữa tiệc tẻ nhạt.",
+        "hi": "नहीं, पार्टी उबाऊ है।",
+        "ru": "Нет, вечеринка скучная.",
+        "bn": "না, পার্টিটা একঘেয়ে।",
+        "ur": "نہیں، پارٹی بور کر رہی ہے۔",
+        "th": "ไม่ใช่ งานเลี้ยงน่าเบื่อ"
+      },
+      "feedback": "correct",
+      "next": "q3",
+      "speaker": "tali"
+    },
+    {
+      "id": "q3",
+      "still": "q3.webp",
+      "at": 10917,
+      "description": {
+        "en": "Tali, the blue book, looks at Pip.",
+        "tr": "Mavi kitap Tali, Pip’e bakıyor.",
+        "es": "Tali, el libro azul, mira a Pip.",
+        "pt": "Tali, o livro azul, olha para Pip.",
+        "id": "Tali, si buku biru, menatap Pip.",
+        "ar": "ينظر تالي، الكتاب الأزرق، إلى بيب.",
+        "vi": "Tali, cuốn sách màu xanh dương, nhìn Pip.",
+        "hi": "नीली किताब टाली की नज़र पिप पर है।",
+        "ru": "Синяя книжка Тали смотрит на Пипа.",
+        "bn": "নীল বই টালি পিপের দিকে তাকায়।",
+        "ur": "نیلی کتاب ٹالی کی نظر پپ پر ہے۔",
+        "th": "ทาลี หนังสือสีฟ้า มองไปที่พิป"
+      },
+      "speaker": "player",
+      "text": "Which rule is right?",
+      "highlight": [],
+      "translation": {
+        "tr": "Hangi kural doğru?",
+        "es": "¿Qué regla es correcta?",
+        "pt": "Qual regra está certa?",
+        "id": "Aturan mana yang benar?",
+        "ar": "ما القاعدة الصحيحة؟",
+        "vi": "Quy tắc nào đúng?",
+        "hi": "कौन सा नियम सही है?",
+        "ru": "Какое правило верное?",
+        "bn": "কোন নিয়মটা ঠিক?",
+        "ur": "کون سا اصول درست ہے؟",
+        "th": "กฎข้อไหนถูกต้อง?"
+      },
+      "feedback": "none",
+      "next": null,
+      "goal": {
+        "en": "Help Pip remember the difference.",
+        "tr": "Pip’in aradaki farkı hatırlamasına yardım et.",
+        "es": "Ayuda a Pip a recordar la diferencia.",
+        "pt": "Ajude Pip a lembrar a diferença.",
+        "id": "Bantu Pip mengingat perbedaannya.",
+        "ar": "ساعد بيب على تذكّر الفرق.",
+        "vi": "Giúp Pip nhớ điểm khác nhau.",
+        "hi": "फ़र्क याद रखने में पिप की मदद करो।",
+        "ru": "Помоги Пипу запомнить разницу.",
+        "bn": "পার্থক্যটা মনে রাখতে পিপকে সাহায্য করো।",
+        "ur": "فرق یاد رکھنے میں پپ کی مدد کرو۔",
+        "th": "ช่วยพิปจำความแตกต่างหน่อย"
+      },
+      "choices": [
+        {
+          "id": "q3_0",
+          "text": "Boring things make you bored.",
+          "highlight": [
+            "Boring",
+            "bored"
+          ],
+          "translation": {
+            "tr": "Sıkıcı şeyler seni sıkar.",
+            "es": "Las cosas aburridas hacen que te aburras.",
+            "pt": "Coisas entediantes deixam você entediado.",
+            "id": "Hal yang membosankan membuatmu merasa bosan.",
+            "ar": "الأشياء المملّة تجعلك تشعر بالملل.",
+            "vi": "Những thứ tẻ nhạt khiến cậu thấy chán.",
+            "hi": "उबाऊ चीज़ों से तुम ऊब जाते हो।",
+            "ru": "От скучных вещей тебе становится скучно.",
+            "bn": "একঘেয়ে জিনিসে তোমার বিরক্ত লাগে।",
+            "ur": "بور کرنے والی چیزوں سے تم بور ہو جاتے ہو۔",
+            "th": "สิ่งที่น่าเบื่อทำให้เธอรู้สึกเบื่อ"
+          },
+          "correct": true,
+          "next": "answer3"
+        },
+        {
+          "id": "q3_1",
+          "text": "Bored things make you boring.",
+          "highlight": [
+            "boring"
+          ],
+          "translation": {
+            "tr": "Sıkılan şeyler seni sıkıcı yapar.",
+            "es": "Las cosas que se aburren hacen que seas aburrido.",
+            "pt": "Coisas entediadas deixam você chato.",
+            "id": "Benda yang merasa bosan membuatmu membosankan.",
+            "ar": "الأشياء التي تشعر بالملل تجعلك مملًّا.",
+            "vi": "Những thứ thấy chán khiến cậu trở nên tẻ nhạt.",
+            "hi": "ऊब चुकी चीज़ें तुम्हें उबाऊ बना देती हैं।",
+            "ru": "Вещи, которым скучно, делают тебя скучным.",
+            "bn": "বিরক্ত হয়ে যাওয়া জিনিস তোমাকে বিরক্তিকর করে তোলে।",
+            "ur": "جو چیزیں خود بور ہوں وہ تمہیں بور کرنے والا بنا دیتی ہیں۔",
+            "th": "สิ่งที่รู้สึกเบื่อทำให้เธอกลายเป็นคนน่าเบื่อ"
+          },
+          "correct": false,
+          "next": "q3_retry1"
+        },
+        {
+          "id": "q3_2",
+          "text": "Boring things make you boring.",
+          "highlight": [
+            "Boring",
+            "boring"
+          ],
+          "translation": {
+            "tr": "Sıkıcı şeyler seni sıkıcı yapar.",
+            "es": "Las cosas aburridas hacen que seas aburrido.",
+            "pt": "Coisas chatas deixam você chato.",
+            "id": "Hal yang membosankan membuatmu membosankan.",
+            "ar": "الأشياء المملّة تجعلك مملًّا.",
+            "vi": "Những thứ tẻ nhạt khiến cậu trở nên tẻ nhạt.",
+            "hi": "उबाऊ चीज़ें तुम्हें उबाऊ बना देती हैं।",
+            "ru": "Скучные вещи делают тебя скучным.",
+            "bn": "একঘেয়ে জিনিস তোমাকে বিরক্তিকর করে তোলে।",
+            "ur": "بور کرنے والی چیزیں تمہیں بھی بور کرنے والا بنا دیتی ہیں۔",
+            "th": "สิ่งที่น่าเบื่อทำให้เธอกลายเป็นคนน่าเบื่อ"
+          },
+          "correct": false,
+          "next": "q3_retry2"
+        }
+      ]
+    },
+    {
+      "id": "q3_retry1",
+      "clip": [
+        8250,
+        9500
+      ],
+      "description": {
+        "en": "Tali rolls his eyes.",
+        "tr": "Tali gözlerini deviriyor.",
+        "es": "Tali pone los ojos en blanco.",
+        "pt": "Tali revira os olhos.",
+        "id": "Tali memutar bola mata.",
+        "ar": "يدير تالي عينيه بضيق.",
+        "vi": "Tali đảo mắt.",
+        "hi": "टाली आँखें घुमाता है।",
+        "ru": "Тали закатывает глаза.",
+        "bn": "টালি চোখ ঘোরায়।",
+        "ur": "ٹالی آنکھیں گھماتا ہے۔",
+        "th": "ทาลีกลอกตา"
+      },
+      "text": "No.",
+      "highlight": [],
+      "translation": {
+        "tr": "Hayır.",
+        "es": "No.",
+        "pt": "Não.",
+        "id": "Bukan.",
+        "ar": "لا.",
+        "vi": "Không.",
+        "hi": "नहीं।",
+        "ru": "Нет.",
+        "bn": "না।",
+        "ur": "نہیں۔",
+        "th": "ไม่ใช่"
+      },
+      "feedback": "retry",
+      "next": "q3",
+      "hint": {
+        "en": "The words are swapped. “Boring” is the cause, “bored” is the feeling.",
+        "tr": "Kelimeler ters olmuş. “Boring” sebebi, “bored” duyguyu anlatır.",
+        "es": "Están al revés. “Boring” indica la causa y “bored”, la sensación.",
+        "pt": "Estão invertidas. “Boring” indica a causa e “bored”, a sensação.",
+        "id": "Terbalik. “Boring” itu penyebabnya, “bored” itu perasaannya.",
+        "ar": "عكست الكلمتين. “Boring” تصف السبب و“bored” تصف الشعور.",
+        "vi": "Ngược rồi. “Boring” chỉ nguyên nhân, “bored” chỉ cảm giác.",
+        "hi": "शब्द उलटे हैं। “Boring” वजह बताता है और “bored” एहसास।",
+        "ru": "Слова перепутаны. “Boring” описывает причину, а “bored” — чувство.",
+        "bn": "শব্দ দুটো উল্টো হয়েছে। “Boring” কারণ বোঝায়, “bored” অনুভূতি।",
+        "ur": "لفظ الٹے ہیں۔ “Boring” وجہ بتاتا ہے اور “bored” احساس۔",
+        "th": "สลับคำกันแล้ว “Boring” บอกสาเหตุ ส่วน “bored” บอกความรู้สึก"
+      },
+      "speaker": "tali",
+      "durationMs": 1800
+    },
+    {
+      "id": "q3_retry2",
+      "clip": [
+        8250,
+        9500
+      ],
+      "description": {
+        "en": "Tali rolls his eyes.",
+        "tr": "Tali gözlerini deviriyor.",
+        "es": "Tali pone los ojos en blanco.",
+        "pt": "Tali revira os olhos.",
+        "id": "Tali memutar bola mata.",
+        "ar": "يدير تالي عينيه بضيق.",
+        "vi": "Tali đảo mắt.",
+        "hi": "टाली आँखें घुमाता है।",
+        "ru": "Тали закатывает глаза.",
+        "bn": "টালি চোখ ঘোরায়।",
+        "ur": "ٹالی آنکھیں گھماتا ہے۔",
+        "th": "ทาลีกลอกตา"
+      },
+      "text": "No.",
+      "highlight": [],
+      "translation": {
+        "tr": "Hayır.",
+        "es": "No.",
+        "pt": "Não.",
+        "id": "Bukan.",
+        "ar": "لا.",
+        "vi": "Không.",
+        "hi": "नहीं।",
+        "ru": "Нет.",
+        "bn": "না।",
+        "ur": "نہیں۔",
+        "th": "ไม่ใช่"
+      },
+      "feedback": "retry",
+      "next": "q3",
+      "hint": {
+        "en": "You feel “bored”. You don’t become “boring”.",
+        "tr": "Sen sıkılırsın (“bored”). Sıkıcı biri (“boring”) olmazsın.",
+        "es": "Te sientes “bored”. No te vuelves “boring”.",
+        "pt": "Você se sente “bored”. Não fica “boring”.",
+        "id": "Kamu merasa bosan (“bored”), bukan jadi membosankan (“boring”).",
+        "ar": "تشعر بالملل “bored”، ولا تصبح مملًّا “boring”.",
+        "vi": "Cậu thấy chán (“bored”), chứ đâu trở nên tẻ nhạt (“boring”).",
+        "hi": "तुम ऊब जाते हो (“bored”), उबाऊ (“boring”) नहीं बनते।",
+        "ru": "Тебе скучно (“bored”). Ты не становишься скучным (“boring”).",
+        "bn": "তোমার বিরক্ত লাগে (“bored”)। তুমি বিরক্তিকর (“boring”) হয়ে যাও না।",
+        "ur": "تم بور ہوتے ہو (“bored”)، بور کرنے والے (“boring”) نہیں بن جاتے۔",
+        "th": "เธอรู้สึกเบื่อ (“bored”) ไม่ได้กลายเป็นคนน่าเบื่อ (“boring”)"
+      },
+      "speaker": "tali",
+      "durationMs": 1800
+    },
+    {
+      "id": "answer3",
+      "clip": [
+        10958,
+        13417
+      ],
+      "description": {
+        "en": "Tali, the blue book, looks at Pip.",
+        "tr": "Mavi kitap Tali, Pip’e bakıyor.",
+        "es": "Tali, el libro azul, mira a Pip.",
+        "pt": "Tali, o livro azul, olha para Pip.",
+        "id": "Tali, si buku biru, menatap Pip.",
+        "ar": "ينظر تالي، الكتاب الأزرق، إلى بيب.",
+        "vi": "Tali, cuốn sách màu xanh dương, nhìn Pip.",
+        "hi": "नीली किताब टाली की नज़र पिप पर है।",
+        "ru": "Синяя книжка Тали смотрит на Пипа.",
+        "bn": "নীল বই টালি পিপের দিকে তাকায়।",
+        "ur": "نیلی کتاب ٹالی کی نظر پپ پر ہے۔",
+        "th": "ทาลี หนังสือสีฟ้า มองไปที่พิป"
+      },
+      "text": "Boring things make you bored.",
+      "highlight": [
+        "Boring",
+        "bored"
+      ],
+      "translation": {
+        "tr": "Sıkıcı şeyler seni sıkar.",
+        "es": "Las cosas aburridas hacen que te aburras.",
+        "pt": "Coisas entediantes deixam você entediado.",
+        "id": "Hal yang membosankan membuatmu merasa bosan.",
+        "ar": "الأشياء المملّة تجعلك تشعر بالملل.",
+        "vi": "Những thứ tẻ nhạt khiến cậu thấy chán.",
+        "hi": "उबाऊ चीज़ों से तुम ऊब जाते हो।",
+        "ru": "От скучных вещей тебе становится скучно.",
+        "bn": "একঘেয়ে জিনিসে তোমার বিরক্ত লাগে।",
+        "ur": "بور کرنے والی چیزوں سے تم بور ہو جاتے ہو۔",
+        "th": "สิ่งที่น่าเบื่อทำให้เธอรู้สึกเบื่อ"
+      },
+      "feedback": "correct",
+      "next": "ending",
+      "speaker": "tali"
+    },
+    {
+      "id": "ending",
+      "clip": [
+        13417,
+        15000
+      ],
+      "description": {
+        "en": "Tali and Pip sit in a café on New Year's Eve.",
+        "tr": "Yılbaşı gecesi Tali ve Pip bir kafede oturuyor.",
+        "es": "Tali y Pip están en una cafetería en Nochevieja.",
+        "pt": "Tali e Pip estão num café na noite de Ano-Novo.",
+        "id": "Tali dan Pip duduk di kafe pada malam tahun baru.",
+        "ar": "يجلس تالي وبيب في مقهى ليلة رأس السنة.",
+        "vi": "Tali và Pip ngồi trong quán cà phê đêm giao thừa.",
+        "hi": "साल की आखिरी रात टाली और पिप एक कैफ़े में बैठे हैं।",
+        "ru": "В новогоднюю ночь Тали и Пип сидят в кафе.",
+        "bn": "বছরের শেষ রাতে টালি আর পিপ ক্যাফেতে বসে আছে।",
+        "ur": "سال کی آخری رات ٹالی اور پپ ایک کیفے میں بیٹھے ہیں۔",
+        "th": "ทาลีกับพิปนั่งอยู่ในคาเฟ่คืนส่งท้ายปี"
+      },
+      "text": "Pip laughs.",
+      "highlight": [],
+      "translation": {
+        "tr": "Pip gülüyor.",
+        "es": "Pip se ríe.",
+        "pt": "Pip dá risada.",
+        "id": "Pip tertawa.",
+        "ar": "يضحك بيب.",
+        "vi": "Pip bật cười.",
+        "hi": "पिप हँसता है।",
+        "ru": "Пип смеётся.",
+        "bn": "পিপ হাসে।",
+        "ur": "پپ ہنستا ہے۔",
+        "th": "พิปหัวเราะ"
+      },
+      "feedback": "none",
+      "next": null,
+      "durationMs": 1800
+    }
+  ],
+  "revision": "1"
+}

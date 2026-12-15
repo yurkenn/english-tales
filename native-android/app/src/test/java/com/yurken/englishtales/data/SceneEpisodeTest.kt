@@ -12,11 +12,15 @@ class SceneEpisodeTest {
     private val episode = SceneParser.parse(json)
     private val languages = setOf("en", "tr", "es", "pt", "id", "ar", "vi", "hi", "ru", "bn", "ur", "th")
 
+    private val bundled get() = folder.parentFile!!.listFiles()!!.map { it.resolve("episode.json") }
+        .filter { it.isFile }.map { SceneParser.parse(it.readText()) }
+
     @Test fun allBundledEpisodesHaveArtAndCompleteTranslations() {
         folder.parentFile!!.listFiles()!!.forEach { base ->
             val game = SceneParser.parse(base.resolve("episode.json").readText())
             assertEquals(base.name, game.id)
             for (file in game.files) assertTrue(file, base.resolve(file).length() > 0)
+            game.video?.let { assertTrue(base.resolve(it.file).length() > 0) }
             fun checkText(text: SceneText) {
                 assertEquals(languages, text.values.keys)
                 assertTrue(text.values.values.none(String::isBlank))
@@ -25,10 +29,56 @@ class SceneEpisodeTest {
             game.nodes.values.forEach { node ->
                 checkText(node.description)
                 checkText(node.line.text)
+                node.hint?.let(::checkText)
                 node.goal?.let(::checkText)
                 node.choices.forEach { checkText(it.line.text) }
             }
         }
+    }
+
+    @Test fun videoRoutesCoverTheMovieInOrder() {
+        for (game in bundled) {
+            val video = game.video ?: continue
+            var run = SceneRun(game)
+            var end = 0
+            for (node in game.nodes.values) {
+                val clip = node.video as? VideoFrame.Clip ?: continue
+                assertTrue(clip.from >= 0 && clip.from < clip.to && clip.to <= video.durationMs)
+                assertTrue(requireNotNull(node.durationMs) >= clip.to - clip.from)
+            }
+            while (!run.finished) {
+                when (val frame = requireNotNull(run.node?.video)) {
+                    is VideoFrame.Clip -> {
+                        assertEquals(end, frame.from)
+                        end = frame.to
+                        run = run.advance()
+                    }
+                    is VideoFrame.Still -> {
+                        assertTrue(end - frame.at in 41..42)
+                        run = run.choose(run.options.single { it.correct }.id)
+                    }
+                }
+            }
+            assertEquals(video.durationMs, end)
+        }
+    }
+
+    @Test fun rejectsBrokenVideo() {
+        val source = folder.parentFile!!.resolve("bored_or_boring/episode.json").readText()
+        fun reject(id: String, edit: JsonObject.() -> Unit) {
+            val root = JsonParser.parseString(source).asJsonObject
+            root.getAsJsonArray("nodes").single { it.asJsonObject["id"].asString == id }.asJsonObject.edit()
+            assertThrows(IllegalArgumentException::class.java) { SceneParser.parse(root.toString()) }
+        }
+        for (clip in listOf("[]", "[-1,2500]", "[0,0]", "[0,15001]", "[0,2400]", "[0,2500,5]", "[0,1.5]")) {
+            reject("pip_boring") { add("clip", JsonParser.parseString(clip)) }
+        }
+        reject("tali_not") { remove("clip") }
+        reject("q1") { addProperty("at", 4167) }
+        reject("q1") { addProperty("still", "../q1.webp") }
+        reject("q1") { add("clip", JsonParser.parseString("[0,2500]")) }
+        reject("q1_retry1") { getAsJsonObject("hint").remove("tr") }
+        reject("pip_party") { addProperty("speaker", "unknown") }
     }
 
     @Test fun rejectsBrokenGraphs() {
@@ -53,6 +103,10 @@ class SceneEpisodeTest {
     }
 
     @Test fun everyLegalPlayThroughIncludingBothOrdersOfTwoMisses() {
+        bundled.forEach(::checkPaths)
+    }
+
+    private fun checkPaths(episode: SceneEpisode) {
         val visited = mutableSetOf<String>()
         val totals = IntArray(4)
         fun walk(run: SceneRun, solved: Int, stars: Int) {
@@ -95,13 +149,24 @@ class SceneEpisodeTest {
     }
 
     @Test fun allSlotsArePossibleAndBadCheckpointsAreIgnored() {
-        val slots = (0..50).map { SceneRun(episode, it).advance().advance().advance().options.indexOfFirst { o -> o.correct } }
-        assertEquals(setOf(0, 1, 2), slots.toSet())
+        for (game in bundled) {
+            val slots = (0..50).map {
+                var run = SceneRun(game, it)
+                while (run.options.isEmpty()) run = run.advance()
+                run.options.indexOfFirst { o -> o.correct }
+            }
+            assertEquals(setOf(0, 1, 2), slots.toSet())
+            assertNull(SceneRun.restore(game, "0||missing"))
+        }
         assertNull(SceneRun.restore(episode, "0||hide_in"))
         assertNull(SceneRun.restore(episode, "7|hide|hide_on|hide_on"))
     }
 
     @Test fun scopesAreIsolatedAndOwnerPrefixedForDeletion() {
+        bundled.forEach(::checkScope)
+    }
+
+    private fun checkScope(episode: SceneEpisode) {
         val guest = episode.scope("guest").key
         assertTrue(guest.startsWith("guest:"))
         assertNotEquals(guest, episode.scope("account").key)

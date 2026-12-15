@@ -105,19 +105,27 @@ internal fun ScenePlayer(initial: SceneRun, art: SceneArt, padding: PaddingValue
     var replay by rememberSaveable { mutableIntStateOf(0) }
     var replayCue by rememberSaveable { mutableStateOf(false) }
     var leaving by remember { mutableStateOf(false) }
-    val narrator = rememberNarrator()
+    val context = LocalContext.current
+    val video = if (episode.video != null && !run.finished) remember(episode) { SceneVideoPlayer(context, episode) } else null
+    if (video != null) DisposableEffect(video) {
+        video.prepare()
+        onDispose { video.release() }
+    }
+    if (video != null) LaunchedEffect(video, sound) { video.volume(sound) }
+    val narrator = if (episode.video == null || video?.failed == true) rememberNarrator() else null
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     var resumed by remember(lifecycle) { mutableStateOf(lifecycle.currentState == Lifecycle.State.RESUMED) }
     val exploration by touchExploration()
     fun close() {
         leaving = true
-        narrator.stop()
+        video?.pause()
+        narrator?.stop()
         exit()
     }
     BackHandler { close() }
     fun move(next: SceneRun) {
         if (leaving || paused || lifecycle.currentState != Lifecycle.State.RESUMED || next === run) return
-        narrator.stop()
+        narrator?.stop()
         run = next
         save(next)
     }
@@ -127,7 +135,17 @@ internal fun ScenePlayer(initial: SceneRun, art: SceneArt, padding: PaddingValue
         SceneResult(current, art, padding, { close() }, { move(SceneRun(episode)) })
         return
     }
-    key(current.seed, node.id, replay) {
+    val token = remember(current, node.id, replay) { Any() }
+    val running = resumed && !paused && !leaving
+    fun advance() {
+        if (current !== run || !running || paused || !resumed || leaving) return
+        if (replayCue) {
+            narrator?.stop()
+            replayCue = false
+        } else move(current.advance())
+    }
+    val automatic = sceneCanAdvance(resumed, paused, still, exploration) && node.hint == null
+    val (clock, speaking) = key(current.seed, node.id, replay, video?.failed) {
         val clock = rememberSaveable(saver = Saver<ForegroundLearningClock, Long>({ it.totalMillis() },
             { ForegroundLearningClock(it, SystemClock::elapsedRealtime) })) {
             ForegroundLearningClock(0L, SystemClock::elapsedRealtime)
@@ -139,55 +157,61 @@ internal fun ScenePlayer(initial: SceneRun, art: SceneArt, padding: PaddingValue
                     if (!paused) clock.resume()
                 } else if (event == Lifecycle.Event.ON_PAUSE) {
                     resumed = false
+                    video?.pause()
                     clock.pause()
-                    narrator.stop()
+                    narrator?.stop()
                 }
             }
             lifecycle.addObserver(observer)
             onDispose { lifecycle.removeObserver(observer); clock.pause() }
         }
-        val running = resumed && !paused && !leaving
-        DisposableEffect(narrator, running, sound) {
-            if (running && sound) narrator.speakScene(node.line.text["en"], node.speaker, node.actor?.pitch ?: 1f)
-            onDispose { narrator.stop() }
-        }
-        fun advance() {
-            if (current !== run || !running || paused || !resumed || leaving) return
-            if (replayCue) {
-                narrator.stop()
-                replayCue = false
-            } else move(current.advance())
-        }
-        val automatic = sceneCanAdvance(resumed, paused, still, exploration)
-        var durationOver by remember { mutableStateOf(false) }
-        LaunchedEffect(running) {
-            val duration = node.durationMs ?: return@LaunchedEffect
-            if (running) {
-                delay((duration - clock.totalMillis()).coerceAtLeast(0))
-                durationOver = true
+        if (narrator == null && video != null) {
+            SideEffect { if (!running) video.pause() }
+            LaunchedEffect(token, running, automatic) {
+                val continuous = automatic && !replayCue && node.next != null &&
+                    episode.nodes.getValue(node.next).video is VideoFrame.Clip
+                if (running) video.play(token, node, continuous) { if (automatic) advance() }
             }
+            clock to false
+        } else {
+            val narrator = requireNotNull(narrator)
+            DisposableEffect(narrator, running, sound) {
+                if (running && sound && node.speaker.isNotEmpty()) {
+                    narrator.speakScene(node.line.text["en"], node.speaker, node.actor?.pitch ?: 1f)
+                }
+                onDispose { narrator.stop() }
+            }
+            var durationOver by remember { mutableStateOf(false) }
+            LaunchedEffect(running) {
+                val duration = node.durationMs ?: return@LaunchedEffect
+                if (running) {
+                    delay((duration - clock.totalMillis()).coerceAtLeast(0))
+                    durationOver = true
+                }
+            }
+            LaunchedEffect(automatic, durationOver) {
+                if (!automatic || !durationOver) return@LaunchedEffect
+                // A missing engine may never return its initialization callback.
+                withTimeoutOrNull(2000) { snapshotFlow { narrator.preparing }.first { !it } }
+                // Nor does every engine report that a line has ended.
+                withTimeoutOrNull(8000) { snapshotFlow { narrator.speaking }.first { !it } }
+                if (lifecycle.currentState == Lifecycle.State.RESUMED && !exploration) advance()
+            }
+            clock to (narrator.speaking || (!durationOver && (!sound ||
+                narrator.available(listOf(node.line.text["en"]), node.speaker) == false)))
         }
-        LaunchedEffect(automatic, durationOver) {
-            if (!automatic || !durationOver) return@LaunchedEffect
-            // A missing engine may never return its initialization callback.
-            withTimeoutOrNull(2000) { snapshotFlow { narrator.preparing }.first { !it } }
-            // Nor does every engine report that a line has ended.
-            withTimeoutOrNull(8000) { snapshotFlow { narrator.speaking }.first { !it } }
-            if (lifecycle.currentState == Lifecycle.State.RESUMED && !exploration) advance()
-        }
-        ScenePresentation(current, node, art, padding, still, running, clock.totalMillis(),
-            speaking = narrator.speaking || (!durationOver && (!sound || narrator.available(listOf(node.line.text["en"]), node.speaker) == false)),
-            paused = paused, sound = sound, close = ::close, toggleSound = {
-                if (sound) narrator.stop()
-                sound = !sound
-                saveSound(sound)
-            }, replay = {
-                narrator.stop()
-                replayCue = current.options.isNotEmpty() && current.cue != null
-                replay++
-            }, pause = {
-                if (!paused) { clock.pause(); narrator.stop() }
-                paused = !paused
-            }, advance = ::advance, choose = { if (current === run) move(current.choose(it)) })
     }
+    ScenePresentation(current, node, art, padding, still, running, clock.totalMillis(), speaking, video = video,
+        paused = paused, sound = sound, close = ::close, toggleSound = {
+            if (sound) narrator?.stop()
+            sound = !sound
+            saveSound(sound)
+        }, replay = {
+            narrator?.stop()
+            replayCue = current.options.isNotEmpty() && current.cue != null
+            replay++
+        }, pause = {
+            if (!paused) { clock.pause(); video?.pause(); narrator?.stop() }
+            paused = !paused
+        }, advance = ::advance, choose = { if (current === run) move(current.choose(it)) })
 }

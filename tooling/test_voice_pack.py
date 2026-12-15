@@ -61,6 +61,15 @@ class VoicePackTest(unittest.TestCase):
         self.assertIn(f"{size} audio bytes, {size + self.index.stat().st_size} bytes total", report)
         self.assertIn("A2 sentences: 1/1", self.check(self.word, dict(self.line, speaker="narrator")))
 
+    def test_video_needs_no_recordings(self):
+        scene = self.root / "scenes/movie"
+        scene.mkdir()
+        (scene / "episode.json").write_text(json.dumps({
+            "level": "A2", "assets": {"video": "scene.mp4"},
+            "nodes": [{"speaker": "pip", "text": "Hi!"}, {"text": "Pip laughs."}]
+        }))
+        self.assertIn("0/3 unique keys", self.check())
+
     def test_board_cues_use_only_the_exact_english_line_and_actor(self):
         board = self.root / "boards/post"
         board.mkdir(parents=True)

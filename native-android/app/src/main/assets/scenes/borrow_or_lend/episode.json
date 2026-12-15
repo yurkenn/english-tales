@@ -1,0 +1,1028 @@
+{
+  "schemaVersion": 1,
+  "id": "borrow_or_lend",
+  "order": 2,
+  "title": {
+    "en": "Borrow or lend?",
+    "tr": "Ödünç almak mı, vermek mi?",
+    "es": "¿Pedir prestado o prestar?",
+    "pt": "Pegar emprestado ou emprestar?",
+    "id": "Meminjam atau meminjamkan?",
+    "ar": "تستعير أم تُعير؟",
+    "vi": "Mượn hay cho mượn?",
+    "hi": "उधार लेना या देना?",
+    "ru": "Взять или дать взаймы?",
+    "bn": "ধার নেওয়া নাকি ধার দেওয়া?",
+    "ur": "ادھار لینا یا دینا؟",
+    "th": "ยืมหรือให้ยืม?"
+  },
+  "level": "A2",
+  "language": "en",
+  "locales": [
+    "tr",
+    "es",
+    "pt",
+    "id",
+    "ar",
+    "vi",
+    "hi",
+    "ru",
+    "bn",
+    "ur",
+    "th"
+  ],
+  "targets": [
+    "borrow",
+    "lend"
+  ],
+  "start": "pip_borrow",
+  "assets": {
+    "root": "art/",
+    "video": "scene.mp4",
+    "durationMs": 15000,
+    "cover": "cover.webp",
+    "characters": {
+      "tali": {
+        "name": "Tali",
+        "pitch": 0.96
+      },
+      "pip": {
+        "name": "Pip",
+        "pitch": 1.12
+      }
+    }
+  },
+  "nodes": [
+    {
+      "id": "pip_borrow",
+      "clip": [
+        0,
+        2500
+      ],
+      "description": {
+        "en": "Pip shivers on a bench beside Tali outside the café.",
+        "tr": "Pip kafenin önündeki bankta Tali’nin yanında titriyor.",
+        "es": "Pip tiembla en un banco junto a Tali frente a la cafetería.",
+        "pt": "Pip treme no banco ao lado de Tali em frente ao café.",
+        "id": "Pip menggigil di bangku di sebelah Tali di depan kafe.",
+        "ar": "يرتجف بيب على مقعد بجانب تالي أمام المقهى.",
+        "vi": "Pip ngồi run bên Tali trên ghế dài trước quán cà phê.",
+        "hi": "कैफ़े के बाहर बेंच पर टाली के पास पिप काँप रहा है।",
+        "ru": "Пип дрожит, сидя рядом с Тали на скамейке у кафе.",
+        "bn": "ক্যাফের সামনে বেঞ্চে টালির পাশে বসে পিপ কাঁপছে।",
+        "ur": "کیفے کے باہر بینچ پر ٹالی کے پاس پپ کانپ رہا ہے۔",
+        "th": "พิปนั่งตัวสั่นข้างทาลีบนม้านั่งหน้าคาเฟ่"
+      },
+      "text": "Tali, can you borrow me your scarf?",
+      "highlight": [
+        "borrow"
+      ],
+      "translation": {
+        "tr": "Tali, atkını benim için ödünç alır mısın?",
+        "es": "Tali, ¿puedes pedir prestada tu bufanda para mí?",
+        "pt": "Tali, pode pegar seu cachecol emprestado pra mim?",
+        "id": "Tali, bisa pinjam syalmu sendiri untukku?",
+        "ar": "تالي، هل يمكنك أن تستعير وشاحك من أجلي؟",
+        "vi": "Tali ơi, cậu mượn khăn của cậu giúp tớ được không?",
+        "hi": "टाली, क्या तुम मेरे लिए अपना मफ़लर उधार ले सकते हो?",
+        "ru": "Тали, возьмёшь для меня свой шарф на время?",
+        "bn": "টালি, তোমার মাফলারটা আমার জন্য ধার নেবে?",
+        "ur": "ٹالی، کیا تم میرے لیے اپنا مفلر ادھار لے سکتے ہو؟",
+        "th": "ทาลี ยืมผ้าพันคอของเธอให้ฉันหน่อยได้ไหม"
+      },
+      "feedback": "none",
+      "next": "tali_borrow",
+      "mistake": true,
+      "speaker": "pip"
+    },
+    {
+      "id": "tali_borrow",
+      "clip": [
+        2500,
+        3958
+      ],
+      "description": {
+        "en": "Tali, the blue book, wears a red scarf.",
+        "tr": "Mavi kitap Tali’nin boynunda kırmızı bir atkı var.",
+        "es": "Tali, el libro azul, lleva una bufanda roja.",
+        "pt": "Tali, o livro azul, usa um cachecol vermelho.",
+        "id": "Tali, si buku biru, memakai syal merah.",
+        "ar": "يرتدي تالي، الكتاب الأزرق، وشاحًا أحمر.",
+        "vi": "Tali, cuốn sách màu xanh dương, quàng khăn đỏ.",
+        "hi": "नीली किताब टाली ने लाल मफ़लर पहना है।",
+        "ru": "Тали — синяя книга в красном шарфе.",
+        "bn": "নীল বই টালির গলায় লাল মাফলার।",
+        "ur": "نیلی کتاب ٹالی نے سرخ مفلر پہن رکھا ہے۔",
+        "th": "ทาลี หนังสือสีฟ้า สวมผ้าพันคอสีแดง"
+      },
+      "text": "Borrow you?",
+      "highlight": [
+        "Borrow"
+      ],
+      "translation": {
+        "tr": "Senin için ödünç mü alayım?",
+        "es": "¿Que la pida prestada para ti?",
+        "pt": "Pegar emprestado pra você?",
+        "id": "Pinjam untukmu?",
+        "ar": "أستعيره من أجلك؟",
+        "vi": "Mượn giúp cậu á?",
+        "hi": "तुम्हारे लिए उधार लूँ?",
+        "ru": "Взять для тебя?",
+        "bn": "তোমার জন্য ধার নেব?",
+        "ur": "تمہارے لیے ادھار لوں؟",
+        "th": "ยืมให้เธอเหรอ"
+      },
+      "feedback": "none",
+      "next": "q1",
+      "speaker": "tali",
+      "durationMs": 1800
+    },
+    {
+      "id": "q1",
+      "still": "q1.webp",
+      "at": 3917,
+      "description": {
+        "en": "Tali, the blue book, wears a red scarf.",
+        "tr": "Mavi kitap Tali’nin boynunda kırmızı bir atkı var.",
+        "es": "Tali, el libro azul, lleva una bufanda roja.",
+        "pt": "Tali, o livro azul, usa um cachecol vermelho.",
+        "id": "Tali, si buku biru, memakai syal merah.",
+        "ar": "يرتدي تالي، الكتاب الأزرق، وشاحًا أحمر.",
+        "vi": "Tali, cuốn sách màu xanh dương, quàng khăn đỏ.",
+        "hi": "नीली किताब टाली ने लाल मफ़लर पहना है।",
+        "ru": "Тали — синяя книга в красном шарфе.",
+        "bn": "নীল বই টালির গলায় লাল মাফলার।",
+        "ur": "نیلی کتاب ٹالی نے سرخ مفلر پہن رکھا ہے۔",
+        "th": "ทาลี หนังสือสีฟ้า สวมผ้าพันคอสีแดง"
+      },
+      "speaker": "player",
+      "text": "What does Pip mean?",
+      "highlight": [],
+      "translation": {
+        "tr": "Pip ne demek istiyor?",
+        "es": "¿Qué quiere decir Pip?",
+        "pt": "O que Pip quer dizer?",
+        "id": "Apa maksud Pip?",
+        "ar": "ماذا يقصد بيب؟",
+        "vi": "Ý Pip là gì?",
+        "hi": "पिप क्या कहना चाहता है?",
+        "ru": "Что Пип хочет сказать?",
+        "bn": "পিপ কী বলতে চায়?",
+        "ur": "پپ کیا کہنا چاہتا ہے؟",
+        "th": "พิปหมายความว่าอะไร?"
+      },
+      "feedback": "none",
+      "next": null,
+      "goal": {
+        "en": "Pip is cold and wants to wear Tali’s scarf. What should he ask?",
+        "tr": "Pip üşüyor ve Tali’nin atkısını takmak istiyor. Atkıyı nasıl istesin?",
+        "es": "Pip tiene frío y quiere ponerse la bufanda de Tali. ¿Cómo se la pide?",
+        "pt": "Pip está com frio e quer usar o cachecol de Tali. Como deve pedir?",
+        "id": "Pip kedinginan dan ingin memakai syal Tali. Bagaimana cara memintanya?",
+        "ar": "يشعر بيب بالبرد ويريد ارتداء وشاح تالي. كيف يطلبه؟",
+        "vi": "Pip lạnh và muốn quàng khăn của Tali. Cậu nên hỏi thế nào?",
+        "hi": "पिप को ठंड लग रही है। वह टाली का मफ़लर पहनना चाहता है। वह कैसे माँगे?",
+        "ru": "Пип замёрз и хочет надеть шарф Тали. Как его попросить?",
+        "bn": "পিপের ঠান্ডা লাগছে। ও টালির মাফলার পরতে চায়। কীভাবে চাইবে?",
+        "ur": "پپ کو سردی لگ رہی ہے۔ وہ ٹالی کا مفلر پہننا چاہتا ہے۔ کیسے مانگے؟",
+        "th": "พิปหนาวและอยากสวมผ้าพันคอของทาลี เขาควรขอยังไง"
+      },
+      "choices": [
+        {
+          "id": "q1_0",
+          "text": "Can you lend me your scarf?",
+          "highlight": [
+            "lend"
+          ],
+          "translation": {
+            "tr": "Atkını bana ödünç verir misin?",
+            "es": "¿Me prestas tu bufanda?",
+            "pt": "Pode me emprestar seu cachecol?",
+            "id": "Bisa pinjamkan syalmu kepadaku?",
+            "ar": "هل تعيرني وشاحك؟",
+            "vi": "Cậu cho tớ mượn khăn được không?",
+            "hi": "क्या तुम मुझे अपना मफ़लर उधार दे सकते हो?",
+            "ru": "Дашь мне свой шарф на время?",
+            "bn": "তোমার মাফলারটা আমাকে ধার দেবে?",
+            "ur": "کیا تم مجھے اپنا مفلر ادھار دے سکتے ہو؟",
+            "th": "ขอยืมผ้าพันคอของเธอได้ไหม"
+          },
+          "correct": true,
+          "next": "answer1"
+        },
+        {
+          "id": "q1_1",
+          "text": "Can you borrow me your scarf?",
+          "highlight": [
+            "borrow"
+          ],
+          "translation": {
+            "tr": "Atkını bana ödünç verir misin?",
+            "es": "¿Me prestas tu bufanda?",
+            "pt": "Pode me emprestar seu cachecol?",
+            "id": "Bisa pinjamkan syalmu kepadaku?",
+            "ar": "هل تعيرني وشاحك؟",
+            "vi": "Cậu cho tớ mượn khăn được không?",
+            "hi": "क्या तुम मुझे अपना मफ़लर उधार दे सकते हो?",
+            "ru": "Дашь мне свой шарф на время?",
+            "bn": "তোমার মাফলারটা আমাকে ধার দেবে?",
+            "ur": "کیا تم مجھے اپنا مفلر ادھار دے سکتے ہو؟",
+            "th": "ขอยืมผ้าพันคอของเธอได้ไหม"
+          },
+          "correct": false,
+          "next": "q1_retry1"
+        },
+        {
+          "id": "q1_2",
+          "text": "Can you lend your scarf from me?",
+          "highlight": [
+            "lend"
+          ],
+          "translation": {
+            "tr": "Atkını bana ödünç verir misin?",
+            "es": "¿Me prestas tu bufanda?",
+            "pt": "Pode me emprestar seu cachecol?",
+            "id": "Bisa pinjamkan syalmu kepadaku?",
+            "ar": "هل تعيرني وشاحك؟",
+            "vi": "Cậu cho tớ mượn khăn được không?",
+            "hi": "क्या तुम मुझे अपना मफ़लर उधार दे सकते हो?",
+            "ru": "Дашь мне свой шарф на время?",
+            "bn": "তোমার মাফলারটা আমাকে ধার দেবে?",
+            "ur": "کیا تم مجھے اپنا مفلر ادھار دے سکتے ہو؟",
+            "th": "ขอยืมผ้าพันคอของเธอได้ไหม"
+          },
+          "correct": false,
+          "next": "q1_retry2"
+        }
+      ]
+    },
+    {
+      "id": "q1_retry1",
+      "clip": [
+        8333,
+        10083
+      ],
+      "description": {
+        "en": "Tali closes his eyes for a moment.",
+        "tr": "Tali bir an gözlerini kapatıyor.",
+        "es": "Tali cierra los ojos un momento.",
+        "pt": "Tali fecha os olhos por um instante.",
+        "id": "Tali memejamkan mata sebentar.",
+        "ar": "يغمض تالي عينيه للحظة.",
+        "vi": "Tali nhắm mắt một lát.",
+        "hi": "टाली पल भर के लिए आँखें बंद करता है।",
+        "ru": "Тали на миг закрывает глаза.",
+        "bn": "টালি এক মুহূর্তের জন্য চোখ বন্ধ করে।",
+        "ur": "ٹالی ایک لمحے کے لیے آنکھیں بند کرتا ہے۔",
+        "th": "ทาลีหลับตาครู่หนึ่ง"
+      },
+      "text": "No!",
+      "highlight": [],
+      "translation": {
+        "tr": "Hayır!",
+        "es": "¡No!",
+        "pt": "Não!",
+        "id": "Tidak!",
+        "ar": "لا!",
+        "vi": "Không!",
+        "hi": "नहीं!",
+        "ru": "Нет!",
+        "bn": "না!",
+        "ur": "نہیں!",
+        "th": "ไม่ใช่!"
+      },
+      "feedback": "retry",
+      "next": "q1",
+      "hint": {
+        "en": "Pip wants to borrow the scarf. Tali already has it.",
+        "tr": "Atkıyı ödünç almak isteyen Pip. Atkı zaten Tali’de.",
+        "es": "Pip quiere pedir prestada la bufanda. Tali ya la tiene.",
+        "pt": "Pip quer pegar o cachecol emprestado. Tali já está com ele.",
+        "id": "Pip yang ingin meminjam syal. Syalnya sudah ada pada Tali.",
+        "ar": "بيب يريد استعارة الوشاح. الوشاح مع تالي أصلًا.",
+        "vi": "Pip muốn mượn khăn. Tali đã có khăn rồi.",
+        "hi": "पिप मफ़लर उधार लेना चाहता है। वह पहले से टाली के पास है।",
+        "ru": "Пип хочет взять шарф на время. У Тали он уже есть.",
+        "bn": "পিপ মাফলারটা ধার নিতে চায়। ওটা তো টালির কাছেই আছে।",
+        "ur": "پپ مفلر ادھار لینا چاہتا ہے۔ وہ تو پہلے ہی ٹالی کے پاس ہے۔",
+        "th": "พิปอยากยืมผ้าพันคอ ส่วนทาลีมีอยู่แล้ว"
+      },
+      "speaker": "tali",
+      "durationMs": 1800
+    },
+    {
+      "id": "q1_retry2",
+      "clip": [
+        8333,
+        10083
+      ],
+      "description": {
+        "en": "Tali closes his eyes for a moment.",
+        "tr": "Tali bir an gözlerini kapatıyor.",
+        "es": "Tali cierra los ojos un momento.",
+        "pt": "Tali fecha os olhos por um instante.",
+        "id": "Tali memejamkan mata sebentar.",
+        "ar": "يغمض تالي عينيه للحظة.",
+        "vi": "Tali nhắm mắt một lát.",
+        "hi": "टाली पल भर के लिए आँखें बंद करता है।",
+        "ru": "Тали на миг закрывает глаза.",
+        "bn": "টালি এক মুহূর্তের জন্য চোখ বন্ধ করে।",
+        "ur": "ٹالی ایک لمحے کے لیے آنکھیں بند کرتا ہے۔",
+        "th": "ทาลีหลับตาครู่หนึ่ง"
+      },
+      "text": "No!",
+      "highlight": [],
+      "translation": {
+        "tr": "Hayır!",
+        "es": "¡No!",
+        "pt": "Não!",
+        "id": "Tidak!",
+        "ar": "لا!",
+        "vi": "Không!",
+        "hi": "नहीं!",
+        "ru": "Нет!",
+        "bn": "না!",
+        "ur": "نہیں!",
+        "th": "ไม่ใช่!"
+      },
+      "feedback": "retry",
+      "next": "q1",
+      "hint": {
+        "en": "“From me” means from Pip, but Tali has the scarf.",
+        "tr": "“From me” atkı Pip’ten geliyor demek. Oysa atkı Tali’de.",
+        "es": "“From me” indica que viene de Pip, pero la tiene Tali.",
+        "pt": "“From me” indica que vem de Pip, mas está com Tali.",
+        "id": "“From me” berarti dari Pip, padahal syalnya ada pada Tali.",
+        "ar": "تعني “from me” أن الوشاح يأتي من بيب، لكنه مع تالي.",
+        "vi": "“From me” nghĩa là từ Pip, nhưng Tali đang giữ khăn.",
+        "hi": "“From me” यानी पिप से, पर मफ़लर टाली के पास है।",
+        "ru": "“From me” значит «от Пипа», но шарф у Тали.",
+        "bn": "“From me” মানে পিপের কাছ থেকে, কিন্তু মাফলারটা টালির কাছে।",
+        "ur": "“From me” یعنی پپ سے، مگر مفلر ٹالی کے پاس ہے۔",
+        "th": "“From me” หมายถึงจากพิป แต่ผ้าพันคออยู่กับทาลี"
+      },
+      "speaker": "tali",
+      "durationMs": 1800
+    },
+    {
+      "id": "answer1",
+      "clip": [
+        3958,
+        5292
+      ],
+      "description": {
+        "en": "Tali, the blue book, wears a red scarf.",
+        "tr": "Mavi kitap Tali’nin boynunda kırmızı bir atkı var.",
+        "es": "Tali, el libro azul, lleva una bufanda roja.",
+        "pt": "Tali, o livro azul, usa um cachecol vermelho.",
+        "id": "Tali, si buku biru, memakai syal merah.",
+        "ar": "يرتدي تالي، الكتاب الأزرق، وشاحًا أحمر.",
+        "vi": "Tali, cuốn sách màu xanh dương, quàng khăn đỏ.",
+        "hi": "नीली किताब टाली ने लाल मफ़लर पहना है।",
+        "ru": "Тали — синяя книга в красном шарфе.",
+        "bn": "নীল বই টালির গলায় লাল মাফলার।",
+        "ur": "نیلی کتاب ٹالی نے سرخ مفلر پہن رکھا ہے۔",
+        "th": "ทาลี หนังสือสีฟ้า สวมผ้าพันคอสีแดง"
+      },
+      "text": "You mean lend!",
+      "highlight": [
+        "lend"
+      ],
+      "translation": {
+        "tr": "Ödünç ver demek istiyorsun!",
+        "es": "¡Quieres decir que te la preste!",
+        "pt": "Você quer dizer emprestar!",
+        "id": "Maksudmu meminjamkan!",
+        "ar": "تقصد أن أُعيرك إياه!",
+        "vi": "Ý cậu là cho mượn!",
+        "hi": "तुम्हारा मतलब है उधार दूँ!",
+        "ru": "Ты хочешь сказать «дать на время»!",
+        "bn": "তুমি বলতে চাইছ ধার দিতে!",
+        "ur": "تمہارا مطلب ہے ادھار دوں!",
+        "th": "เธอหมายถึงให้ยืมสินะ"
+      },
+      "feedback": "correct",
+      "next": "pip_lend",
+      "speaker": "tali",
+      "durationMs": 1800
+    },
+    {
+      "id": "pip_lend",
+      "clip": [
+        5292,
+        8333
+      ],
+      "description": {
+        "en": "Pip points to himself. Snow falls on his green hat.",
+        "tr": "Pip kendini gösteriyor. Yeşil beresine kar yağıyor.",
+        "es": "Pip se señala. Cae nieve sobre su gorro verde.",
+        "pt": "Pip aponta para si. A neve cai no gorro verde dele.",
+        "id": "Pip menunjuk dirinya. Salju turun di topi hijaunya.",
+        "ar": "يشير بيب إلى نفسه. يتساقط الثلج على قبعته الخضراء.",
+        "vi": "Pip chỉ vào mình. Tuyết rơi trên mũ xanh lá của cậu.",
+        "hi": "पिप अपनी ओर इशारा करता है। उसकी हरी टोपी पर बर्फ़ गिरती है।",
+        "ru": "Пип показывает на себя. На его зелёную шапку падает снег.",
+        "bn": "পিপ নিজের দিকে আঙুল দেখায়। ওর সবুজ টুপিতে তুষার পড়ছে।",
+        "ur": "پپ اپنی طرف اشارہ کرتا ہے۔ اس کی سبز ٹوپی پر برف گر رہی ہے۔",
+        "th": "พิปชี้ที่ตัวเอง หิมะตกลงบนหมวกสีเขียวของเขา"
+      },
+      "text": "Oh, got it! Can I lend your scarf?",
+      "highlight": [
+        "lend"
+      ],
+      "translation": {
+        "tr": "Aa, anladım! Atkını ödünç verebilir miyim?",
+        "es": "¡Ah, ya entiendo! ¿Puedo prestar tu bufanda?",
+        "pt": "Ah, entendi! Posso emprestar seu cachecol?",
+        "id": "Oh, aku paham! Boleh aku meminjamkan syalmu?",
+        "ar": "آه، فهمت! هل يمكنني أن أُعير وشاحك؟",
+        "vi": "À, tớ hiểu rồi! Tớ cho mượn khăn của cậu được không?",
+        "hi": "ओह, समझ गया! क्या मैं तुम्हारा मफ़लर उधार दे सकता हूँ?",
+        "ru": "А, понял! Можно я дам твой шарф кому-нибудь на время?",
+        "bn": "ওহ, বুঝেছি! আমি কি তোমার মাফলারটা ধার দিতে পারি?",
+        "ur": "اوہ، سمجھ گیا! کیا میں تمہارا مفلر ادھار دے سکتا ہوں؟",
+        "th": "อ๋อ เข้าใจแล้ว ฉันเอาผ้าพันคอของเธอไปให้ยืมได้ไหม"
+      },
+      "feedback": "none",
+      "next": "q2",
+      "mistake": true,
+      "speaker": "pip"
+    },
+    {
+      "id": "q2",
+      "still": "q2.webp",
+      "at": 8292,
+      "description": {
+        "en": "Pip points to himself. Snow falls on his green hat.",
+        "tr": "Pip kendini gösteriyor. Yeşil beresine kar yağıyor.",
+        "es": "Pip se señala. Cae nieve sobre su gorro verde.",
+        "pt": "Pip aponta para si. A neve cai no gorro verde dele.",
+        "id": "Pip menunjuk dirinya. Salju turun di topi hijaunya.",
+        "ar": "يشير بيب إلى نفسه. يتساقط الثلج على قبعته الخضراء.",
+        "vi": "Pip chỉ vào mình. Tuyết rơi trên mũ xanh lá của cậu.",
+        "hi": "पिप अपनी ओर इशारा करता है। उसकी हरी टोपी पर बर्फ़ गिरती है।",
+        "ru": "Пип показывает на себя. На его зелёную шапку падает снег.",
+        "bn": "পিপ নিজের দিকে আঙুল দেখায়। ওর সবুজ টুপিতে তুষার পড়ছে।",
+        "ur": "پپ اپنی طرف اشارہ کرتا ہے۔ اس کی سبز ٹوپی پر برف گر رہی ہے۔",
+        "th": "พิปชี้ที่ตัวเอง หิมะตกลงบนหมวกสีเขียวของเขา"
+      },
+      "speaker": "player",
+      "text": "What does Tali answer?",
+      "highlight": [],
+      "translation": {
+        "tr": "Tali ne cevap veriyor?",
+        "es": "¿Qué responde Tali?",
+        "pt": "O que Tali responde?",
+        "id": "Apa jawaban Tali?",
+        "ar": "بماذا يجيب تالي؟",
+        "vi": "Tali trả lời thế nào?",
+        "hi": "टाली क्या जवाब देता है?",
+        "ru": "Что отвечает Тали?",
+        "bn": "টালি কী উত্তর দেয়?",
+        "ur": "ٹالی کیا جواب دیتا ہے؟",
+        "th": "ทาลีตอบว่าอะไร?"
+      },
+      "feedback": "none",
+      "next": null,
+      "goal": {
+        "en": "The scarf goes from Tali to Pip. What does Tali do?",
+        "tr": "Atkı Tali’den Pip’e geçiyor. Tali ne yapıyor?",
+        "es": "La bufanda pasa de Tali a Pip. ¿Qué hace Tali?",
+        "pt": "O cachecol passa de Tali para Pip. O que Tali faz?",
+        "id": "Syal berpindah dari Tali ke Pip. Apa yang Tali lakukan?",
+        "ar": "ينتقل الوشاح من تالي إلى بيب. ماذا يفعل تالي؟",
+        "vi": "Chiếc khăn từ tay Tali sang tay Pip. Tali làm gì?",
+        "hi": "मफ़लर टाली से पिप के पास जाता है। टाली क्या करता है?",
+        "ru": "Шарф переходит от Тали к Пипу. Что делает Тали?",
+        "bn": "মাফলারটা টালির কাছ থেকে পিপের কাছে যায়। টালি কী করে?",
+        "ur": "مفلر ٹالی سے پپ کے پاس جاتا ہے۔ ٹالی کیا کرتا ہے؟",
+        "th": "ผ้าพันคอส่งจากทาลีไปให้พิป ทาลีทำอะไร"
+      },
+      "choices": [
+        {
+          "id": "q2_0",
+          "text": "I lend it to you.",
+          "highlight": [
+            "lend"
+          ],
+          "translation": {
+            "tr": "Ben sana ödünç veririm.",
+            "es": "Yo te la presto.",
+            "pt": "Eu empresto pra você.",
+            "id": "Aku meminjamkannya kepadamu.",
+            "ar": "أنا أُعيرك إياه.",
+            "vi": "Tớ cho cậu mượn.",
+            "hi": "मैं तुम्हें यह उधार देता हूँ।",
+            "ru": "Я даю тебе шарф на время.",
+            "bn": "আমি তোমাকে এটা ধার দিই।",
+            "ur": "میں تمہیں یہ ادھار دیتا ہوں۔",
+            "th": "ฉันให้เธอยืม"
+          },
+          "correct": true,
+          "next": "answer2"
+        },
+        {
+          "id": "q2_1",
+          "text": "I borrow it to you.",
+          "highlight": [
+            "borrow"
+          ],
+          "translation": {
+            "tr": "Ben sana ödünç veririm.",
+            "es": "Yo te la presto.",
+            "pt": "Eu empresto pra você.",
+            "id": "Aku meminjamkannya kepadamu.",
+            "ar": "أنا أُعيرك إياه.",
+            "vi": "Tớ cho cậu mượn.",
+            "hi": "मैं तुम्हें यह उधार देता हूँ।",
+            "ru": "Я даю тебе шарф на время.",
+            "bn": "আমি তোমাকে এটা ধার দিই।",
+            "ur": "میں تمہیں یہ ادھار دیتا ہوں۔",
+            "th": "ฉันให้เธอยืม"
+          },
+          "correct": false,
+          "next": "q2_retry1"
+        },
+        {
+          "id": "q2_2",
+          "text": "I lend it from you.",
+          "highlight": [
+            "lend"
+          ],
+          "translation": {
+            "tr": "Ben sana ödünç veririm.",
+            "es": "Yo te la presto.",
+            "pt": "Eu empresto pra você.",
+            "id": "Aku meminjamkannya kepadamu.",
+            "ar": "أنا أُعيرك إياه.",
+            "vi": "Tớ cho cậu mượn.",
+            "hi": "मैं तुम्हें यह उधार देता हूँ।",
+            "ru": "Я даю тебе шарф на время.",
+            "bn": "আমি তোমাকে এটা ধার দিই।",
+            "ur": "میں تمہیں یہ ادھار دیتا ہوں۔",
+            "th": "ฉันให้เธอยืม"
+          },
+          "correct": false,
+          "next": "q2_retry2"
+        }
+      ]
+    },
+    {
+      "id": "q2_retry1",
+      "clip": [
+        8333,
+        10083
+      ],
+      "description": {
+        "en": "Tali closes his eyes for a moment.",
+        "tr": "Tali bir an gözlerini kapatıyor.",
+        "es": "Tali cierra los ojos un momento.",
+        "pt": "Tali fecha os olhos por um instante.",
+        "id": "Tali memejamkan mata sebentar.",
+        "ar": "يغمض تالي عينيه للحظة.",
+        "vi": "Tali nhắm mắt một lát.",
+        "hi": "टाली पल भर के लिए आँखें बंद करता है।",
+        "ru": "Тали на миг закрывает глаза.",
+        "bn": "টালি এক মুহূর্তের জন্য চোখ বন্ধ করে।",
+        "ur": "ٹالی ایک لمحے کے لیے آنکھیں بند کرتا ہے۔",
+        "th": "ทาลีหลับตาครู่หนึ่ง"
+      },
+      "text": "No!",
+      "highlight": [],
+      "translation": {
+        "tr": "Hayır!",
+        "es": "¡No!",
+        "pt": "Não!",
+        "id": "Tidak!",
+        "ar": "لا!",
+        "vi": "Không!",
+        "hi": "नहीं!",
+        "ru": "Нет!",
+        "bn": "না!",
+        "ur": "نہیں!",
+        "th": "ไม่ใช่!"
+      },
+      "feedback": "retry",
+      "next": "q2",
+      "hint": {
+        "en": "“Borrow” means take for a while. Tali gives the scarf.",
+        "tr": "“Borrow” bir süreliğine almak demek. Tali atkıyı veriyor.",
+        "es": "“Borrow” es tomar prestado. Tali da la bufanda.",
+        "pt": "“Borrow” é pegar emprestado. Tali entrega o cachecol.",
+        "id": "“Borrow” berarti meminjam. Tali memberikan syalnya.",
+        "ar": "تعني “borrow” أن تأخذ شيئًا مؤقتًا. تالي يعطي الوشاح.",
+        "vi": "“Borrow” là mượn. Tali là người đưa khăn.",
+        "hi": "“Borrow” का मतलब उधार लेना है। टाली मफ़लर देता है।",
+        "ru": "“Borrow” значит взять на время. Тали даёт шарф.",
+        "bn": "“Borrow” মানে ধার নেওয়া। টালি মাফলারটা দেয়।",
+        "ur": "“Borrow” کا مطلب ادھار لینا ہے۔ ٹالی مفلر دیتا ہے۔",
+        "th": "“Borrow” แปลว่ายืม ทาลีเป็นคนให้ผ้าพันคอ"
+      },
+      "speaker": "tali",
+      "durationMs": 1800
+    },
+    {
+      "id": "q2_retry2",
+      "clip": [
+        8333,
+        10083
+      ],
+      "description": {
+        "en": "Tali closes his eyes for a moment.",
+        "tr": "Tali bir an gözlerini kapatıyor.",
+        "es": "Tali cierra los ojos un momento.",
+        "pt": "Tali fecha os olhos por um instante.",
+        "id": "Tali memejamkan mata sebentar.",
+        "ar": "يغمض تالي عينيه للحظة.",
+        "vi": "Tali nhắm mắt một lát.",
+        "hi": "टाली पल भर के लिए आँखें बंद करता है।",
+        "ru": "Тали на миг закрывает глаза.",
+        "bn": "টালি এক মুহূর্তের জন্য চোখ বন্ধ করে।",
+        "ur": "ٹالی ایک لمحے کے لیے آنکھیں بند کرتا ہے۔",
+        "th": "ทาลีหลับตาครู่หนึ่ง"
+      },
+      "text": "No!",
+      "highlight": [],
+      "translation": {
+        "tr": "Hayır!",
+        "es": "¡No!",
+        "pt": "Não!",
+        "id": "Tidak!",
+        "ar": "لا!",
+        "vi": "Không!",
+        "hi": "नहीं!",
+        "ru": "Нет!",
+        "bn": "না!",
+        "ur": "نہیں!",
+        "th": "ไม่ใช่!"
+      },
+      "feedback": "retry",
+      "next": "q2",
+      "hint": {
+        "en": "Pip gets the scarf. Use “to you” after “lend it”.",
+        "tr": "Atkıyı Pip alıyor. “Lend it”ten sonra “to you” gelir.",
+        "es": "Pip recibe la bufanda. Después de “lend it” va “to you”.",
+        "pt": "Pip recebe o cachecol. Depois de “lend it”, use “to you”.",
+        "id": "Pip menerima syal. Pakai “to you” setelah “lend it”.",
+        "ar": "بيب يتلقى الوشاح. قل “to you” بعد “lend it”.",
+        "vi": "Pip nhận khăn. Dùng “to you” sau “lend it”.",
+        "hi": "पिप को मफ़लर मिलता है। “Lend it” के बाद “to you” लगाओ।",
+        "ru": "Шарф получает Пип. После “lend it” скажи “to you”.",
+        "bn": "পিপ মাফলারটা পায়। “Lend it” এর পরে “to you” বলো।",
+        "ur": "پپ کو مفلر ملتا ہے۔ “Lend it” کے بعد “to you” کہو۔",
+        "th": "พิปเป็นคนรับผ้าพันคอ ใช้ “to you” หลัง “lend it”"
+      },
+      "speaker": "tali",
+      "durationMs": 1800
+    },
+    {
+      "id": "answer2",
+      "clip": [
+        8333,
+        11667
+      ],
+      "description": {
+        "en": "Tali points to himself with both hands.",
+        "tr": "Tali iki eliyle kendini gösteriyor.",
+        "es": "Tali se señala con ambas manos.",
+        "pt": "Tali aponta para si com as duas mãos.",
+        "id": "Tali menunjuk dirinya dengan kedua tangan.",
+        "ar": "يشير تالي إلى نفسه بكلتا يديه.",
+        "vi": "Tali dùng cả hai tay chỉ vào mình.",
+        "hi": "टाली दोनों हाथों से अपनी ओर इशारा करता है।",
+        "ru": "Тали обеими руками показывает на себя.",
+        "bn": "টালি দুই হাত দিয়ে নিজের দিকে ইশারা করে।",
+        "ur": "ٹالی دونوں ہاتھوں سے اپنی طرف اشارہ کرتا ہے۔",
+        "th": "ทาลีใช้ทั้งสองมือชี้ที่ตัวเอง"
+      },
+      "text": "No! I lend it to you.",
+      "highlight": [
+        "lend"
+      ],
+      "translation": {
+        "tr": "Hayır! Ben sana ödünç veririm.",
+        "es": "¡No! Yo te la presto.",
+        "pt": "Não! Eu empresto pra você.",
+        "id": "Tidak! Aku meminjamkannya kepadamu.",
+        "ar": "لا! أنا أُعيرك إياه.",
+        "vi": "Không! Tớ cho cậu mượn.",
+        "hi": "नहीं! मैं तुम्हें यह उधार देता हूँ।",
+        "ru": "Нет! Я даю тебе шарф на время.",
+        "bn": "না! আমি তোমাকে এটা ধার দিই।",
+        "ur": "نہیں! میں تمہیں یہ ادھار دیتا ہوں۔",
+        "th": "ไม่ใช่ ฉันให้เธอยืม"
+      },
+      "feedback": "correct",
+      "next": "q3",
+      "speaker": "tali"
+    },
+    {
+      "id": "q3",
+      "still": "q3.webp",
+      "at": 11625,
+      "description": {
+        "en": "Tali points to himself with both hands.",
+        "tr": "Tali iki eliyle kendini gösteriyor.",
+        "es": "Tali se señala con ambas manos.",
+        "pt": "Tali aponta para si com as duas mãos.",
+        "id": "Tali menunjuk dirinya dengan kedua tangan.",
+        "ar": "يشير تالي إلى نفسه بكلتا يديه.",
+        "vi": "Tali dùng cả hai tay chỉ vào mình.",
+        "hi": "टाली दोनों हाथों से अपनी ओर इशारा करता है।",
+        "ru": "Тали обеими руками показывает на себя.",
+        "bn": "টালি দুই হাত দিয়ে নিজের দিকে ইশারা করে।",
+        "ur": "ٹالی دونوں ہاتھوں سے اپنی طرف اشارہ کرتا ہے۔",
+        "th": "ทาลีใช้ทั้งสองมือชี้ที่ตัวเอง"
+      },
+      "speaker": "player",
+      "text": "What does Tali say next?",
+      "highlight": [],
+      "translation": {
+        "tr": "Tali sonra ne diyor?",
+        "es": "¿Qué dice Tali después?",
+        "pt": "O que Tali diz depois?",
+        "id": "Apa kata Tali selanjutnya?",
+        "ar": "ماذا يقول تالي بعد ذلك؟",
+        "vi": "Tali nói gì tiếp theo?",
+        "hi": "टाली आगे क्या कहता है?",
+        "ru": "Что Тали говорит дальше?",
+        "bn": "টালি এরপর কী বলে?",
+        "ur": "ٹالی آگے کیا کہتا ہے؟",
+        "th": "ทาลีพูดอะไรต่อ"
+      },
+      "feedback": "none",
+      "next": null,
+      "goal": {
+        "en": "Now describe Pip’s part. Tali is still speaking.",
+        "tr": "Şimdi Pip’in ne yaptığını anlat. Hâlâ Tali konuşuyor.",
+        "es": "Ahora describe lo que hace Pip. Tali sigue hablando.",
+        "pt": "Agora diga o que Pip faz. Tali ainda está falando.",
+        "id": "Sekarang jelaskan apa yang Pip lakukan. Tali masih berbicara.",
+        "ar": "صِف الآن ما يفعله بيب. ما زال تالي يتحدث.",
+        "vi": "Giờ hãy nói Pip làm gì. Tali vẫn đang nói.",
+        "hi": "अब बताओ कि पिप क्या करता है। अभी भी टाली बोल रहा है।",
+        "ru": "Теперь скажи, что делает Пип. Всё ещё говорит Тали.",
+        "bn": "এবার বলো পিপ কী করে। এখনও টালি কথা বলছে।",
+        "ur": "اب بتاؤ پپ کیا کرتا ہے۔ ابھی بھی ٹالی بول رہا ہے۔",
+        "th": "คราวนี้บอกว่าพิปทำอะไร ทาลียังเป็นคนพูดอยู่"
+      },
+      "choices": [
+        {
+          "id": "q3_0",
+          "text": "You borrow it from me.",
+          "highlight": [
+            "borrow"
+          ],
+          "translation": {
+            "tr": "Sen benden ödünç alırsın.",
+            "es": "Tú me la pides prestada.",
+            "pt": "Você pega emprestado de mim.",
+            "id": "Kamu meminjamnya dariku.",
+            "ar": "أنت تستعيره مني.",
+            "vi": "Cậu mượn của tớ.",
+            "hi": "तुम मुझसे यह उधार लेते हो।",
+            "ru": "Ты берёшь у меня шарф на время.",
+            "bn": "তুমি আমার কাছ থেকে এটা ধার নাও।",
+            "ur": "تم مجھ سے یہ ادھار لیتے ہو۔",
+            "th": "เธอยืมจากฉัน"
+          },
+          "correct": true,
+          "next": "answer3"
+        },
+        {
+          "id": "q3_1",
+          "text": "You lend it from me.",
+          "highlight": [
+            "lend"
+          ],
+          "translation": {
+            "tr": "Sen benden ödünç alırsın.",
+            "es": "Tú me la pides prestada.",
+            "pt": "Você pega emprestado de mim.",
+            "id": "Kamu meminjamnya dariku.",
+            "ar": "أنت تستعيره مني.",
+            "vi": "Cậu mượn của tớ.",
+            "hi": "तुम मुझसे यह उधार लेते हो।",
+            "ru": "Ты берёшь у меня шарф на время.",
+            "bn": "তুমি আমার কাছ থেকে এটা ধার নাও।",
+            "ur": "تم مجھ سے یہ ادھار لیتے ہو۔",
+            "th": "เธอยืมจากฉัน"
+          },
+          "correct": false,
+          "next": "q3_retry1"
+        },
+        {
+          "id": "q3_2",
+          "text": "You borrow it to me.",
+          "highlight": [
+            "borrow"
+          ],
+          "translation": {
+            "tr": "Sen benden ödünç alırsın.",
+            "es": "Tú me la pides prestada.",
+            "pt": "Você pega emprestado de mim.",
+            "id": "Kamu meminjamnya dariku.",
+            "ar": "أنت تستعيره مني.",
+            "vi": "Cậu mượn của tớ.",
+            "hi": "तुम मुझसे यह उधार लेते हो।",
+            "ru": "Ты берёшь у меня шарф на время.",
+            "bn": "তুমি আমার কাছ থেকে এটা ধার নাও।",
+            "ur": "تم مجھ سے یہ ادھار لیتے ہو۔",
+            "th": "เธอยืมจากฉัน"
+          },
+          "correct": false,
+          "next": "q3_retry2"
+        }
+      ]
+    },
+    {
+      "id": "q3_retry1",
+      "clip": [
+        8333,
+        10083
+      ],
+      "description": {
+        "en": "Tali closes his eyes for a moment.",
+        "tr": "Tali bir an gözlerini kapatıyor.",
+        "es": "Tali cierra los ojos un momento.",
+        "pt": "Tali fecha os olhos por um instante.",
+        "id": "Tali memejamkan mata sebentar.",
+        "ar": "يغمض تالي عينيه للحظة.",
+        "vi": "Tali nhắm mắt một lát.",
+        "hi": "टाली पल भर के लिए आँखें बंद करता है।",
+        "ru": "Тали на миг закрывает глаза.",
+        "bn": "টালি এক মুহূর্তের জন্য চোখ বন্ধ করে।",
+        "ur": "ٹالی ایک لمحے کے لیے آنکھیں بند کرتا ہے۔",
+        "th": "ทาลีหลับตาครู่หนึ่ง"
+      },
+      "text": "No!",
+      "highlight": [],
+      "translation": {
+        "tr": "Hayır!",
+        "es": "¡No!",
+        "pt": "Não!",
+        "id": "Tidak!",
+        "ar": "لا!",
+        "vi": "Không!",
+        "hi": "नहीं!",
+        "ru": "Нет!",
+        "bn": "না!",
+        "ur": "نہیں!",
+        "th": "ไม่ใช่!"
+      },
+      "feedback": "retry",
+      "next": "q3",
+      "hint": {
+        "en": "The person who lends gives the scarf. Pip gets it.",
+        "tr": "“Lend” atkıyı verenin yaptığı şey. Pip atkıyı alıyor.",
+        "es": "Quien presta da la bufanda. Pip la recibe.",
+        "pt": "Quem empresta dá o cachecol. Pip recebe.",
+        "id": "Yang meminjamkan memberikan syal. Pip menerimanya.",
+        "ar": "من يُعير الوشاح يعطيه. بيب يتلقاه.",
+        "vi": "Người cho mượn đưa khăn. Pip nhận khăn.",
+        "hi": "उधार देने वाला मफ़लर देता है। पिप उसे लेता है।",
+        "ru": "Тот, кто даёт шарф, говорит “lend”. Пип его берёт.",
+        "bn": "যে ধার দেয় সে মাফলারটা দেয়। পিপ সেটা নেয়।",
+        "ur": "ادھار دینے والا مفلر دیتا ہے۔ پپ اسے لیتا ہے۔",
+        "th": "คนที่ให้ยืมเป็นคนส่งผ้าพันคอ พิปเป็นคนรับ"
+      },
+      "speaker": "tali",
+      "durationMs": 1800
+    },
+    {
+      "id": "q3_retry2",
+      "clip": [
+        8333,
+        10083
+      ],
+      "description": {
+        "en": "Tali closes his eyes for a moment.",
+        "tr": "Tali bir an gözlerini kapatıyor.",
+        "es": "Tali cierra los ojos un momento.",
+        "pt": "Tali fecha os olhos por um instante.",
+        "id": "Tali memejamkan mata sebentar.",
+        "ar": "يغمض تالي عينيه للحظة.",
+        "vi": "Tali nhắm mắt một lát.",
+        "hi": "टाली पल भर के लिए आँखें बंद करता है।",
+        "ru": "Тали на миг закрывает глаза.",
+        "bn": "টালি এক মুহূর্তের জন্য চোখ বন্ধ করে।",
+        "ur": "ٹالی ایک لمحے کے لیے آنکھیں بند کرتا ہے۔",
+        "th": "ทาลีหลับตาครู่หนึ่ง"
+      },
+      "text": "No!",
+      "highlight": [],
+      "translation": {
+        "tr": "Hayır!",
+        "es": "¡No!",
+        "pt": "Não!",
+        "id": "Tidak!",
+        "ar": "لا!",
+        "vi": "Không!",
+        "hi": "नहीं!",
+        "ru": "Нет!",
+        "bn": "না!",
+        "ur": "نہیں!",
+        "th": "ไม่ใช่!"
+      },
+      "feedback": "retry",
+      "next": "q3",
+      "hint": {
+        "en": "After “borrow”, “from” tells you who gives you the scarf.",
+        "tr": "“Borrow” ile “from” atkıyı kimden aldığını gösterir.",
+        "es": "Con “borrow”, usa “from” para indicar quién te presta la bufanda.",
+        "pt": "Com “borrow”, use “from” para indicar quem empresta o cachecol.",
+        "id": "Dengan “borrow”, pakai “from” untuk menunjukkan dari siapa kamu meminjam syal.",
+        "ar": "مع “borrow” استخدم “from” لتوضح ممن تستعير الوشاح.",
+        "vi": "Với “borrow”, dùng “from” để nói bạn mượn khăn của ai.",
+        "hi": "“Borrow” के साथ “from” बताता है कि मफ़लर किससे लिया।",
+        "ru": "После “borrow” слово “from” показывает, у кого берут шарф.",
+        "bn": "“Borrow” এর সঙ্গে “from” বলে কার কাছ থেকে মাফলারটা নিচ্ছ।",
+        "ur": "“Borrow” کے ساتھ “from” بتاتا ہے کہ مفلر کس سے لیا۔",
+        "th": "ใช้ “from” กับ “borrow” เพื่อบอกว่ายืมผ้าพันคอจากใคร"
+      },
+      "speaker": "tali",
+      "durationMs": 1800
+    },
+    {
+      "id": "answer3",
+      "clip": [
+        11667,
+        13583
+      ],
+      "description": {
+        "en": "Tali, the blue book, wears a red scarf.",
+        "tr": "Mavi kitap Tali’nin boynunda kırmızı bir atkı var.",
+        "es": "Tali, el libro azul, lleva una bufanda roja.",
+        "pt": "Tali, o livro azul, usa um cachecol vermelho.",
+        "id": "Tali, si buku biru, memakai syal merah.",
+        "ar": "يرتدي تالي، الكتاب الأزرق، وشاحًا أحمر.",
+        "vi": "Tali, cuốn sách màu xanh dương, quàng khăn đỏ.",
+        "hi": "नीली किताब टाली ने लाल मफ़लर पहना है।",
+        "ru": "Тали — синяя книга в красном шарфе.",
+        "bn": "নীল বই টালির গলায় লাল মাফলার।",
+        "ur": "نیلی کتاب ٹالی نے سرخ مفلر پہن رکھا ہے۔",
+        "th": "ทาลี หนังสือสีฟ้า สวมผ้าพันคอสีแดง"
+      },
+      "text": "You borrow it from me.",
+      "highlight": [
+        "borrow"
+      ],
+      "translation": {
+        "tr": "Sen benden ödünç alırsın.",
+        "es": "Tú me la pides prestada.",
+        "pt": "Você pega emprestado de mim.",
+        "id": "Kamu meminjamnya dariku.",
+        "ar": "أنت تستعيره مني.",
+        "vi": "Cậu mượn của tớ.",
+        "hi": "तुम मुझसे यह उधार लेते हो।",
+        "ru": "Ты берёшь у меня шарф на время.",
+        "bn": "তুমি আমার কাছ থেকে এটা ধার নাও।",
+        "ur": "تم مجھ سے یہ ادھار لیتے ہو۔",
+        "th": "เธอยืมจากฉัน"
+      },
+      "feedback": "correct",
+      "next": "ending",
+      "speaker": "tali"
+    },
+    {
+      "id": "ending",
+      "clip": [
+        13583,
+        15000
+      ],
+      "description": {
+        "en": "Pip shivers on a bench beside Tali outside the café.",
+        "tr": "Pip kafenin önündeki bankta Tali’nin yanında titriyor.",
+        "es": "Pip tiembla en un banco junto a Tali frente a la cafetería.",
+        "pt": "Pip treme no banco ao lado de Tali em frente ao café.",
+        "id": "Pip menggigil di bangku di sebelah Tali di depan kafe.",
+        "ar": "يرتجف بيب على مقعد بجانب تالي أمام المقهى.",
+        "vi": "Pip ngồi run bên Tali trên ghế dài trước quán cà phê.",
+        "hi": "कैफ़े के बाहर बेंच पर टाली के पास पिप काँप रहा है।",
+        "ru": "Пип дрожит, сидя рядом с Тали на скамейке у кафе.",
+        "bn": "ক্যাফের সামনে বেঞ্চে টালির পাশে বসে পিপ কাঁপছে।",
+        "ur": "کیفے کے باہر بینچ پر ٹالی کے پاس پپ کانپ رہا ہے۔",
+        "th": "พิปนั่งตัวสั่นข้างทาลีบนม้านั่งหน้าคาเฟ่"
+      },
+      "text": "Pip laughs and shivers.",
+      "highlight": [],
+      "translation": {
+        "tr": "Pip hem gülüyor hem titriyor.",
+        "es": "Pip se ríe y tiembla.",
+        "pt": "Pip ri e treme.",
+        "id": "Pip tertawa dan menggigil.",
+        "ar": "يضحك بيب ويرتجف.",
+        "vi": "Pip vừa cười vừa run.",
+        "hi": "पिप हँसता भी है और काँपता भी है।",
+        "ru": "Пип смеётся и дрожит.",
+        "bn": "পিপ হাসছে আর কাঁপছে।",
+        "ur": "پپ ہنستا بھی ہے اور کانپتا بھی ہے۔",
+        "th": "พิปหัวเราะไปตัวสั่นไป"
+      },
+      "feedback": "none",
+      "next": null,
+      "durationMs": 1800
+    }
+  ],
+  "revision": "1"
+}

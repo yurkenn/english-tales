@@ -28,6 +28,8 @@ def source_keys(assets):
             groups[story["level"] + " sentences"].add(("narrator", sentence["english"]))
     for path in sorted((assets / "scenes").glob("*/episode.json")):
         episode = json.loads(path.read_text(encoding="utf-8"))
+        if episode.get("assets", {}).get("video"):
+            continue
         for node in episode["nodes"]:
             groups[episode["level"] + " scenes"].add((node["speaker"], node["text"]))
     for path in sorted((assets / "boards").glob("*/round.json")):
