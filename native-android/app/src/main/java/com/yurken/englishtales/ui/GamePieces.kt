@@ -88,15 +88,17 @@ internal fun StatPill(value: String, title: String, explanation: String, label: 
     if (open) TaleDialog(title, explanation, stringResource(R.string.anladim), onConfirm = { open = false }, onDismissRequest = { open = false }, mood = MascotMood.Welcome)
 }
 
-/** A board of equal-width tiles whose neighbours share the height of the tallest one; an odd last tile keeps its column width. */
+/** A board of equal-width tiles whose neighbours (or, when [uniform], all tiles) share the height of the tallest one; an odd last tile keeps its column width. */
 @Composable
-internal fun TileBoard(columns: Int, modifier: Modifier = Modifier, gap: Dp = 12.dp, content: @Composable () -> Unit) {
+internal fun TileBoard(columns: Int, modifier: Modifier = Modifier, gap: Dp = 12.dp, uniform: Boolean = false, content: @Composable () -> Unit) {
     androidx.compose.ui.layout.Layout(content, modifier) { tiles, constraints ->
         val space = gap.roundToPx()
         val width = (constraints.maxWidth - space * (columns - 1)) / columns
         // FlowRow's fillMaxRowHeight guesses the height at a narrower width and leaves blank space, so ask each tile at its real width.
+        // A uniform board gives every row the height of the tallest tile, so no tile looks bigger than its neighbours.
+        val tallest = if (uniform) tiles.maxOfOrNull { it.maxIntrinsicHeight(width) } ?: 0 else 0
         val rows = tiles.chunked(columns).map { row ->
-            val height = row.maxOf { it.maxIntrinsicHeight(width) }
+            val height = maxOf(tallest, row.maxOf { it.maxIntrinsicHeight(width) })
             row.map { it.measure(androidx.compose.ui.unit.Constraints(width, width, height, androidx.compose.ui.unit.Constraints.Infinity)) }
         }
         val heights = rows.map { row -> row.maxOf { it.height } }

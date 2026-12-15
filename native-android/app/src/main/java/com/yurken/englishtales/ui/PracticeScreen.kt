@@ -234,7 +234,7 @@ private fun PracticeSession(snapshot: LearningSnapshot,onLessonComplete: (Int,St
             val listenReady=voice.available(listenPool.orEmpty().map {it.word})
             val dictationReady=voice.available(dictationPool.map {it.sentence})
             // The design's two-column game board: bright tiles first, quieter white ones after.
-            TileBoard(sideBySide(2),Modifier.fillMaxWidth().padding(horizontal=16.dp)) {
+            TileBoard(sideBySide(2),Modifier.fillMaxWidth().padding(horizontal=16.dp),uniform=true) {
                 ModeCard(stringResource(R.string.kelimeleri_eslestir),stringResource(R.string.ingilizce_ve_turkce_ciftleri_bul),R.drawable.game_match,GameTint.Coral,index=1) {start("match")}
                 ModeCard(stringResource(R.string.kelime_kartlari),stringResource(R.string.kelimeleri_tani_ve_dinle),R.drawable.game_cards,GameTint.Blue,index=1) {start("card")}
                 ModeCard(stringResource(R.string.ladder_mode),stringResource(R.string.ladder_subtitle),R.drawable.game_ladder,GameTint.Purple,index=2) {start("ladder")}
