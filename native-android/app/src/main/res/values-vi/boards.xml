@@ -1,5 +1,6 @@
 <resources>
     <string name="board_group">Trò chơi hoạt hình</string>
+    <string name="board_badge">Trò chơi nhỏ</string>
     <string name="board_undo">Hoàn tác</string>
     <string name="board_edit">Sửa</string>
     <string name="board_restart">Chơi lại vòng này</string>

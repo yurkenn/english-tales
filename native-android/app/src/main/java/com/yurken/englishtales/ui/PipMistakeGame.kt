@@ -31,7 +31,6 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.painter.BitmapPainter
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.imageResource
 import androidx.compose.ui.res.painterResource
@@ -84,20 +83,9 @@ internal fun PipFigure(modifier: Modifier = Modifier, shakes: Int = 0) {
 internal fun PipGameCard(owner: String, open: () -> Unit) {
     val context = LocalContext.current
     val best = remember(owner) { PipResults(context, owner).best() }
-    val score = stringResource(R.string.quiz_best, best ?: 0, 3)
-    // Same size and type scale as the animated story cards beside it.
-    AnimatedGameCard(PipPurple, score, open) {
-        Column(Modifier.weight(1f).padding(12.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-            Text(stringResource(R.string.pip_game_badge), color = Color.White, style = MaterialTheme.typography.labelMedium, maxLines = cardTitleLines(),
-                overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
-            Text(stringResource(R.string.pip_game_title), fontFamily = TaleDisplay, fontSize = 20.sp, lineHeight = 24.sp,
-                fontWeight = FontWeight.ExtraBold, color = Color.White, maxLines = cardTitleLines(), overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
-            Text(stringResource(R.string.pip_game_subtitle), color = Color.White, fontWeight = FontWeight.Bold, fontSize = 13.sp, lineHeight = 17.sp,
-                maxLines = cardTitleLines(), overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
-            Row { repeat(3) { i -> ReferenceIcon("star", if (i < (best ?: 0)) TaleYellow else Color.White.copy(alpha = .5f), Modifier.size(20.dp)) } }
-        }
-        if (LocalDensity.current.fontScale < 1.5f)
-            Image(painterResource(R.drawable.mascot_wave_friends), null, Modifier.size(100.dp, 124.dp), contentScale = ContentScale.Fit)
+    GameTile(PipPurple, Color.White, stringResource(R.string.pip_game_badge), stringResource(R.string.pip_game_title),
+        stringResource(R.string.pip_game_subtitle), best, open) {
+        Image(painterResource(R.drawable.mascot_wave_friends), null, Modifier.fillMaxSize().padding(6.dp), contentScale = ContentScale.Fit)
     }
 }
 

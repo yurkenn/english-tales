@@ -1,5 +1,6 @@
 <resources>
     <string name="board_group">متحرک کھیل</string>
+    <string name="board_badge">چھوٹا کھیل</string>
     <string name="board_undo">واپس لیں</string>
     <string name="board_edit">درست کریں</string>
     <string name="board_restart">راؤنڈ دوبارہ شروع کریں</string>
