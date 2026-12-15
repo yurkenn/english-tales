@@ -1,5 +1,6 @@
 <resources>
     <string name="board_group">ألعاب متحركة</string>
+    <string name="board_badge">لعبة صغيرة</string>
     <string name="board_undo">تراجع</string>
     <string name="board_edit">عدّل</string>
     <string name="board_restart">أعد الجولة</string>

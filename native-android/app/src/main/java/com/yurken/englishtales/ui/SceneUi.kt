@@ -12,6 +12,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.platform.*
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.*
@@ -63,8 +65,9 @@ internal fun SceneCards(owner: String, open: (String) -> Unit, first: (@Composab
     Text(stringResource(R.string.board_group), Modifier.padding(horizontal = 16.dp).semantics { heading() },
         fontFamily = TaleDisplay, color = TaleInk, fontWeight = FontWeight.ExtraBold, fontSize = 20.sp)
     // Hold the row's height while the cards load, so the page below does not jump.
-    Row(Modifier.fillMaxWidth().heightIn(min = 152.dp).horizontalScroll(rememberScrollState()).padding(16.dp, 10.dp),
-        horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+    // Every card takes the height of the tallest one, so the row reads as one set.
+    Row(Modifier.fillMaxWidth().heightIn(min = 152.dp).horizontalScroll(rememberScrollState()).padding(16.dp, 10.dp)
+        .height(IntrinsicSize.Max), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         first?.invoke()
         for ((game, art) in cards) {
             val board = game is BoardRound
@@ -75,36 +78,42 @@ internal fun SceneCards(owner: String, open: (String) -> Unit, first: (@Composab
                     is BoardRound -> results.resume(game) != null
                 }
             }
-            val score = stringResource(R.string.quiz_best, best ?: 0, 3)
-            ChunkyBox(TalePurple, Modifier.width(268.dp).semantics { stateDescription = score },
-                onClick = { open(if (board) BOARD_PREFIX + game.id else game.id) }) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Column(Modifier.weight(1f).padding(12.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                        if (!board) Text(stringResource(R.string.scene_story), color = TaleOnPurple, style = MaterialTheme.typography.labelMedium)
-                        Text(game.title[language], fontFamily = TaleDisplay, fontSize = 20.sp, lineHeight = 24.sp,
-                            fontWeight = FontWeight.ExtraBold, color = TaleOnPurple)
-                        Text(if (resume) game.level + " · " + stringResource(R.string.scene_continue) else game.level,
-                            color = TaleOnPurple, fontWeight = FontWeight.Bold)
-                        Row {
-                            repeat(3) { i -> ReferenceIcon("star", if (i < (best ?: 0)) TaleYellow else TaleOnPurple.copy(alpha = .5f), Modifier.size(20.dp)) }
-                        }
-                    }
-                    if (LocalDensity.current.fontScale < 1.5f) {
-                        if (game is SceneEpisode) {
-                            val size = Modifier.size(100.dp, 124.dp)
-                            if (game.video != null) VideoStill(art.getValue(game.video.cover), size.clip(RoundedCornerShape(16.dp)))
-                            else SceneStage(game.nodes.getValue(game.start), art, size)
-                        }
-                        if (game is BoardRound) {
-                            val preview = BoardRun(game).edit(game.steps.first().accepted.first())
-                            BoardStage(preview, art, Modifier.width(120.dp).aspectRatio(4f / 3), true)
-                        }
-                    }
+            GameTile(TalePurple, TaleOnPurple, if (board) stringResource(R.string.board_badge) else stringResource(R.string.scene_story),
+                game.title[language], if (resume) game.level + " · " + stringResource(R.string.scene_continue) else game.level, best,
+                { open(if (board) BOARD_PREFIX + game.id else game.id) }) {
+                if (game is SceneEpisode) {
+                    if (game.video != null) VideoStill(art.getValue(game.video.cover), Modifier.fillMaxSize())
+                    else SceneStage(game.nodes.getValue(game.start), art, Modifier.fillMaxSize())
+                }
+                if (game is BoardRound) {
+                    val preview = BoardRun(game).edit(game.steps.first().accepted.first())
+                    BoardStage(preview, art, Modifier.fillMaxWidth().aspectRatio(4f / 3), true)
                 }
             }
         }
     }
     Spacer(Modifier.height(6.dp))
+}
+
+/** One card of the animated games row: the same width, picture box and text order for every game. Put it in a row of [IntrinsicSize.Max] height. */
+@Composable
+internal fun GameTile(color: Color, onColor: Color, badge: String, title: String, line: String, best: Int?, open: () -> Unit,
+    picture: @Composable BoxScope.() -> Unit) {
+    val score = stringResource(R.string.quiz_best, best ?: 0, 3)
+    ChunkyBox(color, Modifier.width(268.dp).fillMaxHeight().testTag("game_tile").semantics { stateDescription = score }, onClick = open) {
+        Row(Modifier.fillMaxSize().padding(12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column(Modifier.weight(1f).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                Text(badge, color = onColor.copy(alpha = .85f), style = MaterialTheme.typography.labelMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(title, fontFamily = TaleDisplay, fontSize = 20.sp, lineHeight = 24.sp, fontWeight = FontWeight.ExtraBold, color = onColor)
+                Text(line, color = onColor, fontWeight = FontWeight.Bold, fontSize = 14.sp, lineHeight = 18.sp)
+                Spacer(Modifier.weight(1f))
+                Row { repeat(3) { i -> ReferenceIcon("star", if (i < (best ?: 0)) TaleYellow else onColor.copy(alpha = .5f), Modifier.size(20.dp)) } }
+            }
+            // Every picture sits in the same rounded frame, whatever its own shape.
+            if (LocalDensity.current.fontScale < 1.5f) Box(Modifier.size(100.dp, 124.dp).clip(RoundedCornerShape(16.dp))
+                .background(onColor.copy(alpha = .16f)), contentAlignment = Alignment.Center, content = picture)
+        }
+    }
 }
 
 @Composable

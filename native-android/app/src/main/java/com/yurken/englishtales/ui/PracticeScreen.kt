@@ -217,7 +217,7 @@ private fun PracticeSession(snapshot: LearningSnapshot,onLessonComplete: (Int,St
             SceneCards(snapshot.ownerId,{ id ->
                 if(startJob?.isActive!=true && launchId==null) mode="scene:$id"
             }) {
-                PipGameCard(snapshot.ownerId,Modifier.width(268.dp)) {
+                PipGameCard(snapshot.ownerId) {
                     if(startJob?.isActive!=true && launchId==null) mode="pip"
                 }
             }
