@@ -20,6 +20,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.intl.LocaleList
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.*
 import com.yurken.englishtales.AppLanguage
 import com.yurken.englishtales.R
@@ -63,7 +64,7 @@ internal fun SceneCards(owner: String, open: (String) -> Unit, first: (@Composab
     Text(stringResource(R.string.board_group), Modifier.padding(horizontal = 16.dp).semantics { heading() },
         fontFamily = TaleDisplay, color = TaleInk, fontWeight = FontWeight.ExtraBold, fontSize = 20.sp)
     // Hold the row's height while the cards load, so the page below does not jump.
-    Row(Modifier.fillMaxWidth().heightIn(min = 152.dp).horizontalScroll(rememberScrollState()).padding(16.dp, 10.dp),
+    Row(Modifier.fillMaxWidth().heightIn(min = 180.dp).horizontalScroll(rememberScrollState()).padding(16.dp, 10.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         first?.invoke()
         for ((game, art) in cards) {
@@ -76,13 +77,11 @@ internal fun SceneCards(owner: String, open: (String) -> Unit, first: (@Composab
                 }
             }
             val score = stringResource(R.string.quiz_best, best ?: 0, 3)
-            ChunkyBox(TalePurple, Modifier.width(268.dp).semantics { stateDescription = score },
-                onClick = { open(if (board) BOARD_PREFIX + game.id else game.id) }) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
+            AnimatedGameCard(TalePurple, score, { open(if (board) BOARD_PREFIX + game.id else game.id) }) {
                     Column(Modifier.weight(1f).padding(12.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                         if (!board) Text(stringResource(R.string.scene_story), color = TaleOnPurple, style = MaterialTheme.typography.labelMedium)
                         Text(game.title[language], fontFamily = TaleDisplay, fontSize = 20.sp, lineHeight = 24.sp,
-                            fontWeight = FontWeight.ExtraBold, color = TaleOnPurple)
+                            fontWeight = FontWeight.ExtraBold, color = TaleOnPurple, maxLines = cardTitleLines(), overflow = TextOverflow.Ellipsis)
                         Text(if (resume) game.level + " · " + stringResource(R.string.scene_continue) else game.level,
                             color = TaleOnPurple, fontWeight = FontWeight.Bold)
                         Row {
@@ -100,11 +99,26 @@ internal fun SceneCards(owner: String, open: (String) -> Unit, first: (@Composab
                             BoardStage(preview, art, Modifier.width(120.dp).aspectRatio(4f / 3), true)
                         }
                     }
-                }
             }
         }
     }
     Spacer(Modifier.height(6.dp))
+}
+
+/** Card titles keep to two lines; at very large text they wrap freely and the card grows. */
+@Composable
+internal fun cardTitleLines() = if (LocalDensity.current.fontScale >= 1.5f) Int.MAX_VALUE else 2
+
+/**
+ * One card of the animated-games row. Every card has the same width and height, whatever its title or picture,
+ * so the row reads as one set; at very large text the card may grow instead of cutting words.
+ */
+@Composable
+internal fun AnimatedGameCard(face: Color, state: String, onClick: () -> Unit, content: @Composable RowScope.() -> Unit) {
+    val size = if (LocalDensity.current.fontScale >= 1.5f) Modifier.heightIn(min = 160.dp) else Modifier.height(160.dp)
+    ChunkyBox(face, Modifier.width(268.dp).then(size).semantics { stateDescription = state }, onClick = onClick) {
+        Row(Modifier.fillMaxSize(), verticalAlignment = Alignment.CenterVertically, content = content)
+    }
 }
 
 @Composable
