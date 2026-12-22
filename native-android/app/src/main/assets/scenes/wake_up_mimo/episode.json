@@ -1,0 +1,1445 @@
+{
+  "schemaVersion": 1,
+  "id": "wake_up_mimo",
+  "revision": "1",
+  "order": 7,
+  "title": {
+    "en": "Wake Up, Mimo!",
+    "tr": "Uyan Mimo!",
+    "es": "¡Despierta, Mimo!",
+    "pt": "Acorda, Mimo!",
+    "id": "Bangun, Mimo!",
+    "ar": "استيقظ يا ميمو!",
+    "vi": "Dậy đi, Mimo!",
+    "hi": "जागो, मीमो!",
+    "ru": "Просыпайся, Мимо!",
+    "bn": "জাগো, মিমো!",
+    "ur": "جاگو، میمو!",
+    "th": "ตื่นได้แล้วมิโม!"
+  },
+  "level": "A1",
+  "language": "en",
+  "locales": [
+    "tr",
+    "es",
+    "pt",
+    "id",
+    "ar",
+    "vi",
+    "hi",
+    "ru",
+    "bn",
+    "ur",
+    "th"
+  ],
+  "targets": [
+    "open",
+    "close",
+    "shake"
+  ],
+  "start": "dark_in",
+  "assets": {
+    "from": "the_magic_box",
+    "root": "art/webp/",
+    "backgrounds": {
+      "stage": "stage.webp"
+    },
+    "characters": {
+      "ece": {
+        "name": "Ece",
+        "sprite": "ece_{pose}.webp",
+        "mouth": [
+          190,
+          247,
+          249,
+          288
+        ],
+        "pitch": 1.03
+      },
+      "can": {
+        "name": "Can",
+        "sprite": "can_{pose}.webp",
+        "mouth": [
+          121,
+          219,
+          178,
+          260
+        ],
+        "pitch": 0.94
+      },
+      "mimo": {
+        "name": "Mimo",
+        "sprite": "mimo.webp",
+        "pitch": 1.13
+      }
+    },
+    "props": {
+      "box": "box.webp",
+      "lid": "lid.webp"
+    }
+  },
+  "positions": {
+    "inside": {
+      "en": "The lid is shut. Mimo is hidden inside the box.",
+      "layers": [
+        [
+          "mimo",
+          0,
+          -0.12,
+          0.58
+        ],
+        [
+          "box",
+          0,
+          0,
+          1
+        ],
+        [
+          "lid",
+          0,
+          0,
+          1
+        ]
+      ],
+      "tr": "Kapak kapalı. Mimo kutunun içinde saklanıyor.",
+      "es": "La tapa está cerrada. Mimo está escondido dentro de la caja.",
+      "pt": "A tampa está fechada. Mimo está escondido dentro da caixa.",
+      "id": "Tutupnya sudah tertutup. Mimo bersembunyi di dalam kotak.",
+      "ar": "الغطاء مغلق. يختبئ ميمو داخل الصندوق.",
+      "vi": "Nắp đã đóng. Mimo đang trốn trong hộp.",
+      "hi": "ढक्कन बंद है। मीमो डिब्बे के अंदर छिपा है।",
+      "ru": "Крышка закрыта. Мимо прячется внутри коробки.",
+      "bn": "ঢাকনা বন্ধ। মিমো বাক্সের ভেতরে লুকিয়ে আছে।",
+      "ur": "ڈھکن بند ہے۔ میمو ڈبے کے اندر چھپا ہے۔",
+      "th": "ฝาปิดอยู่ มิโมซ่อนตัวอยู่ในกล่อง"
+    },
+    "peek": {
+      "en": "Mimo peeks out of the open box.",
+      "layers": [
+        [
+          "mimo",
+          0,
+          -0.48,
+          0.74
+        ],
+        [
+          "box",
+          0,
+          0,
+          1
+        ],
+        [
+          "lid",
+          0.84,
+          0.39,
+          0.7
+        ]
+      ],
+      "tr": "Mimo açık kutudan başını uzatıyor.",
+      "es": "Mimo se asoma por la caja abierta.",
+      "pt": "Mimo põe a cabeça para fora da caixa aberta.",
+      "id": "Mimo mengintip dari dalam kotak yang terbuka.",
+      "ar": "يطلّ ميمو من الصندوق المفتوح.",
+      "vi": "Mimo ló đầu ra khỏi chiếc hộp đang mở.",
+      "hi": "मीमो खुले डिब्बे से झाँक रहा है।",
+      "ru": "Мимо выглядывает из открытой коробки.",
+      "bn": "মিমো খোলা বাক্স থেকে উঁকি দিচ্ছে।",
+      "ur": "میمو کھلے ڈبے سے جھانک رہا ہے۔",
+      "th": "มิโมโผล่หน้าออกมาจากกล่องที่เปิดอยู่"
+    },
+    "open_asleep": {
+      "en": "The lid is off. Mimo is asleep at the bottom of the box.",
+      "layers": [
+        [
+          "mimo",
+          0,
+          -0.12,
+          0.58
+        ],
+        [
+          "box",
+          0,
+          0,
+          1
+        ],
+        [
+          "lid",
+          0.84,
+          0.39,
+          0.7
+        ]
+      ],
+      "tr": "Kapak açık. Mimo kutunun dibinde uyuyor.",
+      "es": "La tapa está quitada. Mimo duerme en el fondo de la caja.",
+      "pt": "A tampa saiu. O Mimo dorme no fundo da caixa.",
+      "id": "Tutupnya terbuka. Mimo tidur di dasar kotak.",
+      "ar": "الغطاء مرفوع. ميمو نائم في قاع الصندوق.",
+      "vi": "Nắp đã mở. Mimo đang ngủ dưới đáy hộp.",
+      "hi": "ढक्कन खुला है। मीमो डिब्बे की तली में सो रहा है।",
+      "ru": "Крышка снята. Мимо спит на дне коробки.",
+      "bn": "ঢাকনা খোলা। মিমো বাক্সের তলায় ঘুমাচ্ছে।",
+      "ur": "ڈھکن کھلا ہے۔ میمو ڈبے کی تہہ میں سو رہا ہے۔",
+      "th": "ฝาเปิดอยู่ มิโมหลับอยู่ก้นกล่อง"
+    }
+  },
+  "actions": {
+    "hold": [],
+    "bounce": [
+      [
+        "mimo",
+        260,
+        0,
+        -0.12,
+        0
+      ],
+      [
+        "mimo",
+        520,
+        0,
+        0,
+        0
+      ]
+    ],
+    "open": [
+      [
+        "lid",
+        0,
+        -0.84,
+        -0.39,
+        0
+      ],
+      [
+        "lid",
+        550,
+        0,
+        0,
+        0
+      ],
+      [
+        "mimo",
+        0,
+        0,
+        0.44,
+        0
+      ],
+      [
+        "mimo",
+        280,
+        0,
+        0.44,
+        0
+      ],
+      [
+        "mimo",
+        700,
+        0,
+        0,
+        0
+      ]
+    ],
+    "lift": [
+      [
+        "lid",
+        0,
+        -0.84,
+        -0.39,
+        0
+      ],
+      [
+        "lid",
+        550,
+        0,
+        0,
+        0
+      ]
+    ],
+    "close": [
+      [
+        "lid",
+        0,
+        0,
+        -0.68,
+        0
+      ],
+      [
+        "lid",
+        420,
+        0,
+        0,
+        0
+      ]
+    ],
+    "knock": [
+      [
+        "lid",
+        260,
+        0,
+        -0.06,
+        0
+      ],
+      [
+        "lid",
+        380,
+        0,
+        0,
+        0
+      ],
+      [
+        "lid",
+        620,
+        0,
+        -0.06,
+        0
+      ],
+      [
+        "lid",
+        740,
+        0,
+        0,
+        0
+      ]
+    ],
+    "rattle": [
+      [
+        "box+lid",
+        140,
+        -0.04,
+        0,
+        -4
+      ],
+      [
+        "box+lid",
+        310,
+        0.04,
+        0,
+        4
+      ],
+      [
+        "box+lid",
+        480,
+        0,
+        0,
+        0
+      ],
+      [
+        "box+lid",
+        620,
+        -0.04,
+        0,
+        -4
+      ],
+      [
+        "box+lid",
+        790,
+        0.04,
+        0,
+        4
+      ],
+      [
+        "box+lid",
+        960,
+        0,
+        0,
+        0
+      ]
+    ],
+    "shiver": [
+      [
+        "box",
+        140,
+        -0.03,
+        0,
+        -3
+      ],
+      [
+        "box",
+        310,
+        0.03,
+        0,
+        3
+      ],
+      [
+        "box",
+        480,
+        0,
+        0,
+        0
+      ]
+    ],
+    "snore": [
+      [
+        "box+lid",
+        500,
+        0,
+        0,
+        -2
+      ],
+      [
+        "box+lid",
+        1000,
+        0,
+        0,
+        2
+      ],
+      [
+        "box+lid",
+        1500,
+        0,
+        0,
+        0
+      ]
+    ],
+    "dance": [
+      [
+        "mimo",
+        280,
+        -0.1,
+        -0.15,
+        -12
+      ],
+      [
+        "mimo",
+        560,
+        0,
+        0,
+        0
+      ],
+      [
+        "mimo",
+        840,
+        0.1,
+        -0.15,
+        12
+      ],
+      [
+        "mimo",
+        1120,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "nodes": [
+    {
+      "id": "dark_in",
+      "background": "stage",
+      "shot": "prop",
+      "characters": [
+        {
+          "id": "ece",
+          "position": "left",
+          "pose": "surprised"
+        },
+        {
+          "id": "can",
+          "position": "right",
+          "pose": "surprised"
+        },
+        {
+          "id": "mimo",
+          "position": "inside",
+          "pose": "neutral"
+        }
+      ],
+      "action": "knock",
+      "speaker": "mimo",
+      "text": "Hello? It’s dark in here!",
+      "highlight": [],
+      "translation": {
+        "tr": "Merhaba? Burası karanlık!",
+        "es": "¿Hola? ¡Aquí dentro está oscuro!",
+        "pt": "Olá? Está escuro aqui dentro!",
+        "id": "Halo? Di sini gelap!",
+        "ar": "مرحبًا؟ المكان مظلم هنا!",
+        "vi": "Xin chào? Trong này tối quá!",
+        "hi": "हैलो? यहाँ अंदर अँधेरा है!",
+        "ru": "Эй! Здесь темно!",
+        "bn": "হ্যালো? এখানে খুব অন্ধকার!",
+        "ur": "ہیلو؟ یہاں اندھیرا ہے!",
+        "th": "สวัสดี? ในนี้มืดจัง!"
+      },
+      "feedback": "none",
+      "durationMs": 2875,
+      "next": "help"
+    },
+    {
+      "id": "help",
+      "background": "stage",
+      "shot": "ece",
+      "characters": [
+        {
+          "id": "ece",
+          "position": "left",
+          "pose": "talk"
+        },
+        {
+          "id": "can",
+          "position": "right",
+          "pose": "neutral"
+        },
+        {
+          "id": "mimo",
+          "position": "inside",
+          "pose": "neutral"
+        }
+      ],
+      "action": "hold",
+      "speaker": "ece",
+      "text": "Mimo is in the box! Let’s help him.",
+      "highlight": [],
+      "translation": {
+        "tr": "Mimo kutunun içinde! Ona yardım edelim.",
+        "es": "¡Mimo está en la caja! Vamos a ayudarlo.",
+        "pt": "O Mimo está na caixa! Vamos ajudar.",
+        "id": "Mimo ada di dalam kotak! Ayo kita bantu.",
+        "ar": "ميمو داخل الصندوق! لنساعده.",
+        "vi": "Mimo ở trong hộp! Mình giúp cậu ấy nhé.",
+        "hi": "मीमो डिब्बे में है! चलो उसकी मदद करें।",
+        "ru": "Мимо в коробке! Давай ему поможем.",
+        "bn": "মিমো বাক্সের ভেতরে! চলো ওকে সাহায্য করি।",
+        "ur": "میمو ڈبے میں ہے! چلو اس کی مدد کریں۔",
+        "th": "มิโมอยู่ในกล่อง! มาช่วยเขากันเถอะ"
+      },
+      "feedback": "none",
+      "durationMs": 3425,
+      "next": "q_out"
+    },
+    {
+      "id": "q_out",
+      "background": "stage",
+      "shot": "wide",
+      "characters": [
+        {
+          "id": "ece",
+          "position": "left",
+          "pose": "neutral"
+        },
+        {
+          "id": "can",
+          "position": "right",
+          "pose": "neutral"
+        },
+        {
+          "id": "mimo",
+          "position": "inside",
+          "pose": "neutral"
+        }
+      ],
+      "action": "hold",
+      "speaker": "player",
+      "text": "What do you say to Mimo?",
+      "highlight": [],
+      "translation": {
+        "tr": "Mimo’ya ne dersin?",
+        "es": "¿Qué le dices a Mimo?",
+        "pt": "O que você diz ao Mimo?",
+        "id": "Apa yang kamu katakan kepada Mimo?",
+        "ar": "ماذا تقول لميمو؟",
+        "vi": "Bạn sẽ nói gì với Mimo?",
+        "hi": "आप मीमो से क्या कहेंगे?",
+        "ru": "Что ты скажешь Мимо?",
+        "bn": "আপনি মিমোকে কী বলবেন?",
+        "ur": "آپ میمو سے کیا کہیں گے؟",
+        "th": "คุณจะบอกมิโมว่าอะไร"
+      },
+      "feedback": "none",
+      "durationMs": null,
+      "next": null,
+      "goal": {
+        "en": "Mimo wants to come out of the box.",
+        "tr": "Mimo kutudan çıkmak istiyor.",
+        "es": "Mimo quiere salir de la caja.",
+        "pt": "O Mimo quer sair da caixa.",
+        "id": "Mimo ingin keluar dari kotak.",
+        "ar": "يريد ميمو الخروج من الصندوق.",
+        "vi": "Mimo muốn ra khỏi hộp.",
+        "hi": "मीमो डिब्बे से बाहर आना चाहता है।",
+        "ru": "Мимо хочет выбраться из коробки.",
+        "bn": "মিমো বাক্স থেকে বেরোতে চায়।",
+        "ur": "میمو ڈبے سے باہر آنا چاہتا ہے۔",
+        "th": "มิโมอยากออกมาจากกล่อง"
+      },
+      "choices": [
+        {
+          "id": "out_close",
+          "text": "Close the box!",
+          "highlight": [
+            "Close"
+          ],
+          "translation": {
+            "tr": "Kutuyu kapat!",
+            "es": "¡Cierra la caja!",
+            "pt": "Feche a caixa!",
+            "id": "Tutup kotaknya!",
+            "ar": "أغلق الصندوق!",
+            "vi": "Đóng hộp lại!",
+            "hi": "डिब्बा बंद करो!",
+            "ru": "Закрой коробку!",
+            "bn": "বাক্সটা বন্ধ করো!",
+            "ur": "ڈبہ بند کرو!",
+            "th": "ปิดกล่องสิ!"
+          },
+          "correct": false,
+          "next": "still_shut"
+        },
+        {
+          "id": "out_open",
+          "text": "Open the box!",
+          "highlight": [
+            "Open"
+          ],
+          "translation": {
+            "tr": "Kutuyu aç!",
+            "es": "¡Abre la caja!",
+            "pt": "Abra a caixa!",
+            "id": "Buka kotaknya!",
+            "ar": "افتح الصندوق!",
+            "vi": "Mở hộp ra!",
+            "hi": "डिब्बा खोलो!",
+            "ru": "Открой коробку!",
+            "bn": "বাক্সটা খোলো!",
+            "ur": "ڈبہ کھولو!",
+            "th": "เปิดกล่องสิ!"
+          },
+          "correct": true,
+          "next": "out"
+        },
+        {
+          "id": "out_shake",
+          "text": "Shake the box!",
+          "highlight": [
+            "Shake"
+          ],
+          "translation": {
+            "tr": "Kutuyu salla!",
+            "es": "¡Sacude la caja!",
+            "pt": "Sacuda a caixa!",
+            "id": "Goyangkan kotaknya!",
+            "ar": "هزّ الصندوق!",
+            "vi": "Lắc hộp đi!",
+            "hi": "डिब्बा हिलाओ!",
+            "ru": "Потряси коробку!",
+            "bn": "বাক্সটা ঝাঁকাও!",
+            "ur": "ڈبہ ہلاؤ!",
+            "th": "เขย่ากล่องสิ!"
+          },
+          "correct": false,
+          "next": "shaken"
+        }
+      ]
+    },
+    {
+      "id": "still_shut",
+      "background": "stage",
+      "shot": "prop",
+      "characters": [
+        {
+          "id": "ece",
+          "position": "left",
+          "pose": "worried"
+        },
+        {
+          "id": "can",
+          "position": "right",
+          "pose": "confused"
+        },
+        {
+          "id": "mimo",
+          "position": "inside",
+          "pose": "neutral"
+        }
+      ],
+      "action": "knock",
+      "speaker": "mimo",
+      "text": "It’s already closed. Let me out!",
+      "highlight": [
+        "closed"
+      ],
+      "translation": {
+        "tr": "Zaten kapalı. Çıkarın beni!",
+        "es": "Ya está cerrada. ¡Déjenme salir!",
+        "pt": "Já está fechada. Me deixem sair!",
+        "id": "Sudah tertutup. Keluarkan aku!",
+        "ar": "إنه مغلق أصلًا. أخرجوني!",
+        "vi": "Hộp đóng sẵn rồi. Cho mình ra với!",
+        "hi": "यह तो पहले से बंद है। मुझे बाहर निकालो!",
+        "ru": "Она и так закрыта. Выпустите меня!",
+        "bn": "এটা তো আগেই বন্ধ। আমাকে বের করো!",
+        "ur": "یہ تو پہلے ہی بند ہے۔ مجھے باہر نکالو!",
+        "th": "มันปิดอยู่แล้ว ให้ฉันออกไปที!"
+      },
+      "feedback": "retry",
+      "durationMs": 3260,
+      "next": "q_out"
+    },
+    {
+      "id": "shaken",
+      "background": "stage",
+      "shot": "prop",
+      "characters": [
+        {
+          "id": "ece",
+          "position": "left",
+          "pose": "surprised"
+        },
+        {
+          "id": "can",
+          "position": "right",
+          "pose": "worried"
+        },
+        {
+          "id": "mimo",
+          "position": "inside",
+          "pose": "neutral"
+        }
+      ],
+      "action": "rattle",
+      "speaker": "mimo",
+      "text": "Whoa! Don’t shake me! I want to come out!",
+      "highlight": [
+        "shake"
+      ],
+      "translation": {
+        "tr": "Vay! Beni sallama! Dışarı çıkmak istiyorum!",
+        "es": "¡Uy! ¡No me sacudas! ¡Quiero salir!",
+        "pt": "Opa! Não me sacuda! Quero sair!",
+        "id": "Wah! Jangan goyang aku! Aku mau keluar!",
+        "ar": "واو! لا تهزّني! أريد الخروج!",
+        "vi": "Ối! Đừng lắc mình! Mình muốn ra ngoài!",
+        "hi": "अरे! मुझे मत हिलाओ! मुझे बाहर आना है!",
+        "ru": "Ой! Не тряси меня! Я хочу выйти!",
+        "bn": "ওরে! আমাকে ঝাঁকিও না! আমি বেরোতে চাই!",
+        "ur": "ارے! مجھے مت ہلاؤ! مجھے باہر آنا ہے!",
+        "th": "ว้าย! อย่าเขย่าฉัน! ฉันอยากออกไป!"
+      },
+      "feedback": "retry",
+      "durationMs": 3755,
+      "next": "q_out"
+    },
+    {
+      "id": "out",
+      "background": "stage",
+      "shot": "can",
+      "characters": [
+        {
+          "id": "ece",
+          "position": "left",
+          "pose": "happy"
+        },
+        {
+          "id": "can",
+          "position": "right",
+          "pose": "talk"
+        },
+        {
+          "id": "mimo",
+          "position": "peek",
+          "pose": "neutral"
+        }
+      ],
+      "action": "open",
+      "speaker": "can",
+      "text": "You opened the box. Hi, Mimo!",
+      "highlight": [
+        "opened"
+      ],
+      "translation": {
+        "tr": "Kutuyu açtın. Selam Mimo!",
+        "es": "Abriste la caja. ¡Hola, Mimo!",
+        "pt": "Você abriu a caixa. Oi, Mimo!",
+        "id": "Kamu membuka kotaknya. Hai, Mimo!",
+        "ar": "فتحت الصندوق. مرحبًا يا ميمو!",
+        "vi": "Bạn mở hộp rồi. Chào Mimo!",
+        "hi": "तुमने डिब्बा खोल दिया। हाय, मीमो!",
+        "ru": "Ты открыл коробку. Привет, Мимо!",
+        "bn": "তুমি বাক্সটা খুলেছ। হাই, মিমো!",
+        "ur": "تم نے ڈبہ کھول دیا۔ ہائے، میمو!",
+        "th": "คุณเปิดกล่องแล้ว สวัสดีมิโม!"
+      },
+      "feedback": "correct",
+      "durationMs": 3095,
+      "next": "sleepy"
+    },
+    {
+      "id": "sleepy",
+      "background": "stage",
+      "shot": "prop",
+      "characters": [
+        {
+          "id": "ece",
+          "position": "left",
+          "pose": "happy"
+        },
+        {
+          "id": "can",
+          "position": "right",
+          "pose": "neutral"
+        },
+        {
+          "id": "mimo",
+          "position": "peek",
+          "pose": "neutral"
+        }
+      ],
+      "action": "hold",
+      "speaker": "mimo",
+      "text": "Yawn… I’m sleepy. I want a dark bed.",
+      "highlight": [],
+      "translation": {
+        "tr": "Esneme… Uykum geldi. Karanlık bir yatak istiyorum.",
+        "es": "Bostezo… Tengo sueño. Quiero una cama oscura.",
+        "pt": "Bocejo… Estou com sono. Quero uma cama escura.",
+        "id": "Hoam… Aku ngantuk. Aku mau tempat tidur yang gelap.",
+        "ar": "تثاؤب… أنا نعسان. أريد سريرًا مظلمًا.",
+        "vi": "Ngáp… Mình buồn ngủ. Mình muốn một chiếc giường tối.",
+        "hi": "उबासी… मुझे नींद आ रही है। मुझे अँधेरा बिस्तर चाहिए।",
+        "ru": "Зевок… Я хочу спать. Мне нужна тёмная кровать.",
+        "bn": "হাই… আমার ঘুম পাচ্ছে। আমি একটা অন্ধকার বিছানা চাই।",
+        "ur": "جمائی… مجھے نیند آ رہی ہے۔ مجھے اندھیرا بستر چاہیے۔",
+        "th": "หาว… ฉันง่วงแล้ว อยากได้เตียงมืด ๆ"
+      },
+      "feedback": "none",
+      "durationMs": 3480,
+      "next": "q_dark"
+    },
+    {
+      "id": "q_dark",
+      "background": "stage",
+      "shot": "wide",
+      "characters": [
+        {
+          "id": "ece",
+          "position": "left",
+          "pose": "neutral"
+        },
+        {
+          "id": "can",
+          "position": "right",
+          "pose": "neutral"
+        },
+        {
+          "id": "mimo",
+          "position": "peek",
+          "pose": "neutral"
+        }
+      ],
+      "action": "hold",
+      "speaker": "player",
+      "text": "What do you say to Mimo?",
+      "highlight": [],
+      "translation": {
+        "tr": "Mimo’ya ne dersin?",
+        "es": "¿Qué le dices a Mimo?",
+        "pt": "O que você diz ao Mimo?",
+        "id": "Apa yang kamu katakan kepada Mimo?",
+        "ar": "ماذا تقول لميمو؟",
+        "vi": "Bạn sẽ nói gì với Mimo?",
+        "hi": "आप मीमो से क्या कहेंगे?",
+        "ru": "Что ты скажешь Мимо?",
+        "bn": "আপনি মিমোকে কী বলবেন?",
+        "ur": "آپ میمو سے کیا کہیں گے؟",
+        "th": "คุณจะบอกมิโมว่าอะไร"
+      },
+      "feedback": "none",
+      "durationMs": null,
+      "next": null,
+      "goal": {
+        "en": "Make it dark for Mimo’s nap.",
+        "tr": "Mimo’nun uykusu için içeriyi karart.",
+        "es": "Haz que esté oscuro para la siesta de Mimo.",
+        "pt": "Deixe escuro para o cochilo do Mimo.",
+        "id": "Buat gelap untuk tidur siang Mimo.",
+        "ar": "اجعل المكان مظلمًا لقيلولة ميمو.",
+        "vi": "Làm cho tối để Mimo ngủ trưa.",
+        "hi": "मीमो की झपकी के लिए अँधेरा कर दो।",
+        "ru": "Сделай темно, чтобы Мимо поспал.",
+        "bn": "মিমোর ঘুমের জন্য অন্ধকার করে দাও।",
+        "ur": "میمو کی جھپکی کے لیے اندھیرا کر دو۔",
+        "th": "ทำให้มืดเพื่อให้มิโมได้งีบ"
+      },
+      "choices": [
+        {
+          "id": "dark_open",
+          "text": "Open the box!",
+          "highlight": [
+            "Open"
+          ],
+          "translation": {
+            "tr": "Kutuyu aç!",
+            "es": "¡Abre la caja!",
+            "pt": "Abra a caixa!",
+            "id": "Buka kotaknya!",
+            "ar": "افتح الصندوق!",
+            "vi": "Mở hộp ra!",
+            "hi": "डिब्बा खोलो!",
+            "ru": "Открой коробку!",
+            "bn": "বাক্সটা খোলো!",
+            "ur": "ڈبہ کھولو!",
+            "th": "เปิดกล่องสิ!"
+          },
+          "correct": false,
+          "next": "bright"
+        },
+        {
+          "id": "dark_shake",
+          "text": "Shake the box!",
+          "highlight": [
+            "Shake"
+          ],
+          "translation": {
+            "tr": "Kutuyu salla!",
+            "es": "¡Sacude la caja!",
+            "pt": "Sacuda a caixa!",
+            "id": "Goyangkan kotaknya!",
+            "ar": "هزّ الصندوق!",
+            "vi": "Lắc hộp đi!",
+            "hi": "डिब्बा हिलाओ!",
+            "ru": "Потряси коробку!",
+            "bn": "বাক্সটা ঝাঁকাও!",
+            "ur": "ڈبہ ہلاؤ!",
+            "th": "เขย่ากล่องสิ!"
+          },
+          "correct": false,
+          "next": "no_sleep"
+        },
+        {
+          "id": "dark_close",
+          "text": "Close the box!",
+          "highlight": [
+            "Close"
+          ],
+          "translation": {
+            "tr": "Kutuyu kapat!",
+            "es": "¡Cierra la caja!",
+            "pt": "Feche a caixa!",
+            "id": "Tutup kotaknya!",
+            "ar": "أغلق الصندوق!",
+            "vi": "Đóng hộp lại!",
+            "hi": "डिब्बा बंद करो!",
+            "ru": "Закрой коробку!",
+            "bn": "বাক্সটা বন্ধ করো!",
+            "ur": "ڈبہ بند کرو!",
+            "th": "ปิดกล่องสิ!"
+          },
+          "correct": true,
+          "next": "night"
+        }
+      ]
+    },
+    {
+      "id": "bright",
+      "background": "stage",
+      "shot": "can",
+      "characters": [
+        {
+          "id": "ece",
+          "position": "left",
+          "pose": "neutral"
+        },
+        {
+          "id": "can",
+          "position": "right",
+          "pose": "talk"
+        },
+        {
+          "id": "mimo",
+          "position": "peek",
+          "pose": "neutral"
+        }
+      ],
+      "action": "bounce",
+      "speaker": "can",
+      "text": "It’s already open. Too bright!",
+      "highlight": [
+        "open"
+      ],
+      "translation": {
+        "tr": "Zaten açık. Çok aydınlık!",
+        "es": "Ya está abierta. ¡Hay demasiada luz!",
+        "pt": "Já está aberta. Claro demais!",
+        "id": "Sudah terbuka. Terlalu terang!",
+        "ar": "إنه مفتوح أصلًا. الضوء ساطع جدًا!",
+        "vi": "Hộp mở sẵn rồi. Sáng quá!",
+        "hi": "यह तो पहले से खुला है। बहुत रोशनी है!",
+        "ru": "Она и так открыта. Слишком светло!",
+        "bn": "এটা তো আগেই খোলা। খুব আলো!",
+        "ur": "یہ تو پہلے ہی کھلا ہے۔ بہت روشنی ہے!",
+        "th": "มันเปิดอยู่แล้ว สว่างเกินไป!"
+      },
+      "feedback": "retry",
+      "durationMs": 3150,
+      "next": "q_dark"
+    },
+    {
+      "id": "no_sleep",
+      "background": "stage",
+      "shot": "prop",
+      "characters": [
+        {
+          "id": "ece",
+          "position": "left",
+          "pose": "worried"
+        },
+        {
+          "id": "can",
+          "position": "right",
+          "pose": "confused"
+        },
+        {
+          "id": "mimo",
+          "position": "peek",
+          "pose": "neutral"
+        }
+      ],
+      "action": "shiver",
+      "speaker": "mimo",
+      "text": "Shaking? I can’t sleep like this!",
+      "highlight": [
+        "Shaking"
+      ],
+      "translation": {
+        "tr": "Sallamak mı? Böyle uyuyamam!",
+        "es": "¿Sacudir? ¡Así no puedo dormir!",
+        "pt": "Sacudir? Assim eu não consigo dormir!",
+        "id": "Digoyang? Aku tidak bisa tidur begini!",
+        "ar": "هزّ؟ لا أستطيع النوم هكذا!",
+        "vi": "Lắc à? Thế này mình không ngủ được!",
+        "hi": "हिलाना? ऐसे मैं सो नहीं सकता!",
+        "ru": "Трясти? Так я не усну!",
+        "bn": "ঝাঁকানো? এভাবে আমি ঘুমাতে পারব না!",
+        "ur": "ہلانا؟ ایسے میں سو نہیں سکتا!",
+        "th": "เขย่าเหรอ แบบนี้ฉันนอนไม่หลับหรอก!"
+      },
+      "feedback": "retry",
+      "durationMs": 3315,
+      "next": "q_dark"
+    },
+    {
+      "id": "night",
+      "background": "stage",
+      "shot": "ece",
+      "characters": [
+        {
+          "id": "ece",
+          "position": "left",
+          "pose": "talk"
+        },
+        {
+          "id": "can",
+          "position": "right",
+          "pose": "happy"
+        },
+        {
+          "id": "mimo",
+          "position": "inside",
+          "pose": "neutral"
+        }
+      ],
+      "action": "close",
+      "speaker": "ece",
+      "text": "You closed the box. Good night, Mimo!",
+      "highlight": [
+        "closed"
+      ],
+      "translation": {
+        "tr": "Kutuyu kapattın. İyi geceler Mimo!",
+        "es": "Cerraste la caja. ¡Buenas noches, Mimo!",
+        "pt": "Você fechou a caixa. Boa noite, Mimo!",
+        "id": "Kamu menutup kotaknya. Selamat tidur, Mimo!",
+        "ar": "أغلقت الصندوق. تصبح على خير يا ميمو!",
+        "vi": "Bạn đóng hộp rồi. Chúc ngủ ngon, Mimo!",
+        "hi": "तुमने डिब्बा बंद कर दिया। शुभ रात्रि, मीमो!",
+        "ru": "Ты закрыл коробку. Спокойной ночи, Мимо!",
+        "bn": "তুমি বাক্সটা বন্ধ করেছ। শুভ রাত্রি, মিমো!",
+        "ur": "تم نے ڈبہ بند کر دیا۔ شب بخیر، میمو!",
+        "th": "คุณปิดกล่องแล้ว ฝันดีนะมิโม!"
+      },
+      "feedback": "correct",
+      "durationMs": 3535,
+      "next": "snore"
+    },
+    {
+      "id": "snore",
+      "background": "stage",
+      "shot": "wide",
+      "characters": [
+        {
+          "id": "ece",
+          "position": "left",
+          "pose": "happy"
+        },
+        {
+          "id": "can",
+          "position": "right",
+          "pose": "neutral"
+        },
+        {
+          "id": "mimo",
+          "position": "inside",
+          "pose": "neutral"
+        }
+      ],
+      "action": "snore",
+      "speaker": "mimo",
+      "text": "Zzz… zzz…",
+      "highlight": [],
+      "translation": {
+        "tr": "Hırr… pıss…",
+        "es": "Zzz… zzz…",
+        "pt": "Zzz… zzz…",
+        "id": "Zzz… zzz…",
+        "ar": "زززز… زززز…",
+        "vi": "Khò… khò…",
+        "hi": "ख़र्र… ख़र्र…",
+        "ru": "Хр-р… хр-р…",
+        "bn": "ঘুম… ঘুম…",
+        "ur": "خراٹے… خراٹے…",
+        "th": "ครอก… ฟี้…"
+      },
+      "feedback": "none",
+      "durationMs": 2000,
+      "next": "showtime"
+    },
+    {
+      "id": "showtime",
+      "background": "stage",
+      "shot": "can",
+      "characters": [
+        {
+          "id": "ece",
+          "position": "left",
+          "pose": "surprised"
+        },
+        {
+          "id": "can",
+          "position": "right",
+          "pose": "worried"
+        },
+        {
+          "id": "mimo",
+          "position": "inside",
+          "pose": "neutral"
+        }
+      ],
+      "action": "hold",
+      "speaker": "can",
+      "text": "Oh no! The show starts now. Mimo is asleep!",
+      "highlight": [],
+      "translation": {
+        "tr": "Eyvah! Gösteri şimdi başlıyor. Mimo uyuyor!",
+        "es": "¡Oh, no! El show empieza ya. ¡Mimo está dormido!",
+        "pt": "Ah, não! O show começa agora. O Mimo está dormindo!",
+        "id": "Aduh! Pertunjukan mulai sekarang. Mimo masih tidur!",
+        "ar": "يا للهول! العرض يبدأ الآن. ميمو نائم!",
+        "vi": "Ôi không! Buổi diễn bắt đầu rồi. Mimo đang ngủ!",
+        "hi": "अरे नहीं! शो अभी शुरू हो रहा है। मीमो सो रहा है!",
+        "ru": "О нет! Шоу начинается. А Мимо спит!",
+        "bn": "ওহ না! শো এখনই শুরু। মিমো ঘুমাচ্ছে!",
+        "ur": "ارے نہیں! شو ابھی شروع ہو رہا ہے۔ میمو سو رہا ہے!",
+        "th": "แย่แล้ว! โชว์จะเริ่มแล้ว มิโมยังหลับอยู่!"
+      },
+      "feedback": "none",
+      "durationMs": 3865,
+      "next": "q_wake"
+    },
+    {
+      "id": "q_wake",
+      "background": "stage",
+      "shot": "wide",
+      "characters": [
+        {
+          "id": "ece",
+          "position": "left",
+          "pose": "worried"
+        },
+        {
+          "id": "can",
+          "position": "right",
+          "pose": "worried"
+        },
+        {
+          "id": "mimo",
+          "position": "inside",
+          "pose": "neutral"
+        }
+      ],
+      "action": "hold",
+      "speaker": "player",
+      "text": "What do you say to Mimo?",
+      "highlight": [],
+      "translation": {
+        "tr": "Mimo’ya ne dersin?",
+        "es": "¿Qué le dices a Mimo?",
+        "pt": "O que você diz ao Mimo?",
+        "id": "Apa yang kamu katakan kepada Mimo?",
+        "ar": "ماذا تقول لميمو؟",
+        "vi": "Bạn sẽ nói gì với Mimo?",
+        "hi": "आप मीमो से क्या कहेंगे?",
+        "ru": "Что ты скажешь Мимо?",
+        "bn": "আপনি মিমোকে কী বলবেন?",
+        "ur": "آپ میمو سے کیا کہیں گے؟",
+        "th": "คุณจะบอกมิโมว่าอะไร"
+      },
+      "feedback": "none",
+      "durationMs": null,
+      "next": null,
+      "goal": {
+        "en": "Mimo sleeps like a rock. Wake him with a big rattle!",
+        "tr": "Mimo çok derin uyuyor. Onu büyük bir sarsıntıyla uyandır!",
+        "es": "Mimo duerme como un tronco. ¡Despiértalo con una gran sacudida!",
+        "pt": "O Mimo dorme como uma pedra. Acorde ele com um chacoalhão!",
+        "id": "Mimo tidur nyenyak sekali. Bangunkan dia dengan guncangan besar!",
+        "ar": "ميمو يغطّ في نوم عميق. أيقظه بهزّة قوية!",
+        "vi": "Mimo ngủ say như chết. Đánh thức cậu ấy bằng một cú lắc thật mạnh!",
+        "hi": "मीमो गहरी नींद में है। उसे ज़ोर से हिलाकर जगाओ!",
+        "ru": "Мимо спит как убитый. Разбуди его, хорошенько встряхнув!",
+        "bn": "মিমো গভীর ঘুমে। জোরে ঝাঁকিয়ে ওকে জাগাও!",
+        "ur": "میمو گہری نیند میں ہے۔ اسے زور سے ہلا کر جگاؤ!",
+        "th": "มิโมหลับลึกมาก ปลุกเขาด้วยการเขย่าแรง ๆ!"
+      },
+      "choices": [
+        {
+          "id": "wake_shake",
+          "text": "Shake the box!",
+          "highlight": [
+            "Shake"
+          ],
+          "translation": {
+            "tr": "Kutuyu salla!",
+            "es": "¡Sacude la caja!",
+            "pt": "Sacuda a caixa!",
+            "id": "Goyangkan kotaknya!",
+            "ar": "هزّ الصندوق!",
+            "vi": "Lắc hộp đi!",
+            "hi": "डिब्बा हिलाओ!",
+            "ru": "Потряси коробку!",
+            "bn": "বাক্সটা ঝাঁকাও!",
+            "ur": "ڈبہ ہلاؤ!",
+            "th": "เขย่ากล่องสิ!"
+          },
+          "correct": true,
+          "next": "awake"
+        },
+        {
+          "id": "wake_open",
+          "text": "Open the box!",
+          "highlight": [
+            "Open"
+          ],
+          "translation": {
+            "tr": "Kutuyu aç!",
+            "es": "¡Abre la caja!",
+            "pt": "Abra a caixa!",
+            "id": "Buka kotaknya!",
+            "ar": "افتح الصندوق!",
+            "vi": "Mở hộp ra!",
+            "hi": "डिब्बा खोलो!",
+            "ru": "Открой коробку!",
+            "bn": "বাক্সটা খোলো!",
+            "ur": "ڈبہ کھولو!",
+            "th": "เปิดกล่องสิ!"
+          },
+          "correct": false,
+          "next": "still_asleep"
+        },
+        {
+          "id": "wake_close",
+          "text": "Close the box!",
+          "highlight": [
+            "Close"
+          ],
+          "translation": {
+            "tr": "Kutuyu kapat!",
+            "es": "¡Cierra la caja!",
+            "pt": "Feche a caixa!",
+            "id": "Tutup kotaknya!",
+            "ar": "أغلق الصندوق!",
+            "vi": "Đóng hộp lại!",
+            "hi": "डिब्बा बंद करो!",
+            "ru": "Закрой коробку!",
+            "bn": "বাক্সটা বন্ধ করো!",
+            "ur": "ڈبہ بند کرو!",
+            "th": "ปิดกล่องสิ!"
+          },
+          "correct": false,
+          "next": "shut_asleep"
+        }
+      ]
+    },
+    {
+      "id": "still_asleep",
+      "background": "stage",
+      "shot": "can",
+      "characters": [
+        {
+          "id": "ece",
+          "position": "left",
+          "pose": "worried"
+        },
+        {
+          "id": "can",
+          "position": "right",
+          "pose": "talk"
+        },
+        {
+          "id": "mimo",
+          "position": "open_asleep",
+          "pose": "neutral"
+        }
+      ],
+      "action": "lift",
+      "speaker": "can",
+      "text": "The box is open, but Mimo is still asleep!",
+      "highlight": [
+        "open"
+      ],
+      "translation": {
+        "tr": "Kutu açık ama Mimo hâlâ uyuyor!",
+        "es": "La caja está abierta, ¡pero Mimo sigue dormido!",
+        "pt": "A caixa está aberta, mas o Mimo continua dormindo!",
+        "id": "Kotaknya terbuka, tapi Mimo masih tidur!",
+        "ar": "الصندوق مفتوح، لكن ميمو ما زال نائمًا!",
+        "vi": "Hộp mở rồi, nhưng Mimo vẫn ngủ!",
+        "hi": "डिब्बा खुला है, पर मीमो अब भी सो रहा है!",
+        "ru": "Коробка открыта, но Мимо всё ещё спит!",
+        "bn": "বাক্স খোলা, কিন্তু মিমো এখনও ঘুমাচ্ছে!",
+        "ur": "ڈبہ کھلا ہے، مگر میمو ابھی بھی سو رہا ہے!",
+        "th": "กล่องเปิดแล้ว แต่มิโมยังหลับอยู่!"
+      },
+      "feedback": "retry",
+      "durationMs": 3810,
+      "next": "q_wake"
+    },
+    {
+      "id": "shut_asleep",
+      "background": "stage",
+      "shot": "ece",
+      "characters": [
+        {
+          "id": "ece",
+          "position": "left",
+          "pose": "talk"
+        },
+        {
+          "id": "can",
+          "position": "right",
+          "pose": "worried"
+        },
+        {
+          "id": "mimo",
+          "position": "inside",
+          "pose": "neutral"
+        }
+      ],
+      "action": "snore",
+      "speaker": "ece",
+      "text": "It’s already closed. Zzz…",
+      "highlight": [
+        "closed"
+      ],
+      "translation": {
+        "tr": "Zaten kapalı. Hırr…",
+        "es": "Ya está cerrada. Zzz…",
+        "pt": "Já está fechada. Zzz…",
+        "id": "Sudah tertutup. Zzz…",
+        "ar": "إنه مغلق أصلًا. زززز…",
+        "vi": "Hộp đóng sẵn rồi. Khò…",
+        "hi": "यह तो पहले से बंद है। ख़र्र…",
+        "ru": "Она и так закрыта. Хр-р…",
+        "bn": "এটা তো আগেই বন্ধ। ঘুম…",
+        "ur": "یہ تو پہلے ہی بند ہے۔ خراٹے…",
+        "th": "มันปิดอยู่แล้ว ครอก…"
+      },
+      "feedback": "retry",
+      "durationMs": 2875,
+      "next": "q_wake"
+    },
+    {
+      "id": "awake",
+      "background": "stage",
+      "shot": "prop",
+      "characters": [
+        {
+          "id": "ece",
+          "position": "left",
+          "pose": "surprised"
+        },
+        {
+          "id": "can",
+          "position": "right",
+          "pose": "happy"
+        },
+        {
+          "id": "mimo",
+          "position": "inside",
+          "pose": "neutral"
+        }
+      ],
+      "action": "rattle",
+      "speaker": "mimo",
+      "text": "Who’s shaking my box? I’m awake!",
+      "highlight": [
+        "shaking"
+      ],
+      "translation": {
+        "tr": "Kutumu kim sallıyor? Uyandım!",
+        "es": "¿Quién sacude mi caja? ¡Ya estoy despierto!",
+        "pt": "Quem está sacudindo minha caixa? Acordei!",
+        "id": "Siapa yang menggoyang kotakku? Aku sudah bangun!",
+        "ar": "من يهزّ صندوقي؟ لقد استيقظت!",
+        "vi": "Ai đang lắc hộp của mình thế? Mình dậy rồi!",
+        "hi": "मेरा डिब्बा कौन हिला रहा है? मैं जाग गया!",
+        "ru": "Кто трясёт мою коробку? Я проснулся!",
+        "bn": "কে আমার বাক্স ঝাঁকাচ্ছে? আমি জেগে গেছি!",
+        "ur": "میرا ڈبہ کون ہلا رہا ہے؟ میں جاگ گیا!",
+        "th": "ใครเขย่ากล่องฉันเนี่ย ฉันตื่นแล้ว!"
+      },
+      "feedback": "correct",
+      "durationMs": 3260,
+      "next": "morning"
+    },
+    {
+      "id": "morning",
+      "background": "stage",
+      "shot": "wide",
+      "characters": [
+        {
+          "id": "ece",
+          "position": "left",
+          "pose": "happy"
+        },
+        {
+          "id": "can",
+          "position": "right",
+          "pose": "happy"
+        },
+        {
+          "id": "mimo",
+          "position": "peek",
+          "pose": "neutral"
+        }
+      ],
+      "action": "open",
+      "speaker": "ece",
+      "text": "Good morning, Mimo! It’s showtime!",
+      "highlight": [],
+      "translation": {
+        "tr": "Günaydın Mimo! Gösteri zamanı!",
+        "es": "¡Buenos días, Mimo! ¡Hora del show!",
+        "pt": "Bom dia, Mimo! Hora do show!",
+        "id": "Selamat pagi, Mimo! Waktunya pertunjukan!",
+        "ar": "صباح الخير يا ميمو! حان وقت العرض!",
+        "vi": "Chào buổi sáng, Mimo! Đến giờ diễn rồi!",
+        "hi": "सुप्रभात, मीमो! शो का समय हो गया!",
+        "ru": "Доброе утро, Мимо! Время шоу!",
+        "bn": "সুপ্রভাত, মিমো! শো-এর সময়!",
+        "ur": "صبح بخیر، میمو! شو کا وقت ہو گیا!",
+        "th": "อรุณสวัสดิ์มิโม! ได้เวลาโชว์แล้ว!"
+      },
+      "feedback": "none",
+      "durationMs": 3370,
+      "next": null
+    }
+  ]
+}

@@ -9,4 +9,5 @@
     <string name="scene_again">Volver a jugar</string>
     <string name="scene_done">Listo</string>
     <string name="scene_you">Tú</string>
+    <string name="today_scene">La escena de hoy</string>
 </resources>
