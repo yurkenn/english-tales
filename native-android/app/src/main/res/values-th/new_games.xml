@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Home page shelf that introduces the newest games. -->
+    <string name="new_games_title">เกมใหม่</string>
+    <string name="new_games_subtitle">เพิ่งมาในแอป ลองเล่นได้ในแตะเดียว!</string>
+    <string name="new_badge">ใหม่</string>
+    <string name="new_game_pip_title">ความผิดของพิป</string>
+    <string name="new_game_pip_pitch">พิปพูดผิด หาคำที่ผิด เลือกคำที่ถูก แล้วทาลีจะอธิบายกฎ</string>
+    <string name="new_game_videos_title">ตอนของทาลีและพิป</string>
+    <string name="new_game_videos_pitch">ดูการ์ตูนสั้น แล้วเลือกคำที่ถูกเมื่อหยุด: fun หรือ funny?</string>
+    <string name="new_game_scenes_title">กล่องวิเศษ: ฉากใหม่</string>
+    <string name="new_game_scenes_pitch">เล่นซ่อนหากับเอเจ ชาน และมิโม เรียนคำอย่าง behind, next to, open, shake ผ่านการเล่น</string>
+    <string name="new_game_try">ลองเลย</string>
+    <string name="new_game_again">เล่นอีกครั้ง</string>
+    <string name="new_game_sentences">%d ประโยค</string>
+    <string name="new_game_episodes">%d ตอน</string>
+    <string name="new_game_scenes">%d ฉาก</string>
+    <string name="new_game_snow_title">บันไดหิมะ</string>
+    <string name="new_game_snow_pitch">เปลี่ยนตัวอักษรหนึ่งตัวในแต่ละขั้น หาคำใหม่ แล้วพาทาลีขึ้นยอดเขาหิมะ</string>
+    <string name="new_game_climbs">%d การปีน</string>
+</resources>

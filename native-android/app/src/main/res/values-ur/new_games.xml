@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Home page shelf that introduces the newest games. -->
+    <string name="new_games_title">نئے کھیل</string>
+    <string name="new_games_subtitle">ابھی ایپ میں شامل ہوئے ہیں۔ ایک ٹیپ سے آزمائیں!</string>
+    <string name="new_badge">نیا</string>
+    <string name="new_game_pip_title">پِپ کی غلطی</string>
+    <string name="new_game_pip_pitch">پِپ غلط بولتا ہے۔ غلط لفظ ڈھونڈیں، درست چنیں، اور تالی اصول بتائے گی۔</string>
+    <string name="new_game_videos_title">تالی اور پِپ کی اقساط</string>
+    <string name="new_game_videos_pitch">مختصر کارٹون دیکھیں اور رکنے پر درست لفظ چنیں: fun یا funny؟</string>
+    <string name="new_game_scenes_title">جادوئی ڈبہ: نئے مناظر</string>
+    <string name="new_game_scenes_pitch">ایجے، جان اور میمو کے ساتھ آنکھ مچولی کھیلیں۔ کھیل کھیل میں behind، next to، open، shake جیسے الفاظ سیکھیں۔</string>
+    <string name="new_game_try">ابھی آزمائیں</string>
+    <string name="new_game_again">دوبارہ کھیلیں</string>
+    <string name="new_game_sentences">%d جملے</string>
+    <string name="new_game_episodes">%d اقساط</string>
+    <string name="new_game_scenes">%d مناظر</string>
+    <string name="new_game_snow_title">برف کی سیڑھی</string>
+    <string name="new_game_snow_pitch">ہر قدم پر ایک حرف بدلیں، نیا لفظ ڈھونڈیں اور تالی کو برفیلی چوٹی تک پہنچائیں۔</string>
+    <string name="new_game_climbs">%d چڑھائیاں</string>
+</resources>

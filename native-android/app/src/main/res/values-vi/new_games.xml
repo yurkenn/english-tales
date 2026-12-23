@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Home page shelf that introduces the newest games. -->
+    <string name="new_games_title">Trò chơi mới</string>
+    <string name="new_games_subtitle">Vừa có trong ứng dụng. Chạm một lần để thử!</string>
+    <string name="new_badge">Mới</string>
+    <string name="new_game_pip_title">Lỗi của Pip</string>
+    <string name="new_game_pip_pitch">Pip nói sai. Tìm từ sai, chọn từ đúng và Tali sẽ giải thích quy tắc.</string>
+    <string name="new_game_videos_title">Các tập Tali và Pip</string>
+    <string name="new_game_videos_pitch">Xem phim hoạt hình ngắn và chọn từ đúng khi phim dừng: fun hay funny?</string>
+    <string name="new_game_scenes_title">Hộp Thần Kỳ: cảnh mới</string>
+    <string name="new_game_scenes_pitch">Chơi trốn tìm cùng Ece, Can và Mimo. Học các từ như behind, next to, open, shake qua trò chơi.</string>
+    <string name="new_game_try">Thử ngay</string>
+    <string name="new_game_again">Chơi lại</string>
+    <string name="new_game_sentences">%d câu</string>
+    <string name="new_game_episodes">%d tập</string>
+    <string name="new_game_scenes">%d cảnh</string>
+    <string name="new_game_snow_title">Thang Tuyết</string>
+    <string name="new_game_snow_pitch">Mỗi bước đổi một chữ cái, tìm từ mới và đưa Tali lên đỉnh núi tuyết.</string>
+    <string name="new_game_climbs">%d lượt leo</string>
+</resources>

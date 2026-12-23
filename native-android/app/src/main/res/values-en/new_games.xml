@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Home page shelf that introduces the newest games. -->
+    <string name="new_games_title">New games</string>
+    <string name="new_games_subtitle">Just added to the app. Try one with a tap!</string>
+    <string name="new_badge">New</string>
+    <string name="new_game_pip_title">Pip\'s Mistake</string>
+    <string name="new_game_pip_pitch">Pip says it wrong. Find the wrong word, pick the right one, and Tali explains the rule.</string>
+    <string name="new_game_videos_title">Tali and Pip episodes</string>
+    <string name="new_game_videos_pitch">Watch a short cartoon and pick the right word when it pauses: fun or funny?</string>
+    <string name="new_game_scenes_title">Magic Box: new scenes</string>
+    <string name="new_game_scenes_pitch">Play hide and seek with Ece, Can and Mimo. Learn words like behind, next to, open and shake by playing.</string>
+    <string name="new_game_try">Try it now</string>
+    <string name="new_game_again">Play again</string>
+    <string name="new_game_sentences">%d sentences</string>
+    <string name="new_game_episodes">%d episodes</string>
+    <string name="new_game_scenes">%d scenes</string>
+    <string name="new_game_snow_title">Snow Ladder</string>
+    <string name="new_game_snow_pitch">Make a new word with one letter at each step and help Tali climb to the snowy top.</string>
+    <string name="new_game_climbs">%d climbs</string>
+</resources>

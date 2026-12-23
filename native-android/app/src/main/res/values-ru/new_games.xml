@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Home page shelf that introduces the newest games. -->
+    <string name="new_games_title">Новые игры</string>
+    <string name="new_games_subtitle">Только что появились в приложении. Попробуй одним касанием!</string>
+    <string name="new_badge">Новое</string>
+    <string name="new_game_pip_title">Ошибка Пипа</string>
+    <string name="new_game_pip_pitch">Пип говорит неправильно. Найди ошибку, выбери верное слово, а Тали объяснит правило.</string>
+    <string name="new_game_videos_title">Серии Тали и Пипа</string>
+    <string name="new_game_videos_pitch">Смотри короткий мультфильм и выбирай верное слово на паузе: fun или funny?</string>
+    <string name="new_game_scenes_title">Волшебная коробка: новые сцены</string>
+    <string name="new_game_scenes_pitch">Играй в прятки с Эдже, Джаном и Мимо. Учи слова behind, next to, open, shake в игре.</string>
+    <string name="new_game_try">Попробовать</string>
+    <string name="new_game_again">Играть снова</string>
+    <string name="new_game_sentences">Предложений: %d</string>
+    <string name="new_game_episodes">Серий: %d</string>
+    <string name="new_game_scenes">Сцен: %d</string>
+    <string name="new_game_snow_title">Снежная лестница</string>
+    <string name="new_game_snow_pitch">На каждом шаге меняй одну букву, находи новое слово и помоги Тали подняться на снежную вершину.</string>
+    <string name="new_game_climbs">Подъёмов: %d</string>
+</resources>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Home page shelf that introduces the newest games. -->
+    <string name="new_games_title">Jogos novos</string>
+    <string name="new_games_subtitle">Acabaram de chegar ao app. Experimente com um toque!</string>
+    <string name="new_badge">Novo</string>
+    <string name="new_game_pip_title">O erro do Pip</string>
+    <string name="new_game_pip_pitch">O Pip fala errado. Ache a palavra errada, escolha a certa e a Tali explica a regra.</string>
+    <string name="new_game_videos_title">Episódios de Tali e Pip</string>
+    <string name="new_game_videos_pitch">Assista a um desenho curto e escolha a palavra certa quando ele pausar: fun ou funny?</string>
+    <string name="new_game_scenes_title">Caixa Mágica: cenas novas</string>
+    <string name="new_game_scenes_pitch">Brinque de esconde-esconde com Ece, Can e Mimo. Aprenda palavras como behind, next to, open e shake brincando.</string>
+    <string name="new_game_try">Experimente já</string>
+    <string name="new_game_again">Jogar de novo</string>
+    <string name="new_game_sentences">%d frases</string>
+    <string name="new_game_episodes">%d episódios</string>
+    <string name="new_game_scenes">%d cenas</string>
+    <string name="new_game_snow_title">Escada de Neve</string>
+    <string name="new_game_snow_pitch">Troque uma letra a cada passo, ache a palavra nova e leve a Tali ao topo nevado.</string>
+    <string name="new_game_climbs">%d subidas</string>
+</resources>

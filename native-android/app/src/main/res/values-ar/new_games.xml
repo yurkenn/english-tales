@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Home page shelf that introduces the newest games. -->
+    <string name="new_games_title">ألعاب جديدة</string>
+    <string name="new_games_subtitle">أُضيفت للتو إلى التطبيق. جرّبها بلمسة!</string>
+    <string name="new_badge">جديد</string>
+    <string name="new_game_pip_title">خطأ بيب</string>
+    <string name="new_game_pip_pitch">بيب يقولها بشكل خاطئ. اعثر على الكلمة الخطأ واختر الصحيحة، وتشرح تالي القاعدة.</string>
+    <string name="new_game_videos_title">حلقات تالي وبيب</string>
+    <string name="new_game_videos_pitch">شاهد رسومًا متحركة قصيرة واختر الكلمة الصحيحة عندما تتوقف: fun أم funny؟</string>
+    <string name="new_game_scenes_title">الصندوق السحري: مشاهد جديدة</string>
+    <string name="new_game_scenes_pitch">العب الغميضة مع إيجه وجان وميمو. تعلّم كلمات مثل behind وnext to وopen وshake باللعب.</string>
+    <string name="new_game_try">جرّب الآن</string>
+    <string name="new_game_again">العب مجددًا</string>
+    <string name="new_game_sentences">%d جمل</string>
+    <string name="new_game_episodes">%d حلقات</string>
+    <string name="new_game_scenes">%d مشاهد</string>
+    <string name="new_game_snow_title">سلّم الثلج</string>
+    <string name="new_game_snow_pitch">غيّر حرفًا واحدًا في كل خطوة، واعثر على الكلمة الجديدة، وساعد تالي على بلوغ القمة الثلجية.</string>
+    <string name="new_game_climbs">%d تسلّقات</string>
+</resources>
