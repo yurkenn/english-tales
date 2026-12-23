@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Home page shelf that introduces the newest games. -->
+    <string name="new_games_title">नए खेल</string>
+    <string name="new_games_subtitle">ऐप में अभी जुड़े हैं। एक टैप में आज़माएँ!</string>
+    <string name="new_badge">नया</string>
+    <string name="new_game_pip_title">पिप की गलती</string>
+    <string name="new_game_pip_pitch">पिप गलत बोलता है। गलत शब्द ढूँढो, सही चुनो, और ताली नियम बताएगी।</string>
+    <string name="new_game_videos_title">ताली और पिप के एपिसोड</string>
+    <string name="new_game_videos_pitch">छोटा कार्टून देखो और रुकने पर सही शब्द चुनो: fun या funny?</string>
+    <string name="new_game_scenes_title">जादुई डिब्बा: नए दृश्य</string>
+    <string name="new_game_scenes_pitch">एजे, जान और मीमो के साथ लुका-छिपी खेलो। खेलते हुए behind, next to, open, shake जैसे शब्द सीखो।</string>
+    <string name="new_game_try">अभी खेलें</string>
+    <string name="new_game_again">फिर से खेलें</string>
+    <string name="new_game_sentences">%d वाक्य</string>
+    <string name="new_game_episodes">%d एपिसोड</string>
+    <string name="new_game_scenes">%d दृश्य</string>
+</resources>

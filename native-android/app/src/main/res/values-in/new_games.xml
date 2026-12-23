@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Home page shelf that introduces the newest games. -->
+    <string name="new_games_title">Game baru</string>
+    <string name="new_games_subtitle">Baru hadir di aplikasi. Coba dengan sekali ketuk!</string>
+    <string name="new_badge">Baru</string>
+    <string name="new_game_pip_title">Kesalahan Pip</string>
+    <string name="new_game_pip_pitch">Pip salah bicara. Temukan kata yang salah, pilih yang benar, lalu Tali menjelaskan aturannya.</string>
+    <string name="new_game_videos_title">Episode Tali dan Pip</string>
+    <string name="new_game_videos_pitch">Tonton kartun pendek dan pilih kata yang tepat saat berhenti: fun atau funny?</string>
+    <string name="new_game_scenes_title">Kotak Ajaib: adegan baru</string>
+    <string name="new_game_scenes_pitch">Main petak umpet bersama Ece, Can, dan Mimo. Pelajari kata seperti behind, next to, open, dan shake sambil bermain.</string>
+    <string name="new_game_try">Coba sekarang</string>
+    <string name="new_game_again">Main lagi</string>
+    <string name="new_game_sentences">%d kalimat</string>
+    <string name="new_game_episodes">%d episode</string>
+    <string name="new_game_scenes">%d adegan</string>
+</resources>

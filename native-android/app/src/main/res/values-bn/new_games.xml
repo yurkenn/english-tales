@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Home page shelf that introduces the newest games. -->
+    <string name="new_games_title">নতুন গেম</string>
+    <string name="new_games_subtitle">অ্যাপে সবে যোগ হয়েছে। এক ট্যাপে খেলে দেখো!</string>
+    <string name="new_badge">নতুন</string>
+    <string name="new_game_pip_title">পিপের ভুল</string>
+    <string name="new_game_pip_pitch">পিপ ভুল বলছে। ভুল শব্দটি খুঁজে সঠিকটি বেছে নাও, তালি নিয়মটি বুঝিয়ে দেবে।</string>
+    <string name="new_game_videos_title">তালি ও পিপের পর্ব</string>
+    <string name="new_game_videos_pitch">ছোট কার্টুন দেখো, থামলে সঠিক শব্দটি বেছে নাও: fun নাকি funny?</string>
+    <string name="new_game_scenes_title">জাদুর বাক্স: নতুন দৃশ্য</string>
+    <string name="new_game_scenes_pitch">এজে, জান আর মিমোর সঙ্গে লুকোচুরি খেলো। খেলতে খেলতে behind, next to, open, shake-এর মতো শব্দ শেখো।</string>
+    <string name="new_game_try">এখনই খেলো</string>
+    <string name="new_game_again">আবার খেলো</string>
+    <string name="new_game_sentences">%dটি বাক্য</string>
+    <string name="new_game_episodes">%dটি পর্ব</string>
+    <string name="new_game_scenes">%dটি দৃশ্য</string>
+</resources>

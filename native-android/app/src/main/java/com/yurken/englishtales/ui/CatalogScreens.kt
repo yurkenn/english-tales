@@ -110,7 +110,7 @@ private fun StoryOfTheDay(story: Story,onClick: () -> Unit) {
 }
 
 @Composable
-fun StudyScreen(snapshot: LearningSnapshot, onOpenStory: (String) -> Unit, onOpenWords: () -> Unit, padding: PaddingValues, onRead: (String)->Unit, onPractice: (List<String>)->Unit, league: (@Composable (Modifier)->Unit)?=null, quests: (@Composable (Modifier)->Unit)?=null, onPlay: (()->Unit)?=null, onScene: ((String)->Unit)?=null) {
+fun StudyScreen(snapshot: LearningSnapshot, onOpenStory: (String) -> Unit, onOpenWords: () -> Unit, padding: PaddingValues, onRead: (String)->Unit, onPractice: (List<String>)->Unit, league: (@Composable (Modifier)->Unit)?=null, quests: (@Composable (Modifier)->Unit)?=null, onPlay: (()->Unit)?=null, onScene: ((String)->Unit)?=null, onGame: ((String)->Unit)?=null) {
     // Q5.6: unfinished stories at the learner's level that they can read most comfortably come first.
     val catalog=LearningContent.stories
     // Ranking tokenizes stories on first use and reruns on every snapshot change, so it runs on Default; the last order stays until the next is ready.
@@ -129,6 +129,8 @@ fun StudyScreen(snapshot: LearningSnapshot, onOpenStory: (String) -> Unit, onOpe
         Spacer(Modifier.height(8.dp))
         DailyPlan(snapshot,onRead,onPractice,onPlay)
         Spacer(Modifier.height(16.dp))
+        // New games get their own shelf near the top until the learner has tried each one.
+        onGame?.let {NewGamesShowcase(snapshot.ownerId,it,Modifier.appearIn(2));Spacer(Modifier.height(8.dp))}
         // The animated stories also live on the home page, one a day, so they are not only found under Play.
         onScene?.let {TodaysScene(snapshot.ownerId,it,Modifier.padding(horizontal=16.dp).appearIn(2));Spacer(Modifier.height(16.dp))}
         // The chest needs the league service to open on an account, so the app supplies the card; previews show it closed.

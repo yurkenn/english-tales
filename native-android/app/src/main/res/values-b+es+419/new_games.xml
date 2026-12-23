@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Home page shelf that introduces the newest games. -->
+    <string name="new_games_title">Juegos nuevos</string>
+    <string name="new_games_subtitle">Recién llegados a la app. ¡Pruébalos con un toque!</string>
+    <string name="new_badge">Nuevo</string>
+    <string name="new_game_pip_title">El error de Pip</string>
+    <string name="new_game_pip_pitch">Pip lo dice mal. Encuentra la palabra equivocada, elige la correcta y Tali explica la regla.</string>
+    <string name="new_game_videos_title">Episodios de Tali y Pip</string>
+    <string name="new_game_videos_pitch">Mira una caricatura corta y elige la palabra correcta cuando se pausa: ¿fun o funny?</string>
+    <string name="new_game_scenes_title">Caja Mágica: escenas nuevas</string>
+    <string name="new_game_scenes_pitch">Juega a las escondidas con Ece, Can y Mimo. Aprende palabras como behind, next to, open y shake jugando.</string>
+    <string name="new_game_try">Pruébalo ya</string>
+    <string name="new_game_again">Jugar otra vez</string>
+    <string name="new_game_sentences">%d oraciones</string>
+    <string name="new_game_episodes">%d episodios</string>
+    <string name="new_game_scenes">%d escenas</string>
+</resources>

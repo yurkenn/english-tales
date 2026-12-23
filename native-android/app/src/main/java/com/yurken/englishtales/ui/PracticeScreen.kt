@@ -194,7 +194,7 @@ private fun PracticeSession(snapshot: LearningSnapshot,onLessonComplete: (Int,St
     // It waits for the sentence prompts and the voice probe, else every context and listening rung would fall back to recall.
     LaunchedEffect(launchId) {
         if(launchId==null) return@LaunchedEffect
-        if(launchId!=launchedId && (launchMode=="match" || launchMode.startsWith("scene:"))) {
+        if(launchId!=launchedId && (launchMode=="match" || launchMode=="pip" || launchMode.startsWith("scene:"))) {
             launchedId=launchId
             if(mode.isEmpty()) {if(launchMode=="match") start("match") else if(startJob?.isActive!=true) mode=launchMode}
         } else if(launchId!=launchedId) {
