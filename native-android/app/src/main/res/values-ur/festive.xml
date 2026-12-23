@@ -1,0 +1,8 @@
+<resources>
+    <plurals name="festive_days_to_new_year">
+        <item quantity="one">نئے سال میں %d دن باقی</item>
+        <item quantity="other">نئے سال میں %d دن باقی</item>
+    </plurals>
+    <string name="festive_new_years_eve">آج رات نیا سال شروع!</string>
+    <string name="festive_happy_new_year">نیا سال %d مبارک!</string>
+</resources>

@@ -1,0 +1,8 @@
+<resources>
+    <plurals name="festive_days_to_new_year">
+        <item quantity="one">Falta %d día para Año Nuevo</item>
+        <item quantity="other">Faltan %d días para Año Nuevo</item>
+    </plurals>
+    <string name="festive_new_years_eve">¡Esta noche empieza el Año Nuevo!</string>
+    <string name="festive_happy_new_year">¡Feliz Año Nuevo %d!</string>
+</resources>

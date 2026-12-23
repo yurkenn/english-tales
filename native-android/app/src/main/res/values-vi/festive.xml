@@ -1,0 +1,8 @@
+<resources>
+    <plurals name="festive_days_to_new_year">
+        <item quantity="one">Còn %d ngày nữa là Năm mới</item>
+        <item quantity="other">Còn %d ngày nữa là Năm mới</item>
+    </plurals>
+    <string name="festive_new_years_eve">Năm mới bắt đầu tối nay!</string>
+    <string name="festive_happy_new_year">Chúc mừng năm mới %d!</string>
+</resources>

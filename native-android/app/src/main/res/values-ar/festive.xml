@@ -1,0 +1,12 @@
+<resources>
+    <plurals name="festive_days_to_new_year">
+        <item quantity="zero">أيام حتى العام الجديد: %d</item>
+        <item quantity="one">أيام حتى العام الجديد: %d</item>
+        <item quantity="two">أيام حتى العام الجديد: %d</item>
+        <item quantity="few">أيام حتى العام الجديد: %d</item>
+        <item quantity="many">أيام حتى العام الجديد: %d</item>
+        <item quantity="other">أيام حتى العام الجديد: %d</item>
+    </plurals>
+    <string name="festive_new_years_eve">العام الجديد يبدأ الليلة!</string>
+    <string name="festive_happy_new_year">عام %d سعيد!</string>
+</resources>

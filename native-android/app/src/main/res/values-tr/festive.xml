@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Generated from values: python tooling/sync_turkish_resources.py -->
+    <plurals name="festive_days_to_new_year">
+        <item quantity="one">Yeni yıla %d gün</item>
+        <item quantity="other">Yeni yıla %d gün</item>
+    </plurals>
+    <string name="festive_new_years_eve">Yeni yıl bu gece!</string>
+    <string name="festive_happy_new_year">Mutlu yıllar %d!</string>
+</resources>

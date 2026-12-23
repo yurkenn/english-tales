@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.paint
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
@@ -44,8 +45,9 @@ import kotlin.math.sin
 internal fun AnimatedTali(mood: MascotMood, modifier: Modifier = Modifier, description: String? = null, lively: Boolean = true, cue: Int = 0) {
     val rig = remember { TaliRig(mood, lively) }
     val night = LocalTaleColors.current.dark
-    val painter = remember { TaliPainter(rig).also { it.night = night } }
-    SideEffect { painter.night = night }
+    val festive = LocalFestiveSeason.current.on
+    val painter = remember { TaliPainter(rig).also { it.night = night; it.hat = festive } }
+    SideEffect { painter.night = night; painter.hat = festive }
     var lastCue by remember { mutableIntStateOf(cue) }
     LaunchedEffect(mood, cue) {
         rig.change(mood, again = cue != lastCue)
@@ -69,12 +71,15 @@ internal fun AnimatedTali(mood: MascotMood, modifier: Modifier = Modifier, descr
 private class TaliPainter(private val rig: TaliRig) : Painter() {
     private val brush = TaliBrush()
     var night by mutableStateOf(false)
+    /** The winter hat Tali wears in the holidays, see [FestiveSeason]. */
+    var hat by mutableStateOf(false)
     var frame by mutableIntStateOf(0)
     override val intrinsicSize = Size(512f, 512f)
     override fun DrawScope.onDraw() {
         frame
         brush.skin = if (night) NightSkin else Navy
         brush.skinLight = if (night) NightShine else Shine
+        brush.hat = hat
         val unit = size.minDimension / 512f
         withTransform({ scale(unit, unit, Offset.Zero) }) { with(brush) { tali(rig) } }
     }
@@ -95,6 +100,10 @@ private val Shine = Color(0xFF3D4265)
 private val NightSkin = Color(0xFF6C83C4)
 private val NightShine = Color(0xFF9DB0E4)
 private val Gold = Color(0xFFFFCB2E)
+private val HatRed = Color(0xFFE5383B)
+private val HatShade = Color(0xFFB81F2C)
+private val HatFur = Color(0xFFFFFFFF)
+private val HatFurShade = Color(0xFFDCE8F5)
 private val Droplet = Color(0xFF8ECBFF)
 private val SparkleGold = Color(0xFFFFE27A)
 private val ConfettiColors = arrayOf(Gold, Sky, Color(0xFF8B5BDB), Color(0xFF2BB673), Color(0xFFFF8A3D), Color(0xFFFA6E7B))
@@ -144,6 +153,8 @@ private object TaliParts {
     val zed = path("M-9,-9 L9,-9 L-9,9 L9,9")
     val moon = path("M8,-24 C-12,-22 -24,-6 -19,11 C-14,28 8,33 22,18 C4,20 -8,0 8,-24 Z")
     val drop = path("M0,-13 C5,-5 9,0 9,5 C9,11 5,14 0,14 C-5,14 -9,11 -9,5 C-9,0 -5,-5 0,-13 Z")
+    val hatCone = path("M-72,-6 C-66,-66 -24,-116 44,-118 C82,-118 110,-100 118,-70 C96,-84 82,-80 76,-56 C72,-36 72,-20 72,-6 Z")
+    val hatShade = path("M30,-6 C40,-40 52,-70 76,-88 C92,-90 106,-84 118,-70 C96,-84 82,-80 76,-56 C72,-36 72,-20 72,-6 Z")
     val bookLeft = path("M118,326 L222,368 L222,446 L132,412 Z")
     val bookRight = path("M222,368 L346,352 L338,436 L222,446 Z")
     val pageLeft = path("M123,322 C150,304 204,328 222,366 L222,436 C200,408 160,396 135,400 Z")
@@ -164,6 +175,7 @@ private object TaliParts {
 
 /** Draws one [TaliRig] pose. Holds the few paths that change shape, so a frame reuses them instead of making new ones. */
 private class TaliBrush {
+    var hat = false
     var skin = Navy
     var skinLight = Shine
     private val limb = Path()
@@ -197,6 +209,7 @@ private class TaliBrush {
                 drawPath(TaliParts.face, Cover)
                 drawPath(TaliParts.hinge, Sky)
                 face(p)
+                if (hat) winterHat(rig)
                 if (rig.mood == MascotMood.Reading) story(rig)
                 if (across) leftArm(rig)
                 arm(438f, 352f, p[Tali.HandRightX], p[Tali.HandRightY], p[Tali.BendRight], p[Tali.WristRight])
@@ -267,6 +280,21 @@ private class TaliBrush {
         val p = rig.pose
         if (rig.mood == MascotMood.Proud) trophy(rig, p[Tali.HandLeftX], p[Tali.HandLeftY])
         arm(106f, 350f, p[Tali.HandLeftX], p[Tali.HandLeftY], p[Tali.BendLeft], p[Tali.WristLeft])
+    }
+
+    /** A red winter hat on the top corner of the cover, its tip and pompom swinging a little as Tali moves. */
+    private fun DrawScope.winterHat(rig: TaliRig) {
+        val swing = 5f * sin(rig.time * 1.6f) + rig.pose[Tali.Tilt] * 0.6f
+        withTransform({ translate(214f, 100f); rotate(11f, Offset.Zero) }) {
+            withTransform({ rotate(swing, Offset(0f, -10f)) }) {
+                drawPath(TaliParts.hatCone, HatRed)
+                drawPath(TaliParts.hatShade, HatShade)
+                drawCircle(HatFur, 21f, Offset(118f, -66f))
+                drawCircle(HatFurShade, 9f, Offset(124f, -60f))
+            }
+            drawRoundRect(HatFur, Offset(-84f, -18f), Size(168f, 34f), CornerRadius(17f, 17f))
+            drawRoundRect(HatFurShade, Offset(-78f, 4f), Size(156f, 8f), CornerRadius(4f, 4f))
+        }
     }
 
     private fun DrawScope.book(rig: TaliRig) {
