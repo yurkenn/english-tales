@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="snow_badge">Jogo novo · Inverno</string>
+    <string name="snow_title">Escada de neve</string>
+    <string name="snow_subtitle">Uma letra forma a próxima palavra. Leve Tali até o topo!</string>
+    <string name="snow_pick">Escolha uma subida</string>
+    <string name="snow_stage">Subida %1$d</string>
+    <string name="snow_locked">Bloqueada</string>
+    <string name="snow_change">Troque uma letra</string>
+    <string name="snow_add">Adicione uma letra</string>
+    <string name="snow_drop">Tire uma letra</string>
+    <string name="snow_tap_change">Toque na letra que muda e escolha a nova.</string>
+    <string name="snow_tap_gap">Toque nas letras para mover o espaço e escolha uma letra.</string>
+    <string name="snow_tap_drop">Toque na letra que você quer tirar.</string>
+    <string name="snow_blank">quadro vazio</string>
+    <string name="snow_hint">Dica</string>
+    <string name="snow_flakes">Flocos de neve: %1$d</string>
+    <string name="snow_no_flakes">Seus flocos acabaram. Termine subidas para ganhar mais.</string>
+    <string name="snow_try_again">Não é essa. Leia a dica de novo.</string>
+    <string name="snow_opened">A resposta: %1$s</string>
+    <string name="snow_summit">Você chegou ao topo!</string>
+    <string name="snow_points">%1$d pontos</string>
+    <string name="snow_flakes_won">Flocos ganhos: %1$d</string>
+    <string name="snow_words">As palavras desta subida</string>
+    <string name="snow_next">Próxima subida</string>
+    <string name="snow_again">Subir de novo</string>
+    <string name="snow_map">Voltar às subidas</string>
+</resources>

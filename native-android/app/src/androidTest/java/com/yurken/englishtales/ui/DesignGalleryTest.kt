@@ -124,6 +124,21 @@ class DesignGalleryTest {
     @Test fun g32_airmailMistake() = board("32", "airmail", "mistake", "castle", "light")
     @Test fun g33_airmailSuccess() = board("33", "airmail", "success", "castle", "tent")
 
+    private fun snow(name: String, step: Int, level: SnowLevel = SnowLevel.A1, height: Int = 844) {
+        val ladders = SnowLadders.parse(context.assets.open("ladders/snow.json").bufferedReader().use { it.readText() })
+        val run = SnowRun(ladders.stages.getValue(level).last(), step = step, score = step * 125)
+        val results = SnowResults(context, "gallery")
+        shot(name, height = height) {
+            if (run.finished) SnowSummit(run, 4, ladders, PaddingValues(), {}, {}, {})
+            else SnowClimb(run, level, 11, ladders, results, PaddingValues(), {}, {}, {})
+        }
+    }
+    @Test fun g60_snowStages() = shot("60-snow-stages") { SnowStages(SnowLevel.A1, 12, SnowResults(context, "gallery"), PaddingValues(), {}, {}, {}) }
+    @Test fun g61_snowStart() = snow("61-snow-start", 0)
+    @Test fun g62_snowMiddle() = snow("62-snow-middle", 3)
+    @Test fun g63_snowFree() = snow("63-snow-b2", 4, SnowLevel.B2)
+    @Test fun g64_snowSummit() = snow("64-snow-summit", 4, height = 1100)
+
     private fun board(number: String, id: String, state: String, vararg answer: String) {
         val game = context.assets.boardRound(id)
         val art = context.assets.boardArt(game)

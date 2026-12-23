@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="snow_badge">नया खेल · सर्दी</string>
+    <string name="snow_title">बर्फ़ की सीढ़ी</string>
+    <string name="snow_subtitle">एक अक्षर से अगला शब्द बनाओ। Tali को चोटी तक पहुँचाओ!</string>
+    <string name="snow_pick">एक चढ़ाई चुनें</string>
+    <string name="snow_stage">चढ़ाई %1$d</string>
+    <string name="snow_locked">बंद है</string>
+    <string name="snow_change">एक अक्षर बदलें</string>
+    <string name="snow_add">एक अक्षर जोड़ें</string>
+    <string name="snow_drop">एक अक्षर हटाएँ</string>
+    <string name="snow_tap_change">बदलने वाला अक्षर छुएँ, फिर नया अक्षर चुनें।</string>
+    <string name="snow_tap_gap">खाली जगह खिसकाने के लिए अक्षर छुएँ, फिर अक्षर चुनें।</string>
+    <string name="snow_tap_drop">जो अक्षर हटाना है, उसे छुएँ।</string>
+    <string name="snow_blank">खाली खाना</string>
+    <string name="snow_hint">संकेत</string>
+    <string name="snow_flakes">बर्फ़ के फाहे: %1$d</string>
+    <string name="snow_no_flakes">बर्फ़ के फाहे ख़त्म हो गए। और पाने के लिए चढ़ाई पूरी करें।</string>
+    <string name="snow_try_again">यह नहीं है। संकेत फिर से पढ़ें।</string>
+    <string name="snow_opened">सही जवाब: %1$s</string>
+    <string name="snow_summit">आप चोटी पर पहुँच गए!</string>
+    <string name="snow_points">%1$d अंक</string>
+    <string name="snow_flakes_won">मिले हुए फाहे: %1$d</string>
+    <string name="snow_words">इस चढ़ाई के शब्द</string>
+    <string name="snow_next">अगली चढ़ाई</string>
+    <string name="snow_again">फिर से चढ़ें</string>
+    <string name="snow_map">चढ़ाइयों पर वापस</string>
+</resources>

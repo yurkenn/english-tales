@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="snow_badge">لعبة جديدة · الشتاء</string>
+    <string name="snow_title">سلّم الثلج</string>
+    <string name="snow_subtitle">حرف واحد يصنع الكلمة التالية. أوصل Tali إلى القمة!</string>
+    <string name="snow_pick">اختر صعودًا</string>
+    <string name="snow_stage">الصعود %1$d</string>
+    <string name="snow_locked">مغلق</string>
+    <string name="snow_change">غيّر حرفًا واحدًا</string>
+    <string name="snow_add">أضف حرفًا واحدًا</string>
+    <string name="snow_drop">احذف حرفًا واحدًا</string>
+    <string name="snow_tap_change">المس الحرف الذي سيتغيّر، ثم اختر الحرف الجديد.</string>
+    <string name="snow_tap_gap">المس الحروف لتحريك الفراغ، ثم اختر حرفًا.</string>
+    <string name="snow_tap_drop">المس الحرف الذي تريد حذفه.</string>
+    <string name="snow_blank">خانة فارغة</string>
+    <string name="snow_hint">تلميح</string>
+    <string name="snow_flakes">رقاقات الثلج: %1$d</string>
+    <string name="snow_no_flakes">لم يبقَ لديك رقاقات ثلج. أكمل الصعود لتكسب المزيد.</string>
+    <string name="snow_try_again">ليس هذا. اقرأ التلميح مرة أخرى.</string>
+    <string name="snow_opened">الإجابة: %1$s</string>
+    <string name="snow_summit">وصلت إلى القمة!</string>
+    <string name="snow_points">النقاط: %1$d</string>
+    <string name="snow_flakes_won">رقاقات ثلج مكتسبة: %1$d</string>
+    <string name="snow_words">كلمات هذا الصعود</string>
+    <string name="snow_next">الصعود التالي</string>
+    <string name="snow_again">اصعد مرة أخرى</string>
+    <string name="snow_map">العودة إلى قائمة الصعود</string>
+</resources>
