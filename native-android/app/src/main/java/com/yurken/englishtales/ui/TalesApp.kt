@@ -211,7 +211,7 @@ private fun TalesAccountApp(viewModel: LearningViewModel, returnRoute: MutableSt
         val opensOffline=remember(monetizationUi.energy,monetizationUi.policyEnabled,account.userId) {
             {story: String -> monetizationUi.opensOffline(story,account.userId==null)}
         }
-        androidx.compose.runtime.CompositionLocalProvider(LocalOpensOffline provides opensOffline) {
+        androidx.compose.runtime.CompositionLocalProvider(LocalOpensOffline provides opensOffline, com.yurken.englishtales.ads.LocalPremium provides monetizationUi.premium) {
         NavHost(navController=nav,startDestination=startDestination,enterTransition={taleEnter},exitTransition={taleExit},popEnterTransition={talepopEnter},popExitTransition={talePopExit}) {
             composable("welcome") {WelcomeScreen(account,onGuest={nav.navigate("onboarding") {popUpTo("welcome") {inclusive=true}}},onEmail={nav.navigate("account")},onGoogle=::google)}
             composable("onboarding") { OnboardingScreen { level,genre,goal -> viewModel.completeOnboarding(level,genre,goal); nav.navigate("main") { popUpTo("onboarding") { inclusive=true } };if (returnRoute.value == null) LearningContent.recommendedStory(level,genre)?.let {nav.navigate("reader/${it.id}")} } }

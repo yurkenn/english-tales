@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="snow_badge">Trò chơi mới · Mùa đông</string>
+    <string name="snow_title">Thang tuyết</string>
+    <string name="snow_subtitle">Một chữ cái tạo ra từ tiếp theo. Đưa Tali lên đỉnh!</string>
+    <string name="snow_pick">Chọn một chặng leo</string>
+    <string name="snow_stage">Chặng %1$d</string>
+    <string name="snow_locked">Đã khóa</string>
+    <string name="snow_change">Đổi một chữ cái</string>
+    <string name="snow_add">Thêm một chữ cái</string>
+    <string name="snow_drop">Bỏ một chữ cái</string>
+    <string name="snow_tap_change">Chạm vào chữ cần đổi rồi chọn chữ mới.</string>
+    <string name="snow_tap_gap">Chạm vào các chữ để dời ô trống rồi chọn một chữ.</string>
+    <string name="snow_tap_drop">Chạm vào chữ bạn muốn bỏ.</string>
+    <string name="snow_blank">ô trống</string>
+    <string name="snow_hint">Gợi ý</string>
+    <string name="snow_flakes">Bông tuyết: %1$d</string>
+    <string name="snow_no_flakes">Bạn đã hết bông tuyết. Hoàn thành các chặng để nhận thêm.</string>
+    <string name="snow_try_again">Chưa đúng, bạn mất một mạng. Hãy đọc lại gợi ý.</string>
+    <string name="snow_summit">Bạn đã lên tới đỉnh!</string>
+    <string name="snow_points">%1$d điểm</string>
+    <string name="snow_flakes_won">Bông tuyết nhận được: %1$d</string>
+    <string name="snow_words">Các từ của chặng này</string>
+    <string name="snow_next">Chặng tiếp theo</string>
+    <string name="snow_again">Leo lại</string>
+    <string name="snow_map">Về danh sách chặng</string>
+    <string name="snow_lives">Số mạng: %1$d</string>
+    <string name="snow_out">Bạn đã hết mạng!</string>
+    <string name="snow_left">Số bước tới đỉnh: %1$d</string>
+    <string name="snow_watch">Xem quảng cáo và đi tiếp từ đây</string>
+    <string name="snow_go_on">Đi tiếp từ đây</string>
+    <string name="snow_restart">Bắt đầu lại</string>
+    <string name="snow_ad_loading">Đang chuẩn bị quảng cáo…</string>
+    <string name="snow_ad_failed">Không mở được quảng cáo. Hãy thử lại sau giây lát hoặc bắt đầu lại.</string>
+    <string name="snow_lives_free">Mạng không giới hạn</string>
+    <string name="snow_premium">Thang tuyết: Mạng không giới hạn</string>
+    <string name="snow_ads_note">Khi hết mạng trong trò chơi, bạn tự chọn có xem quảng cáo để đi tiếp hay không.</string>
+</resources>

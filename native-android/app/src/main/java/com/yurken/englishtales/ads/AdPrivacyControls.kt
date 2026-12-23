@@ -18,7 +18,7 @@ fun AdPrivacyControls() {
     var message by remember {mutableStateOf("")}
     Column(Modifier.fillMaxWidth()) {
         Text(stringResource(R.string.reklam_tercihleri),fontSize=15.sp,fontWeight=FontWeight.ExtraBold,color=TaleInk)
-        Text(if(BuildConfig.ADS_ENABLED) stringResource(R.string.reklamlar_yalnizca_tamamlanan_calismalarin_ardindan) else stringResource(R.string.bu_surumde_reklam_gosterimi_kapali),fontSize=12.sp,color=TaleMuted)
+        Text(if(BuildConfig.ADS_ENABLED) stringResource(R.string.reklamlar_yalnizca_tamamlanan_calismalarin_ardindan)+" "+stringResource(R.string.snow_ads_note) else stringResource(R.string.bu_surumde_reklam_gosterimi_kapali),fontSize=12.sp,color=TaleMuted)
         if(BuildConfig.ADS_ENABLED) TextButton(onClick={ads.privacyOptions {message=it}}) {Text(stringResource(R.string.reklam_gizlilik_tercihleri))}
         if(message.isNotBlank()) Text(message,style=MaterialTheme.typography.bodySmall)
     }
