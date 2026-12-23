@@ -16,7 +16,7 @@
     <string name="snow_hint">ইঙ্গিত</string>
     <string name="snow_flakes">তুষারকণা: %1$d</string>
     <string name="snow_no_flakes">তুষারকণা শেষ। আরও পেতে আরোহণ শেষ করুন।</string>
-    <string name="snow_try_again">এটি নয়, একটি জীবন গেল। ইঙ্গিতটি আবার পড়ুন।</string>
+    <string name="snow_try_again">এটি নয়। ইঙ্গিতটি আবার পড়ুন।</string>
     <string name="snow_summit">আপনি চূড়ায় পৌঁছে গেছেন!</string>
     <string name="snow_points">%1$d পয়েন্ট</string>
     <string name="snow_flakes_won">পাওয়া তুষারকণা: %1$d</string>
@@ -35,4 +35,12 @@
     <string name="snow_lives_free">সীমাহীন জীবন</string>
     <string name="snow_premium">তুষারের সিঁড়ি: সীমাহীন জীবন</string>
     <string name="snow_ads_note">খেলায় জীবন শেষ হলে, এগিয়ে যেতে বিজ্ঞাপন দেখবেন কি না তা আপনিই ঠিক করেন।</string>
+    <string name="snow_wrong_letter">জায়গা ঠিক, অক্ষর ভুল।</string>
+    <string name="snow_wrong_place">অক্ষর ঠিক, জায়গা ভুল।</string>
+    <string name="snow_wrong_both">অক্ষর ও জায়গা দুটোই ভুল।</string>
+    <string name="snow_life_lost">একটি জীবন গেল।</string>
+    <string name="snow_from_camp">ক্যাম্প থেকে শুরু করুন · ধাপ %1$d</string>
+    <string name="snow_camp">আপনি ক্যাম্পে পৌঁছেছেন! জীবন শেষ হলে এখান থেকেই শুরু করবেন।</string>
+    <string name="snow_new_record">নতুন রেকর্ড!</string>
+    <string name="snow_record">আপনার রেকর্ড: %1$d পয়েন্ট</string>
 </resources>

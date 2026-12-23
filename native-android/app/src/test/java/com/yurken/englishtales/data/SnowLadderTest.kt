@@ -67,6 +67,41 @@ class SnowLadderTest {
         assertTrue(revived.right(1, false).finished)
     }
 
+    @Test fun aCampKeepsThePlaceAndItsPoints() {
+        val words = ladders.stages.getValue(SnowLevel.B1).first()
+        var run = SnowRun(words)
+        repeat(4) { run = run.right(1, false) }
+        assertEquals("before the first camp everything starts over", SnowRun(words), run.wrong().wrong().wrong().retry())
+        repeat(3) { run = run.right(1, false) }
+        val back = run.wrong().wrong().wrong().retry()
+        assertEquals(SnowRun.CAMP to 500, back.step to back.score)
+        assertEquals(SnowRun.LIVES, back.lives)
+        assertEquals("the misses are not forgotten", 3, back.misses)
+        assertEquals(back, SnowRun.decode(back.encode()))
+        for (climbs in 8..16) for (shelf in 0..climbs) assertTrue(!(SnowRun.hasCamp(shelf, climbs) && SnowRun.hasGift(shelf, climbs)))
+        assertTrue(!SnowRun.hasCamp(10, 10))
+    }
+
+    @Test fun aWrongAnswerSaysWhatWasWrong() {
+        val change = SnowStep("cold", "hold")
+        assertEquals(SnowSlip.Letter, change.slip(0, 'b'))
+        assertEquals(SnowSlip.Place, change.slip(1, 'h'))
+        assertEquals(SnowSlip.Both, change.slip(1, 'b'))
+        assertNull(SnowStep("hold", "old").slip(1, null))
+        // Either side of the first O makes the same word.
+        assertEquals(SnowSlip.Letter, SnowStep("son", "soon").slip(2, 'a'))
+    }
+
+    @Test fun higherLevelsTeachTheirOwnWords() {
+        val level = File("../backend/content/snow-ladder/words.tsv").readLines().associate { it.split('\t').let { (word, level) -> word to SnowLevel.valueOf(level) } }
+        for ((name, stages) in ladders.stages) {
+            val words = stages.flatten()
+            assertTrue("$name", words.all { level.getValue(it) <= name })
+            if (name == SnowLevel.B2) assertTrue(words.count { level.getValue(it) >= SnowLevel.B1 } * 10 >= words.size * 6)
+            assertTrue("$name repeats too much", words.toSet().size * 10 >= words.size * 8)
+        }
+    }
+
     @Test fun unlimitedLivesNeverRunOut() {
         val run = (1..10).fold(SnowRun(listOf("cold", "hold", "old"))) { it, _ -> it.wrong(unlimited = true) }
         assertEquals(SnowRun.LIVES, run.lives)
@@ -78,7 +113,7 @@ class SnowLadderTest {
         assertEquals(run, SnowRun.decode(run.encode()))
         assertEquals(run, SnowRun.decode(run.encode(), run.words))
         assertNull(SnowRun.decode(run.encode(), listOf("cold", "hold", "gold")))
-        assertNull(SnowRun.decode("cold,hold|9|0|0|0|0|0|3"))
+        assertNull(SnowRun.decode("cold,hold|9|0|0|0|0|0|3|0"))
         assertNull(SnowRun.decode("broken"))
     }
 

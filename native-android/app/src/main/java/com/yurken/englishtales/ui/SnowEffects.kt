@@ -95,20 +95,21 @@ internal fun SnowTumbleLayer(tumble: SnowTumble?, tile: Dp) {
     }
 }
 
-/** The points of the last word rise from it and fade. */
+/** The points of the last word pop up over it, then fly [across] and [up] into the score. */
 @Composable
-internal fun SnowGain(points: Int, key: Int, modifier: Modifier) {
+internal fun SnowGain(points: Int, key: Int, across: Dp, up: Dp, modifier: Modifier) {
     if (key == 0 || points == 0 || reduceMotion()) return
     val time = remember(key) { Animatable(0f) }
-    LaunchedEffect(key) { time.animateTo(1f, tween(1_300, easing = LinearEasing)) }
+    LaunchedEffect(key) { time.animateTo(1f, tween(900, easing = LinearEasing)) }
     if (time.value >= 1f) return
     Text("+$points", modifier.clearAndSetSemantics {}.graphicsLayer {
         val t = time.value
         val pop = (t / .18f).coerceAtMost(1f)
-        val s = (.4f + .8f * pop) * if (points >= 200) 1.3f else 1f
+        val fly = ((t - .45f) / .55f).coerceIn(0f, 1f).let { it * it }
+        val s = (.4f + .8f * pop) * (if (points >= 200) 1.3f else 1f) * (1f - .55f * fly)
         scaleX = s; scaleY = s
-        translationY = -85f * density * (1f - (1f - t) * (1f - t))
-        alpha = ((1f - t) / .35f).coerceIn(0f, 1f)
+        translationX = across.toPx() * fly; translationY = -up.toPx() * fly
+        alpha = ((1f - fly) / .2f).coerceIn(0f, 1f)
     }, color = SnowColors.glow, fontFamily = TaleDisplay, fontWeight = FontWeight.ExtraBold, fontSize = 30.sp, maxLines = 1, softWrap = false,
         style = androidx.compose.ui.text.TextStyle(shadow = androidx.compose.ui.graphics.Shadow(SnowColors.skyTop, Offset(0f, 4f), 10f)))
 }
@@ -236,6 +237,19 @@ internal fun DrawScope.gift(t: Float, seed: Int) {
     drawRect(SnowColors.snow, Offset(center.x - w * .08f, top - h * .05f), Size(w * .16f, h * 1.05f))
     for (side in listOf(-1f, 1f)) drawOval(SnowColors.snow, Rect(Offset(center.x + side * w * .17f, top - h * .20f), w * .15f).let { Offset(it.left, it.top + h * .04f) },
         Size(w * .30f, h * .26f), style = Stroke(3f * density))
+}
+
+/** A tent where the climb can be taken up again; its lamp and fire are [lit] once Tali has been there. */
+internal fun DrawScope.campTent(t: Float, lit: Boolean) {
+    val w = size.width
+    val h = size.height
+    val flicker = .8f + .2f * sin(t * 7f) * sin(t * 4.3f)
+    if (lit) drawCircle(androidx.compose.ui.graphics.Brush.radialGradient(listOf(SnowColors.glow.copy(alpha = .55f * flicker), Color.Transparent), Offset(w * .5f, h * .7f), w * .6f), w * .6f, Offset(w * .5f, h * .7f))
+    drawPath(Path().apply { moveTo(w * .5f, h * .22f); lineTo(w * .98f, h); lineTo(w * .02f, h); close() }, Color(0xFFE4574F))
+    drawPath(Path().apply { moveTo(w * .5f, h * .22f); lineTo(w * .98f, h); lineTo(w * .72f, h); close() }, Color(0xFFB93E44))
+    drawPath(Path().apply { moveTo(w * .47f, h * .48f); lineTo(w * .64f, h); lineTo(w * .30f, h); close() }, if (lit) SnowColors.glow.copy(alpha = flicker) else SnowColors.ink)
+    // Snow on the ridge.
+    drawPath(Path().apply { moveTo(w * .5f, h * .18f); lineTo(w * .64f, h * .45f); quadraticTo(w * .5f, h * .36f, w * .36f, h * .45f); close() }, SnowColors.snow)
 }
 
 /** The flag that waits on the last shelf. */

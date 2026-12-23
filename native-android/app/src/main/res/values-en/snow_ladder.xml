@@ -16,7 +16,7 @@
     <string name="snow_hint">Hint</string>
     <string name="snow_flakes">Snowflakes: %1$d</string>
     <string name="snow_no_flakes">No snowflakes left. Finish climbs to earn more.</string>
-    <string name="snow_try_again">Not this one, a life is gone. Read the clue again.</string>
+    <string name="snow_try_again">Not this one. Read the clue again.</string>
     <string name="snow_summit">You reached the top!</string>
     <string name="snow_points">%1$d points</string>
     <string name="snow_flakes_won">Snowflakes won: %1$d</string>
@@ -35,4 +35,12 @@
     <string name="snow_lives_free">Unlimited lives</string>
     <string name="snow_premium">Unlimited lives in Snow Ladder</string>
     <string name="snow_ads_note">When you run out of lives in a game, you choose whether to watch an ad to go on.</string>
+    <string name="snow_wrong_letter">Right place, wrong letter.</string>
+    <string name="snow_wrong_place">Right letter, wrong place.</string>
+    <string name="snow_wrong_both">Wrong letter and wrong place.</string>
+    <string name="snow_life_lost">A life is gone.</string>
+    <string name="snow_from_camp">Start from the camp · step %1$d</string>
+    <string name="snow_camp">You reached a camp! If you run out of lives, you start from here.</string>
+    <string name="snow_new_record">New record!</string>
+    <string name="snow_record">Your record: %1$d points</string>
 </resources>

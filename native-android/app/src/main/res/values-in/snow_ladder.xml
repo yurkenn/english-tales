@@ -16,7 +16,7 @@
     <string name="snow_hint">Petunjuk</string>
     <string name="snow_flakes">Kepingan salju: %1$d</string>
     <string name="snow_no_flakes">Kepingan saljumu habis. Selesaikan pendakian untuk mendapat lagi.</string>
-    <string name="snow_try_again">Bukan itu, satu nyawa hilang. Baca petunjuknya lagi.</string>
+    <string name="snow_try_again">Bukan itu. Baca petunjuknya lagi.</string>
     <string name="snow_summit">Kamu sampai di puncak!</string>
     <string name="snow_points">%1$d poin</string>
     <string name="snow_flakes_won">Kepingan salju didapat: %1$d</string>
@@ -35,4 +35,12 @@
     <string name="snow_lives_free">Nyawa tanpa batas</string>
     <string name="snow_premium">Tangga Salju: Nyawa tanpa batas</string>
     <string name="snow_ads_note">Saat nyawamu habis dalam permainan, kamu yang memilih menonton iklan untuk lanjut.</string>
+    <string name="snow_wrong_letter">Tempatnya benar, hurufnya salah.</string>
+    <string name="snow_wrong_place">Hurufnya benar, tempatnya salah.</string>
+    <string name="snow_wrong_both">Huruf dan tempatnya salah.</string>
+    <string name="snow_life_lost">Satu nyawa hilang.</string>
+    <string name="snow_from_camp">Mulai dari kemah · langkah %1$d</string>
+    <string name="snow_camp">Kamu sampai di kemah! Kalau nyawamu habis, kamu mulai dari sini.</string>
+    <string name="snow_new_record">Rekor baru!</string>
+    <string name="snow_record">Rekormu: %1$d poin</string>
 </resources>

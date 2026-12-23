@@ -16,7 +16,7 @@
     <string name="snow_hint">Gợi ý</string>
     <string name="snow_flakes">Bông tuyết: %1$d</string>
     <string name="snow_no_flakes">Bạn đã hết bông tuyết. Hoàn thành các chặng để nhận thêm.</string>
-    <string name="snow_try_again">Chưa đúng, bạn mất một mạng. Hãy đọc lại gợi ý.</string>
+    <string name="snow_try_again">Chưa đúng. Hãy đọc lại gợi ý.</string>
     <string name="snow_summit">Bạn đã lên tới đỉnh!</string>
     <string name="snow_points">%1$d điểm</string>
     <string name="snow_flakes_won">Bông tuyết nhận được: %1$d</string>
@@ -35,4 +35,12 @@
     <string name="snow_lives_free">Mạng không giới hạn</string>
     <string name="snow_premium">Thang tuyết: Mạng không giới hạn</string>
     <string name="snow_ads_note">Khi hết mạng trong trò chơi, bạn tự chọn có xem quảng cáo để đi tiếp hay không.</string>
+    <string name="snow_wrong_letter">Đúng chỗ, sai chữ.</string>
+    <string name="snow_wrong_place">Đúng chữ, sai chỗ.</string>
+    <string name="snow_wrong_both">Sai cả chữ lẫn chỗ.</string>
+    <string name="snow_life_lost">Bạn mất một mạng.</string>
+    <string name="snow_from_camp">Bắt đầu từ trại · bước %1$d</string>
+    <string name="snow_camp">Bạn đã tới trại! Nếu hết mạng, bạn sẽ bắt đầu từ đây.</string>
+    <string name="snow_new_record">Kỷ lục mới!</string>
+    <string name="snow_record">Kỷ lục của bạn: %1$d điểm</string>
 </resources>

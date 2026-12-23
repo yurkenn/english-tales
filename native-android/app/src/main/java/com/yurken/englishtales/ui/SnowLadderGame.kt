@@ -32,7 +32,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
@@ -86,8 +88,7 @@ private fun Color.darker() = Color(red * .55f, green * .55f, blue * .62f)
 internal fun SnowLadderGame(owner: String, learnerLevel: String, padding: PaddingValues, exit: () -> Unit) {
     val context = LocalContext.current
     val results = remember(owner) { SnowResults(context, owner) }
-    // A small file (about 20 KB), read once: quicker than showing a loading screen for it.
-    val loaded = remember { SnowLadders.parse(context.assets.open("ladders/snow.json").bufferedReader().use { it.readText() }) }
+    val loaded = remember { SnowLadders.load(context) }
     var levelName by rememberSaveable { mutableStateOf(SnowLevel.of(learnerLevel).name) }
     val level = SnowLevel.valueOf(levelName)
     var stage by rememberSaveable { mutableIntStateOf(-1) }
@@ -99,11 +100,16 @@ internal fun SnowLadderGame(owner: String, learnerLevel: String, padding: Paddin
         return
     }
     BackHandler { stage = -1 }
+    val combo = LocalCombo.current
     key(level, stage, start) {
+        // The combo of another climb or game must not multiply the points here.
+        var fresh by rememberSaveable { mutableStateOf(true) }
+        LaunchedEffect(Unit) { if (fresh) { combo.reset(); fresh = false } }
+        val before = rememberSaveable { results.record(level, stage) }
         var run by rememberSaveable(stateSaver = runSaver) { mutableStateOf(results.resume(level, stage, stages[stage]) ?: SnowRun(stages[stage])) }
         var won by rememberSaveable { mutableIntStateOf(0) }
         var summit by rememberSaveable { mutableStateOf(false) }
-        if (summit) SnowSummit(run, won, loaded, padding, next = if (stage < stages.lastIndex) ({ stage++; start++ }) else null,
+        if (summit) SnowSummit(run, won, before, loaded, padding, next = if (stage < stages.lastIndex) ({ stage++; start++ }) else null,
             again = { start++ }, map = { stage = -1 })
         else SnowClimb(run, level, stage, loaded, results, padding, { stage = -1 }, { run = it; results.keep(level, stage, it) }) {
             won = results.save(level, stage, run); summit = true
@@ -142,22 +148,26 @@ internal fun SnowStages(level: SnowLevel, count: Int, results: SnowResults, padd
             Text(stringResource(R.string.snow_pick), color = Color.White, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium)
             val columns = if (LocalDensity.current.fontScale >= 1.5f) 2 else 3
             for (row in (0 until count).chunked(columns)) Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                for (i in row) StageTile(i, results.stars(level, i), results.open(level, i), Modifier.weight(1f).appearIn(i)) { open(i) }
+                for (i in row) StageTile(i, results.stars(level, i), results.record(level, i), results.open(level, i), Modifier.weight(1f).appearIn(i)) { open(i) }
             }
+            // The licence of the word list asks for this line.
+            Text(englishText("Word levels: The CEFR-J Wordlist Version 1.5, compiled by Yukio Tono, Tokyo University of Foreign Studies."),
+                Modifier.fillMaxWidth().background(SnowColors.skyTop.copy(alpha = .7f), RoundedCornerShape(12.dp)).padding(10.dp), color = Color.White, fontSize = 12.sp, lineHeight = 16.sp)
         }
     }
 }
 
 @Composable
-private fun StageTile(index: Int, stars: Int, unlocked: Boolean, modifier: Modifier, open: () -> Unit) {
+private fun StageTile(index: Int, stars: Int, record: Int, unlocked: Boolean, modifier: Modifier, open: () -> Unit) {
     val name = stringResource(R.string.snow_stage, index + 1)
-    val state = if (unlocked) stringResource(R.string.quiz_best, stars, 3) else stringResource(R.string.snow_locked)
+    val state = if (unlocked) stringResource(R.string.quiz_best, stars, 3) + if (record > 0) ", " + stringResource(R.string.snow_points, record) else "" else stringResource(R.string.snow_locked)
     ChunkyBox(if (unlocked) SnowColors.snow else SnowColors.farHill, modifier.heightIn(min = 84.dp).testTag("snow_stage_${index + 1}")
         .semantics { contentDescription = name; stateDescription = state }, onClick = open, enabled = unlocked) {
         Column(Modifier.fillMaxWidth().padding(vertical = 10.dp).clearAndSetSemantics {}, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
             if (unlocked) Text("${index + 1}", fontFamily = TaleDisplay, fontSize = 26.sp, lineHeight = 30.sp, fontWeight = FontWeight.ExtraBold, color = SnowColors.ink)
             else ReferenceIcon("lock", Color.White, Modifier.size(30.dp))
             Row { repeat(3) { i -> ReferenceIcon("star", if (i < stars) Color(0xFFF0A800) else SnowColors.iceEdge.copy(alpha = .55f), Modifier.size(18.dp)) } }
+            if (record > 0) Text("$record", color = SnowColors.iceDeep, fontWeight = FontWeight.ExtraBold, fontSize = 13.sp, maxLines = 1)
         }
     }
 }
@@ -181,20 +191,21 @@ private fun NewYearBanner() {
 }
 
 private sealed interface SnowNote {
-    data object Wrong : SnowNote
-    data class Solved(val word: String, val points: Int) : SnowNote
+    data class Wrong(val slip: SnowSlip?, val lifeLost: Boolean) : SnowNote
+    data class Solved(val word: String, val points: Int, val gift: Boolean, val camp: Boolean) : SnowNote
 }
 
 /** The meaning in the learner's language, or null when the menus are in English. */
 @Composable
 private fun meaning(word: String): String? =
-    if (sceneLanguage() == "en") null else remember(word) { LearningContent.glossary.lookup(word)?.takeIf { it.lemma == word }?.gloss }
+    if (sceneLanguage() == "en") null else LocalContext.current.let { remember(word) { SnowMeanings.of(it, word) } }
 
 @Composable
 internal fun SnowClimb(run: SnowRun, level: SnowLevel, stage: Int, ladders: SnowLadders, results: SnowResults, padding: PaddingValues,
     exit: () -> Unit, update: (SnowRun) -> Unit, finish: () -> Unit) {
     val combo = LocalCombo.current
     val narrator = rememberNarrator()
+    val haptics = LocalHapticFeedback.current
     val clock = rememberSnowClock()
     val still = reduceMotion()
     val premium = LocalPremium.current
@@ -213,15 +224,20 @@ internal fun SnowClimb(run: SnowRun, level: SnowLevel, stage: Int, ladders: Snow
     var note by remember { mutableStateOf<SnowNote?>(null) }
     var noFlakes by remember { mutableStateOf(false) }
     var flakes by remember { mutableIntStateOf(results.flakes) }
-    // A letter that was already wrong here cannot cost a second life while the place is known.
+    // A letter that was already wrong here cannot cost a second life.
     var tried by rememberSaveable(run.step) { mutableStateOf("") }
+    // A wrong answer still teaches: a right place stays marked, a wrong one is switched off, a right letter lights up.
+    var placeFound by rememberSaveable(run.step) { mutableStateOf(false) }
+    var letterFound by rememberSaveable(run.step) { mutableStateOf(false) }
+    var triedPlaces by rememberSaveable(run.step) { mutableStateOf("") }
+    var openedGifts by remember { mutableIntStateOf(results.opened(level, stage)) }
     val spots = remember { SnowSpots() }
     var flight by remember { mutableStateOf<SnowFlight?>(null) }
     var tumble by remember { mutableStateOf<SnowTumble?>(null) }
     var gained by remember { mutableIntStateOf(0) }
     var since by remember { mutableLongStateOf(0L) }
     LaunchedEffect(run.step) { since = System.nanoTime() }
-    val knownPlace = level.guided && step.move != SnowMove.Drop || SnowHint.Place in used
+    val knownPlace = level.guided && step.move != SnowMove.Drop || SnowHint.Place in used || placeFound
     val target = if (knownPlace) step.at else place
     // Mended ice: the wrong letter breaks off after a moment.
     LaunchedEffect(shakes) {
@@ -242,7 +258,10 @@ internal fun SnowClimb(run: SnowRun, level: SnowLevel, stage: Int, ladders: Snow
             if (letter == null) spots.center(at)?.let { tumble = SnowTumble(step.from[at], it, wrong = false) }
             val next = run.right(combo.current, quick)
             gained = next.score - run.score
-            note = SnowNote.Solved(step.to, next.score - run.score)
+            val gift = SnowRun.hasGift(next.step, next.climbs) && results.openGift(level, stage, next.step)
+            if (gift) flakes = results.flakes
+            note = SnowNote.Solved(step.to, next.score - run.score, gift, SnowRun.hasCamp(next.step, next.climbs))
+            haptics.performHapticFeedback(HapticFeedbackType.Confirm)
             puffs++
             narrator.speak(step.to)
             update(next)
@@ -250,8 +269,15 @@ internal fun SnowClimb(run: SnowRun, level: SnowLevel, stage: Int, ladders: Snow
             combo.record(false)
             broken = at to letter
             shakes++
-            if (letter != null) tried += letter
-            note = SnowNote.Wrong
+            val slip = step.slip(at, letter)
+            when (slip) {
+                SnowSlip.Letter -> { placeFound = true; tried += letter }
+                SnowSlip.Place -> { letterFound = true; triedPlaces += at }
+                SnowSlip.Both -> { tried += letter; triedPlaces += at }
+                null -> triedPlaces += at
+            }
+            note = SnowNote.Wrong(slip.takeIf { !knownPlace }, lifeLost = !premium)
+            haptics.performHapticFeedback(HapticFeedbackType.Reject)
             update(run.wrong(premium))
         }
     }
@@ -271,7 +297,7 @@ internal fun SnowClimb(run: SnowRun, level: SnowLevel, stage: Int, ladders: Snow
             // One scroll for both on a short screen, so the letters can always be reached.
             Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
                 Box(Modifier.fillMaxWidth().height(sceneHeight).clipToBounds()) {
-                    SnowMountain(run, level, step, target, knownPlace, broken, shakes, puffs, gained, combo.current, spots, clock) { i ->
+                    SnowMountain(run, level, step, target, knownPlace, triedPlaces, broken, shakes, puffs, gained, openedGifts, { openedGifts = it }, combo.current, spots, clock) { i ->
                         if (flight != null) Unit
                         else if (step.move == SnowMove.Drop) answer(i, null)
                         else if (!knownPlace && broken == null) place = if (step.move == SnowMove.Change || i < place) i else i + 1
@@ -289,10 +315,10 @@ internal fun SnowClimb(run: SnowRun, level: SnowLevel, stage: Int, ladders: Snow
                 }
                 Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     SnowNoteLine(note)
-                    if (run.out) SnowOut(run.climbs - run.step, revive = { note = null; update(run.revive()) }, restart = { note = null; update(SnowRun(run.words)) })
+                    if (run.out) SnowOut(run, revive = { note = null; update(run.revive()) }, restart = { note = null; gained = 0; update(run.retry()) })
                     else if (!run.finished) {
                         SnowClue(step, level, ladders, translation, SnowHint.Meaning in used, knownPlace)
-                        if (step.move != SnowMove.Drop) SnowRack(SnowLadders.letters(step, level.letters), step.letter.takeIf { SnowHint.Letter in used }, if (knownPlace) tried else "",
+                        if (step.move != SnowMove.Drop) SnowRack(SnowLadders.letters(step, level.letters), step.letter.takeIf { SnowHint.Letter in used || letterFound }, tried,
                             flight?.letter, target >= 0 && broken == null, spots) { send(it) }
                         if (noFlakes) Text(stringResource(R.string.snow_no_flakes), color = TaleMuted, style = MaterialTheme.typography.bodyMedium)
                         val left = used.size < hints.size
@@ -335,9 +361,9 @@ private fun SnowLives(lives: Int, unlimited: Boolean) {
     }
 }
 
-/** No lives left: watch an ad to go on from this step, or start the climb again. A learner who has Premium by now goes on without an ad. */
+/** No lives left: watch an ad to go on from this step, or go back to the last camp for free. A learner who has Premium by now goes on without an ad. */
 @Composable
-private fun SnowOut(left: Int, revive: () -> Unit, restart: () -> Unit) {
+private fun SnowOut(run: SnowRun, revive: () -> Unit, restart: () -> Unit) {
     val ads = LocalCompletionAds.current
     val premium = LocalPremium.current
     var loading by remember { mutableStateOf(false) }
@@ -348,8 +374,10 @@ private fun SnowOut(left: Int, revive: () -> Unit, restart: () -> Unit) {
     Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Text(stringResource(R.string.snow_out), Modifier.fillMaxWidth().testTag("snow_out").semantics { heading(); liveRegion = LiveRegionMode.Polite }, fontFamily = TaleDisplay,
             fontSize = 24.sp, lineHeight = 28.sp, fontWeight = FontWeight.ExtraBold, color = TaleInk, textAlign = TextAlign.Center)
-        Text(stringResource(R.string.snow_left, left), Modifier.fillMaxWidth(), color = TaleMuted, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
-        ChunkyButton(stringResource(if (loading) R.string.snow_ad_loading else if (premium) R.string.snow_go_on else R.string.snow_watch), {
+        Text(stringResource(R.string.snow_left, run.climbs - run.step), Modifier.fillMaxWidth(), color = TaleMuted, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
+        // At a camp nothing would be lost by going back, so there is no ad to offer.
+        val atCamp = run.camp > 0 && run.camp == run.step
+        if (!atCamp) ChunkyButton(stringResource(if (loading) R.string.snow_ad_loading else if (premium) R.string.snow_go_on else R.string.snow_watch), {
             if (premium) goOn()
             else {
                 loading = true; failed = false
@@ -357,14 +385,16 @@ private fun SnowOut(left: Int, revive: () -> Unit, restart: () -> Unit) {
             }
         }, Modifier.fillMaxWidth().testTag("snow_revive"), enabled = !loading)
         if (failed) Text(stringResource(R.string.snow_ad_failed), Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite }, color = TaleError, textAlign = TextAlign.Center)
-        ChunkyButton(stringResource(R.string.snow_restart), restart, Modifier.fillMaxWidth().testTag("snow_restart"), color = TaleSurface, onColor = TaleInk, border = TaleLine, enabled = !loading)
+        if (atCamp) ChunkyButton(stringResource(R.string.snow_go_on), restart, Modifier.fillMaxWidth().testTag("snow_restart"))
+        else ChunkyButton(if (run.camp > 0) stringResource(R.string.snow_from_camp, run.camp) else stringResource(R.string.snow_restart), restart,
+            Modifier.fillMaxWidth().testTag("snow_restart"), color = TaleSurface, onColor = TaleInk, border = TaleLine, enabled = !loading)
     }
 }
 
 /** The hill: solved words below, the word being made in the middle, and frozen ones still ahead. */
 @Composable
-private fun SnowMountain(run: SnowRun, level: SnowLevel, step: SnowStep, target: Int, knownPlace: Boolean, broken: Pair<Int, Char?>?, shakes: Int, puffs: Int,
-    gained: Int, combo: Int, spots: SnowSpots, clock: FloatState, tap: (Int) -> Unit) {
+private fun SnowMountain(run: SnowRun, level: SnowLevel, step: SnowStep, target: Int, knownPlace: Boolean, triedPlaces: String, broken: Pair<Int, Char?>?, shakes: Int, puffs: Int,
+    gained: Int, openedGifts: Int, open: (Int) -> Unit, combo: Int, spots: SnowSpots, clock: FloatState, tap: (Int) -> Unit) {
     val still = reduceMotion()
     val climb by animateFloatAsState(run.step.toFloat(), if (still) snap() else tween(700, delayMillis = 220, easing = FastOutSlowInEasing), label = "climb")
     val heat by animateFloatAsState(if (still) 0f else (combo / 8f).coerceAtMost(1f), tween(900), label = "heat")
@@ -377,7 +407,7 @@ private fun SnowMountain(run: SnowRun, level: SnowLevel, step: SnowStep, target:
     LaunchedEffect(run.step) {
         val up = run.step - hop.value
         if (up == 0f) return@LaunchedEffect
-        if (still) { hop.snapTo(run.step.toFloat()); return@LaunchedEffect }
+        if (still) { hop.snapTo(run.step.toFloat()); if (SnowRun.hasGift(run.step, run.climbs) && run.step > openedGifts) open(run.step); return@LaunchedEffect }
         if (up > 0f) {
             squash.animateTo(.78f, tween(110))
             launch { squash.animateTo(1.12f, tween(140)); squash.animateTo(1f, tween(200)) }
@@ -387,7 +417,8 @@ private fun SnowMountain(run: SnowRun, level: SnowLevel, step: SnowStep, target:
         hop.animateTo(run.step.toFloat(), tween(if (up > 0f) 560 else 1_100, easing = FastOutSlowInEasing))
         if (up > 0f) {
             landings++
-            if (hasGift(run.step, run.climbs)) gifts++
+            if (SnowRun.hasGift(run.step, run.climbs) && run.step > openedGifts) { gifts++; open(run.step) }
+            else if (SnowRun.hasCamp(run.step, run.climbs)) gifts++
             squash.snapTo(.72f)
             squash.animateTo(1f, spring(dampingRatio = .35f, stiffness = Spring.StiffnessMediumLow))
         }
@@ -415,16 +446,18 @@ private fun SnowMountain(run: SnowRun, level: SnowLevel, step: SnowStep, target:
                         horizontalArrangement = Arrangement.Center) {
                         when {
                             i <= run.step -> SolvedWord(run.words[i], tile, fresh = i == run.step && i > 0)
-                            i == run.step + 1 -> Row(Modifier.shakeOn(shakes)) { WorkingWord(step, tile, target, knownPlace, broken, spots, clock, tap) }
+                            i == run.step + 1 -> Row(Modifier.shakeOn(shakes)) { WorkingWord(step, tile, target, knownPlace, triedPlaces, broken, spots, clock, tap) }
                             else -> FrozenWord(run.words[i].length, tile)
                         }
                     }
                     Canvas(Modifier.fillMaxWidth().height(18.dp)) { iceShelf(i <= run.step + 1, i) }
                     }
-                    if (i > 0 && (i == run.climbs || hasGift(i, run.climbs) && i > run.step - 1 && hop.targetValue < i + .5f && landedOn(hop.value) < i))
-                        Canvas(Modifier.align(if (i % 2 == 0) Alignment.BottomStart else Alignment.BottomEnd).padding(bottom = 14.dp).size(tali * if (i == run.climbs) 1.15f else .8f)) {
-                            if (i == run.climbs) summitFlag(clock.floatValue) else gift(clock.floatValue, i)
-                        }
+                    val camp = SnowRun.hasCamp(i, run.climbs)
+                    if (i == run.climbs || camp || i > openedGifts && SnowRun.hasGift(i, run.climbs))
+                        // As high as the shelf and its word, so something taller stands on the snow instead of pushing the shelf.
+                        Box(Modifier.matchParentSize()) { Canvas(Modifier.align(if (i % 2 == 0) Alignment.BottomStart else Alignment.BottomEnd).padding(bottom = 14.dp).wrapContentHeight(Alignment.Bottom, unbounded = true).size(tali * if (i == run.climbs) 1.15f else if (camp) 1.3f else .8f)) {
+                            if (i == run.climbs) summitFlag(clock.floatValue) else if (camp) campTent(clock.floatValue, lit = i <= run.step) else gift(clock.floatValue, i)
+                        } }
                 }
             }
             // Tali stays on the current shelf: the world moves down and Tali hops over to the other side.
@@ -447,16 +480,10 @@ private fun SnowMountain(run: SnowRun, level: SnowLevel, step: SnowStep, target:
                 SnowStarBurst(gifts, Modifier.fillMaxSize())
             }
             SnowPuff(puffs, Modifier.fillMaxWidth().height(tile + 40.dp).offset(y = floor - tile - 58.dp))
-            SnowGain(gained, run.step.takeIf { gained > 0 } ?: 0, Modifier.align(Alignment.TopCenter).offset(y = floor - tile * 2 - 50.dp))
+            SnowGain(gained, run.step.takeIf { gained > 0 } ?: 0, maxWidth / 2 - 40.dp, floor - tile - 40.dp, Modifier.align(Alignment.TopCenter).offset(y = floor - tile * 2 - 50.dp))
         }
     }
 }
-
-/** Every third shelf holds a present; Tali opens it on the way. */
-private fun hasGift(shelf: Int, climbs: Int) = shelf > 0 && shelf % 3 == 0 && shelf < climbs
-
-/** The last shelf Tali has reached. */
-private fun landedOn(hop: Float) = kotlin.math.floor(hop + .02f).toInt()
 
 private const val BLANK = "blank"
 
@@ -483,7 +510,7 @@ private fun SolvedWord(word: String, tile: Dp, fresh: Boolean) {
 }
 
 @Composable
-private fun WorkingWord(step: SnowStep, tile: Dp, target: Int, knownPlace: Boolean, broken: Pair<Int, Char?>?, spots: SnowSpots, clock: FloatState, tap: (Int) -> Unit) {
+private fun WorkingWord(step: SnowStep, tile: Dp, target: Int, knownPlace: Boolean, triedPlaces: String, broken: Pair<Int, Char?>?, spots: SnowSpots, clock: FloatState, tap: (Int) -> Unit) {
     val blank = stringResource(R.string.snow_blank)
     val dropping = step.move == SnowMove.Drop
     Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -502,8 +529,10 @@ private fun WorkingWord(step: SnowStep, tile: Dp, target: Int, knownPlace: Boole
             else {
                 val glows = dropping && knownPlace && i == step.at
                 val cracked = dropping && broken?.first == i
-                IceTile(letter, tile, if (cracked) TaleRed else if (glows) SnowColors.glow else SnowColors.ice, if (glows) TaleOrange else SnowColors.iceEdge,
-                    Modifier.spot(spots, i).testTag("snow_tile_$i").clickable(enabled = broken == null && (dropping || !knownPlace), role = Role.Button) { tap(i) },
+                // A gap is moved by tapping a letter beside it, so only a letter to change or drop can be ruled out.
+                val ruledOut = step.move != SnowMove.Add && !knownPlace && triedPlaces.contains('0' + i)
+                IceTile(letter, tile, if (cracked) TaleRed else if (glows) SnowColors.glow else if (ruledOut) SnowColors.farHill else SnowColors.ice, if (glows) TaleOrange else SnowColors.iceEdge,
+                    Modifier.spot(spots, i).testTag("snow_tile_$i").clickable(enabled = broken == null && !ruledOut && (dropping || !knownPlace), role = Role.Button) { tap(i) },
                     ink = if (cracked) Color.White else SnowColors.ink, cracked = cracked)
             }
         }
@@ -539,13 +568,24 @@ private fun SnowNoteLine(note: SnowNote?) {
     val modifier = Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite }
     when (note) {
         null -> Unit
-        SnowNote.Wrong -> Text(stringResource(R.string.snow_try_again), modifier, color = TaleError, fontWeight = FontWeight.Bold)
+        is SnowNote.Wrong -> {
+            val what = stringResource(when (note.slip) {
+                null -> R.string.snow_try_again
+                SnowSlip.Letter -> R.string.snow_wrong_letter
+                SnowSlip.Place -> R.string.snow_wrong_place
+                SnowSlip.Both -> R.string.snow_wrong_both
+            })
+            Text(if (note.lifeLost) what + " " + stringResource(R.string.snow_life_lost) else what, modifier, color = TaleError, fontWeight = FontWeight.Bold)
+        }
         is SnowNote.Solved -> {
             val gloss = meaning(note.word)
-            Row(modifier.appearIn(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column(modifier.appearIn(), verticalArrangement = Arrangement.spacedBy(4.dp)) { Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(if (gloss == null) englishText(note.word) else AnnotatedString(englishArgument(note.word) + " = " + gloss), Modifier.weight(1f),
                     color = TaleSuccess, fontWeight = FontWeight.Bold)
                 Text("+${note.points}", color = TaleSuccess, fontWeight = FontWeight.ExtraBold)
+            }
+                if (note.gift) Text(stringResource(R.string.snow_flakes_won, 1), color = TaleBlue, fontWeight = FontWeight.ExtraBold)
+                if (note.camp) Text(stringResource(R.string.snow_camp), color = TalePurple, fontWeight = FontWeight.Bold)
             }
         }
     }
@@ -600,7 +640,7 @@ private fun SnowRack(letters: List<Char>, shown: Char?, tried: String, flying: C
 }
 
 @Composable
-internal fun SnowSummit(run: SnowRun, won: Int, ladders: SnowLadders, padding: PaddingValues, next: (() -> Unit)?, again: () -> Unit, map: () -> Unit) {
+internal fun SnowSummit(run: SnowRun, won: Int, record: Int, ladders: SnowLadders, padding: PaddingValues, next: (() -> Unit)?, again: () -> Unit, map: () -> Unit) {
     val clock = rememberSnowClock()
     val narrator = rememberNarrator()
     val party = remember { SnowSeason.newYear() != null }
@@ -622,6 +662,8 @@ internal fun SnowSummit(run: SnowRun, won: Int, ladders: SnowLadders, padding: P
                 Text(stringResource(R.string.snow_summit), Modifier.fillMaxWidth().semantics { heading() }, fontFamily = TaleDisplay, fontSize = 26.sp, lineHeight = 30.sp,
                     fontWeight = FontWeight.ExtraBold, color = TaleInk, textAlign = TextAlign.Center)
                 Text(stringResource(R.string.snow_points, counted), Modifier.fillMaxWidth(), color = TalePurple, fontWeight = FontWeight.ExtraBold, fontSize = 20.sp, textAlign = TextAlign.Center)
+                if (record > 0) Text(if (run.score > record) stringResource(R.string.snow_new_record) else stringResource(R.string.snow_record, record), Modifier.fillMaxWidth(),
+                    color = if (run.score > record) TaleSuccess else TaleMuted, fontWeight = FontWeight.ExtraBold, textAlign = TextAlign.Center)
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     SnowflakeIcon(TaleBlue, Modifier.size(18.dp))
                     Text(stringResource(R.string.snow_flakes_won, won), color = TaleMuted, fontWeight = FontWeight.Bold)

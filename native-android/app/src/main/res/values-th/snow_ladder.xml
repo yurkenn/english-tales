@@ -16,7 +16,7 @@
     <string name="snow_hint">คำใบ้</string>
     <string name="snow_flakes">เกล็ดหิมะ: %1$d</string>
     <string name="snow_no_flakes">เกล็ดหิมะหมดแล้ว ปีนให้จบเพื่อรับเพิ่ม</string>
-    <string name="snow_try_again">ยังไม่ใช่ เสียหนึ่งชีวิต อ่านคำใบ้อีกครั้ง</string>
+    <string name="snow_try_again">ยังไม่ใช่ อ่านคำใบ้อีกครั้ง</string>
     <string name="snow_summit">ถึงยอดเขาแล้ว!</string>
     <string name="snow_points">%1$d คะแนน</string>
     <string name="snow_flakes_won">เกล็ดหิมะที่ได้: %1$d</string>
@@ -35,4 +35,12 @@
     <string name="snow_lives_free">ชีวิตไม่จำกัด</string>
     <string name="snow_premium">บันไดหิมะ: ชีวิตไม่จำกัด</string>
     <string name="snow_ads_note">เมื่อชีวิตในเกมหมด คุณเลือกเองได้ว่าจะดูโฆษณาเพื่อเล่นต่อหรือไม่</string>
+    <string name="snow_wrong_letter">ตำแหน่งถูก แต่ตัวอักษรผิด</string>
+    <string name="snow_wrong_place">ตัวอักษรถูก แต่ตำแหน่งผิด</string>
+    <string name="snow_wrong_both">ผิดทั้งตัวอักษรและตำแหน่ง</string>
+    <string name="snow_life_lost">เสียหนึ่งชีวิต</string>
+    <string name="snow_from_camp">เริ่มจากแคมป์ · ขั้นที่ %1$d</string>
+    <string name="snow_camp">ถึงแคมป์แล้ว! ถ้าชีวิตหมด คุณจะเริ่มจากตรงนี้</string>
+    <string name="snow_new_record">สถิติใหม่!</string>
+    <string name="snow_record">สถิติของคุณ: %1$d คะแนน</string>
 </resources>
