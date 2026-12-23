@@ -19,7 +19,8 @@ class SceneEpisodeTest {
         folder.parentFile!!.listFiles()!!.forEach { base ->
             val game = SceneParser.parse(base.resolve("episode.json").readText())
             assertEquals(base.name, game.id)
-            for (file in game.files) assertTrue(file, base.resolve(file).length() > 0)
+            val art = base.resolveSibling(game.art)
+            for (file in game.files) assertTrue(file, art.resolve(file).length() > 0)
             game.video?.let { assertTrue(base.resolve(it.file).length() > 0) }
             fun checkText(text: SceneText) {
                 assertEquals(languages, text.values.keys)
@@ -34,6 +35,15 @@ class SceneEpisodeTest {
                 node.choices.forEach { checkText(it.line.text) }
             }
         }
+    }
+
+    @Test fun sharedCastEpisodesReuseTheMagicBoxArt() {
+        val shared = bundled.filter { it.art != it.id }
+        assertTrue(shared.size >= 3)
+        assertTrue(shared.all { it.art == "the_magic_box" && it.video == null })
+        val video = JsonParser.parseString(folder.parentFile!!.resolve("bored_or_boring/episode.json").readText()).asJsonObject
+        video.getAsJsonObject("assets").addProperty("from", "the_magic_box")
+        assertThrows(IllegalArgumentException::class.java) { SceneParser.parse(video.toString()) }
     }
 
     @Test fun videoRoutesCoverTheMovieInOrder() {

@@ -56,7 +56,9 @@ internal sealed interface SceneContent {
 internal data class SceneEpisode(
     override val id: String, override val revision: String, override val title: SceneText, override val level: String,
     val start: String, val nodes: Map<String, SceneNode>, val questions: List<SceneNode>,
-    val video: SceneVideo? = null, val order: Int = Int.MAX_VALUE
+    val video: SceneVideo? = null, val order: Int = Int.MAX_VALUE,
+    /** The scene folder whose pictures this episode draws: its own, or a shared cast's. */
+    val art: String = id
 ) : SceneContent {
     val files = buildSet {
         if (video != null) {
@@ -139,6 +141,8 @@ internal object SceneParser : SceneJsonReader() {
             SceneActor(actor.str("name"), "", emptyList(), actor["pitch"].number().also { pitch -> require(pitch > 0) })
         }
         if (video != null) require("player" !in actors && actors.isNotEmpty())
+        // A sprite episode may reuse another scene's cast and stage instead of shipping its own copy.
+        val art = assets["from"]?.string()?.also { require(video == null && identifier.matches(it)) } ?: root.id()
         val backgrounds = if (video != null) emptyMap() else assets.entriesOf("backgrounds") { file(it.string()) }
         val sprites = if (video != null) emptyMap() else assets.entriesOf("props") { file(it.string()) } +
             actors.filterValues { "{pose}" !in it.sprite }.mapValues { it.value.sprite }
@@ -272,6 +276,6 @@ internal object SceneParser : SceneJsonReader() {
         require(nodes.size == visited.size) { "Unreachable node" }
         require(questions.size == 3) { "A round has three decisions" }
         return SceneEpisode(root.id(), root["revision"]?.string() ?: "1", localized(root.obj("title")),
-            root.str("level"), start, nodes, questions, video, root["order"]?.int() ?: Int.MAX_VALUE)
+            root.str("level"), start, nodes, questions, video, root["order"]?.int() ?: Int.MAX_VALUE, art)
     }
 }

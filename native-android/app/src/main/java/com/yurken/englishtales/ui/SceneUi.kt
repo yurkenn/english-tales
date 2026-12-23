@@ -95,12 +95,40 @@ internal fun SceneCards(owner: String, open: (String) -> Unit, first: (@Composab
     Spacer(Modifier.height(6.dp))
 }
 
+/** The home page's scene of the day: an unfinished animated story first, the same one all day. */
+@Composable
+internal fun TodaysScene(owner: String, open: (String) -> Unit, modifier: Modifier = Modifier) {
+    val context = LocalContext.current
+    val results = remember(owner) { SceneResults(context, owner) }
+    val language = sceneLanguage()
+    val today = remember { System.currentTimeMillis().let { (it + java.util.TimeZone.getDefault().getOffset(it)) / 86_400_000L } }
+    val pick by produceState<Pair<SceneEpisode, SceneArt>?>(null, owner) {
+        value = withContext(Dispatchers.IO) {
+            with(context.assets) {
+                val episodes = list("scenes").orEmpty().sorted().filter { "episode.json" in list("scenes/$it").orEmpty() }
+                    .map { sceneEpisode(it) }.sortedBy { it.order }
+                val fresh = episodes.filter { (results.best(it) ?: 0) < 3 }.ifEmpty { episodes }
+                fresh.getOrNull(Math.floorMod(today, fresh.size.coerceAtLeast(1).toLong()).toInt())?.let { it to sceneArt(it, thumbnail = true) }
+            }
+        }
+    }
+    val (episode, art) = pick ?: return
+    val best = remember(episode, owner) { results.best(episode) }
+    val resume = remember(episode, owner) { results.resume(episode) != null }
+    GameTile(TalePurple, TaleOnPurple, stringResource(R.string.today_scene), episode.title[language],
+        if (resume) episode.level + " · " + stringResource(R.string.scene_continue) else episode.level + " · " + stringResource(R.string.scene_story),
+        best, { open(episode.id) }, modifier.fillMaxWidth().height(IntrinsicSize.Max)) {
+        if (episode.video != null) VideoStill(art.getValue(episode.video.cover), Modifier.fillMaxSize())
+        else SceneStage(episode.nodes.getValue(episode.start), art, Modifier.fillMaxSize())
+    }
+}
+
 /** One card of the animated games row: the same width, picture box and text order for every game. Put it in a row of [IntrinsicSize.Max] height. */
 @Composable
 internal fun GameTile(color: Color, onColor: Color, badge: String, title: String, line: String, best: Int?, open: () -> Unit,
-    picture: @Composable BoxScope.() -> Unit) {
+    modifier: Modifier = Modifier.width(268.dp).fillMaxHeight(), picture: @Composable BoxScope.() -> Unit) {
     val score = stringResource(R.string.quiz_best, best ?: 0, 3)
-    ChunkyBox(color, Modifier.width(268.dp).fillMaxHeight().testTag("game_tile").semantics { stateDescription = score }, onClick = open) {
+    ChunkyBox(color, modifier.testTag("game_tile").semantics { stateDescription = score }, onClick = open) {
         Row(Modifier.fillMaxSize().padding(12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Column(Modifier.weight(1f).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                 Text(badge, color = onColor.copy(alpha = .85f), style = MaterialTheme.typography.labelMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)

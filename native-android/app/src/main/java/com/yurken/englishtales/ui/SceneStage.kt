@@ -29,7 +29,7 @@ internal fun AssetManager.sceneArt(episode: SceneEpisode, thumbnail: Boolean = f
         first.hosts.forEach { add(it.actor.image(it.pose)) }
         first.layers.forEach { add(it.file) }
     }
-    return decodeArt(files, thumbnail) { "scenes/${episode.id}/$it" }
+    return decodeArt(files, thumbnail) { "scenes/${episode.art}/$it" }
 }
 
 internal const val BOARD_PREFIX = "board:"

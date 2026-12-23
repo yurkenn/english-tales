@@ -1,0 +1,1427 @@
+{
+  "schemaVersion": 1,
+  "id": "hide_and_seek",
+  "revision": "1",
+  "order": 5,
+  "title": {
+    "en": "Hide and Seek",
+    "tr": "Saklambaç",
+    "es": "El escondite",
+    "pt": "Esconde-esconde",
+    "id": "Petak Umpet",
+    "ar": "الغميضة",
+    "vi": "Trốn tìm",
+    "hi": "लुका-छिपी",
+    "ru": "Прятки",
+    "bn": "লুকোচুরি",
+    "ur": "آنکھ مچولی",
+    "th": "ซ่อนหา"
+  },
+  "level": "A1",
+  "language": "en",
+  "locales": [
+    "tr",
+    "es",
+    "pt",
+    "id",
+    "ar",
+    "vi",
+    "hi",
+    "ru",
+    "bn",
+    "ur",
+    "th"
+  ],
+  "targets": [
+    "behind",
+    "in front of",
+    "next to"
+  ],
+  "start": "start",
+  "assets": {
+    "from": "the_magic_box",
+    "root": "art/webp/",
+    "backgrounds": {
+      "stage": "stage.webp"
+    },
+    "characters": {
+      "ece": {
+        "name": "Ece",
+        "sprite": "ece_{pose}.webp",
+        "mouth": [
+          190,
+          247,
+          249,
+          288
+        ],
+        "pitch": 1.03
+      },
+      "can": {
+        "name": "Can",
+        "sprite": "can_{pose}.webp",
+        "mouth": [
+          121,
+          219,
+          178,
+          260
+        ],
+        "pitch": 0.94
+      },
+      "mimo": {
+        "name": "Mimo",
+        "sprite": "mimo.webp",
+        "pitch": 1.13
+      }
+    },
+    "props": {
+      "box": "box.webp",
+      "lid": "lid.webp"
+    }
+  },
+  "positions": {
+    "beside": {
+      "en": "Mimo waits beside the purple box.",
+      "layers": [
+        [
+          "mimo",
+          -0.49,
+          0,
+          0.72
+        ],
+        [
+          "box",
+          0.28,
+          0,
+          0.85
+        ],
+        [
+          "lid",
+          0.28,
+          0,
+          0.85
+        ]
+      ],
+      "tr": "Mimo mor kutunun yanında bekliyor.",
+      "es": "Mimo espera junto a la caja morada.",
+      "pt": "Mimo espera ao lado da caixa roxa.",
+      "id": "Mimo menunggu di samping kotak ungu.",
+      "ar": "ينتظر ميمو بجانب الصندوق البنفسجي.",
+      "vi": "Mimo chờ bên cạnh chiếc hộp màu tím.",
+      "hi": "मीमो बैंगनी डिब्बे के पास इंतज़ार कर रहा है।",
+      "ru": "Мимо ждёт рядом с фиолетовой коробкой.",
+      "bn": "মিমো বেগুনি বাক্সের পাশে অপেক্ষা করছে।",
+      "ur": "میمو جامنی ڈبے کے پاس انتظار کر رہا ہے۔",
+      "th": "มิโมรออยู่ข้างกล่องสีม่วง"
+    },
+    "behind": {
+      "en": "Mimo hides behind the purple box. Only his bookmark shows.",
+      "layers": [
+        [
+          "mimo",
+          0.05,
+          -0.36,
+          0.6
+        ],
+        [
+          "box",
+          0,
+          0,
+          1
+        ],
+        [
+          "lid",
+          0,
+          0,
+          1
+        ]
+      ],
+      "tr": "Mimo mor kutunun arkasına saklanıyor. Sadece kitap ayracı görünüyor.",
+      "es": "Mimo se esconde detrás de la caja morada. Solo se ve su marcapáginas.",
+      "pt": "Mimo se esconde atrás da caixa roxa. Só o marcador de página aparece.",
+      "id": "Mimo bersembunyi di belakang kotak ungu. Hanya pembatas bukunya yang terlihat.",
+      "ar": "يختبئ ميمو خلف الصندوق البنفسجي. لا يظهر إلا شريط الكتاب.",
+      "vi": "Mimo trốn sau chiếc hộp màu tím. Chỉ thấy dải đánh dấu trang của cậu ấy.",
+      "hi": "मीमो बैंगनी डिब्बे के पीछे छिपा है। सिर्फ़ उसका बुकमार्क दिख रहा है।",
+      "ru": "Мимо прячется за фиолетовой коробкой. Видна только его закладка.",
+      "bn": "মিমো বেগুনি বাক্সের পেছনে লুকিয়ে আছে। শুধু তার বুকমার্কটা দেখা যাচ্ছে।",
+      "ur": "میمو جامنی ڈبے کے پیچھے چھپا ہے۔ صرف اس کا بک مارک نظر آ رہا ہے۔",
+      "th": "มิโมซ่อนอยู่หลังกล่องสีม่วง เห็นแค่ที่คั่นหนังสือของเขา"
+    },
+    "front": {
+      "en": "Mimo stands in front of the box. The star is covered.",
+      "layers": [
+        [
+          "box",
+          0,
+          0,
+          1
+        ],
+        [
+          "lid",
+          0,
+          0,
+          1
+        ],
+        [
+          "mimo",
+          0,
+          0.03,
+          0.9
+        ]
+      ],
+      "tr": "Mimo kutunun önünde duruyor. Yıldız örtülmüş.",
+      "es": "Mimo está delante de la caja. La estrella queda tapada.",
+      "pt": "Mimo está na frente da caixa. A estrela fica escondida.",
+      "id": "Mimo berdiri di depan kotak. Bintangnya tertutup.",
+      "ar": "يقف ميمو أمام الصندوق. النجمة مغطاة.",
+      "vi": "Mimo đứng trước chiếc hộp. Ngôi sao bị che mất.",
+      "hi": "मीमो डिब्बे के सामने खड़ा है। तारा ढक गया है।",
+      "ru": "Мимо стоит перед коробкой. Звезду не видно.",
+      "bn": "মিমো বাক্সের সামনে দাঁড়িয়ে আছে। তারাটা ঢাকা পড়েছে।",
+      "ur": "میمو ڈبے کے سامنے کھڑا ہے۔ ستارہ چھپ گیا ہے۔",
+      "th": "มิโมยืนอยู่หน้ากล่อง ดาวถูกบังไว้"
+    }
+  },
+  "actions": {
+    "hold": [],
+    "enter": [
+      [
+        "mimo",
+        0,
+        -0.75,
+        0,
+        0
+      ],
+      [
+        "mimo",
+        520,
+        0,
+        0,
+        0
+      ]
+    ],
+    "bounce": [
+      [
+        "mimo",
+        260,
+        0,
+        -0.12,
+        0
+      ],
+      [
+        "mimo",
+        520,
+        0,
+        0,
+        0
+      ]
+    ],
+    "tilt": [
+      [
+        "mimo",
+        260,
+        0,
+        0,
+        -15
+      ],
+      [
+        "mimo",
+        620,
+        0,
+        0,
+        0
+      ]
+    ],
+    "giggle": [
+      [
+        "mimo",
+        250,
+        0,
+        -0.08,
+        0
+      ],
+      [
+        "mimo",
+        500,
+        0,
+        0,
+        0
+      ],
+      [
+        "mimo",
+        750,
+        0,
+        -0.08,
+        0
+      ],
+      [
+        "mimo",
+        1000,
+        0,
+        0,
+        0
+      ]
+    ],
+    "land": [
+      [
+        "mimo",
+        0,
+        0,
+        -0.32,
+        8
+      ],
+      [
+        "mimo",
+        350,
+        0,
+        0,
+        0
+      ]
+    ],
+    "wobble": [
+      [
+        "box+lid",
+        160,
+        0,
+        0,
+        -9
+      ],
+      [
+        "box+lid",
+        370,
+        0,
+        0,
+        6
+      ],
+      [
+        "box+lid",
+        570,
+        0,
+        0,
+        0
+      ]
+    ],
+    "bow": [
+      [
+        "mimo+box+lid",
+        680,
+        0,
+        0,
+        12
+      ],
+      [
+        "mimo+box+lid",
+        1250,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "nodes": [
+    {
+      "id": "start",
+      "background": "stage",
+      "shot": "can",
+      "characters": [
+        {
+          "id": "ece",
+          "position": "left",
+          "pose": "happy"
+        },
+        {
+          "id": "can",
+          "position": "right",
+          "pose": "talk"
+        },
+        {
+          "id": "mimo",
+          "position": "beside",
+          "pose": "neutral"
+        }
+      ],
+      "action": "enter",
+      "speaker": "can",
+      "text": "Let’s play hide and seek!",
+      "highlight": [],
+      "translation": {
+        "tr": "Hadi saklambaç oynayalım!",
+        "es": "¡Juguemos al escondite!",
+        "pt": "Vamos brincar de esconde-esconde!",
+        "id": "Ayo main petak umpet!",
+        "ar": "هيا نلعب الغميضة!",
+        "vi": "Mình chơi trốn tìm nhé!",
+        "hi": "चलो लुका-छिपी खेलते हैं!",
+        "ru": "Давайте играть в прятки!",
+        "bn": "চলো লুকোচুরি খেলি!",
+        "ur": "چلو آنکھ مچولی کھیلتے ہیں!",
+        "th": "มาเล่นซ่อนหากันเถอะ!"
+      },
+      "feedback": "none",
+      "durationMs": 2875,
+      "next": "count"
+    },
+    {
+      "id": "count",
+      "background": "stage",
+      "shot": "can",
+      "characters": [
+        {
+          "id": "ece",
+          "position": "left",
+          "pose": "neutral"
+        },
+        {
+          "id": "can",
+          "position": "right",
+          "pose": "talk"
+        },
+        {
+          "id": "mimo",
+          "position": "beside",
+          "pose": "neutral"
+        }
+      ],
+      "action": "hold",
+      "speaker": "can",
+      "text": "I close my eyes. One, two, three…",
+      "highlight": [],
+      "translation": {
+        "tr": "Gözlerimi kapatıyorum. Bir, iki, üç…",
+        "es": "Cierro los ojos. Uno, dos, tres…",
+        "pt": "Vou fechar os olhos. Um, dois, três…",
+        "id": "Aku tutup mata. Satu, dua, tiga…",
+        "ar": "سأغمض عينيّ. واحد، اثنان، ثلاثة…",
+        "vi": "Mình nhắm mắt nhé. Một, hai, ba…",
+        "hi": "मैं आँखें बंद करता हूँ। एक, दो, तीन…",
+        "ru": "Закрываю глаза. Раз, два, три…",
+        "bn": "আমি চোখ বন্ধ করছি। এক, দুই, তিন…",
+        "ur": "میں آنکھیں بند کرتا ہوں۔ ایک، دو، تین…",
+        "th": "ผมปิดตาแล้วนะ หนึ่ง สอง สาม…"
+      },
+      "feedback": "none",
+      "durationMs": 3315,
+      "next": "wish_hide"
+    },
+    {
+      "id": "wish_hide",
+      "background": "stage",
+      "shot": "prop",
+      "characters": [
+        {
+          "id": "ece",
+          "position": "left",
+          "pose": "surprised"
+        },
+        {
+          "id": "can",
+          "position": "right",
+          "pose": "neutral"
+        },
+        {
+          "id": "mimo",
+          "position": "beside",
+          "pose": "neutral"
+        }
+      ],
+      "action": "bounce",
+      "speaker": "mimo",
+      "text": "Quick! Where can I hide?",
+      "highlight": [],
+      "translation": {
+        "tr": "Çabuk! Nereye saklanayım?",
+        "es": "¡Rápido! ¿Dónde me escondo?",
+        "pt": "Rápido! Onde eu me escondo?",
+        "id": "Cepat! Aku sembunyi di mana?",
+        "ar": "بسرعة! أين أختبئ؟",
+        "vi": "Nhanh lên! Mình trốn ở đâu đây?",
+        "hi": "जल्दी! मैं कहाँ छिपूँ?",
+        "ru": "Быстрее! Куда мне спрятаться?",
+        "bn": "তাড়াতাড়ি! আমি কোথায় লুকাব?",
+        "ur": "جلدی! میں کہاں چھپوں؟",
+        "th": "เร็วเข้า! ฉันจะซ่อนตรงไหนดี"
+      },
+      "feedback": "none",
+      "durationMs": 2820,
+      "next": "hide"
+    },
+    {
+      "id": "hide",
+      "background": "stage",
+      "shot": "wide",
+      "characters": [
+        {
+          "id": "ece",
+          "position": "left",
+          "pose": "neutral"
+        },
+        {
+          "id": "can",
+          "position": "right",
+          "pose": "neutral"
+        },
+        {
+          "id": "mimo",
+          "position": "beside",
+          "pose": "neutral"
+        }
+      ],
+      "action": "hold",
+      "speaker": "player",
+      "text": "What do you say to Mimo?",
+      "highlight": [],
+      "translation": {
+        "tr": "Mimo’ya ne dersin?",
+        "es": "¿Qué le dices a Mimo?",
+        "pt": "O que você diz ao Mimo?",
+        "id": "Apa yang kamu katakan kepada Mimo?",
+        "ar": "ماذا تقول لميمو؟",
+        "vi": "Bạn sẽ nói gì với Mimo?",
+        "hi": "आप मीमो से क्या कहेंगे?",
+        "ru": "Что ты скажешь Мимо?",
+        "bn": "আপনি মিমোকে কী বলবেন?",
+        "ur": "آپ میمو سے کیا کہیں گے؟",
+        "th": "คุณจะบอกมิโมว่าอะไร"
+      },
+      "feedback": "none",
+      "durationMs": null,
+      "next": null,
+      "goal": {
+        "en": "Hide Mimo. Nobody should see him.",
+        "tr": "Mimo’yu sakla. Kimse onu görmesin.",
+        "es": "Esconde a Mimo. Nadie debe verlo.",
+        "pt": "Esconda o Mimo. Ninguém pode ver ele.",
+        "id": "Sembunyikan Mimo. Jangan sampai ada yang melihatnya.",
+        "ar": "أخفِ ميمو. يجب ألا يراه أحد.",
+        "vi": "Giấu Mimo đi. Không ai được thấy cậu ấy.",
+        "hi": "मीमो को छिपाओ। उसे कोई न देख पाए।",
+        "ru": "Спрячь Мимо. Никто не должен его увидеть.",
+        "bn": "মিমোকে লুকাও। কেউ যেন ওকে না দেখে।",
+        "ur": "میمو کو چھپاؤ۔ اسے کوئی نہ دیکھ پائے۔",
+        "th": "ซ่อนมิโมไว้ อย่าให้ใครเห็น"
+      },
+      "choices": [
+        {
+          "id": "hide_front",
+          "text": "Go in front of the box!",
+          "highlight": [
+            "in front of"
+          ],
+          "translation": {
+            "tr": "Kutunun önüne geç!",
+            "es": "¡Ponte delante de la caja!",
+            "pt": "Fique na frente da caixa!",
+            "id": "Pergi ke depan kotak!",
+            "ar": "اذهب أمام الصندوق!",
+            "vi": "Ra trước chiếc hộp đi!",
+            "hi": "डिब्बे के सामने जाओ!",
+            "ru": "Встань перед коробкой!",
+            "bn": "বাক্সের সামনে যাও!",
+            "ur": "ڈبے کے سامنے جاؤ!",
+            "th": "ไปอยู่หน้ากล่องสิ!"
+          },
+          "correct": false,
+          "next": "seen_front"
+        },
+        {
+          "id": "hide_behind",
+          "text": "Go behind the box!",
+          "highlight": [
+            "behind"
+          ],
+          "translation": {
+            "tr": "Kutunun arkasına geç!",
+            "es": "¡Ponte detrás de la caja!",
+            "pt": "Vá para trás da caixa!",
+            "id": "Pergi ke belakang kotak!",
+            "ar": "اذهب خلف الصندوق!",
+            "vi": "Ra sau chiếc hộp đi!",
+            "hi": "डिब्बे के पीछे जाओ!",
+            "ru": "Встань за коробку!",
+            "bn": "বাক্সের পেছনে যাও!",
+            "ur": "ڈبے کے پیچھے جاؤ!",
+            "th": "ไปอยู่หลังกล่องสิ!"
+          },
+          "correct": true,
+          "next": "hidden"
+        },
+        {
+          "id": "hide_next",
+          "text": "Go next to the box!",
+          "highlight": [
+            "next to"
+          ],
+          "translation": {
+            "tr": "Kutunun yanına geç!",
+            "es": "¡Ponte al lado de la caja!",
+            "pt": "Fique ao lado da caixa!",
+            "id": "Pergi ke samping kotak!",
+            "ar": "اذهب بجانب الصندوق!",
+            "vi": "Ra cạnh chiếc hộp đi!",
+            "hi": "डिब्बे के बगल में जाओ!",
+            "ru": "Встань рядом с коробкой!",
+            "bn": "বাক্সের পাশে যাও!",
+            "ur": "ڈبے کے ساتھ جاؤ!",
+            "th": "ไปอยู่ข้างกล่องสิ!"
+          },
+          "correct": false,
+          "next": "seen_next"
+        }
+      ]
+    },
+    {
+      "id": "seen_front",
+      "background": "stage",
+      "shot": "can",
+      "characters": [
+        {
+          "id": "ece",
+          "position": "left",
+          "pose": "worried"
+        },
+        {
+          "id": "can",
+          "position": "right",
+          "pose": "talk"
+        },
+        {
+          "id": "mimo",
+          "position": "front",
+          "pose": "neutral"
+        }
+      ],
+      "action": "land",
+      "speaker": "can",
+      "text": "I can see you! You’re in front of the box.",
+      "highlight": [
+        "in front of"
+      ],
+      "translation": {
+        "tr": "Seni görüyorum! Kutunun önündesin.",
+        "es": "¡Te veo! Estás delante de la caja.",
+        "pt": "Estou te vendo! Você está na frente da caixa.",
+        "id": "Aku bisa melihatmu! Kamu di depan kotak.",
+        "ar": "أنا أراك! أنت أمام الصندوق.",
+        "vi": "Mình thấy cậu rồi! Cậu ở trước chiếc hộp.",
+        "hi": "मैं तुम्हें देख सकता हूँ! तुम डिब्बे के सामने हो।",
+        "ru": "Я тебя вижу! Ты перед коробкой.",
+        "bn": "আমি তোমাকে দেখতে পাচ্ছি! তুমি বাক্সের সামনে।",
+        "ur": "میں تمہیں دیکھ سکتا ہوں! تم ڈبے کے سامنے ہو۔",
+        "th": "ผมเห็นนายแล้ว! นายอยู่หน้ากล่อง"
+      },
+      "feedback": "retry",
+      "durationMs": 3810,
+      "next": "hide"
+    },
+    {
+      "id": "seen_next",
+      "background": "stage",
+      "shot": "can",
+      "characters": [
+        {
+          "id": "ece",
+          "position": "left",
+          "pose": "worried"
+        },
+        {
+          "id": "can",
+          "position": "right",
+          "pose": "talk"
+        },
+        {
+          "id": "mimo",
+          "position": "beside",
+          "pose": "neutral"
+        }
+      ],
+      "action": "tilt",
+      "speaker": "can",
+      "text": "You’re next to the box. I can see you!",
+      "highlight": [
+        "next to"
+      ],
+      "translation": {
+        "tr": "Kutunun yanındasın. Seni görüyorum!",
+        "es": "Estás al lado de la caja. ¡Te veo!",
+        "pt": "Você está ao lado da caixa. Estou te vendo!",
+        "id": "Kamu di samping kotak. Aku bisa melihatmu!",
+        "ar": "أنت بجانب الصندوق. أنا أراك!",
+        "vi": "Cậu ở cạnh chiếc hộp. Mình thấy cậu rồi!",
+        "hi": "तुम डिब्बे के बगल में हो। मैं तुम्हें देख सकता हूँ!",
+        "ru": "Ты рядом с коробкой. Я тебя вижу!",
+        "bn": "তুমি বাক্সের পাশে। আমি তোমাকে দেখতে পাচ্ছি!",
+        "ur": "تم ڈبے کے ساتھ ہو۔ میں تمہیں دیکھ سکتا ہوں!",
+        "th": "นายอยู่ข้างกล่อง ผมเห็นนายแล้ว!"
+      },
+      "feedback": "retry",
+      "durationMs": 3590,
+      "next": "hide"
+    },
+    {
+      "id": "hidden",
+      "background": "stage",
+      "shot": "can",
+      "characters": [
+        {
+          "id": "ece",
+          "position": "left",
+          "pose": "happy"
+        },
+        {
+          "id": "can",
+          "position": "right",
+          "pose": "confused"
+        },
+        {
+          "id": "mimo",
+          "position": "behind",
+          "pose": "neutral"
+        }
+      ],
+      "action": "hold",
+      "speaker": "can",
+      "text": "Where is Mimo? I can’t see him!",
+      "highlight": [],
+      "translation": {
+        "tr": "Mimo nerede? Onu göremiyorum!",
+        "es": "¿Dónde está Mimo? ¡No lo veo!",
+        "pt": "Cadê o Mimo? Não consigo ver ele!",
+        "id": "Di mana Mimo? Aku tidak bisa melihatnya!",
+        "ar": "أين ميمو؟ لا أستطيع رؤيته!",
+        "vi": "Mimo đâu rồi? Mình không thấy cậu ấy!",
+        "hi": "मीमो कहाँ है? मुझे वह दिख नहीं रहा!",
+        "ru": "Где Мимо? Я его не вижу!",
+        "bn": "মিমো কোথায়? আমি ওকে দেখতে পাচ্ছি না!",
+        "ur": "میمو کہاں ہے؟ مجھے وہ نظر نہیں آ رہا!",
+        "th": "มิโมอยู่ไหน ผมมองไม่เห็นเขาเลย!"
+      },
+      "feedback": "correct",
+      "durationMs": 3205,
+      "next": "giggle"
+    },
+    {
+      "id": "giggle",
+      "background": "stage",
+      "shot": "prop",
+      "characters": [
+        {
+          "id": "ece",
+          "position": "left",
+          "pose": "happy"
+        },
+        {
+          "id": "can",
+          "position": "right",
+          "pose": "confused"
+        },
+        {
+          "id": "mimo",
+          "position": "behind",
+          "pose": "neutral"
+        }
+      ],
+      "action": "giggle",
+      "speaker": "mimo",
+      "text": "I’m behind the box. Hee hee!",
+      "highlight": [
+        "behind"
+      ],
+      "translation": {
+        "tr": "Kutunun arkasındayım. Hi hi!",
+        "es": "Estoy detrás de la caja. ¡Ji, ji!",
+        "pt": "Estou atrás da caixa. Hi, hi!",
+        "id": "Aku di belakang kotak. Hihi!",
+        "ar": "أنا خلف الصندوق. هي هي!",
+        "vi": "Mình ở sau chiếc hộp. Hì hì!",
+        "hi": "मैं डिब्बे के पीछे हूँ। ही ही!",
+        "ru": "Я за коробкой. Хи-хи!",
+        "bn": "আমি বাক্সের পেছনে। হি হি!",
+        "ur": "میں ڈبے کے پیچھے ہوں۔ ہی ہی!",
+        "th": "ฉันอยู่หลังกล่อง คิกคิก!"
+      },
+      "feedback": "none",
+      "durationMs": 3040,
+      "next": "wish_star"
+    },
+    {
+      "id": "wish_star",
+      "background": "stage",
+      "shot": "ece",
+      "characters": [
+        {
+          "id": "ece",
+          "position": "left",
+          "pose": "talk"
+        },
+        {
+          "id": "can",
+          "position": "right",
+          "pose": "neutral"
+        },
+        {
+          "id": "mimo",
+          "position": "behind",
+          "pose": "neutral"
+        }
+      ],
+      "action": "hold",
+      "speaker": "ece",
+      "text": "Shh! The star on the box is a secret.",
+      "highlight": [],
+      "translation": {
+        "tr": "Şşş! Kutudaki yıldız bir sır.",
+        "es": "¡Chis! La estrella de la caja es un secreto.",
+        "pt": "Psiu! A estrela da caixa é segredo.",
+        "id": "Sst! Bintang di kotak itu rahasia.",
+        "ar": "هس! النجمة على الصندوق سرّ.",
+        "vi": "Suỵt! Ngôi sao trên hộp là bí mật đấy.",
+        "hi": "श्श! डिब्बे पर बना तारा एक राज़ है।",
+        "ru": "Тсс! Звезда на коробке — это секрет.",
+        "bn": "শশ! বাক্সের তারাটা একটা গোপন ব্যাপার।",
+        "ur": "شش! ڈبے پر بنا ستارہ ایک راز ہے۔",
+        "th": "ชู่! ดาวบนกล่องเป็นความลับนะ"
+      },
+      "feedback": "none",
+      "durationMs": 3535,
+      "next": "star"
+    },
+    {
+      "id": "star",
+      "background": "stage",
+      "shot": "wide",
+      "characters": [
+        {
+          "id": "ece",
+          "position": "left",
+          "pose": "neutral"
+        },
+        {
+          "id": "can",
+          "position": "right",
+          "pose": "neutral"
+        },
+        {
+          "id": "mimo",
+          "position": "behind",
+          "pose": "neutral"
+        }
+      ],
+      "action": "hold",
+      "speaker": "player",
+      "text": "What do you say to Mimo?",
+      "highlight": [],
+      "translation": {
+        "tr": "Mimo’ya ne dersin?",
+        "es": "¿Qué le dices a Mimo?",
+        "pt": "O que você diz ao Mimo?",
+        "id": "Apa yang kamu katakan kepada Mimo?",
+        "ar": "ماذا تقول لميمو؟",
+        "vi": "Bạn sẽ nói gì với Mimo?",
+        "hi": "आप मीमो से क्या कहेंगे?",
+        "ru": "Что ты скажешь Мимо?",
+        "bn": "আপনি মিমোকে কী বলবেন?",
+        "ur": "آپ میمو سے کیا کہیں گے؟",
+        "th": "คุณจะบอกมิโมว่าอะไร"
+      },
+      "feedback": "none",
+      "durationMs": null,
+      "next": null,
+      "goal": {
+        "en": "Cover the star on the box with Mimo.",
+        "tr": "Kutudaki yıldızı Mimo ile ört.",
+        "es": "Tapa la estrella de la caja con Mimo.",
+        "pt": "Cubra a estrela da caixa com o Mimo.",
+        "id": "Tutupi bintang di kotak dengan Mimo.",
+        "ar": "غطِّ النجمة التي على الصندوق بميمو.",
+        "vi": "Dùng Mimo che ngôi sao trên hộp.",
+        "hi": "मीमो से डिब्बे का तारा ढक दो।",
+        "ru": "Закрой звезду на коробке Мимо.",
+        "bn": "মিমোকে দিয়ে বাক্সের তারাটা ঢেকে দাও।",
+        "ur": "میمو سے ڈبے کا ستارہ ڈھانپ دو۔",
+        "th": "ให้มิโมบังดาวบนกล่องไว้"
+      },
+      "choices": [
+        {
+          "id": "star_behind",
+          "text": "Stay behind the box!",
+          "highlight": [
+            "behind"
+          ],
+          "translation": {
+            "tr": "Kutunun arkasında kal!",
+            "es": "¡Quédate detrás de la caja!",
+            "pt": "Fique atrás da caixa!",
+            "id": "Tetap di belakang kotak!",
+            "ar": "ابقَ خلف الصندوق!",
+            "vi": "Cứ ở sau chiếc hộp nhé!",
+            "hi": "डिब्बे के पीछे ही रहो!",
+            "ru": "Оставайся за коробкой!",
+            "bn": "বাক্সের পেছনেই থাকো!",
+            "ur": "ڈبے کے پیچھے ہی رہو!",
+            "th": "อยู่หลังกล่องต่อไปนะ!"
+          },
+          "correct": false,
+          "next": "star_seen_behind"
+        },
+        {
+          "id": "star_next",
+          "text": "Stand next to the box!",
+          "highlight": [
+            "next to"
+          ],
+          "translation": {
+            "tr": "Kutunun yanında dur!",
+            "es": "¡Quédate al lado de la caja!",
+            "pt": "Fique em pé ao lado da caixa!",
+            "id": "Berdiri di samping kotak!",
+            "ar": "قف بجانب الصندوق!",
+            "vi": "Đứng cạnh chiếc hộp đi!",
+            "hi": "डिब्बे के बगल में खड़े हो जाओ!",
+            "ru": "Встань рядом с коробкой!",
+            "bn": "বাক্সের পাশে দাঁড়াও!",
+            "ur": "ڈبے کے ساتھ کھڑے ہو جاؤ!",
+            "th": "ยืนข้างกล่องสิ!"
+          },
+          "correct": false,
+          "next": "star_seen_next"
+        },
+        {
+          "id": "star_front",
+          "text": "Stand in front of the box!",
+          "highlight": [
+            "in front of"
+          ],
+          "translation": {
+            "tr": "Kutunun önünde dur!",
+            "es": "¡Quédate delante de la caja!",
+            "pt": "Fique em pé na frente da caixa!",
+            "id": "Berdiri di depan kotak!",
+            "ar": "قف أمام الصندوق!",
+            "vi": "Đứng trước chiếc hộp đi!",
+            "hi": "डिब्बे के सामने खड़े हो जाओ!",
+            "ru": "Встань перед коробкой!",
+            "bn": "বাক্সের সামনে দাঁড়াও!",
+            "ur": "ڈبے کے سامنے کھڑے ہو جاؤ!",
+            "th": "ยืนหน้ากล่องสิ!"
+          },
+          "correct": true,
+          "next": "covered"
+        }
+      ]
+    },
+    {
+      "id": "star_seen_behind",
+      "background": "stage",
+      "shot": "can",
+      "characters": [
+        {
+          "id": "ece",
+          "position": "left",
+          "pose": "worried"
+        },
+        {
+          "id": "can",
+          "position": "right",
+          "pose": "talk"
+        },
+        {
+          "id": "mimo",
+          "position": "behind",
+          "pose": "neutral"
+        }
+      ],
+      "action": "giggle",
+      "speaker": "can",
+      "text": "I see a star! Mimo is behind the box.",
+      "highlight": [
+        "behind"
+      ],
+      "translation": {
+        "tr": "Bir yıldız görüyorum! Mimo kutunun arkasında.",
+        "es": "¡Veo una estrella! Mimo está detrás de la caja.",
+        "pt": "Estou vendo uma estrela! O Mimo está atrás da caixa.",
+        "id": "Aku melihat bintang! Mimo di belakang kotak.",
+        "ar": "أرى نجمة! ميمو خلف الصندوق.",
+        "vi": "Mình thấy một ngôi sao! Mimo ở sau chiếc hộp.",
+        "hi": "मुझे एक तारा दिख रहा है! मीमो डिब्बे के पीछे है।",
+        "ru": "Я вижу звезду! Мимо за коробкой.",
+        "bn": "আমি একটা তারা দেখছি! মিমো বাক্সের পেছনে।",
+        "ur": "مجھے ایک ستارہ نظر آ رہا ہے! میمو ڈبے کے پیچھے ہے۔",
+        "th": "ผมเห็นดาว! มิโมอยู่หลังกล่อง"
+      },
+      "feedback": "retry",
+      "durationMs": 3535,
+      "next": "star"
+    },
+    {
+      "id": "star_seen_next",
+      "background": "stage",
+      "shot": "can",
+      "characters": [
+        {
+          "id": "ece",
+          "position": "left",
+          "pose": "worried"
+        },
+        {
+          "id": "can",
+          "position": "right",
+          "pose": "talk"
+        },
+        {
+          "id": "mimo",
+          "position": "beside",
+          "pose": "neutral"
+        }
+      ],
+      "action": "bounce",
+      "speaker": "can",
+      "text": "Mimo is next to the box. I see the star!",
+      "highlight": [
+        "next to"
+      ],
+      "translation": {
+        "tr": "Mimo kutunun yanında. Yıldızı görüyorum!",
+        "es": "Mimo está al lado de la caja. ¡Veo la estrella!",
+        "pt": "O Mimo está ao lado da caixa. Estou vendo a estrela!",
+        "id": "Mimo di samping kotak. Aku melihat bintangnya!",
+        "ar": "ميمو بجانب الصندوق. أرى النجمة!",
+        "vi": "Mimo ở cạnh chiếc hộp. Mình thấy ngôi sao rồi!",
+        "hi": "मीमो डिब्बे के बगल में है। मुझे तारा दिख रहा है!",
+        "ru": "Мимо рядом с коробкой. Я вижу звезду!",
+        "bn": "মিমো বাক্সের পাশে। আমি তারাটা দেখছি!",
+        "ur": "میمو ڈبے کے ساتھ ہے۔ مجھے ستارہ نظر آ رہا ہے!",
+        "th": "มิโมอยู่ข้างกล่อง ผมเห็นดาวแล้ว!"
+      },
+      "feedback": "retry",
+      "durationMs": 3700,
+      "next": "star"
+    },
+    {
+      "id": "covered",
+      "background": "stage",
+      "shot": "ece",
+      "characters": [
+        {
+          "id": "ece",
+          "position": "left",
+          "pose": "happy"
+        },
+        {
+          "id": "can",
+          "position": "right",
+          "pose": "confused"
+        },
+        {
+          "id": "mimo",
+          "position": "front",
+          "pose": "neutral"
+        }
+      ],
+      "action": "land",
+      "speaker": "ece",
+      "text": "Mimo is in front of the box. No star!",
+      "highlight": [
+        "in front of"
+      ],
+      "translation": {
+        "tr": "Mimo kutunun önünde. Yıldız yok!",
+        "es": "Mimo está delante de la caja. ¡No hay estrella!",
+        "pt": "O Mimo está na frente da caixa. Nada de estrela!",
+        "id": "Mimo di depan kotak. Tidak ada bintang!",
+        "ar": "ميمو أمام الصندوق. لا توجد نجمة!",
+        "vi": "Mimo ở trước chiếc hộp. Không thấy ngôi sao!",
+        "hi": "मीमो डिब्बे के सामने है। कोई तारा नहीं!",
+        "ru": "Мимо перед коробкой. Звезды нет!",
+        "bn": "মিমো বাক্সের সামনে। কোনো তারা নেই!",
+        "ur": "میمو ڈبے کے سامنے ہے۔ کوئی ستارہ نہیں!",
+        "th": "มิโมอยู่หน้ากล่อง ไม่เห็นดาวเลย!"
+      },
+      "feedback": "correct",
+      "durationMs": 3535,
+      "next": "puzzled"
+    },
+    {
+      "id": "puzzled",
+      "background": "stage",
+      "shot": "can",
+      "characters": [
+        {
+          "id": "ece",
+          "position": "left",
+          "pose": "happy"
+        },
+        {
+          "id": "can",
+          "position": "right",
+          "pose": "confused"
+        },
+        {
+          "id": "mimo",
+          "position": "front",
+          "pose": "neutral"
+        }
+      ],
+      "action": "hold",
+      "speaker": "can",
+      "text": "Hmm. Where is the star?",
+      "highlight": [],
+      "translation": {
+        "tr": "Hmm. Yıldız nerede?",
+        "es": "Mmm. ¿Dónde está la estrella?",
+        "pt": "Hum. Cadê a estrela?",
+        "id": "Hmm. Di mana bintangnya?",
+        "ar": "هممم. أين النجمة؟",
+        "vi": "Hừm. Ngôi sao đâu rồi?",
+        "hi": "हम्म। तारा कहाँ है?",
+        "ru": "Хм. Где звезда?",
+        "bn": "হুম। তারাটা কোথায়?",
+        "ur": "ہمم۔ ستارہ کہاں ہے؟",
+        "th": "อืม ดาวอยู่ไหนนะ"
+      },
+      "feedback": "none",
+      "durationMs": 2765,
+      "next": "wish_photo"
+    },
+    {
+      "id": "wish_photo",
+      "background": "stage",
+      "shot": "prop",
+      "characters": [
+        {
+          "id": "ece",
+          "position": "left",
+          "pose": "surprised"
+        },
+        {
+          "id": "can",
+          "position": "right",
+          "pose": "happy"
+        },
+        {
+          "id": "mimo",
+          "position": "front",
+          "pose": "neutral"
+        }
+      ],
+      "action": "bounce",
+      "speaker": "mimo",
+      "text": "Now a photo! Me and my box, side by side.",
+      "highlight": [],
+      "translation": {
+        "tr": "Şimdi fotoğraf! Ben ve kutum, yan yana.",
+        "es": "¡Ahora una foto! Mi caja y yo, uno al lado del otro.",
+        "pt": "Agora uma foto! Eu e minha caixa, lado a lado.",
+        "id": "Sekarang foto! Aku dan kotakku, bersebelahan.",
+        "ar": "والآن صورة! أنا وصندوقي جنبًا إلى جنب.",
+        "vi": "Giờ chụp ảnh nào! Mình và chiếc hộp, đứng cạnh nhau.",
+        "hi": "अब एक फ़ोटो! मैं और मेरा डिब्बा, साथ-साथ।",
+        "ru": "А теперь фото! Я и моя коробка, бок о бок.",
+        "bn": "এবার একটা ছবি! আমি আর আমার বাক্স, পাশাপাশি।",
+        "ur": "اب ایک تصویر! میں اور میرا ڈبہ، ساتھ ساتھ۔",
+        "th": "ทีนี้ถ่ายรูป! ฉันกับกล่องของฉัน ยืนเคียงกัน"
+      },
+      "feedback": "none",
+      "durationMs": 3755,
+      "next": "photo"
+    },
+    {
+      "id": "photo",
+      "background": "stage",
+      "shot": "wide",
+      "characters": [
+        {
+          "id": "ece",
+          "position": "left",
+          "pose": "neutral"
+        },
+        {
+          "id": "can",
+          "position": "right",
+          "pose": "happy"
+        },
+        {
+          "id": "mimo",
+          "position": "front",
+          "pose": "neutral"
+        }
+      ],
+      "action": "hold",
+      "speaker": "player",
+      "text": "What do you say to Mimo?",
+      "highlight": [],
+      "translation": {
+        "tr": "Mimo’ya ne dersin?",
+        "es": "¿Qué le dices a Mimo?",
+        "pt": "O que você diz ao Mimo?",
+        "id": "Apa yang kamu katakan kepada Mimo?",
+        "ar": "ماذا تقول لميمو؟",
+        "vi": "Bạn sẽ nói gì với Mimo?",
+        "hi": "आप मीमो से क्या कहेंगे?",
+        "ru": "Что ты скажешь Мимо?",
+        "bn": "আপনি মিমোকে কী বলবেন?",
+        "ur": "آپ میمو سے کیا کہیں گے؟",
+        "th": "คุณจะบอกมิโมว่าอะไร"
+      },
+      "feedback": "none",
+      "durationMs": null,
+      "next": null,
+      "goal": {
+        "en": "Put Mimo beside the box, so both are in the photo.",
+        "tr": "Mimo’yu kutunun yanına koy, ikisi de fotoğrafa girsin.",
+        "es": "Pon a Mimo junto a la caja para que salgan los dos en la foto.",
+        "pt": "Coloque o Mimo ao lado da caixa para os dois aparecerem na foto.",
+        "id": "Taruh Mimo di sebelah kotak supaya keduanya masuk foto.",
+        "ar": "ضع ميمو بجانب الصندوق ليظهرا معًا في الصورة.",
+        "vi": "Đặt Mimo cạnh chiếc hộp để cả hai đều có trong ảnh.",
+        "hi": "मीमो को डिब्बे के पास रखो, ताकि दोनों फ़ोटो में आएँ।",
+        "ru": "Поставь Мимо рядом с коробкой, чтобы оба попали в кадр.",
+        "bn": "মিমোকে বাক্সের পাশে রাখো, যাতে দুজনেই ছবিতে আসে।",
+        "ur": "میمو کو ڈبے کے پاس رکھو تاکہ دونوں تصویر میں آئیں۔",
+        "th": "ให้มิโมอยู่ข้างกล่อง จะได้อยู่ในรูปทั้งคู่"
+      },
+      "choices": [
+        {
+          "id": "photo_next",
+          "text": "Stand next to the box!",
+          "highlight": [
+            "next to"
+          ],
+          "translation": {
+            "tr": "Kutunun yanında dur!",
+            "es": "¡Quédate al lado de la caja!",
+            "pt": "Fique em pé ao lado da caixa!",
+            "id": "Berdiri di samping kotak!",
+            "ar": "قف بجانب الصندوق!",
+            "vi": "Đứng cạnh chiếc hộp đi!",
+            "hi": "डिब्बे के बगल में खड़े हो जाओ!",
+            "ru": "Встань рядом с коробкой!",
+            "bn": "বাক্সের পাশে দাঁড়াও!",
+            "ur": "ڈبے کے ساتھ کھڑے ہو جاؤ!",
+            "th": "ยืนข้างกล่องสิ!"
+          },
+          "correct": true,
+          "next": "smile"
+        },
+        {
+          "id": "photo_front",
+          "text": "Stand in front of the box!",
+          "highlight": [
+            "in front of"
+          ],
+          "translation": {
+            "tr": "Kutunun önünde dur!",
+            "es": "¡Quédate delante de la caja!",
+            "pt": "Fique em pé na frente da caixa!",
+            "id": "Berdiri di depan kotak!",
+            "ar": "قف أمام الصندوق!",
+            "vi": "Đứng trước chiếc hộp đi!",
+            "hi": "डिब्बे के सामने खड़े हो जाओ!",
+            "ru": "Встань перед коробкой!",
+            "bn": "বাক্সের সামনে দাঁড়াও!",
+            "ur": "ڈبے کے سامنے کھڑے ہو جاؤ!",
+            "th": "ยืนหน้ากล่องสิ!"
+          },
+          "correct": false,
+          "next": "no_box"
+        },
+        {
+          "id": "photo_behind",
+          "text": "Stand behind the box!",
+          "highlight": [
+            "behind"
+          ],
+          "translation": {
+            "tr": "Kutunun arkasında dur!",
+            "es": "¡Quédate detrás de la caja!",
+            "pt": "Fique em pé atrás da caixa!",
+            "id": "Berdiri di belakang kotak!",
+            "ar": "قف خلف الصندوق!",
+            "vi": "Đứng sau chiếc hộp đi!",
+            "hi": "डिब्बे के पीछे खड़े हो जाओ!",
+            "ru": "Встань за коробкой!",
+            "bn": "বাক্সের পেছনে দাঁড়াও!",
+            "ur": "ڈبے کے پیچھے کھڑے ہو جاؤ!",
+            "th": "ยืนหลังกล่องสิ!"
+          },
+          "correct": false,
+          "next": "no_mimo"
+        }
+      ]
+    },
+    {
+      "id": "no_box",
+      "background": "stage",
+      "shot": "ece",
+      "characters": [
+        {
+          "id": "ece",
+          "position": "left",
+          "pose": "talk"
+        },
+        {
+          "id": "can",
+          "position": "right",
+          "pose": "confused"
+        },
+        {
+          "id": "mimo",
+          "position": "front",
+          "pose": "neutral"
+        }
+      ],
+      "action": "tilt",
+      "speaker": "ece",
+      "text": "Mimo is in front of the box. Where is the box?",
+      "highlight": [
+        "in front of"
+      ],
+      "translation": {
+        "tr": "Mimo kutunun önünde. Kutu nerede?",
+        "es": "Mimo está delante de la caja. ¿Dónde está la caja?",
+        "pt": "O Mimo está na frente da caixa. Cadê a caixa?",
+        "id": "Mimo di depan kotak. Di mana kotaknya?",
+        "ar": "ميمو أمام الصندوق. أين الصندوق؟",
+        "vi": "Mimo ở trước chiếc hộp. Chiếc hộp đâu rồi?",
+        "hi": "मीमो डिब्बे के सामने है। डिब्बा कहाँ है?",
+        "ru": "Мимо перед коробкой. А где коробка?",
+        "bn": "মিমো বাক্সের সামনে। বাক্সটা কোথায়?",
+        "ur": "میمو ڈبے کے سامنے ہے۔ ڈبہ کہاں ہے؟",
+        "th": "มิโมอยู่หน้ากล่อง แล้วกล่องล่ะ"
+      },
+      "feedback": "retry",
+      "durationMs": 4030,
+      "next": "photo"
+    },
+    {
+      "id": "no_mimo",
+      "background": "stage",
+      "shot": "can",
+      "characters": [
+        {
+          "id": "ece",
+          "position": "left",
+          "pose": "worried"
+        },
+        {
+          "id": "can",
+          "position": "right",
+          "pose": "talk"
+        },
+        {
+          "id": "mimo",
+          "position": "behind",
+          "pose": "neutral"
+        }
+      ],
+      "action": "giggle",
+      "speaker": "can",
+      "text": "Mimo is behind the box. I only see the box!",
+      "highlight": [
+        "behind"
+      ],
+      "translation": {
+        "tr": "Mimo kutunun arkasında. Sadece kutuyu görüyorum!",
+        "es": "Mimo está detrás de la caja. ¡Solo veo la caja!",
+        "pt": "O Mimo está atrás da caixa. Só vejo a caixa!",
+        "id": "Mimo di belakang kotak. Aku cuma melihat kotaknya!",
+        "ar": "ميمو خلف الصندوق. لا أرى إلا الصندوق!",
+        "vi": "Mimo ở sau chiếc hộp. Mình chỉ thấy chiếc hộp!",
+        "hi": "मीमो डिब्बे के पीछे है। मुझे सिर्फ़ डिब्बा दिख रहा है!",
+        "ru": "Мимо за коробкой. Я вижу только коробку!",
+        "bn": "মিমো বাক্সের পেছনে। আমি শুধু বাক্সটা দেখছি!",
+        "ur": "میمو ڈبے کے پیچھے ہے۔ مجھے صرف ڈبہ نظر آ رہا ہے!",
+        "th": "มิโมอยู่หลังกล่อง ผมเห็นแต่กล่อง!"
+      },
+      "feedback": "retry",
+      "durationMs": 3865,
+      "next": "photo"
+    },
+    {
+      "id": "smile",
+      "background": "stage",
+      "shot": "ece",
+      "characters": [
+        {
+          "id": "ece",
+          "position": "left",
+          "pose": "talk"
+        },
+        {
+          "id": "can",
+          "position": "right",
+          "pose": "happy"
+        },
+        {
+          "id": "mimo",
+          "position": "beside",
+          "pose": "neutral"
+        }
+      ],
+      "action": "land",
+      "speaker": "ece",
+      "text": "Mimo is next to the box. Smile!",
+      "highlight": [
+        "next to"
+      ],
+      "translation": {
+        "tr": "Mimo kutunun yanında. Gülümse!",
+        "es": "Mimo está al lado de la caja. ¡Sonríe!",
+        "pt": "O Mimo está ao lado da caixa. Sorria!",
+        "id": "Mimo di samping kotak. Senyum!",
+        "ar": "ميمو بجانب الصندوق. ابتسم!",
+        "vi": "Mimo ở cạnh chiếc hộp. Cười lên nào!",
+        "hi": "मीमो डिब्बे के बगल में है। मुस्कुराओ!",
+        "ru": "Мимо рядом с коробкой. Улыбочку!",
+        "bn": "মিমো বাক্সের পাশে। হাসো!",
+        "ur": "میمو ڈبے کے ساتھ ہے۔ مسکراؤ!",
+        "th": "มิโมอยู่ข้างกล่อง ยิ้มหน่อย!"
+      },
+      "feedback": "correct",
+      "durationMs": 3205,
+      "next": "cheese"
+    },
+    {
+      "id": "cheese",
+      "background": "stage",
+      "shot": "wide",
+      "characters": [
+        {
+          "id": "ece",
+          "position": "left",
+          "pose": "happy"
+        },
+        {
+          "id": "can",
+          "position": "right",
+          "pose": "happy"
+        },
+        {
+          "id": "mimo",
+          "position": "beside",
+          "pose": "neutral"
+        }
+      ],
+      "action": "bow",
+      "speaker": "mimo",
+      "text": "Cheese! Best friends forever.",
+      "highlight": [],
+      "translation": {
+        "tr": "Çiiiz! Sonsuza dek en iyi arkadaşız.",
+        "es": "¡Patata! Mejores amigos para siempre.",
+        "pt": "Xis! Melhores amigos para sempre.",
+        "id": "Cis! Sahabat selamanya.",
+        "ar": "ابتسامة! أصدقاء إلى الأبد.",
+        "vi": "Cười nào! Mãi là bạn thân nhé.",
+        "hi": "चीज़! हमेशा के पक्के दोस्त।",
+        "ru": "Сы-ы-ыр! Лучшие друзья навсегда.",
+        "bn": "চিজ! চিরকালের সেরা বন্ধু।",
+        "ur": "چیز! ہمیشہ کے بہترین دوست۔",
+        "th": "แชะ! เพื่อนรักตลอดไป"
+      },
+      "feedback": "none",
+      "durationMs": 3095,
+      "next": null
+    }
+  ]
+}

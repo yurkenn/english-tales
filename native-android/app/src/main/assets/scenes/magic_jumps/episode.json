@@ -1,0 +1,1525 @@
+{
+  "schemaVersion": 1,
+  "id": "magic_jumps",
+  "revision": "1",
+  "order": 6,
+  "title": {
+    "en": "Magic Jumps",
+    "tr": "Sihirli Zıplamalar",
+    "es": "Saltos mágicos",
+    "pt": "Pulos mágicos",
+    "id": "Lompatan Ajaib",
+    "ar": "قفزات سحرية",
+    "vi": "Những cú nhảy thần kỳ",
+    "hi": "जादुई छलाँगें",
+    "ru": "Волшебные прыжки",
+    "bn": "জাদুর লাফ",
+    "ur": "جادوئی چھلانگیں",
+    "th": "กระโดดวิเศษ"
+  },
+  "level": "A1",
+  "language": "en",
+  "locales": [
+    "tr",
+    "es",
+    "pt",
+    "id",
+    "ar",
+    "vi",
+    "hi",
+    "ru",
+    "bn",
+    "ur",
+    "th"
+  ],
+  "targets": [
+    "once",
+    "twice",
+    "three times"
+  ],
+  "start": "hello",
+  "assets": {
+    "from": "the_magic_box",
+    "root": "art/webp/",
+    "backgrounds": {
+      "stage": "stage.webp"
+    },
+    "characters": {
+      "ece": {
+        "name": "Ece",
+        "sprite": "ece_{pose}.webp",
+        "mouth": [
+          190,
+          247,
+          249,
+          288
+        ],
+        "pitch": 1.03
+      },
+      "can": {
+        "name": "Can",
+        "sprite": "can_{pose}.webp",
+        "mouth": [
+          121,
+          219,
+          178,
+          260
+        ],
+        "pitch": 0.94
+      },
+      "mimo": {
+        "name": "Mimo",
+        "sprite": "mimo.webp",
+        "pitch": 1.13
+      }
+    },
+    "props": {
+      "box": "box.webp",
+      "lid": "lid.webp"
+    }
+  },
+  "positions": {
+    "beside": {
+      "en": "Mimo waits beside the purple box.",
+      "layers": [
+        [
+          "mimo",
+          -0.49,
+          0,
+          0.72
+        ],
+        [
+          "box",
+          0.28,
+          0,
+          0.85
+        ],
+        [
+          "lid",
+          0.28,
+          0,
+          0.85
+        ]
+      ],
+      "tr": "Mimo mor kutunun yanında bekliyor.",
+      "es": "Mimo espera junto a la caja morada.",
+      "pt": "Mimo espera ao lado da caixa roxa.",
+      "id": "Mimo menunggu di samping kotak ungu.",
+      "ar": "ينتظر ميمو بجانب الصندوق البنفسجي.",
+      "vi": "Mimo chờ bên cạnh chiếc hộp màu tím.",
+      "hi": "मीमो बैंगनी डिब्बे के पास इंतज़ार कर रहा है।",
+      "ru": "Мимо ждёт рядом с фиолетовой коробкой.",
+      "bn": "মিমো বেগুনি বাক্সের পাশে অপেক্ষা করছে।",
+      "ur": "میمو جامنی ڈبے کے پاس انتظار کر رہا ہے۔",
+      "th": "มิโมรออยู่ข้างกล่องสีม่วง"
+    },
+    "open_side": {
+      "en": "Mimo stands beside the box. The lid is off.",
+      "layers": [
+        [
+          "mimo",
+          -0.49,
+          0,
+          0.72
+        ],
+        [
+          "box",
+          0.28,
+          0,
+          0.85
+        ],
+        [
+          "lid",
+          1.03,
+          0.33,
+          0.6
+        ]
+      ],
+      "tr": "Mimo kutunun yanında duruyor. Kapak açılmış.",
+      "es": "Mimo está junto a la caja. La tapa está quitada.",
+      "pt": "Mimo está ao lado da caixa. A tampa saiu.",
+      "id": "Mimo berdiri di samping kotak. Tutupnya terlepas.",
+      "ar": "يقف ميمو بجانب الصندوق. الغطاء مرفوع.",
+      "vi": "Mimo đứng cạnh chiếc hộp. Nắp hộp đã bật ra.",
+      "hi": "मीमो डिब्बे के पास खड़ा है। ढक्कन खुल गया है।",
+      "ru": "Мимо стоит рядом с коробкой. Крышка снята.",
+      "bn": "মিমো বাক্সের পাশে দাঁড়িয়ে। ঢাকনাটা খুলে গেছে।",
+      "ur": "میمو ڈبے کے پاس کھڑا ہے۔ ڈھکن کھل گیا ہے۔",
+      "th": "มิโมยืนข้างกล่อง ฝากล่องเปิดออกแล้ว"
+    }
+  },
+  "actions": {
+    "hold": [],
+    "enter": [
+      [
+        "mimo",
+        0,
+        -0.75,
+        0,
+        0
+      ],
+      [
+        "mimo",
+        520,
+        0,
+        0,
+        0
+      ]
+    ],
+    "bounce": [
+      [
+        "mimo",
+        260,
+        0,
+        -0.12,
+        0
+      ],
+      [
+        "mimo",
+        520,
+        0,
+        0,
+        0
+      ]
+    ],
+    "jump1": [
+      [
+        "mimo",
+        220,
+        0,
+        -0.35,
+        0
+      ],
+      [
+        "mimo",
+        440,
+        0,
+        0,
+        0
+      ]
+    ],
+    "jump2": [
+      [
+        "mimo",
+        220,
+        0,
+        -0.35,
+        0
+      ],
+      [
+        "mimo",
+        440,
+        0,
+        0,
+        0
+      ],
+      [
+        "mimo",
+        660,
+        0,
+        -0.35,
+        0
+      ],
+      [
+        "mimo",
+        880,
+        0,
+        0,
+        0
+      ]
+    ],
+    "jump3": [
+      [
+        "mimo",
+        220,
+        0,
+        -0.35,
+        0
+      ],
+      [
+        "mimo",
+        440,
+        0,
+        0,
+        0
+      ],
+      [
+        "mimo",
+        660,
+        0,
+        -0.35,
+        0
+      ],
+      [
+        "mimo",
+        880,
+        0,
+        0,
+        0
+      ],
+      [
+        "mimo",
+        1100,
+        0,
+        -0.35,
+        0
+      ],
+      [
+        "mimo",
+        1320,
+        0,
+        0,
+        0
+      ]
+    ],
+    "open1": [
+      [
+        "mimo",
+        220,
+        0,
+        -0.35,
+        0
+      ],
+      [
+        "mimo",
+        440,
+        0,
+        0,
+        0
+      ],
+      [
+        "lid",
+        0,
+        -0.75,
+        -0.33,
+        0
+      ],
+      [
+        "lid",
+        440,
+        -0.75,
+        -0.33,
+        0
+      ],
+      [
+        "lid",
+        690,
+        -0.35,
+        -0.8,
+        25
+      ],
+      [
+        "lid",
+        1040,
+        0,
+        0,
+        0
+      ]
+    ],
+    "open2": [
+      [
+        "mimo",
+        220,
+        0,
+        -0.35,
+        0
+      ],
+      [
+        "mimo",
+        440,
+        0,
+        0,
+        0
+      ],
+      [
+        "mimo",
+        660,
+        0,
+        -0.35,
+        0
+      ],
+      [
+        "mimo",
+        880,
+        0,
+        0,
+        0
+      ],
+      [
+        "lid",
+        0,
+        -0.75,
+        -0.33,
+        0
+      ],
+      [
+        "lid",
+        880,
+        -0.75,
+        -0.33,
+        0
+      ],
+      [
+        "lid",
+        1130,
+        -0.35,
+        -0.8,
+        25
+      ],
+      [
+        "lid",
+        1480,
+        0,
+        0,
+        0
+      ]
+    ],
+    "open3": [
+      [
+        "mimo",
+        220,
+        0,
+        -0.35,
+        0
+      ],
+      [
+        "mimo",
+        440,
+        0,
+        0,
+        0
+      ],
+      [
+        "mimo",
+        660,
+        0,
+        -0.35,
+        0
+      ],
+      [
+        "mimo",
+        880,
+        0,
+        0,
+        0
+      ],
+      [
+        "mimo",
+        1100,
+        0,
+        -0.35,
+        0
+      ],
+      [
+        "mimo",
+        1320,
+        0,
+        0,
+        0
+      ],
+      [
+        "lid",
+        0,
+        -0.75,
+        -0.33,
+        0
+      ],
+      [
+        "lid",
+        1320,
+        -0.75,
+        -0.33,
+        0
+      ],
+      [
+        "lid",
+        1570,
+        -0.35,
+        -0.8,
+        25
+      ],
+      [
+        "lid",
+        1920,
+        0,
+        0,
+        0
+      ]
+    ],
+    "close": [
+      [
+        "lid",
+        0,
+        0.75,
+        0.33,
+        0
+      ],
+      [
+        "lid",
+        250,
+        0.35,
+        -0.5,
+        15
+      ],
+      [
+        "lid",
+        550,
+        0,
+        0,
+        0
+      ]
+    ],
+    "dance": [
+      [
+        "mimo",
+        280,
+        -0.1,
+        -0.15,
+        -12
+      ],
+      [
+        "mimo",
+        560,
+        0,
+        0,
+        0
+      ],
+      [
+        "mimo",
+        840,
+        0.1,
+        -0.15,
+        12
+      ],
+      [
+        "mimo",
+        1120,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "nodes": [
+    {
+      "id": "hello",
+      "background": "stage",
+      "shot": "wide",
+      "characters": [
+        {
+          "id": "ece",
+          "position": "left",
+          "pose": "talk"
+        },
+        {
+          "id": "can",
+          "position": "right",
+          "pose": "happy"
+        },
+        {
+          "id": "mimo",
+          "position": "beside",
+          "pose": "neutral"
+        }
+      ],
+      "action": "enter",
+      "speaker": "ece",
+      "text": "Welcome to the jump show!",
+      "highlight": [],
+      "translation": {
+        "tr": "Zıplama gösterisine hoş geldiniz!",
+        "es": "¡Bienvenidos al show de saltos!",
+        "pt": "Boas-vindas ao show de pulos!",
+        "id": "Selamat datang di pertunjukan lompat!",
+        "ar": "أهلًا بكم في عرض القفز!",
+        "vi": "Chào mừng đến với màn biểu diễn nhảy!",
+        "hi": "कूदने के शो में आपका स्वागत है!",
+        "ru": "Добро пожаловать на шоу прыжков!",
+        "bn": "লাফের খেলায় স্বাগতম!",
+        "ur": "چھلانگوں کے شو میں خوش آمدید!",
+        "th": "ยินดีต้อนรับสู่โชว์กระโดด!"
+      },
+      "feedback": "none",
+      "durationMs": 2875,
+      "next": "rule"
+    },
+    {
+      "id": "rule",
+      "background": "stage",
+      "shot": "can",
+      "characters": [
+        {
+          "id": "ece",
+          "position": "left",
+          "pose": "neutral"
+        },
+        {
+          "id": "can",
+          "position": "right",
+          "pose": "talk"
+        },
+        {
+          "id": "mimo",
+          "position": "beside",
+          "pose": "neutral"
+        }
+      ],
+      "action": "hold",
+      "speaker": "can",
+      "text": "The box opens with a magic number of jumps.",
+      "highlight": [],
+      "translation": {
+        "tr": "Kutu sihirli sayıda zıplamayla açılır.",
+        "es": "La caja se abre con un número mágico de saltos.",
+        "pt": "A caixa abre com um número mágico de pulos.",
+        "id": "Kotak terbuka dengan jumlah lompatan ajaib.",
+        "ar": "يُفتح الصندوق بعدد سحري من القفزات.",
+        "vi": "Chiếc hộp mở ra khi nhảy đúng con số thần kỳ.",
+        "hi": "डिब्बा जादुई गिनती की छलाँगों से खुलता है।",
+        "ru": "Коробка открывается после волшебного числа прыжков.",
+        "bn": "জাদুর সংখ্যায় লাফ দিলে বাক্স খোলে।",
+        "ur": "ڈبہ جادوئی تعداد میں چھلانگوں سے کھلتا ہے۔",
+        "th": "กล่องจะเปิดเมื่อกระโดดครบจำนวนวิเศษ"
+      },
+      "feedback": "none",
+      "durationMs": 3865,
+      "next": "two"
+    },
+    {
+      "id": "two",
+      "background": "stage",
+      "shot": "ece",
+      "characters": [
+        {
+          "id": "ece",
+          "position": "left",
+          "pose": "talk"
+        },
+        {
+          "id": "can",
+          "position": "right",
+          "pose": "neutral"
+        },
+        {
+          "id": "mimo",
+          "position": "beside",
+          "pose": "neutral"
+        }
+      ],
+      "action": "hold",
+      "speaker": "ece",
+      "text": "Today the magic number is two!",
+      "highlight": [],
+      "translation": {
+        "tr": "Bugün sihirli sayı iki!",
+        "es": "¡Hoy el número mágico es dos!",
+        "pt": "Hoje o número mágico é dois!",
+        "id": "Hari ini angka ajaibnya dua!",
+        "ar": "الرقم السحري اليوم هو اثنان!",
+        "vi": "Hôm nay con số thần kỳ là hai!",
+        "hi": "आज जादुई गिनती दो है!",
+        "ru": "Сегодня волшебное число — два!",
+        "bn": "আজ জাদুর সংখ্যা দুই!",
+        "ur": "آج جادوئی عدد دو ہے!",
+        "th": "วันนี้เลขวิเศษคือสอง!"
+      },
+      "feedback": "none",
+      "durationMs": 3150,
+      "next": "q_two"
+    },
+    {
+      "id": "q_two",
+      "background": "stage",
+      "shot": "wide",
+      "characters": [
+        {
+          "id": "ece",
+          "position": "left",
+          "pose": "neutral"
+        },
+        {
+          "id": "can",
+          "position": "right",
+          "pose": "neutral"
+        },
+        {
+          "id": "mimo",
+          "position": "beside",
+          "pose": "neutral"
+        }
+      ],
+      "action": "hold",
+      "speaker": "player",
+      "text": "What do you say to Mimo?",
+      "highlight": [],
+      "translation": {
+        "tr": "Mimo’ya ne dersin?",
+        "es": "¿Qué le dices a Mimo?",
+        "pt": "O que você diz ao Mimo?",
+        "id": "Apa yang kamu katakan kepada Mimo?",
+        "ar": "ماذا تقول لميمو؟",
+        "vi": "Bạn sẽ nói gì với Mimo?",
+        "hi": "आप मीमो से क्या कहेंगे?",
+        "ru": "Что ты скажешь Мимо?",
+        "bn": "আপনি মিমোকে কী বলবেন?",
+        "ur": "آپ میمو سے کیا کہیں گے؟",
+        "th": "คุณจะบอกมิโมว่าอะไร"
+      },
+      "feedback": "none",
+      "durationMs": null,
+      "next": null,
+      "goal": {
+        "en": "The magic number is two. Make the box open.",
+        "tr": "Sihirli sayı iki. Kutuyu aç.",
+        "es": "El número mágico es dos. Abre la caja.",
+        "pt": "O número mágico é dois. Abra a caixa.",
+        "id": "Angka ajaibnya dua. Buka kotaknya.",
+        "ar": "الرقم السحري اثنان. افتح الصندوق.",
+        "vi": "Con số thần kỳ là hai. Hãy mở hộp.",
+        "hi": "जादुई गिनती दो है। डिब्बा खोलो।",
+        "ru": "Волшебное число — два. Открой коробку.",
+        "bn": "জাদুর সংখ্যা দুই। বাক্সটা খোলো।",
+        "ur": "جادوئی عدد دو ہے۔ ڈبہ کھولو۔",
+        "th": "เลขวิเศษคือสอง ทำให้กล่องเปิด"
+      },
+      "choices": [
+        {
+          "id": "two_once",
+          "text": "Jump once!",
+          "highlight": [
+            "once"
+          ],
+          "translation": {
+            "tr": "Bir kez zıpla!",
+            "es": "¡Salta una vez!",
+            "pt": "Pule uma vez!",
+            "id": "Lompat sekali!",
+            "ar": "اقفز مرة واحدة!",
+            "vi": "Nhảy một lần!",
+            "hi": "एक बार कूदो!",
+            "ru": "Прыгни один раз!",
+            "bn": "একবার লাফাও!",
+            "ur": "ایک بار چھلانگ لگاؤ!",
+            "th": "กระโดดหนึ่งครั้ง!"
+          },
+          "correct": false,
+          "next": "two_low"
+        },
+        {
+          "id": "two_twice",
+          "text": "Jump twice!",
+          "highlight": [
+            "twice"
+          ],
+          "translation": {
+            "tr": "İki kez zıpla!",
+            "es": "¡Salta dos veces!",
+            "pt": "Pule duas vezes!",
+            "id": "Lompat dua kali!",
+            "ar": "اقفز مرتين!",
+            "vi": "Nhảy hai lần!",
+            "hi": "दो बार कूदो!",
+            "ru": "Прыгни два раза!",
+            "bn": "দুবার লাফাও!",
+            "ur": "دو بار چھلانگ لگاؤ!",
+            "th": "กระโดดสองครั้ง!"
+          },
+          "correct": true,
+          "next": "two_ok"
+        },
+        {
+          "id": "two_three",
+          "text": "Jump three times!",
+          "highlight": [
+            "three times"
+          ],
+          "translation": {
+            "tr": "Üç kez zıpla!",
+            "es": "¡Salta tres veces!",
+            "pt": "Pule três vezes!",
+            "id": "Lompat tiga kali!",
+            "ar": "اقفز ثلاث مرات!",
+            "vi": "Nhảy ba lần!",
+            "hi": "तीन बार कूदो!",
+            "ru": "Прыгни три раза!",
+            "bn": "তিনবার লাফাও!",
+            "ur": "تین بار چھلانگ لگاؤ!",
+            "th": "กระโดดสามครั้ง!"
+          },
+          "correct": false,
+          "next": "two_high"
+        }
+      ]
+    },
+    {
+      "id": "two_low",
+      "background": "stage",
+      "shot": "prop",
+      "characters": [
+        {
+          "id": "ece",
+          "position": "left",
+          "pose": "worried"
+        },
+        {
+          "id": "can",
+          "position": "right",
+          "pose": "neutral"
+        },
+        {
+          "id": "mimo",
+          "position": "beside",
+          "pose": "neutral"
+        }
+      ],
+      "action": "jump1",
+      "speaker": "mimo",
+      "text": "I jumped once. The box is still closed!",
+      "highlight": [
+        "once"
+      ],
+      "translation": {
+        "tr": "Bir kez zıpladım. Kutu hâlâ kapalı!",
+        "es": "Salté una vez. ¡La caja sigue cerrada!",
+        "pt": "Pulei uma vez. A caixa continua fechada!",
+        "id": "Aku lompat sekali. Kotaknya masih tertutup!",
+        "ar": "قفزت مرة واحدة. الصندوق ما زال مغلقًا!",
+        "vi": "Mình nhảy một lần rồi. Hộp vẫn đóng!",
+        "hi": "मैं एक बार कूदा। डिब्बा अब भी बंद है!",
+        "ru": "Я прыгнул один раз. Коробка всё ещё закрыта!",
+        "bn": "আমি একবার লাফালাম। বাক্স এখনও বন্ধ!",
+        "ur": "میں نے ایک بار چھلانگ لگائی۔ ڈبہ ابھی بھی بند ہے!",
+        "th": "ฉันกระโดดครั้งเดียว กล่องยังปิดอยู่เลย!"
+      },
+      "feedback": "retry",
+      "durationMs": 3645,
+      "next": "q_two"
+    },
+    {
+      "id": "two_high",
+      "background": "stage",
+      "shot": "can",
+      "characters": [
+        {
+          "id": "ece",
+          "position": "left",
+          "pose": "confused"
+        },
+        {
+          "id": "can",
+          "position": "right",
+          "pose": "talk"
+        },
+        {
+          "id": "mimo",
+          "position": "beside",
+          "pose": "neutral"
+        }
+      ],
+      "action": "jump3",
+      "speaker": "can",
+      "text": "That’s three times. Too many!",
+      "highlight": [
+        "three times"
+      ],
+      "translation": {
+        "tr": "Bu üç kez oldu. Çok fazla!",
+        "es": "Eso son tres veces. ¡Demasiadas!",
+        "pt": "Isso foi três vezes. Demais!",
+        "id": "Itu tiga kali. Kebanyakan!",
+        "ar": "هذه ثلاث مرات. كثير جدًا!",
+        "vi": "Thế là ba lần rồi. Nhiều quá!",
+        "hi": "यह तीन बार हो गया। बहुत ज़्यादा!",
+        "ru": "Это три раза. Слишком много!",
+        "bn": "এটা তো তিনবার। খুব বেশি!",
+        "ur": "یہ تین بار ہو گیا۔ بہت زیادہ!",
+        "th": "นั่นสามครั้งแล้ว มากไป!"
+      },
+      "feedback": "retry",
+      "durationMs": 3095,
+      "next": "q_two"
+    },
+    {
+      "id": "two_ok",
+      "background": "stage",
+      "shot": "can",
+      "characters": [
+        {
+          "id": "ece",
+          "position": "left",
+          "pose": "happy"
+        },
+        {
+          "id": "can",
+          "position": "right",
+          "pose": "talk"
+        },
+        {
+          "id": "mimo",
+          "position": "open_side",
+          "pose": "neutral"
+        }
+      ],
+      "action": "open2",
+      "speaker": "can",
+      "text": "Twice! The box is open!",
+      "highlight": [
+        "Twice"
+      ],
+      "translation": {
+        "tr": "İki kez! Kutu açıldı!",
+        "es": "¡Dos veces! ¡La caja se abrió!",
+        "pt": "Duas vezes! A caixa abriu!",
+        "id": "Dua kali! Kotaknya terbuka!",
+        "ar": "مرتان! انفتح الصندوق!",
+        "vi": "Hai lần! Hộp mở rồi!",
+        "hi": "दो बार! डिब्बा खुल गया!",
+        "ru": "Два раза! Коробка открылась!",
+        "bn": "দুবার! বাক্স খুলে গেছে!",
+        "ur": "دو بار! ڈبہ کھل گیا!",
+        "th": "สองครั้ง! กล่องเปิดแล้ว!"
+      },
+      "feedback": "correct",
+      "durationMs": 2765,
+      "next": "three"
+    },
+    {
+      "id": "three",
+      "background": "stage",
+      "shot": "ece",
+      "characters": [
+        {
+          "id": "ece",
+          "position": "left",
+          "pose": "talk"
+        },
+        {
+          "id": "can",
+          "position": "right",
+          "pose": "happy"
+        },
+        {
+          "id": "mimo",
+          "position": "beside",
+          "pose": "neutral"
+        }
+      ],
+      "action": "close",
+      "speaker": "ece",
+      "text": "Again! Now the number is three.",
+      "highlight": [],
+      "translation": {
+        "tr": "Tekrar! Şimdi sayı üç.",
+        "es": "¡Otra vez! Ahora el número es tres.",
+        "pt": "De novo! Agora o número é três.",
+        "id": "Lagi! Sekarang angkanya tiga.",
+        "ar": "مرة أخرى! الآن الرقم ثلاثة.",
+        "vi": "Lần nữa nào! Giờ con số là ba.",
+        "hi": "फिर से! अब गिनती तीन है।",
+        "ru": "Ещё раз! Теперь число — три.",
+        "bn": "আবার! এবার সংখ্যা তিন।",
+        "ur": "پھر سے! اب عدد تین ہے۔",
+        "th": "อีกครั้ง! คราวนี้เลขสาม"
+      },
+      "feedback": "none",
+      "durationMs": 3205,
+      "next": "q_three"
+    },
+    {
+      "id": "q_three",
+      "background": "stage",
+      "shot": "wide",
+      "characters": [
+        {
+          "id": "ece",
+          "position": "left",
+          "pose": "neutral"
+        },
+        {
+          "id": "can",
+          "position": "right",
+          "pose": "neutral"
+        },
+        {
+          "id": "mimo",
+          "position": "beside",
+          "pose": "neutral"
+        }
+      ],
+      "action": "hold",
+      "speaker": "player",
+      "text": "What do you say to Mimo?",
+      "highlight": [],
+      "translation": {
+        "tr": "Mimo’ya ne dersin?",
+        "es": "¿Qué le dices a Mimo?",
+        "pt": "O que você diz ao Mimo?",
+        "id": "Apa yang kamu katakan kepada Mimo?",
+        "ar": "ماذا تقول لميمو؟",
+        "vi": "Bạn sẽ nói gì với Mimo?",
+        "hi": "आप मीमो से क्या कहेंगे?",
+        "ru": "Что ты скажешь Мимо?",
+        "bn": "আপনি মিমোকে কী বলবেন?",
+        "ur": "آپ میمو سے کیا کہیں گے؟",
+        "th": "คุณจะบอกมิโมว่าอะไร"
+      },
+      "feedback": "none",
+      "durationMs": null,
+      "next": null,
+      "goal": {
+        "en": "The magic number is three. Make the box open.",
+        "tr": "Sihirli sayı üç. Kutuyu aç.",
+        "es": "El número mágico es tres. Abre la caja.",
+        "pt": "O número mágico é três. Abra a caixa.",
+        "id": "Angka ajaibnya tiga. Buka kotaknya.",
+        "ar": "الرقم السحري ثلاثة. افتح الصندوق.",
+        "vi": "Con số thần kỳ là ba. Hãy mở hộp.",
+        "hi": "जादुई गिनती तीन है। डिब्बा खोलो।",
+        "ru": "Волшебное число — три. Открой коробку.",
+        "bn": "জাদুর সংখ্যা তিন। বাক্সটা খোলো।",
+        "ur": "جادوئی عدد تین ہے۔ ڈبہ کھولو۔",
+        "th": "เลขวิเศษคือสาม ทำให้กล่องเปิด"
+      },
+      "choices": [
+        {
+          "id": "three_twice",
+          "text": "Jump twice!",
+          "highlight": [
+            "twice"
+          ],
+          "translation": {
+            "tr": "İki kez zıpla!",
+            "es": "¡Salta dos veces!",
+            "pt": "Pule duas vezes!",
+            "id": "Lompat dua kali!",
+            "ar": "اقفز مرتين!",
+            "vi": "Nhảy hai lần!",
+            "hi": "दो बार कूदो!",
+            "ru": "Прыгни два раза!",
+            "bn": "দুবার লাফাও!",
+            "ur": "دو بار چھلانگ لگاؤ!",
+            "th": "กระโดดสองครั้ง!"
+          },
+          "correct": false,
+          "next": "three_low"
+        },
+        {
+          "id": "three_three",
+          "text": "Jump three times!",
+          "highlight": [
+            "three times"
+          ],
+          "translation": {
+            "tr": "Üç kez zıpla!",
+            "es": "¡Salta tres veces!",
+            "pt": "Pule três vezes!",
+            "id": "Lompat tiga kali!",
+            "ar": "اقفز ثلاث مرات!",
+            "vi": "Nhảy ba lần!",
+            "hi": "तीन बार कूदो!",
+            "ru": "Прыгни три раза!",
+            "bn": "তিনবার লাফাও!",
+            "ur": "تین بار چھلانگ لگاؤ!",
+            "th": "กระโดดสามครั้ง!"
+          },
+          "correct": true,
+          "next": "three_ok"
+        },
+        {
+          "id": "three_once",
+          "text": "Jump once!",
+          "highlight": [
+            "once"
+          ],
+          "translation": {
+            "tr": "Bir kez zıpla!",
+            "es": "¡Salta una vez!",
+            "pt": "Pule uma vez!",
+            "id": "Lompat sekali!",
+            "ar": "اقفز مرة واحدة!",
+            "vi": "Nhảy một lần!",
+            "hi": "एक बार कूदो!",
+            "ru": "Прыгни один раз!",
+            "bn": "একবার লাফাও!",
+            "ur": "ایک بار چھلانگ لگاؤ!",
+            "th": "กระโดดหนึ่งครั้ง!"
+          },
+          "correct": false,
+          "next": "three_lower"
+        }
+      ]
+    },
+    {
+      "id": "three_low",
+      "background": "stage",
+      "shot": "prop",
+      "characters": [
+        {
+          "id": "ece",
+          "position": "left",
+          "pose": "worried"
+        },
+        {
+          "id": "can",
+          "position": "right",
+          "pose": "neutral"
+        },
+        {
+          "id": "mimo",
+          "position": "beside",
+          "pose": "neutral"
+        }
+      ],
+      "action": "jump2",
+      "speaker": "mimo",
+      "text": "Twice? The box needs one more jump!",
+      "highlight": [
+        "Twice"
+      ],
+      "translation": {
+        "tr": "İki kez mi? Kutu bir zıplama daha istiyor!",
+        "es": "¿Dos veces? ¡La caja necesita un salto más!",
+        "pt": "Duas vezes? A caixa precisa de mais um pulo!",
+        "id": "Dua kali? Kotaknya butuh satu lompatan lagi!",
+        "ar": "مرتان؟ الصندوق يحتاج قفزة أخرى!",
+        "vi": "Hai lần à? Hộp cần thêm một cú nhảy nữa!",
+        "hi": "दो बार? डिब्बे को एक छलाँग और चाहिए!",
+        "ru": "Два раза? Коробке нужен ещё один прыжок!",
+        "bn": "দুবার? বাক্সের আরেকটা লাফ দরকার!",
+        "ur": "دو بار؟ ڈبے کو ایک اور چھلانگ چاہیے!",
+        "th": "สองครั้งเหรอ กล่องต้องการอีกหนึ่งครั้ง!"
+      },
+      "feedback": "retry",
+      "durationMs": 3425,
+      "next": "q_three"
+    },
+    {
+      "id": "three_lower",
+      "background": "stage",
+      "shot": "can",
+      "characters": [
+        {
+          "id": "ece",
+          "position": "left",
+          "pose": "confused"
+        },
+        {
+          "id": "can",
+          "position": "right",
+          "pose": "talk"
+        },
+        {
+          "id": "mimo",
+          "position": "beside",
+          "pose": "neutral"
+        }
+      ],
+      "action": "jump1",
+      "speaker": "can",
+      "text": "Only once? Jump more!",
+      "highlight": [
+        "once"
+      ],
+      "translation": {
+        "tr": "Sadece bir kez mi? Daha çok zıpla!",
+        "es": "¿Solo una vez? ¡Salta más!",
+        "pt": "Só uma vez? Pule mais!",
+        "id": "Cuma sekali? Lompat lagi!",
+        "ar": "مرة واحدة فقط؟ اقفز أكثر!",
+        "vi": "Chỉ một lần thôi à? Nhảy thêm đi!",
+        "hi": "सिर्फ़ एक बार? और कूदो!",
+        "ru": "Только один раз? Прыгай ещё!",
+        "bn": "মাত্র একবার? আরও লাফাও!",
+        "ur": "صرف ایک بار؟ اور چھلانگ لگاؤ!",
+        "th": "แค่ครั้งเดียวเหรอ กระโดดอีก!"
+      },
+      "feedback": "retry",
+      "durationMs": 2655,
+      "next": "q_three"
+    },
+    {
+      "id": "three_ok",
+      "background": "stage",
+      "shot": "ece",
+      "characters": [
+        {
+          "id": "ece",
+          "position": "left",
+          "pose": "happy"
+        },
+        {
+          "id": "can",
+          "position": "right",
+          "pose": "happy"
+        },
+        {
+          "id": "mimo",
+          "position": "open_side",
+          "pose": "neutral"
+        }
+      ],
+      "action": "open3",
+      "speaker": "ece",
+      "text": "Three times! It’s open!",
+      "highlight": [
+        "Three times"
+      ],
+      "translation": {
+        "tr": "Üç kez! Açıldı!",
+        "es": "¡Tres veces! ¡Está abierta!",
+        "pt": "Três vezes! Abriu!",
+        "id": "Tiga kali! Terbuka!",
+        "ar": "ثلاث مرات! انفتح!",
+        "vi": "Ba lần! Mở rồi!",
+        "hi": "तीन बार! खुल गया!",
+        "ru": "Три раза! Открылась!",
+        "bn": "তিনবার! খুলে গেছে!",
+        "ur": "تین بار! کھل گیا!",
+        "th": "สามครั้ง! เปิดแล้ว!"
+      },
+      "feedback": "correct",
+      "durationMs": 2765,
+      "next": "one"
+    },
+    {
+      "id": "one",
+      "background": "stage",
+      "shot": "can",
+      "characters": [
+        {
+          "id": "ece",
+          "position": "left",
+          "pose": "neutral"
+        },
+        {
+          "id": "can",
+          "position": "right",
+          "pose": "talk"
+        },
+        {
+          "id": "mimo",
+          "position": "beside",
+          "pose": "neutral"
+        }
+      ],
+      "action": "close",
+      "speaker": "can",
+      "text": "Last one. The number is one!",
+      "highlight": [],
+      "translation": {
+        "tr": "Son tur. Sayı bir!",
+        "es": "La última. ¡El número es uno!",
+        "pt": "A última. O número é um!",
+        "id": "Terakhir. Angkanya satu!",
+        "ar": "الأخيرة. الرقم واحد!",
+        "vi": "Lần cuối. Con số là một!",
+        "hi": "आख़िरी बार। गिनती एक है!",
+        "ru": "Последний раз. Число — один!",
+        "bn": "শেষবার। সংখ্যা এক!",
+        "ur": "آخری بار۔ عدد ایک ہے!",
+        "th": "รอบสุดท้าย เลขหนึ่ง!"
+      },
+      "feedback": "none",
+      "durationMs": 3040,
+      "next": "q_one"
+    },
+    {
+      "id": "q_one",
+      "background": "stage",
+      "shot": "wide",
+      "characters": [
+        {
+          "id": "ece",
+          "position": "left",
+          "pose": "neutral"
+        },
+        {
+          "id": "can",
+          "position": "right",
+          "pose": "neutral"
+        },
+        {
+          "id": "mimo",
+          "position": "beside",
+          "pose": "neutral"
+        }
+      ],
+      "action": "hold",
+      "speaker": "player",
+      "text": "What do you say to Mimo?",
+      "highlight": [],
+      "translation": {
+        "tr": "Mimo’ya ne dersin?",
+        "es": "¿Qué le dices a Mimo?",
+        "pt": "O que você diz ao Mimo?",
+        "id": "Apa yang kamu katakan kepada Mimo?",
+        "ar": "ماذا تقول لميمو؟",
+        "vi": "Bạn sẽ nói gì với Mimo?",
+        "hi": "आप मीमो से क्या कहेंगे?",
+        "ru": "Что ты скажешь Мимо?",
+        "bn": "আপনি মিমোকে কী বলবেন?",
+        "ur": "آپ میمو سے کیا کہیں گے؟",
+        "th": "คุณจะบอกมิโมว่าอะไร"
+      },
+      "feedback": "none",
+      "durationMs": null,
+      "next": null,
+      "goal": {
+        "en": "The magic number is one. Make the box open.",
+        "tr": "Sihirli sayı bir. Kutuyu aç.",
+        "es": "El número mágico es uno. Abre la caja.",
+        "pt": "O número mágico é um. Abra a caixa.",
+        "id": "Angka ajaibnya satu. Buka kotaknya.",
+        "ar": "الرقم السحري واحد. افتح الصندوق.",
+        "vi": "Con số thần kỳ là một. Hãy mở hộp.",
+        "hi": "जादुई गिनती एक है। डिब्बा खोलो।",
+        "ru": "Волшебное число — один. Открой коробку.",
+        "bn": "জাদুর সংখ্যা এক। বাক্সটা খোলো।",
+        "ur": "جادوئی عدد ایک ہے۔ ڈبہ کھولو۔",
+        "th": "เลขวิเศษคือหนึ่ง ทำให้กล่องเปิด"
+      },
+      "choices": [
+        {
+          "id": "one_three",
+          "text": "Jump three times!",
+          "highlight": [
+            "three times"
+          ],
+          "translation": {
+            "tr": "Üç kez zıpla!",
+            "es": "¡Salta tres veces!",
+            "pt": "Pule três vezes!",
+            "id": "Lompat tiga kali!",
+            "ar": "اقفز ثلاث مرات!",
+            "vi": "Nhảy ba lần!",
+            "hi": "तीन बार कूदो!",
+            "ru": "Прыгни три раза!",
+            "bn": "তিনবার লাফাও!",
+            "ur": "تین بار چھلانگ لگاؤ!",
+            "th": "กระโดดสามครั้ง!"
+          },
+          "correct": false,
+          "next": "one_tired"
+        },
+        {
+          "id": "one_once",
+          "text": "Jump once!",
+          "highlight": [
+            "once"
+          ],
+          "translation": {
+            "tr": "Bir kez zıpla!",
+            "es": "¡Salta una vez!",
+            "pt": "Pule uma vez!",
+            "id": "Lompat sekali!",
+            "ar": "اقفز مرة واحدة!",
+            "vi": "Nhảy một lần!",
+            "hi": "एक बार कूदो!",
+            "ru": "Прыгни один раз!",
+            "bn": "একবার লাফাও!",
+            "ur": "ایک بار چھلانگ لگاؤ!",
+            "th": "กระโดดหนึ่งครั้ง!"
+          },
+          "correct": true,
+          "next": "one_ok"
+        },
+        {
+          "id": "one_twice",
+          "text": "Jump twice!",
+          "highlight": [
+            "twice"
+          ],
+          "translation": {
+            "tr": "İki kez zıpla!",
+            "es": "¡Salta dos veces!",
+            "pt": "Pule duas vezes!",
+            "id": "Lompat dua kali!",
+            "ar": "اقفز مرتين!",
+            "vi": "Nhảy hai lần!",
+            "hi": "दो बार कूदो!",
+            "ru": "Прыгни два раза!",
+            "bn": "দুবার লাফাও!",
+            "ur": "دو بار چھلانگ لگاؤ!",
+            "th": "กระโดดสองครั้ง!"
+          },
+          "correct": false,
+          "next": "one_two"
+        }
+      ]
+    },
+    {
+      "id": "one_tired",
+      "background": "stage",
+      "shot": "prop",
+      "characters": [
+        {
+          "id": "ece",
+          "position": "left",
+          "pose": "surprised"
+        },
+        {
+          "id": "can",
+          "position": "right",
+          "pose": "neutral"
+        },
+        {
+          "id": "mimo",
+          "position": "beside",
+          "pose": "neutral"
+        }
+      ],
+      "action": "jump3",
+      "speaker": "mimo",
+      "text": "Three times? Phew, I’m tired!",
+      "highlight": [
+        "Three times"
+      ],
+      "translation": {
+        "tr": "Üç kez mi? Of, yoruldum!",
+        "es": "¿Tres veces? ¡Uf, estoy cansado!",
+        "pt": "Três vezes? Ufa, cansei!",
+        "id": "Tiga kali? Fiuh, aku capek!",
+        "ar": "ثلاث مرات؟ أوف، تعبت!",
+        "vi": "Ba lần à? Phù, mình mệt rồi!",
+        "hi": "तीन बार? उफ़, मैं थक गया!",
+        "ru": "Три раза? Уф, я устал!",
+        "bn": "তিনবার? উফ, আমি ক্লান্ত!",
+        "ur": "تین بار؟ اف، میں تھک گیا!",
+        "th": "สามครั้งเหรอ เฮ้อ เหนื่อยจัง!"
+      },
+      "feedback": "retry",
+      "durationMs": 3095,
+      "next": "q_one"
+    },
+    {
+      "id": "one_two",
+      "background": "stage",
+      "shot": "ece",
+      "characters": [
+        {
+          "id": "ece",
+          "position": "left",
+          "pose": "talk"
+        },
+        {
+          "id": "can",
+          "position": "right",
+          "pose": "neutral"
+        },
+        {
+          "id": "mimo",
+          "position": "beside",
+          "pose": "neutral"
+        }
+      ],
+      "action": "jump2",
+      "speaker": "ece",
+      "text": "You jumped twice. Just one jump!",
+      "highlight": [
+        "twice"
+      ],
+      "translation": {
+        "tr": "İki kez zıpladın. Sadece bir zıplama!",
+        "es": "Saltaste dos veces. ¡Solo un salto!",
+        "pt": "Você pulou duas vezes. Só um pulo!",
+        "id": "Kamu lompat dua kali. Satu lompatan saja!",
+        "ar": "قفزت مرتين. قفزة واحدة فقط!",
+        "vi": "Cậu nhảy hai lần rồi. Chỉ một cú thôi!",
+        "hi": "तुम दो बार कूदे। बस एक छलाँग!",
+        "ru": "Ты прыгнул два раза. Только один прыжок!",
+        "bn": "তুমি দুবার লাফালে। শুধু একটা লাফ!",
+        "ur": "تم نے دو بار چھلانگ لگائی۔ بس ایک چھلانگ!",
+        "th": "นายกระโดดสองครั้ง แค่ครั้งเดียวพอ!"
+      },
+      "feedback": "retry",
+      "durationMs": 3260,
+      "next": "q_one"
+    },
+    {
+      "id": "one_ok",
+      "background": "stage",
+      "shot": "prop",
+      "characters": [
+        {
+          "id": "ece",
+          "position": "left",
+          "pose": "happy"
+        },
+        {
+          "id": "can",
+          "position": "right",
+          "pose": "happy"
+        },
+        {
+          "id": "mimo",
+          "position": "open_side",
+          "pose": "neutral"
+        }
+      ],
+      "action": "open1",
+      "speaker": "mimo",
+      "text": "Once! Ta-da!",
+      "highlight": [
+        "Once"
+      ],
+      "translation": {
+        "tr": "Bir kez! Ta-da!",
+        "es": "¡Una vez! ¡Tachán!",
+        "pt": "Uma vez! Tcharam!",
+        "id": "Sekali! Tada!",
+        "ar": "مرة واحدة! تادا!",
+        "vi": "Một lần! Ta-đa!",
+        "hi": "एक बार! टा-डा!",
+        "ru": "Один раз! Та-да!",
+        "bn": "একবার! টা-ডা!",
+        "ur": "ایک بار! ٹا-ڈا!",
+        "th": "ครั้งเดียว! ทาด้า!"
+      },
+      "feedback": "correct",
+      "durationMs": 2160,
+      "next": "finale"
+    },
+    {
+      "id": "finale",
+      "background": "stage",
+      "shot": "wide",
+      "characters": [
+        {
+          "id": "ece",
+          "position": "left",
+          "pose": "happy"
+        },
+        {
+          "id": "can",
+          "position": "right",
+          "pose": "talk"
+        },
+        {
+          "id": "mimo",
+          "position": "open_side",
+          "pose": "neutral"
+        }
+      ],
+      "action": "dance",
+      "speaker": "can",
+      "text": "What a show! Thank you, Mimo!",
+      "highlight": [],
+      "translation": {
+        "tr": "Ne gösteriydi! Teşekkürler Mimo!",
+        "es": "¡Qué espectáculo! ¡Gracias, Mimo!",
+        "pt": "Que show! Obrigado, Mimo!",
+        "id": "Pertunjukan yang hebat! Terima kasih, Mimo!",
+        "ar": "يا له من عرض! شكرًا يا ميمو!",
+        "vi": "Màn diễn tuyệt quá! Cảm ơn Mimo!",
+        "hi": "क्या शो था! शुक्रिया, मीमो!",
+        "ru": "Вот это шоу! Спасибо, Мимо!",
+        "bn": "কী দারুণ শো! ধন্যবাদ, মিমো!",
+        "ur": "کیا شو تھا! شکریہ، میمو!",
+        "th": "โชว์สุดยอด! ขอบคุณนะมิโม!"
+      },
+      "feedback": "none",
+      "durationMs": 3095,
+      "next": null
+    }
+  ]
+}
