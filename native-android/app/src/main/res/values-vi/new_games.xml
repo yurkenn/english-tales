@@ -15,4 +15,7 @@
     <string name="new_game_sentences">%d câu</string>
     <string name="new_game_episodes">%d tập</string>
     <string name="new_game_scenes">%d cảnh</string>
+    <string name="new_game_snow_title">Thang Tuyết</string>
+    <string name="new_game_snow_pitch">Mỗi bước đổi một chữ cái, tìm từ mới và đưa Tali lên đỉnh núi tuyết.</string>
+    <string name="new_game_climbs">%d lượt leo</string>
 </resources>

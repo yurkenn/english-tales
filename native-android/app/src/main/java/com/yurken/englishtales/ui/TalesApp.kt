@@ -361,7 +361,7 @@ private fun TalesAccountApp(viewModel: LearningViewModel, returnRoute: MutableSt
 @Composable
 internal fun MainTabs(snapshot: LearningSnapshot, selectedTab: Int, onTabSelected: (Int)->Unit, onOpenStory: (String)->Unit,onOpenWords: ()->Unit,onLessonComplete: (Int,String,String,Int,Long)->Unit,onWordReviewed: (String,Boolean)->Unit,onRead: (String)->Unit,onPractice: (List<String>)->Unit,onSettings: ()->Unit,onAccount: ()->Unit,launchId: String?,launchWords: List<String>,onLaunchConsumed: ()->Unit,onDailyPlan: ()->Unit,onSessionStart: (String,String,Int)->Unit,onCheckpoint: (String,Long)->Unit,onSessionAbandoned: (String)->Unit,onCompletedExit: (String,()->Boolean,()->Unit)->Unit,library: LibraryActions?=null,league: (@Composable (Modifier)->Unit)?=null,quests: (@Composable (Modifier)->Unit)?=null,onMemoryCheck: ()->Unit={}) {
     var matchLaunch by rememberSaveable {mutableStateOf<String?>(null)}
-    // What the home page asked Play to open: the quick match, "pip", or "scene:<id>" for an animated story.
+    // What the home page asked Play to open: the quick match, "snow", "pip", or "scene:<id>" for an animated story.
     var launchGame by rememberSaveable {mutableStateOf("match")}
     var practicing by remember { mutableStateOf(false) }
     // Each tab keeps its saved state while another tab is shown: a reminder or widget tap mid-practice must not drop the session.

@@ -15,4 +15,7 @@
     <string name="new_game_sentences">%d kalimat</string>
     <string name="new_game_episodes">%d episode</string>
     <string name="new_game_scenes">%d adegan</string>
+    <string name="new_game_snow_title">Tangga Salju</string>
+    <string name="new_game_snow_pitch">Ubah satu huruf di setiap langkah, temukan kata baru, dan bawa Tali ke puncak bersalju.</string>
+    <string name="new_game_climbs">%d pendakian</string>
 </resources>

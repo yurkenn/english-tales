@@ -15,4 +15,7 @@
     <string name="new_game_sentences">Предложений: %d</string>
     <string name="new_game_episodes">Серий: %d</string>
     <string name="new_game_scenes">Сцен: %d</string>
+    <string name="new_game_snow_title">Снежная лестница</string>
+    <string name="new_game_snow_pitch">На каждом шаге меняй одну букву, находи новое слово и помоги Тали подняться на снежную вершину.</string>
+    <string name="new_game_climbs">Подъёмов: %d</string>
 </resources>

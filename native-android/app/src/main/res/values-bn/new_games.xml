@@ -15,4 +15,7 @@
     <string name="new_game_sentences">%dটি বাক্য</string>
     <string name="new_game_episodes">%dটি পর্ব</string>
     <string name="new_game_scenes">%dটি দৃশ্য</string>
+    <string name="new_game_snow_title">বরফের সিঁড়ি</string>
+    <string name="new_game_snow_pitch">প্রতি ধাপে একটি অক্ষর বদলাও, নতুন শব্দ খুঁজে তালিকে বরফঢাকা চূড়ায় তোলো।</string>
+    <string name="new_game_climbs">%dটি চড়াই</string>
 </resources>

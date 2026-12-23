@@ -15,4 +15,7 @@
     <string name="new_game_sentences">%d جملے</string>
     <string name="new_game_episodes">%d اقساط</string>
     <string name="new_game_scenes">%d مناظر</string>
+    <string name="new_game_snow_title">برف کی سیڑھی</string>
+    <string name="new_game_snow_pitch">ہر قدم پر ایک حرف بدلیں، نیا لفظ ڈھونڈیں اور تالی کو برفیلی چوٹی تک پہنچائیں۔</string>
+    <string name="new_game_climbs">%d چڑھائیاں</string>
 </resources>

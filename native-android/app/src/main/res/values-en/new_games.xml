@@ -15,4 +15,7 @@
     <string name="new_game_sentences">%d sentences</string>
     <string name="new_game_episodes">%d episodes</string>
     <string name="new_game_scenes">%d scenes</string>
+    <string name="new_game_snow_title">Snow Ladder</string>
+    <string name="new_game_snow_pitch">Make a new word with one letter at each step and help Tali climb to the snowy top.</string>
+    <string name="new_game_climbs">%d climbs</string>
 </resources>

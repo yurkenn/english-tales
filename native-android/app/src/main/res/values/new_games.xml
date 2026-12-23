@@ -15,4 +15,7 @@
     <string name="new_game_sentences">%d cümle</string>
     <string name="new_game_episodes">%d bölüm</string>
     <string name="new_game_scenes">%d sahne</string>
+    <string name="new_game_snow_title">Kar Merdiveni</string>
+    <string name="new_game_snow_pitch">Her adımda tek harfle yeni bir kelime bul, Tali\'yi karlı zirveye çıkar.</string>
+    <string name="new_game_climbs">%d tırmanış</string>
 </resources>

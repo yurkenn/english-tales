@@ -15,4 +15,7 @@
     <string name="new_game_sentences">%d oraciones</string>
     <string name="new_game_episodes">%d episodios</string>
     <string name="new_game_scenes">%d escenas</string>
+    <string name="new_game_snow_title">Escalera de Nieve</string>
+    <string name="new_game_snow_pitch">Cambia una letra en cada paso, encuentra la palabra nueva y lleva a Tali a la cima nevada.</string>
+    <string name="new_game_climbs">%d escaladas</string>
 </resources>

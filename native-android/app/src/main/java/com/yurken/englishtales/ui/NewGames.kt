@@ -34,8 +34,9 @@ import kotlinx.coroutines.withContext
 private val NEW_SCENES = listOf("hide_and_seek", "magic_jumps", "wake_up_mimo")
 private val PipPurple = Color(0xFF7B3FD0)
 private val SceneBlue = Color(0xFF1F7AE0)
+private val SnowBlue = Color(0xFF1C3F86)
 
-/** One game the home page introduces. [launch] is the Play mode it opens: "pip" or "scene:<id>". */
+/** One game the home page introduces. [launch] is the Play mode it opens: "snow", "pip" or "scene:<id>". */
 private class NewGame(val key: String, val color: Color, val title: Int, val pitch: Int, val unit: Int, val count: Int, val launch: String,
     val tried: Boolean, val picture: @Composable BoxScope.() -> Unit)
 
@@ -48,6 +49,12 @@ internal fun NewGamesShowcase(owner: String, open: (String) -> Unit, modifier: M
     val context = LocalContext.current
     val results = remember(owner) { SceneResults(context, owner) }
     val pipTried = remember(owner) { PipResults(context, owner).best() != null }
+    val snowTried = remember(owner) { SnowResults(context, owner).best() != null }
+    val climbs by produceState<Int?>(null) {
+        value = withContext(Dispatchers.IO) {
+            SnowLadders.parse(context.assets.open("ladders/snow.json").bufferedReader().use { it.readText() }).stages.values.sumOf { it.size }
+        }
+    }
     val scenes by produceState<List<Pair<SceneEpisode, SceneArt>>?>(null, owner) {
         value = withContext(Dispatchers.IO) {
             with(context.assets) {
@@ -58,6 +65,7 @@ internal fun NewGamesShowcase(owner: String, open: (String) -> Unit, modifier: M
         }
     }
     val loaded = scenes ?: return
+    val climbCount = climbs ?: return
     fun played(episode: SceneEpisode) = results.best(episode) != null || results.resume(episode) != null
     // Each card opens the first episode of its group the learner has not finished yet.
     fun group(list: List<Pair<SceneEpisode, SceneArt>>) =
@@ -65,6 +73,13 @@ internal fun NewGamesShowcase(owner: String, open: (String) -> Unit, modifier: M
     val videos = loaded.filter { it.first.video != null }
     val sprites = loaded.filter { it.first.video == null }
     val games = buildList {
+        // The winter word ladder is the newest, so it leads while it is untried.
+        add(NewGame("snow", SnowBlue, R.string.new_game_snow_title, R.string.new_game_snow_pitch, R.string.new_game_climbs, climbCount, "snow", snowTried) {
+            val clock = rememberSnowClock()
+            SnowBackdrop(Modifier.fillMaxSize(), clock) { 0f }
+            TalesMascot(MascotMood.Idle, Modifier.size(76.dp).align(Alignment.BottomCenter).padding(bottom = 8.dp))
+            SnowFall(Modifier.fillMaxSize(), clock)
+        })
         add(NewGame("pip", PipPurple, R.string.new_game_pip_title, R.string.new_game_pip_pitch, R.string.new_game_sentences, PipMistakes.all.size, "pip", pipTried) {
             Image(painterResource(R.drawable.mascot_wave_friends), null, Modifier.fillMaxSize().padding(8.dp), contentScale = ContentScale.Fit)
         })

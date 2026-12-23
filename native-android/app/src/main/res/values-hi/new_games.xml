@@ -15,4 +15,7 @@
     <string name="new_game_sentences">%d वाक्य</string>
     <string name="new_game_episodes">%d एपिसोड</string>
     <string name="new_game_scenes">%d दृश्य</string>
+    <string name="new_game_snow_title">बर्फ़ की सीढ़ी</string>
+    <string name="new_game_snow_pitch">हर कदम पर एक अक्षर बदलो, नया शब्द ढूँढो और ताली को बर्फ़ीली चोटी तक पहुँचाओ।</string>
+    <string name="new_game_climbs">%d चढ़ाइयाँ</string>
 </resources>

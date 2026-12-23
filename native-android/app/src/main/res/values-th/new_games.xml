@@ -15,4 +15,7 @@
     <string name="new_game_sentences">%d ประโยค</string>
     <string name="new_game_episodes">%d ตอน</string>
     <string name="new_game_scenes">%d ฉาก</string>
+    <string name="new_game_snow_title">บันไดหิมะ</string>
+    <string name="new_game_snow_pitch">เปลี่ยนตัวอักษรหนึ่งตัวในแต่ละขั้น หาคำใหม่ แล้วพาทาลีขึ้นยอดเขาหิมะ</string>
+    <string name="new_game_climbs">%d การปีน</string>
 </resources>

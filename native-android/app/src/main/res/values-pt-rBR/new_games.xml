@@ -15,4 +15,7 @@
     <string name="new_game_sentences">%d frases</string>
     <string name="new_game_episodes">%d episódios</string>
     <string name="new_game_scenes">%d cenas</string>
+    <string name="new_game_snow_title">Escada de Neve</string>
+    <string name="new_game_snow_pitch">Troque uma letra a cada passo, ache a palavra nova e leve a Tali ao topo nevado.</string>
+    <string name="new_game_climbs">%d subidas</string>
 </resources>
