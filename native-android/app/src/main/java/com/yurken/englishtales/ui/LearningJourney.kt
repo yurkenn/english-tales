@@ -105,11 +105,14 @@ private fun ResultStat(value: String,caption: String,face: Color,ink: Color,modi
 private fun GoalHeroCard(snapshot: LearningSnapshot) {
     val hour=remember {java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY)}
     val greeting=stringResource(when(hour) {in 5..11 -> R.string.greeting_morning; in 12..17 -> R.string.greeting_afternoon; else -> R.string.greeting_evening})
+    val season=LocalFestiveSeason.current
     ChunkyBox(TaleBlue,Modifier.fillMaxWidth().appearIn(0),RoundedCornerShape(26.dp)) {
         Box(Modifier.fillMaxWidth().heightIn(min=150.dp)) {
-            TalesMascot(if(snapshot.dailyGoalReached) MascotMood.Celebrate else MascotMood.Welcome,
+            if(season.on) FestiveDecor(Modifier.matchParentSize())
+            TalesMascot(if(snapshot.dailyGoalReached || season.newYearDays) MascotMood.Celebrate else MascotMood.Welcome,
                 Modifier.align(Alignment.BottomEnd).offset(x=(-2).dp,y=8.dp).size(116.dp,140.dp),animate=true)
-            Column(Modifier.fillMaxWidth(0.64f).padding(start=18.dp,top=16.dp,bottom=18.dp),verticalArrangement=Arrangement.spacedBy(6.dp)) {
+            Column(Modifier.fillMaxWidth(0.64f).padding(start=18.dp,top=if(season.on) 22.dp else 16.dp,bottom=18.dp),verticalArrangement=Arrangement.spacedBy(6.dp)) {
+                if(season.on) NewYearPill(season)
                 Text(greeting,style=MaterialTheme.typography.headlineSmall,color=TaleOnBlue)
                 Text(if(snapshot.dailyGoalReached) stringResource(R.string.hedef_tamamlandi_istersen_okumaya_devam) else stringResource(R.string.bir_hikaye_veya_kisa_bir),
                     style=MaterialTheme.typography.bodyMedium,fontWeight=FontWeight.SemiBold,color=TaleOnBlue)

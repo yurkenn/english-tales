@@ -1,0 +1,7 @@
+<resources>
+    <plurals name="festive_days_to_new_year">
+        <item quantity="other">%d hari lagi menuju Tahun Baru</item>
+    </plurals>
+    <string name="festive_new_years_eve">Tahun Baru mulai malam ini!</string>
+    <string name="festive_happy_new_year">Selamat Tahun Baru %d!</string>
+</resources>

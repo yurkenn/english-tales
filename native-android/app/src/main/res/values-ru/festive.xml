@@ -1,0 +1,10 @@
+<resources>
+    <plurals name="festive_days_to_new_year">
+        <item quantity="one">До Нового года %d день</item>
+        <item quantity="few">До Нового года %d дня</item>
+        <item quantity="many">До Нового года %d дней</item>
+        <item quantity="other">До Нового года %d дня</item>
+    </plurals>
+    <string name="festive_new_years_eve">Новый год уже сегодня ночью!</string>
+    <string name="festive_happy_new_year">С Новым %d годом!</string>
+</resources>
