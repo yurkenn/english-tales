@@ -51,7 +51,7 @@ internal fun NewGamesShowcase(owner: String, open: (String) -> Unit, modifier: M
     val scenes by produceState<List<Pair<SceneEpisode, SceneArt>>?>(null, owner) {
         value = withContext(Dispatchers.IO) {
             with(context.assets) {
-                list("scenes").orEmpty().sorted().filter { "episode.json" in list("scenes/$it").orEmpty() }
+                list("scenes").orEmpty().map { it.substringBefore('/') }.distinct().sorted().filter { "episode.json" in list("scenes/$it").orEmpty() }
                     .map { sceneEpisode(it) }.filter { it.video != null || it.id in NEW_SCENES }.sortedBy { it.order }
                     .map { it to sceneArt(it, thumbnail = true) }
             }
@@ -85,11 +85,8 @@ internal fun NewGamesShowcase(owner: String, open: (String) -> Unit, modifier: M
     // Untried games lead; a tried one stays on the shelf without its "new" ribbon.
     val ordered = games.sortedBy { it.tried }
     Column(modifier.fillMaxWidth()) {
-        Row(Modifier.padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(stringResource(R.string.new_games_title), Modifier.semantics { heading() }, fontFamily = TaleDisplay,
-                color = TaleInk, fontWeight = FontWeight.ExtraBold, fontSize = 22.sp, lineHeight = 26.sp)
-            NewRibbon()
-        }
+        Text(stringResource(R.string.new_games_title), Modifier.padding(horizontal = 16.dp).semantics { heading() }, fontFamily = TaleDisplay,
+            color = TaleInk, fontWeight = FontWeight.ExtraBold, fontSize = 22.sp, lineHeight = 26.sp)
         Text(stringResource(R.string.new_games_subtitle), Modifier.padding(horizontal = 16.dp), color = TaleMuted,
             fontSize = 14.sp, lineHeight = 18.sp, fontWeight = FontWeight.Bold)
         Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(16.dp, 10.dp).height(IntrinsicSize.Max),
