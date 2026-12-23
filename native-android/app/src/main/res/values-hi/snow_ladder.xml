@@ -16,8 +16,7 @@
     <string name="snow_hint">संकेत</string>
     <string name="snow_flakes">बर्फ़ के फाहे: %1$d</string>
     <string name="snow_no_flakes">बर्फ़ के फाहे ख़त्म हो गए। और पाने के लिए चढ़ाई पूरी करें।</string>
-    <string name="snow_try_again">यह नहीं है। संकेत फिर से पढ़ें।</string>
-    <string name="snow_opened">सही जवाब: %1$s</string>
+    <string name="snow_try_again">यह नहीं है, एक जान गई। संकेत फिर से पढ़ें।</string>
     <string name="snow_summit">आप चोटी पर पहुँच गए!</string>
     <string name="snow_points">%1$d अंक</string>
     <string name="snow_flakes_won">मिले हुए फाहे: %1$d</string>
@@ -25,4 +24,15 @@
     <string name="snow_next">अगली चढ़ाई</string>
     <string name="snow_again">फिर से चढ़ें</string>
     <string name="snow_map">चढ़ाइयों पर वापस</string>
+    <string name="snow_lives">जानें: %1$d</string>
+    <string name="snow_out">आपकी जानें ख़त्म हो गईं!</string>
+    <string name="snow_left">चोटी तक बचे कदम: %1$d</string>
+    <string name="snow_watch">विज्ञापन देखें और यहीं से आगे बढ़ें</string>
+    <string name="snow_go_on">यहीं से आगे बढ़ें</string>
+    <string name="snow_restart">शुरू से खेलें</string>
+    <string name="snow_ad_loading">विज्ञापन तैयार हो रहा है…</string>
+    <string name="snow_ad_failed">विज्ञापन नहीं खुला। थोड़ी देर बाद फिर कोशिश करें या शुरू से खेलें।</string>
+    <string name="snow_lives_free">असीमित जानें</string>
+    <string name="snow_premium">बर्फ़ की सीढ़ी: असीमित जानें</string>
+    <string name="snow_ads_note">खेल में जानें ख़त्म होने पर, आगे बढ़ने के लिए विज्ञापन देखना आपकी मर्ज़ी है।</string>
 </resources>

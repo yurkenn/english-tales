@@ -58,6 +58,7 @@ internal fun PremiumBenefits(ui: MonetizationUi) {
             }
             add("check" to R.string.p_benefit_ads)
             add("bolt" to R.string.p_benefit_offline)
+            add("heart" to R.string.snow_premium)
         }
         for ((icon, text) in benefits)
             Row(verticalAlignment=Alignment.CenterVertically, horizontalArrangement=Arrangement.spacedBy(12.dp)) {

@@ -75,9 +75,11 @@ class SnowLadders(val clues: Map<String, String>, val stages: Map<SnowLevel, Lis
 
 /** A climb in progress. Pure state: every answer gives the next one. */
 data class SnowRun(val words: List<String>, val step: Int = 0, val misses: Int = 0, val hints: Int = 0, val score: Int = 0,
-    val stepMisses: Int = 0, val stepHints: Int = 0) {
+    val stepMisses: Int = 0, val stepHints: Int = 0, val lives: Int = LIVES) {
     val climbs get() = words.size - 1
     val finished get() = step >= climbs
+    /** No lives left: the climb starts over, or goes on from here after [revive]. */
+    val out get() = lives <= 0
     val current get() = SnowStep(words[step], words[step + 1])
     val stars get() = when (misses + hints) { 0 -> 3; 1, 2 -> 2; else -> 1 }
 
@@ -86,17 +88,26 @@ data class SnowRun(val words: List<String>, val step: Int = 0, val misses: Int =
         if (stepMisses + stepHints > 0) HELPED else CLIMB * multiplier(combo) + if (quick) QUICK else 0
 
     fun right(combo: Int, quick: Boolean) = copy(step = step + 1, score = score + points(combo, quick), stepMisses = 0, stepHints = 0)
-    /** The third miss opens the step without points, so nobody gets stuck. */
-    fun wrong() = if (stepMisses + 1 >= MAX_MISSES) copy(step = step + 1, misses = misses + 1, stepMisses = 0, stepHints = 0)
-        else copy(misses = misses + 1, stepMisses = stepMisses + 1)
+    /** A wrong answer costs a life, unless the learner has [unlimited] ones (Premium). */
+    fun wrong(unlimited: Boolean = false) = copy(misses = misses + 1, stepMisses = stepMisses + 1, lives = if (unlimited) lives else (lives - 1).coerceAtLeast(0))
+    fun revive() = copy(lives = LIVES)
     fun hint() = copy(hints = hints + 1, stepHints = stepHints + 1)
 
+    fun encode() = (listOf(words.joinToString(",")) + listOf(step, misses, hints, score, stepMisses, stepHints, lives)).joinToString("|")
+
     companion object {
+        const val LIVES = 3
+        /** A saved climb, or null when it is broken or was made for other words. */
+        fun decode(text: String, words: List<String>? = null): SnowRun? = runCatching {
+            val parts = text.split('|')
+            val saved = parts[0].split(',')
+            val n = parts.drop(1).map(String::toInt)
+            SnowRun(saved, n[0], n[1], n[2], n[3], n[4], n[5], n[6]).takeIf { (words == null || words == saved) && it.step in 0..it.climbs }
+        }.getOrNull()
         const val CLIMB = 100
         const val HELPED = 50
         const val QUICK = 25
         const val QUICK_MILLIS = 8_000L
-        const val MAX_MISSES = 3
         fun multiplier(combo: Int) = when { combo >= 8 -> 4; combo >= 5 -> 3; combo >= 3 -> 2; else -> 1 }
     }
 }
@@ -113,6 +124,14 @@ internal class SnowResults(context: Context, private val owner: String) {
     /** The best stars of any climb, or null before the first one. */
     fun best() = SnowLevel.entries.maxOf { level -> prefs.all.keys.filter { it.startsWith("$owner:${level.name}:") && it.endsWith(":stars") }
         .maxOfOrNull { prefs.getInt(it, 0) } ?: 0 }.takeIf { it > 0 }
+
+    /** An unfinished climb waits where it was left, with the lives it had. */
+    fun resume(level: SnowLevel, stage: Int, words: List<String>) =
+        prefs.getString("${key(level, stage)}:run", null)?.let { SnowRun.decode(it, words) }?.takeIf { !it.finished }
+    fun keep(level: SnowLevel, stage: Int, run: SnowRun?) = prefs.edit {
+        val name = "${key(level, stage)}:run"
+        if (run == null || run.finished || run == SnowRun(run.words)) remove(name) else putString(name, run.encode())
+    }
 
     /** Saves a finished climb and returns the snowflakes won: one, and one more for every new star. */
     fun save(level: SnowLevel, stage: Int, run: SnowRun): Int {

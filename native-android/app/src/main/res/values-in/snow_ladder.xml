@@ -16,8 +16,7 @@
     <string name="snow_hint">Petunjuk</string>
     <string name="snow_flakes">Kepingan salju: %1$d</string>
     <string name="snow_no_flakes">Kepingan saljumu habis. Selesaikan pendakian untuk mendapat lagi.</string>
-    <string name="snow_try_again">Bukan itu. Baca petunjuknya lagi.</string>
-    <string name="snow_opened">Jawabannya: %1$s</string>
+    <string name="snow_try_again">Bukan itu, satu nyawa hilang. Baca petunjuknya lagi.</string>
     <string name="snow_summit">Kamu sampai di puncak!</string>
     <string name="snow_points">%1$d poin</string>
     <string name="snow_flakes_won">Kepingan salju didapat: %1$d</string>
@@ -25,4 +24,15 @@
     <string name="snow_next">Pendakian berikutnya</string>
     <string name="snow_again">Daki lagi</string>
     <string name="snow_map">Kembali ke pendakian</string>
+    <string name="snow_lives">Nyawa: %1$d</string>
+    <string name="snow_out">Nyawamu habis!</string>
+    <string name="snow_left">Langkah ke puncak: %1$d</string>
+    <string name="snow_watch">Tonton iklan dan lanjut dari sini</string>
+    <string name="snow_go_on">Lanjut dari sini</string>
+    <string name="snow_restart">Mulai dari awal</string>
+    <string name="snow_ad_loading">Menyiapkan iklan…</string>
+    <string name="snow_ad_failed">Iklan tidak bisa dibuka. Coba sebentar lagi atau mulai dari awal.</string>
+    <string name="snow_lives_free">Nyawa tanpa batas</string>
+    <string name="snow_premium">Tangga Salju: Nyawa tanpa batas</string>
+    <string name="snow_ads_note">Saat nyawamu habis dalam permainan, kamu yang memilih menonton iklan untuk lanjut.</string>
 </resources>

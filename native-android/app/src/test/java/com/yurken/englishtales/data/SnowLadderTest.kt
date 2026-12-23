@@ -53,15 +53,38 @@ class SnowLadderTest {
         assertEquals(50, run.hint().right(8, quick = true).score)
     }
 
-    @Test fun theThirdMissOpensTheStep() {
-        val run = SnowRun(listOf("cold", "hold", "old")).wrong().wrong()
-        assertEquals(0, run.step)
-        val opened = run.wrong()
-        assertEquals(1, opened.step)
-        assertEquals(0, opened.score)
-        assertEquals(0, opened.stepMisses)
-        assertEquals(1, opened.stars)
-        assertTrue(opened.right(1, false).finished)
+    @Test fun threeMissesEndTheClimbUntilItIsRevived() {
+        val start = SnowRun(listOf("cold", "hold", "old")).right(1, false)
+        val last = start.wrong().wrong()
+        assertEquals(1, last.lives)
+        val out = last.wrong()
+        assertTrue(out.out)
+        assertEquals(0, out.wrong().lives)
+        val revived = out.revive()
+        assertEquals(SnowRun.LIVES, revived.lives)
+        assertEquals("the place and the points are kept", 1 to 100, revived.step to revived.score)
+        assertEquals(1, revived.stars)
+        assertTrue(revived.right(1, false).finished)
+    }
+
+    @Test fun unlimitedLivesNeverRunOut() {
+        val run = (1..10).fold(SnowRun(listOf("cold", "hold", "old"))) { it, _ -> it.wrong(unlimited = true) }
+        assertEquals(SnowRun.LIVES, run.lives)
+        assertEquals(10, run.misses)
+    }
+
+    @Test fun aSavedClimbComesBackOnlyForItsOwnWords() {
+        val run = SnowRun(listOf("cold", "hold", "old")).right(3, true).wrong().hint()
+        assertEquals(run, SnowRun.decode(run.encode()))
+        assertEquals(run, SnowRun.decode(run.encode(), run.words))
+        assertNull(SnowRun.decode(run.encode(), listOf("cold", "hold", "gold")))
+        assertNull(SnowRun.decode("cold,hold|9|0|0|0|0|0|3"))
+        assertNull(SnowRun.decode("broken"))
+    }
+
+    @Test fun climbsAreLongEnoughForThreeLives() {
+        val expected = mapOf(SnowLevel.A1 to (8 to 10), SnowLevel.A2 to (10 to 12), SnowLevel.B1 to (12 to 14), SnowLevel.B2 to (14 to 16))
+        for ((level, climbs) in expected) assertEquals(climbs, ladders.stages.getValue(level).let { it.first().size - 1 to it.last().size - 1 })
     }
 
     @Test fun starsCountHelpAndMisses() {

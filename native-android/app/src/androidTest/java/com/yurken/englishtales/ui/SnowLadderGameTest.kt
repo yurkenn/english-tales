@@ -9,6 +9,7 @@ import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.test.platform.app.InstrumentationRegistry
 import com.yurken.englishtales.R
+import com.yurken.englishtales.ads.*
 import com.yurken.englishtales.data.*
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -25,10 +26,10 @@ class SnowLadderGameTest {
 
     @Before fun content() = LearningContent.initialize(context)
 
-    private fun open(level: SnowLevel, fontScale: Float = 1f) {
+    private fun open(level: SnowLevel, fontScale: Float = 1f, premium: Boolean = false, ads: CompletionAds = CompletionAds.None) {
         compose.setContent {
             DeviceConfigurationOverride(DeviceConfigurationOverride.FontScale(fontScale) then DeviceConfigurationOverride.ForcedSize(DpSize(320.dp, 640.dp))) {
-                EnglishTalesTheme { CompositionLocalProvider(LocalCombo provides remember { ComboState() }) { SnowLadderGame(owner, level.name, PaddingValues()) {} } }
+                EnglishTalesTheme { CompositionLocalProvider(LocalCombo provides remember { ComboState() }, LocalPremium provides premium, LocalCompletionAds provides ads) { SnowLadderGame(owner, level.name, PaddingValues()) {} } }
             }
         }
         compose.waitUntil(10_000) { compose.onAllNodesWithTag("snow_stage_1").fetchSemanticsNodes().isNotEmpty() }
@@ -66,19 +67,74 @@ class SnowLadderGameTest {
     @Test fun aFreeClimbReachesTheTop() = play(SnowLevel.B1)
     @Test fun theLongestLevelFitsASmallPhoneWithLargeText() = play(SnowLevel.B2, 2f)
 
-    @Test fun threeMissesOpenTheWordAndAHintCostsAFlake() {
+    private fun miss(step: SnowStep, times: Int) {
+        SnowLadders.letters(step, SnowLevel.A1.letters).filter { it != step.letter }.take(times).forEach { wrong ->
+            compose.onNodeWithTag("snow_letter_$wrong").performScrollTo().performClick()
+            compose.mainClock.advanceTimeBy(1_000)
+            compose.waitForIdle()
+            // The same wrong letter cannot cost a second life.
+            if (compose.onAllNodesWithTag("snow_out").fetchSemanticsNodes().isEmpty()) compose.onNodeWithTag("snow_letter_$wrong").assertIsNotEnabled()
+        }
+    }
+
+    /** Two misses on the first step and one on the second, so there is a place to keep or to lose. */
+    private fun missThreeTimes() {
+        val words = ladders.stages.getValue(SnowLevel.A1).first()
+        miss(SnowStep(words[0], words[1]), 2)
+        climb(SnowLevel.A1, SnowStep(words[0], words[1]))
+        miss(SnowStep(words[1], words[2]), 1)
+    }
+
+    /** The word the learner stands on: 0 at the bottom. */
+    private fun assertStep(step: Int) = compose.onNodeWithContentDescription(context.getString(R.string.quest_progress, step, ladders.stages.getValue(SnowLevel.A1).first().size - 1)).assertExists()
+
+    private fun lives(id: Int, vararg args: Any) = compose.onNodeWithTag("snow_lives").assertContentDescriptionEquals(context.getString(id, *args))
+
+    @Test fun aHintCostsAFlakeAndAWrongLetterOneLife() {
         open(SnowLevel.A1)
         val words = ladders.stages.getValue(SnowLevel.A1).first()
         val step = SnowStep(words[0], words[1])
         compose.onNodeWithTag("snow_hint").performScrollTo().performClick()
         compose.waitForIdle()
         assertEquals(SnowResults.START_FLAKES - 1, SnowResults(context, owner).flakes)
-        val wrong = SnowLadders.letters(step, SnowLevel.A1.letters).first { it != step.letter }
-        repeat(3) {
-            compose.onNodeWithTag("snow_letter_$wrong").performScrollTo().performClick()
-            compose.mainClock.advanceTimeBy(1_000)
-            compose.waitForIdle()
-        }
-        compose.onNodeWithText(context.getString(R.string.snow_opened, words[1])).assertExists()
+        lives(R.string.snow_lives, 3)
+        miss(step, 1)
+        lives(R.string.snow_lives, 2)
+    }
+
+    @Test fun withoutLivesTheClimbStartsOver() {
+        open(SnowLevel.A1)
+        missThreeTimes()
+        compose.onNodeWithTag("snow_out").assertExists()
+        assertStep(1)
+        compose.onNodeWithTag("snow_restart").performScrollTo().performClick()
+        compose.waitForIdle()
+        assertStep(0)
+        lives(R.string.snow_lives, 3)
+    }
+
+    @Test fun aWatchedAdKeepsThePlaceAndAMissingAdSaysSo() {
+        var earned = false
+        open(SnowLevel.A1, ads = object : CompletionAds by CompletionAds.None {
+            override fun rewardLocal(isCurrent: () -> Boolean, onFinished: (Boolean) -> Unit) = onFinished(earned)
+        })
+        missThreeTimes()
+        // Leaving does not bring the lives back.
+        assertTrue(SnowResults(context, owner).resume(SnowLevel.A1, 0, ladders.stages.getValue(SnowLevel.A1).first())!!.out)
+        compose.onNodeWithTag("snow_revive").performScrollTo().performClick()
+        compose.onNodeWithText(context.getString(R.string.snow_ad_failed)).assertExists()
+        earned = true
+        compose.onNodeWithTag("snow_revive").performScrollTo().performClick()
+        compose.waitForIdle()
+        assertStep(1)
+        lives(R.string.snow_lives, 3)
+    }
+
+    @Test fun premiumNeverRunsOutOfLives() {
+        open(SnowLevel.A1, premium = true)
+        missThreeTimes()
+        lives(R.string.snow_lives_free)
+        compose.onNodeWithTag("snow_out").assertDoesNotExist()
+        compose.onNodeWithTag("snow_clue").assertExists()
     }
 }

@@ -16,8 +16,7 @@
     <string name="snow_hint">تلميح</string>
     <string name="snow_flakes">رقاقات الثلج: %1$d</string>
     <string name="snow_no_flakes">لم يبقَ لديك رقاقات ثلج. أكمل الصعود لتكسب المزيد.</string>
-    <string name="snow_try_again">ليس هذا. اقرأ التلميح مرة أخرى.</string>
-    <string name="snow_opened">الإجابة: %1$s</string>
+    <string name="snow_try_again">ليس هذا، فقدت محاولة. اقرأ التلميح مرة أخرى.</string>
     <string name="snow_summit">وصلت إلى القمة!</string>
     <string name="snow_points">النقاط: %1$d</string>
     <string name="snow_flakes_won">رقاقات ثلج مكتسبة: %1$d</string>
@@ -25,4 +24,15 @@
     <string name="snow_next">الصعود التالي</string>
     <string name="snow_again">اصعد مرة أخرى</string>
     <string name="snow_map">العودة إلى قائمة الصعود</string>
+    <string name="snow_lives">المحاولات المتبقية: %1$d</string>
+    <string name="snow_out">انتهت محاولاتك!</string>
+    <string name="snow_left">الخطوات المتبقية إلى القمة: %1$d</string>
+    <string name="snow_watch">شاهد إعلانًا وتابع من هنا</string>
+    <string name="snow_go_on">تابع من هنا</string>
+    <string name="snow_restart">ابدأ من جديد</string>
+    <string name="snow_ad_loading">جارٍ تجهيز الإعلان…</string>
+    <string name="snow_ad_failed">تعذّر فتح الإعلان. حاول بعد قليل أو ابدأ من جديد.</string>
+    <string name="snow_lives_free">محاولات بلا حدود</string>
+    <string name="snow_premium">سلّم الثلج: محاولات بلا حدود</string>
+    <string name="snow_ads_note">عندما تنتهي محاولاتك في اللعبة، أنت من يختار مشاهدة إعلان للمتابعة.</string>
 </resources>

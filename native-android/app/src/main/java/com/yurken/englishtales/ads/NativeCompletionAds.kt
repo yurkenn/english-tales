@@ -118,7 +118,13 @@ class NativeCompletionAds(private val activity: ComponentActivity): CompletionAd
     override fun canRewardEnergy()=BuildConfig.MONETIZATION_ENABLED && BuildConfig.ADMOB_REWARDED_ID.isNotBlank() &&
         initialized && consent.canRequestAds() && !privacyBusy && !showing &&
         activity.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
-    override fun rewardEnergy(user: String, nonce: String, isCurrent: ()->Boolean, onFinished: (EnergyAdOutcome)->Unit) {
+    override fun rewardEnergy(user: String, nonce: String, isCurrent: ()->Boolean, onFinished: (EnergyAdOutcome)->Unit) =
+        showRewarded(ServerSideVerificationOptions(user,nonce),isCurrent,onFinished)
+    /** Without a nonce the server's verification callback grants nothing; the game gives its own reward. */
+    override fun rewardLocal(isCurrent: ()->Boolean, onFinished: (Boolean)->Unit) =
+        showRewarded(null,isCurrent) {onFinished(it==EnergyAdOutcome.Completed)}
+
+    private fun showRewarded(verification: ServerSideVerificationOptions?, isCurrent: ()->Boolean, onFinished: (EnergyAdOutcome)->Unit) {
         if(!BuildConfig.MONETIZATION_ENABLED || BuildConfig.ADMOB_REWARDED_ID.isBlank() || !initialized ||
             !consent.canRequestAds() || privacyBusy || showing || !isCurrent()) {onFinished(EnergyAdOutcome.NoReward);return}
         showing=true
@@ -138,7 +144,7 @@ class NativeCompletionAds(private val activity: ComponentActivity): CompletionAd
                 override fun onAdLoaded(loaded: RewardedAd) {activity.runOnUiThread {
                     if(expected!=generation || privacyBusy || !consent.canRequestAds() || !isCurrent() ||
                         !activity.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {finish(EnergyAdOutcome.NoReward);return@runOnUiThread}
-                    loaded.setServerSideVerificationOptions(ServerSideVerificationOptions(user,nonce))
+                    verification?.let(loaded::setServerSideVerificationOptions)
                     loaded.adEventCallback=object: RewardedAdEventCallback {
                         override fun onAdDismissedFullScreenContent() {finish(if(earned) EnergyAdOutcome.Completed else EnergyAdOutcome.NoReward)}
                         override fun onAdFailedToShowFullScreenContent(error: FullScreenContentError) {finish(EnergyAdOutcome.NoReward)}

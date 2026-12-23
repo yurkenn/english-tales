@@ -15,8 +15,8 @@ GLOSSARY = ROOT / 'app/src/main/assets/glossary'
 TARGET = ROOT / 'app/src/main/assets/ladders/snow.json'
 LEVELS = ('A1', 'A2', 'B1', 'B2')
 STAGES = 12
-# Climbs in the first and in the second half of a level.
-CLIMBS = {'A1': (3, 4), 'A2': (4, 5), 'B1': (5, 6), 'B2': (7, 8)}
+# Climbs in the first and in the second half of a level: long enough that three lives matter.
+CLIMBS = {'A1': (8, 10), 'A2': (10, 12), 'B1': (12, 14), 'B2': (14, 16)}
 
 
 def one_letter(a, b):
@@ -49,15 +49,16 @@ def ladders(words, level):
     allowed = sorted(w for w in words if words[w][0] <= rank)
     near = {w: [v for v in allowed if one_letter(w, v)] for w in allowed}
     used = {w: 0 for w in allowed}
+    pairs = set()
     result = []
     for stage in range(STAGES):
         climbs = CLIMBS[level][stage * 2 // STAGES]
         best = None
-        for _ in range(6000):
+        for _ in range(20000):
             path = [rng.choice(allowed)]
             while len(path) <= climbs:
-                # A step may not be a detour: a word two steps back must not already be one letter away.
-                options = [v for v in near[path[-1]] if v not in path and not any(v in near[p] for p in path[:-1])]
+                # A step may not be a detour: the word two steps back must not already be one letter away.
+                options = [v for v in near[path[-1]] if v not in path and not any(v in near[p] for p in path[-3:-1])]
                 if not options:
                     break
                 path.append(rng.choice(options))
@@ -65,12 +66,14 @@ def ladders(words, level):
                 continue
             lengths = len({len(w) for w in path})
             own = sum(words[w][0] == rank for w in path)
-            score = 3 * sum(used[w] ** 2 + used[w] for w in path) - own - lengths
+            steps = [frozenset(pair) for pair in zip(path, path[1:])]
+            score = 3 * sum(used[w] ** 2 + used[w] for w in path) + 6 * sum(step in pairs for step in steps) - own - lengths
             if best is None or score < best[0]:
-                best = (score, path)
+                best = (score, path, steps)
         assert best, f'{level} stage {stage + 1}: no ladder of {climbs} climbs'
         for w in best[1]:
             used[w] += 1
+        pairs.update(best[2])
         result.append(best[1])
     return result
 

@@ -56,9 +56,9 @@ internal fun rememberSnowClock(): FloatState {
 
 private fun wrap(value: Float) = value - floor(value)
 
-/** Evening sky, northern lights, two rows of hills with a lit cabin on top, and falling snow. [climb] (0..1) moves the hills. */
+/** Evening sky, northern lights, two rows of hills with a lit cabin on top, and falling snow. [climb] (0..1) moves the hills; [heat] (0..1) is how hot the combo is. */
 @Composable
-internal fun SnowBackdrop(modifier: Modifier, clock: FloatState, climb: () -> Float) {
+internal fun SnowBackdrop(modifier: Modifier, clock: FloatState, heat: () -> Float = { 0f }, climb: () -> Float) {
     val stars = remember { Random(11).let { r -> List(46) { Offset(r.nextFloat(), r.nextFloat() * .62f) to r.nextFloat() } } }
     val sky = remember { Brush.verticalGradient(0f to SnowColors.skyTop, .55f to SnowColors.skyMid, 1f to SnowColors.skyLow) }
     Canvas(modifier) {
@@ -68,7 +68,12 @@ internal fun SnowBackdrop(modifier: Modifier, clock: FloatState, climb: () -> Fl
             val light = .35f + .65f * (.5f + .5f * sin(t * (1f + seed * 2f) + seed * 20f))
             drawCircle(Color.White.copy(alpha = light), (.8f + seed * 1.2f) * density, Offset(at.x * size.width, at.y * size.height))
         }
-        northernLights(t)
+        moon(t)
+        northernLights(t, heat().coerceIn(0f, 1f))
+        shootingStar(t, 9f, 0)
+        // A hot combo makes it rain stars.
+        if (heat() > .3f) shootingStar(t, 2.6f, 1)
+        if (heat() > .7f) shootingStar(t, 1.7f, 2)
         val done = climb().coerceIn(0f, 1f)
         hills(SnowColors.farHill, size.height * (.60f + .10f * done), size.height * .10f, 1.3f, .7f)
         cabin(Offset(size.width * .90f, size.height * (.60f + .10f * done) - size.height * .055f), t)
@@ -97,8 +102,32 @@ private fun DrawScope.pine(foot: Offset, tall: Float) {
     }
 }
 
-private fun DrawScope.northernLights(t: Float) {
-    val tints = listOf(Color(0xFF63F2C0), Color(0xFF7FC8FF))
+private fun DrawScope.moon(t: Float) {
+    val at = Offset(size.width * .16f, size.height * .27f)
+    val r = size.width * .06f
+    drawCircle(Brush.radialGradient(listOf(Color(0xFFFFF3CF).copy(alpha = .40f + .06f * sin(t * .9f)), Color.Transparent), at, r * 3.4f), r * 3.4f, at)
+    drawCircle(Color(0xFFFFF3CF), r, at)
+    drawCircle(Color(0xFFEBDCB4), r * .22f, at + Offset(-r * .35f, -r * .2f))
+    drawCircle(Color(0xFFEBDCB4), r * .15f, at + Offset(r * .3f, r * .35f))
+}
+
+/** One star that crosses the sky every [period] seconds, each time on another path. */
+private fun DrawScope.shootingStar(t: Float, period: Float, lane: Int) {
+    val turn = t / period + lane * .37f + .5f
+    val age = wrap(turn) * period / .9f
+    if (t == 0f || age >= 1f) return
+    val random = Random(floor(turn).toInt() * 13 + lane)
+    val from = Offset(size.width * (.35f + .65f * random.nextFloat()), size.height * (.04f + .22f * random.nextFloat()))
+    val way = Offset(-size.width * .55f, size.height * .20f)
+    val head = from + way * age
+    val tail = from + way * (age - .28f).coerceAtLeast(0f)
+    val alpha = sin(age * PI.toFloat())
+    drawLine(Brush.linearGradient(listOf(Color.Transparent, Color.White.copy(alpha = alpha)), tail, head), tail, head, 2.5f * density, StrokeCap.Round)
+    sparkle(head, 6f * density, Color.White.copy(alpha = alpha))
+}
+
+private fun DrawScope.northernLights(t: Float, heat: Float) {
+    val tints = listOf(Color(0xFF63F2C0), Color(0xFF7FC8FF), Color(0xFFD38BFF)).take(if (heat > .3f) 3 else 2)
     tints.forEachIndexed { band, tint ->
         val path = Path()
         val base = size.height * (.20f + band * .09f)
@@ -109,7 +138,7 @@ private fun DrawScope.northernLights(t: Float) {
         val tall = size.height * .16f
         for (i in steps downTo 0) path.lineTo(size.width * i / steps, base + wave(i) - tall)
         path.close()
-        drawPath(path, Brush.verticalGradient(listOf(Color.Transparent, tint.copy(alpha = .30f), Color.Transparent), base - tall, base + size.height * .05f))
+        drawPath(path, Brush.verticalGradient(listOf(Color.Transparent, tint.copy(alpha = .30f + .35f * heat), Color.Transparent), base - tall, base + size.height * .05f))
     }
 }
 
@@ -129,6 +158,12 @@ private fun DrawScope.cabin(at: Offset, t: Float) {
     val u = size.width * .05f
     val flicker = .85f + .15f * sin(t * 5f) * sin(t * 3.1f)
     drawCircle(Brush.radialGradient(listOf(SnowColors.glow.copy(alpha = .45f * flicker), Color.Transparent), at, u * 2.6f), u * 2.6f, at)
+    // Smoke curls out of the chimney.
+    repeat(4) { i ->
+        val age = wrap(t * .22f + i / 4f)
+        drawCircle(Color.White.copy(alpha = .30f * (1f - age)), u * (.14f + .34f * age), Offset(at.x + u * .7f + sin(age * 6f + i) * u * .25f, at.y - u * (1.5f + 2.2f * age)))
+    }
+    drawRect(Color(0xFF5A3B52), Offset(at.x + u * .55f, at.y - u * 1.45f), Size(u * .3f, u * .7f))
     drawRect(Color(0xFF5A3B52), Offset(at.x - u, at.y - u * .55f), Size(u * 2f, u * 1.3f))
     drawRect(SnowColors.glow.copy(alpha = flicker), Offset(at.x - u * .65f, at.y - u * .25f), Size(u * .5f, u * .5f))
     drawRect(SnowColors.glow.copy(alpha = flicker), Offset(at.x + u * .15f, at.y - u * .25f), Size(u * .5f, u * .5f))
@@ -219,7 +254,7 @@ internal fun SnowPuff(trigger: Int, modifier: Modifier) {
     }
 }
 
-/** New Year fireworks, one after another, for as long as the summit is on screen. */
+/** Fireworks for New Year and for a climb with three stars, one after another, for as long as the summit is on screen. */
 @Composable
 internal fun SnowFireworks(clock: FloatState, modifier: Modifier) {
     if (reduceMotion()) return

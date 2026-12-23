@@ -16,8 +16,7 @@
     <string name="snow_hint">اشارہ</string>
     <string name="snow_flakes">برف کے گالے: %1$d</string>
     <string name="snow_no_flakes">برف کے گالے ختم ہو گئے۔ مزید پانے کے لیے چڑھائی مکمل کریں۔</string>
-    <string name="snow_try_again">یہ نہیں ہے۔ اشارہ دوبارہ پڑھیں۔</string>
-    <string name="snow_opened">درست جواب: %1$s</string>
+    <string name="snow_try_again">یہ نہیں ہے، ایک جان گئی۔ اشارہ دوبارہ پڑھیں۔</string>
     <string name="snow_summit">آپ چوٹی پر پہنچ گئے!</string>
     <string name="snow_points">%1$d پوائنٹس</string>
     <string name="snow_flakes_won">ملنے والے گالے: %1$d</string>
@@ -25,4 +24,15 @@
     <string name="snow_next">اگلی چڑھائی</string>
     <string name="snow_again">دوبارہ چڑھیں</string>
     <string name="snow_map">چڑھائیوں پر واپس</string>
+    <string name="snow_lives">جانیں: %1$d</string>
+    <string name="snow_out">آپ کی جانیں ختم ہو گئیں!</string>
+    <string name="snow_left">چوٹی تک باقی قدم: %1$d</string>
+    <string name="snow_watch">اشتہار دیکھیں اور یہیں سے آگے بڑھیں</string>
+    <string name="snow_go_on">یہیں سے آگے بڑھیں</string>
+    <string name="snow_restart">شروع سے کھیلیں</string>
+    <string name="snow_ad_loading">اشتہار تیار ہو رہا ہے…</string>
+    <string name="snow_ad_failed">اشتہار نہیں کھل سکا۔ تھوڑی دیر بعد دوبارہ کوشش کریں یا شروع سے کھیلیں۔</string>
+    <string name="snow_lives_free">لامحدود جانیں</string>
+    <string name="snow_premium">برف کی سیڑھی: لامحدود جانیں</string>
+    <string name="snow_ads_note">کھیل میں جانیں ختم ہونے پر، آگے بڑھنے کے لیے اشتہار دیکھنا آپ کی مرضی ہے۔</string>
 </resources>

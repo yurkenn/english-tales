@@ -13,7 +13,7 @@ day	A1	The time when it is light outside.
 ear	A1	You hear with it.
 eat	A1	You do this with food.
 eye	A1	You see with it.
-fall	A2	To drop down to the ground.
+fall	A1	To drop down to the ground.
 fine	A1	Good, or OK.
 fire	A1	It is hot and it burns.
 fish	A1	An animal that lives in water.
@@ -28,7 +28,7 @@ hat	A1	You wear it on your head.
 have	A1	To own something.
 head	A1	Your eyes and mouth are on it.
 hear	A1	You do this with your ears.
-hold	A2	To keep something in your hands.
+hold	A1	To keep something in your hands.
 home	A1	The place where you live.
 how	A1	In what way?
 job	A1	The work that you do for money.
@@ -36,8 +36,8 @@ know	A1	To have the answer in your mind.
 lake	A1	Water with land all around it.
 left	A1	The opposite of right.
 leg	A1	You have two of these. You walk with them.
-let	A2	To allow.
-life	A2	The time from birth to death.
+let	A1	To allow.
+life	A1	The time from birth to death.
 light	A1	A lamp gives you this.
 like	A1	To think that something is nice.
 line	A1	A long, thin mark.
@@ -54,7 +54,7 @@ new	A1	Not old. Just bought.
 night	A1	The time when it is dark outside.
 nose	A1	You smell with it.
 not	A1	You add this word to say "no".
-note	A2	A short written message.
+note	A1	A short written message.
 now	A1	At this moment.
 old	A1	Not young.
 one	A1	The first number.
@@ -90,7 +90,7 @@ tea	A1	A hot drink made with leaves.
 tell	A1	To give information to somebody.
 ten	A1	The number after nine.
 that	A1	Not this one, but the one over there.
-then	A2	After that.
+then	A1	After that.
 they	A1	More than one person.
 thing	A2	An object. Not a person.
 think	A1	To use your mind.
@@ -98,7 +98,7 @@ this	A1	The one here, not that one.
 three	A1	The number after two.
 time	A1	A clock shows you this.
 too	A1	Also.
-top	A2	The highest part.
+top	A1	The highest part.
 toy	A1	Children play with it.
 tree	A1	A big plant with leaves.
 two	A1	The number after one.
@@ -106,7 +106,7 @@ walk	A1	To go on foot.
 wall	A1	One side of a room.
 want	A1	To wish to have.
 water	A1	You drink it. It is clear.
-way	A2	A road or a path to a place.
+way	A1	A road or a path to a place.
 wear	A1	To have clothes on your body.
 week	A1	Seven days.
 what	A1	The question word for things.
@@ -114,8 +114,8 @@ when	A1	The question word for time.
 white	A1	The colour of milk.
 who	A1	The question word for people.
 why	A1	The question word for a reason.
-wife	A2	A married woman.
-win	A2	To be first in a game.
+wife	A1	A married woman.
+win	A1	To be first in a game.
 with	A1	Together, not alone.
 word	A1	Letters together make one.
 work	A1	You do this at your job.
@@ -125,10 +125,10 @@ you	A1	The person I am talking to.
 your	A1	It belongs to you.
 all	A1	Everybody or everything.
 and	A1	A word that joins two things.
-any	A2	It does not matter which one.
+any	A1	It does not matter which one.
 beat	B1	To win against somebody.
 bend	B1	To make something curved, not straight.
-bit	A2	A small piece.
+bit	A1	A small piece.
 bite	B1	To cut with your teeth.
 but	A1	A word that shows a contrast.
 buy	A1	To pay money for something.
@@ -137,88 +137,88 @@ can	A1	To be able to.
 care	B1	To feel that something is important.
 close	A2	To shut.
 could	A2	The past form of "can".
-cry	A2	To have tears in your eyes.
-cut	A2	To use scissors or a knife.
+cry	A1	To have tears in your eyes.
+cut	A1	To use scissors or a knife.
 dare	B2	To be brave enough to do something.
 dark	A2	With no light.
-end	A2	The last part of a story.
-far	A2	A long way away.
-fast	A2	Not slow.
+end	A1	The last part of a story.
+far	A1	A long way away.
+fast	A1	Not slow.
 fear	B1	The feeling when you are scared.
 feed	B1	To give food to a baby or an animal.
-feel	A2	To have an emotion.
-few	A2	Not many.
-find	A2	To discover something you lost.
+feel	A1	To have an emotion.
+few	A1	Not many.
+find	A1	To discover something you lost.
 flat	B1	With no hills. Smooth and level.
 float	B1	To stay on top of the water.
 form	B1	A shape or a type.
-full	A2	Not empty.
+full	A1	Not empty.
 hang	B1	To put a picture on a wall.
-hard	A2	Not easy, or not soft.
+hard	A1	Not easy, or not soft.
 heart	A2	It beats inside your chest.
 heat	B1	To make something warm.
-hide	A2	To go where nobody can see you.
-hill	A2	Lower than a mountain.
+hide	A1	To go where nobody can see you.
+hill	A1	Lower than a mountain.
 hood	B2	The part of a coat that covers your head.
-hope	A2	To want something good to happen.
+hope	A1	To want something good to happen.
 hung	B2	The past form of "hang".
 ill	A2	Not well.
 joy	B1	Great happiness.
 land	A2	The opposite of sea.
-last	A2	The opposite of first.
+last	A1	The opposite of first.
 lend	B1	To give something for a short time.
 lift	B1	To move something up.
-lose	A2	The opposite of win.
-mean	A2	To have as a meaning.
-more	A2	A bigger number or amount.
-move	A2	To change your place.
-need	A2	You must have it.
+lose	A1	The opposite of win.
+mean	A1	To have as a meaning.
+more	A1	A bigger number or amount.
+move	A1	To change your place.
+need	A1	You must have it.
 net	B1	You catch fish with it.
-next	A2	Coming after this one.
+next	A1	Coming after this one.
 noise	A2	A loud sound that you do not like.
 none	B1	Not one of them.
 once	A2	Only one time.
 pain	B1	The feeling when something hurts.
 pair	A2	Two things that go together, like socks.
-past	A2	The time before now.
-pay	A2	To give money for something.
+past	A1	The time before now.
+pay	A1	To give money for something.
 pick	B1	To choose.
 plain	B1	Simple, with no decoration.
 plan	A2	An idea about what you will do.
 price	A2	How much money something costs.
-pull	A2	The opposite of push.
+pull	A1	The opposite of push.
 ready	A2	Prepared and able to start.
 real	A2	True, not fake.
-ride	A2	To travel on a horse or a bike.
+ride	A1	To travel on a horse or a bike.
 rose	A2	A red flower with thorns.
-save	A2	To keep money and not spend it.
+save	A1	To keep money and not spend it.
 seed	B1	You put it in the ground and a plant grows.
 seek	B2	To look for something. A formal word.
-sell	A2	The opposite of buy.
-send	A2	To post a letter or an email.
+sell	A1	The opposite of buy.
+send	A1	To post a letter or an email.
 set	B1	To put the plates on the table before dinner.
 shell	B1	The hard cover of an egg or a snail.
 shore	B1	The land along the edge of the sea.
 short	A2	Not tall, or not long.
 sick	A2	Not healthy.
 sink	B1	To go down under the water.
-small	A2	Not big.
-smell	A2	You do this with your nose.
+small	A1	Not big.
+smell	A1	You do this with your nose.
 snore	B2	To make a loud noise while you sleep.
 soon	A2	In a short time from now.
 spend	A2	To use money in a shop.
-stay	A2	To not leave.
+stay	A1	To not leave.
 stick	B1	A thin piece of wood from a tree.
 sticky	B2	Like honey or glue on your fingers.
 sword	B2	A knight fights with this long blade.
 tear	B1	A drop of water from your eye.
-thank	A2	To say that you are grateful.
+thank	A1	To say that you are grateful.
 thick	B1	The opposite of thin, like a big book.
-thin	A2	Not fat, or not thick.
+thin	A1	Not fat, or not thick.
 tie	B1	To make a knot.
 tied	B2	Joined with a knot.
-try	A2	To see if you can do something.
-wake	A2	To stop sleeping.
+try	A1	To see if you can do something.
+wake	A1	To stop sleeping.
 weak	B1	Not strong.
 west	B1	The sun goes down on this side.
 wet	A2	Covered with water.
@@ -226,8 +226,8 @@ wild	B1	Living free in nature, like a wolf.
 will	A2	The word for the future.
 wing	B1	A bird flies with it.
 wise	B2	With a lot of knowledge and experience.
-wish	A2	You make one on your birthday.
-wood	A2	Tables and doors are made of this.
+wish	A1	You make one on your birthday.
+wood	A1	Tables and doors are made of this.
 would	B1	The polite word in "I ___ like some tea."
 yet	B1	Until now. "I have not finished ___."
 lay	B2	The past form of "lie", as on a bed.
@@ -237,3 +237,18 @@ gain	B2	To get more of something.
 away	B1	Not here. In another place.
 air	A2	You breathe it.
 good	A1	Not bad.
+them	A1	Those people: "I like ___."
+than	A1	"A lion is bigger ___ a cat."
+these	A1	Things that are close to me, more than one.
+those	A1	Things that are far from me, more than one.
+there	A1	Not here.
+where	A1	You ask this about a place.
+whose	A2	You ask this to learn who owns something.
+whole	A2	All of it, with no part missing.
+while	A2	At the same time as something else.
+write	A1	You do this with a pen.
+his	A1	It belongs to a boy or a man.
+him	A1	A boy or a man: "I know ___."
+her	A1	It belongs to a girl or a woman.
+for	A1	"This gift is ___ you."
+fat	A1	Very round and heavy, like a big pig.

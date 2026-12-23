@@ -16,8 +16,7 @@
     <string name="snow_hint">Dica</string>
     <string name="snow_flakes">Flocos de neve: %1$d</string>
     <string name="snow_no_flakes">Seus flocos acabaram. Termine subidas para ganhar mais.</string>
-    <string name="snow_try_again">Não é essa. Leia a dica de novo.</string>
-    <string name="snow_opened">A resposta: %1$s</string>
+    <string name="snow_try_again">Não é essa, você perdeu uma vida. Leia a dica de novo.</string>
     <string name="snow_summit">Você chegou ao topo!</string>
     <string name="snow_points">%1$d pontos</string>
     <string name="snow_flakes_won">Flocos ganhos: %1$d</string>
@@ -25,4 +24,15 @@
     <string name="snow_next">Próxima subida</string>
     <string name="snow_again">Subir de novo</string>
     <string name="snow_map">Voltar às subidas</string>
+    <string name="snow_lives">Vidas: %1$d</string>
+    <string name="snow_out">Suas vidas acabaram!</string>
+    <string name="snow_left">Passos até o topo: %1$d</string>
+    <string name="snow_watch">Veja um anúncio e continue daqui</string>
+    <string name="snow_go_on">Continue daqui</string>
+    <string name="snow_restart">Começar de novo</string>
+    <string name="snow_ad_loading">Preparando o anúncio…</string>
+    <string name="snow_ad_failed">Não foi possível abrir o anúncio. Tente daqui a pouco ou comece de novo.</string>
+    <string name="snow_lives_free">Vidas ilimitadas</string>
+    <string name="snow_premium">Escada de neve: Vidas ilimitadas</string>
+    <string name="snow_ads_note">Quando suas vidas acabam em um jogo, você escolhe se quer ver um anúncio para continuar.</string>
 </resources>

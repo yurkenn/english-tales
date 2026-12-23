@@ -16,8 +16,7 @@
     <string name="snow_hint">İpucu</string>
     <string name="snow_flakes">%1$d kar tanesi</string>
     <string name="snow_no_flakes">Kar tanen kalmadı. Tırmanış bitirdikçe yenileri gelir.</string>
-    <string name="snow_try_again">Bu değil. İpucunu bir daha oku.</string>
-    <string name="snow_opened">Doğru cevap: %1$s</string>
+    <string name="snow_try_again">Bu değil, bir can gitti. İpucunu bir daha oku.</string>
     <string name="snow_summit">Zirveye ulaştın!</string>
     <string name="snow_points">%1$d puan</string>
     <string name="snow_flakes_won">+%1$d kar tanesi</string>
@@ -25,4 +24,15 @@
     <string name="snow_next">Sonraki tırmanış</string>
     <string name="snow_again">Tekrar tırman</string>
     <string name="snow_map">Tırmanışlara dön</string>
+    <string name="snow_lives">%1$d can</string>
+    <string name="snow_out">Canların bitti!</string>
+    <string name="snow_left">Zirveye kalan adım: %1$d</string>
+    <string name="snow_watch">Reklam izle, buradan devam et</string>
+    <string name="snow_go_on">Buradan devam et</string>
+    <string name="snow_restart">Baştan başla</string>
+    <string name="snow_ad_loading">Reklam hazırlanıyor…</string>
+    <string name="snow_ad_failed">Reklam şu an açılamadı. Biraz sonra yeniden dene ya da baştan başla.</string>
+    <string name="snow_lives_free">Sınırsız can</string>
+    <string name="snow_premium">Kar Merdiveni’nde sınırsız can</string>
+    <string name="snow_ads_note">Oyunda canın bitince, devam etmek için reklam izlemeyi sen seçersin.</string>
 </resources>
