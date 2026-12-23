@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="snow_badge">New game · Winter</string>
+    <string name="snow_title">Snow Ladder</string>
+    <string name="snow_subtitle">One letter makes the next word. Take Tali to the top!</string>
+    <string name="snow_pick">Choose a climb</string>
+    <string name="snow_stage">Climb %1$d</string>
+    <string name="snow_locked">Locked</string>
+    <string name="snow_change">Change one letter</string>
+    <string name="snow_add">Add one letter</string>
+    <string name="snow_drop">Take one letter out</string>
+    <string name="snow_tap_change">Tap the letter to change, then pick the new one.</string>
+    <string name="snow_tap_gap">Tap the letters to move the gap, then pick a letter.</string>
+    <string name="snow_tap_drop">Tap the letter to take out.</string>
+    <string name="snow_blank">empty box</string>
+    <string name="snow_hint">Hint</string>
+    <string name="snow_flakes">Snowflakes: %1$d</string>
+    <string name="snow_no_flakes">No snowflakes left. Finish climbs to earn more.</string>
+    <string name="snow_try_again">Not this one, a life is gone. Read the clue again.</string>
+    <string name="snow_summit">You reached the top!</string>
+    <string name="snow_points">%1$d points</string>
+    <string name="snow_flakes_won">Snowflakes won: %1$d</string>
+    <string name="snow_words">The words of this climb</string>
+    <string name="snow_next">Next climb</string>
+    <string name="snow_again">Climb again</string>
+    <string name="snow_map">Back to the climbs</string>
+    <string name="snow_lives">Lives: %1$d</string>
+    <string name="snow_out">No lives left!</string>
+    <string name="snow_left">Steps to the top: %1$d</string>
+    <string name="snow_watch">Watch an ad and go on from here</string>
+    <string name="snow_go_on">Go on from here</string>
+    <string name="snow_restart">Start over</string>
+    <string name="snow_ad_loading">Getting the ad ready…</string>
+    <string name="snow_ad_failed">The ad could not open. Try again in a moment or start over.</string>
+    <string name="snow_lives_free">Unlimited lives</string>
+    <string name="snow_premium">Unlimited lives in Snow Ladder</string>
+    <string name="snow_ads_note">When you run out of lives in a game, you choose whether to watch an ad to go on.</string>
+</resources>

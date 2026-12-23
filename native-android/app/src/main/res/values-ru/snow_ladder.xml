@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="snow_badge">Новая игра · Зима</string>
+    <string name="snow_title">Снежная лестница</string>
+    <string name="snow_subtitle">Одна буква — и готово новое слово. Приведи Tali на вершину!</string>
+    <string name="snow_pick">Выбери подъём</string>
+    <string name="snow_stage">Подъём %1$d</string>
+    <string name="snow_locked">Закрыто</string>
+    <string name="snow_change">Замени одну букву</string>
+    <string name="snow_add">Добавь одну букву</string>
+    <string name="snow_drop">Убери одну букву</string>
+    <string name="snow_tap_change">Нажми на букву, которую нужно заменить, и выбери новую.</string>
+    <string name="snow_tap_gap">Нажимай на буквы, чтобы сдвинуть пропуск, затем выбери букву.</string>
+    <string name="snow_tap_drop">Нажми на букву, которую нужно убрать.</string>
+    <string name="snow_blank">пустая клетка</string>
+    <string name="snow_hint">Подсказка</string>
+    <string name="snow_flakes">Снежинки: %1$d</string>
+    <string name="snow_no_flakes">Снежинки закончились. Проходи подъёмы, чтобы получить ещё.</string>
+    <string name="snow_try_again">Не то, минус одна жизнь. Прочитай подсказку ещё раз.</string>
+    <string name="snow_summit">Ты на вершине!</string>
+    <string name="snow_points">Очки: %1$d</string>
+    <string name="snow_flakes_won">Получено снежинок: %1$d</string>
+    <string name="snow_words">Слова этого подъёма</string>
+    <string name="snow_next">Следующий подъём</string>
+    <string name="snow_again">Подняться ещё раз</string>
+    <string name="snow_map">Назад к подъёмам</string>
+    <string name="snow_lives">Жизни: %1$d</string>
+    <string name="snow_out">Жизни закончились!</string>
+    <string name="snow_left">Шагов до вершины: %1$d</string>
+    <string name="snow_watch">Посмотреть рекламу и продолжить отсюда</string>
+    <string name="snow_go_on">Продолжить отсюда</string>
+    <string name="snow_restart">Начать сначала</string>
+    <string name="snow_ad_loading">Реклама загружается…</string>
+    <string name="snow_ad_failed">Не удалось открыть рекламу. Попробуй чуть позже или начни сначала.</string>
+    <string name="snow_lives_free">Бесконечные жизни</string>
+    <string name="snow_premium">Снежная лестница: Бесконечные жизни</string>
+    <string name="snow_ads_note">Если в игре кончатся жизни, можно по желанию посмотреть рекламу, чтобы продолжить.</string>
+</resources>

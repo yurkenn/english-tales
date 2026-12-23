@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="snow_badge">নতুন খেলা · শীত</string>
+    <string name="snow_title">তুষারের সিঁড়ি</string>
+    <string name="snow_subtitle">একটি অক্ষরেই পরের শব্দ। Tali-কে চূড়ায় পৌঁছে দাও!</string>
+    <string name="snow_pick">একটি আরোহণ বেছে নিন</string>
+    <string name="snow_stage">আরোহণ %1$d</string>
+    <string name="snow_locked">বন্ধ</string>
+    <string name="snow_change">একটি অক্ষর বদলান</string>
+    <string name="snow_add">একটি অক্ষর যোগ করুন</string>
+    <string name="snow_drop">একটি অক্ষর বাদ দিন</string>
+    <string name="snow_tap_change">যে অক্ষর বদলাবে সেটি ছুঁয়ে নতুন অক্ষর বেছে নিন।</string>
+    <string name="snow_tap_gap">অক্ষর ছুঁয়ে ফাঁকা ঘর সরান, তারপর অক্ষর বেছে নিন।</string>
+    <string name="snow_tap_drop">যে অক্ষর বাদ দিতে চান সেটি ছুঁন।</string>
+    <string name="snow_blank">ফাঁকা ঘর</string>
+    <string name="snow_hint">ইঙ্গিত</string>
+    <string name="snow_flakes">তুষারকণা: %1$d</string>
+    <string name="snow_no_flakes">তুষারকণা শেষ। আরও পেতে আরোহণ শেষ করুন।</string>
+    <string name="snow_try_again">এটি নয়, একটি জীবন গেল। ইঙ্গিতটি আবার পড়ুন।</string>
+    <string name="snow_summit">আপনি চূড়ায় পৌঁছে গেছেন!</string>
+    <string name="snow_points">%1$d পয়েন্ট</string>
+    <string name="snow_flakes_won">পাওয়া তুষারকণা: %1$d</string>
+    <string name="snow_words">এই আরোহণের শব্দ</string>
+    <string name="snow_next">পরের আরোহণ</string>
+    <string name="snow_again">আবার উঠুন</string>
+    <string name="snow_map">আরোহণের তালিকায় ফিরুন</string>
+    <string name="snow_lives">জীবন: %1$d</string>
+    <string name="snow_out">আপনার জীবন শেষ!</string>
+    <string name="snow_left">চূড়া পর্যন্ত বাকি ধাপ: %1$d</string>
+    <string name="snow_watch">বিজ্ঞাপন দেখে এখান থেকে এগিয়ে যান</string>
+    <string name="snow_go_on">এখান থেকে এগিয়ে যান</string>
+    <string name="snow_restart">শুরু থেকে খেলুন</string>
+    <string name="snow_ad_loading">বিজ্ঞাপন প্রস্তুত হচ্ছে…</string>
+    <string name="snow_ad_failed">বিজ্ঞাপন খোলা যায়নি। একটু পরে আবার চেষ্টা করুন বা শুরু থেকে খেলুন।</string>
+    <string name="snow_lives_free">সীমাহীন জীবন</string>
+    <string name="snow_premium">তুষারের সিঁড়ি: সীমাহীন জীবন</string>
+    <string name="snow_ads_note">খেলায় জীবন শেষ হলে, এগিয়ে যেতে বিজ্ঞাপন দেখবেন কি না তা আপনিই ঠিক করেন।</string>
+</resources>

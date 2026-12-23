@@ -12,7 +12,7 @@ import java.io.File
 import java.util.UUID
 
 class DeletedAccountCleanupTest {
-    private val files=listOf("deleted-account-cleanup","quest_chests","league_memory","game_records","avatar_choice",SceneResults.FILE)
+    private val files=listOf("deleted-account-cleanup","quest_chests","league_memory","game_records","avatar_choice",SceneResults.FILE,"pip_results",SnowResults.FILE)
 
     private fun isolated(test: (Context)->Unit) {
         val target=InstrumentationRegistry.getInstrumentation().targetContext

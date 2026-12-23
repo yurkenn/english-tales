@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="snow_badge">Juego nuevo · Invierno</string>
+    <string name="snow_title">Escalera de nieve</string>
+    <string name="snow_subtitle">Una letra forma la siguiente palabra. ¡Lleva a Tali a la cima!</string>
+    <string name="snow_pick">Elige una subida</string>
+    <string name="snow_stage">Subida %1$d</string>
+    <string name="snow_locked">Bloqueada</string>
+    <string name="snow_change">Cambia una letra</string>
+    <string name="snow_add">Agrega una letra</string>
+    <string name="snow_drop">Quita una letra</string>
+    <string name="snow_tap_change">Toca la letra que cambia y elige la nueva.</string>
+    <string name="snow_tap_gap">Toca las letras para mover el espacio y elige una letra.</string>
+    <string name="snow_tap_drop">Toca la letra que quieres quitar.</string>
+    <string name="snow_blank">casilla vacía</string>
+    <string name="snow_hint">Pista</string>
+    <string name="snow_flakes">Copos de nieve: %1$d</string>
+    <string name="snow_no_flakes">No te quedan copos. Termina subidas para ganar más.</string>
+    <string name="snow_try_again">Esa no es, perdiste una vida. Lee la pista otra vez.</string>
+    <string name="snow_summit">¡Llegaste a la cima!</string>
+    <string name="snow_points">%1$d puntos</string>
+    <string name="snow_flakes_won">Copos ganados: %1$d</string>
+    <string name="snow_words">Las palabras de esta subida</string>
+    <string name="snow_next">Siguiente subida</string>
+    <string name="snow_again">Subir otra vez</string>
+    <string name="snow_map">Volver a las subidas</string>
+    <string name="snow_lives">Vidas: %1$d</string>
+    <string name="snow_out">¡Te quedaste sin vidas!</string>
+    <string name="snow_left">Pasos hasta la cima: %1$d</string>
+    <string name="snow_watch">Mira un anuncio y sigue desde aquí</string>
+    <string name="snow_go_on">Sigue desde aquí</string>
+    <string name="snow_restart">Empezar de nuevo</string>
+    <string name="snow_ad_loading">Preparando el anuncio…</string>
+    <string name="snow_ad_failed">No se pudo abrir el anuncio. Prueba en un momento o empieza de nuevo.</string>
+    <string name="snow_lives_free">Vidas ilimitadas</string>
+    <string name="snow_premium">Escalera de nieve: Vidas ilimitadas</string>
+    <string name="snow_ads_note">Cuando te quedas sin vidas en un juego, tú decides si ves un anuncio para seguir.</string>
+</resources>

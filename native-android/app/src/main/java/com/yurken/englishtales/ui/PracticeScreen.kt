@@ -104,7 +104,7 @@ private fun PracticeSession(snapshot: LearningSnapshot,onLessonComplete: (Int,St
             onCompletedExit(expected,active) {if(active()) leave()}
         } else leave()
     }
-    BackHandler(enabled=mode.isNotEmpty()) { if(mode.startsWith("scene:") || mode=="pip") mode="" else exit() }
+    BackHandler(enabled=mode.isNotEmpty()) { if(mode.startsWith("scene:") || mode=="pip" || mode=="snow") mode="" else exit() }
     LaunchedEffect(mode) { onSessionActive(mode.isNotEmpty()) }
     DisposableEffect(Unit) { onDispose {onSessionActive(false)} }
     // A local story has no word reviews or practice draft. It shares the game's full-screen host.
@@ -115,6 +115,11 @@ private fun PracticeSession(snapshot: LearningSnapshot,onLessonComplete: (Int,St
     // Pip's mistake game keeps its own stars like the animated stories; it is not a word-review session.
     if(mode=="pip") {
         PipMistakeGame(snapshot.ownerId,padding) { mode="" }
+        return
+    }
+    // The Snow Ladder keeps its own stars and snowflakes too.
+    if(mode=="snow") {
+        SnowLadderGame(snapshot.ownerId,snapshot.level,padding) { mode="" }
         return
     }
     // Check the same draw that will be played. A partial pack cannot unlock an uncovered question.
@@ -213,10 +218,13 @@ private fun PracticeSession(snapshot: LearningSnapshot,onLessonComplete: (Int,St
         Column(Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState())) {
             GameStatsBar(snapshot)
             Spacer(Modifier.height(12.dp))
-            // Pip's game opens the animated row, so the word games below stay in sight on a small phone.
+            // The winter games open the animated row, so the word games below stay in sight on a small phone.
             SceneCards(snapshot.ownerId,{ id ->
                 if(startJob?.isActive!=true && launchId==null) mode="scene:$id"
             }) {
+                SnowLadderCard(snapshot.ownerId) {
+                    if(startJob?.isActive!=true && launchId==null) mode="snow"
+                }
                 PipGameCard(snapshot.ownerId) {
                     if(startJob?.isActive!=true && launchId==null) mode="pip"
                 }
