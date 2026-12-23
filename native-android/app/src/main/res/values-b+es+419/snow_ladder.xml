@@ -16,7 +16,7 @@
     <string name="snow_hint">Pista</string>
     <string name="snow_flakes">Copos de nieve: %1$d</string>
     <string name="snow_no_flakes">No te quedan copos. Termina subidas para ganar más.</string>
-    <string name="snow_try_again">Esa no es, perdiste una vida. Lee la pista otra vez.</string>
+    <string name="snow_try_again">Esa no es. Lee la pista otra vez.</string>
     <string name="snow_summit">¡Llegaste a la cima!</string>
     <string name="snow_points">%1$d puntos</string>
     <string name="snow_flakes_won">Copos ganados: %1$d</string>
@@ -35,4 +35,12 @@
     <string name="snow_lives_free">Vidas ilimitadas</string>
     <string name="snow_premium">Escalera de nieve: Vidas ilimitadas</string>
     <string name="snow_ads_note">Cuando te quedas sin vidas en un juego, tú decides si ves un anuncio para seguir.</string>
+    <string name="snow_wrong_letter">Lugar correcto, letra incorrecta.</string>
+    <string name="snow_wrong_place">Letra correcta, lugar incorrecto.</string>
+    <string name="snow_wrong_both">La letra y el lugar son incorrectos.</string>
+    <string name="snow_life_lost">Perdiste una vida.</string>
+    <string name="snow_from_camp">Empezar en el campamento · paso %1$d</string>
+    <string name="snow_camp">¡Llegaste al campamento! Si te quedas sin vidas, empiezas desde aquí.</string>
+    <string name="snow_new_record">¡Nuevo récord!</string>
+    <string name="snow_record">Tu récord: %1$d puntos</string>
 </resources>

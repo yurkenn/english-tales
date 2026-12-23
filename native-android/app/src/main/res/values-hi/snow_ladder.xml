@@ -16,7 +16,7 @@
     <string name="snow_hint">संकेत</string>
     <string name="snow_flakes">बर्फ़ के फाहे: %1$d</string>
     <string name="snow_no_flakes">बर्फ़ के फाहे ख़त्म हो गए। और पाने के लिए चढ़ाई पूरी करें।</string>
-    <string name="snow_try_again">यह नहीं है, एक जान गई। संकेत फिर से पढ़ें।</string>
+    <string name="snow_try_again">यह नहीं है। संकेत फिर से पढ़ें।</string>
     <string name="snow_summit">आप चोटी पर पहुँच गए!</string>
     <string name="snow_points">%1$d अंक</string>
     <string name="snow_flakes_won">मिले हुए फाहे: %1$d</string>
@@ -35,4 +35,12 @@
     <string name="snow_lives_free">असीमित जानें</string>
     <string name="snow_premium">बर्फ़ की सीढ़ी: असीमित जानें</string>
     <string name="snow_ads_note">खेल में जानें ख़त्म होने पर, आगे बढ़ने के लिए विज्ञापन देखना आपकी मर्ज़ी है।</string>
+    <string name="snow_wrong_letter">जगह सही, अक्षर ग़लत।</string>
+    <string name="snow_wrong_place">अक्षर सही, जगह ग़लत।</string>
+    <string name="snow_wrong_both">अक्षर और जगह दोनों ग़लत।</string>
+    <string name="snow_life_lost">एक जान गई।</string>
+    <string name="snow_from_camp">कैंप से शुरू करें · कदम %1$d</string>
+    <string name="snow_camp">आप कैंप पहुँच गए! जानें ख़त्म हुईं तो यहीं से शुरू करेंगे।</string>
+    <string name="snow_new_record">नया रिकॉर्ड!</string>
+    <string name="snow_record">आपका रिकॉर्ड: %1$d अंक</string>
 </resources>

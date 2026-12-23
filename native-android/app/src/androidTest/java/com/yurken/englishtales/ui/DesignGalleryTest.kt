@@ -129,7 +129,7 @@ class DesignGalleryTest {
         val run = SnowRun(ladders.stages.getValue(level).last(), step = step, score = step * 125, lives = lives)
         val results = SnowResults(context, "gallery")
         shot(name, height = height) {
-            if (run.finished) SnowSummit(run, 4, ladders, PaddingValues(), {}, {}, {})
+            if (run.finished) SnowSummit(run, 4, 900, ladders, PaddingValues(), {}, {}, {})
             else SnowClimb(run, level, 11, ladders, results, PaddingValues(), {}, {}, {})
         }
     }
@@ -138,7 +138,8 @@ class DesignGalleryTest {
     @Test fun g62_snowMiddle() = snow("62-snow-middle", 3)
     @Test fun g63_snowFree() = snow("63-snow-b2", 4, SnowLevel.B2)
     @Test fun g64_snowSummit() = snow("64-snow-summit", 10, height = 1100)
-    @Test fun g65_snowOut() = snow("65-snow-out", 6, lives = 0)
+    @Test fun g65_snowOut() = snow("65-snow-out", 7, lives = 0)
+    @Test fun g66_snowCamp() = snow("66-snow-camp", 5, SnowLevel.B1)
 
     private fun board(number: String, id: String, state: String, vararg answer: String) {
         val game = context.assets.boardRound(id)

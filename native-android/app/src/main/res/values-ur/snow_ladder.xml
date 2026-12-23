@@ -16,7 +16,7 @@
     <string name="snow_hint">اشارہ</string>
     <string name="snow_flakes">برف کے گالے: %1$d</string>
     <string name="snow_no_flakes">برف کے گالے ختم ہو گئے۔ مزید پانے کے لیے چڑھائی مکمل کریں۔</string>
-    <string name="snow_try_again">یہ نہیں ہے، ایک جان گئی۔ اشارہ دوبارہ پڑھیں۔</string>
+    <string name="snow_try_again">یہ نہیں ہے۔ اشارہ دوبارہ پڑھیں۔</string>
     <string name="snow_summit">آپ چوٹی پر پہنچ گئے!</string>
     <string name="snow_points">%1$d پوائنٹس</string>
     <string name="snow_flakes_won">ملنے والے گالے: %1$d</string>
@@ -35,4 +35,12 @@
     <string name="snow_lives_free">لامحدود جانیں</string>
     <string name="snow_premium">برف کی سیڑھی: لامحدود جانیں</string>
     <string name="snow_ads_note">کھیل میں جانیں ختم ہونے پر، آگے بڑھنے کے لیے اشتہار دیکھنا آپ کی مرضی ہے۔</string>
+    <string name="snow_wrong_letter">جگہ درست، حرف غلط۔</string>
+    <string name="snow_wrong_place">حرف درست، جگہ غلط۔</string>
+    <string name="snow_wrong_both">حرف اور جگہ دونوں غلط۔</string>
+    <string name="snow_life_lost">ایک جان گئی۔</string>
+    <string name="snow_from_camp">کیمپ سے شروع کریں · قدم %1$d</string>
+    <string name="snow_camp">آپ کیمپ پہنچ گئے! جانیں ختم ہوئیں تو یہیں سے شروع کریں گے۔</string>
+    <string name="snow_new_record">نیا ریکارڈ!</string>
+    <string name="snow_record">آپ کا ریکارڈ: %1$d پوائنٹس</string>
 </resources>

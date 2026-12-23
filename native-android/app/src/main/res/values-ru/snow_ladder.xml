@@ -16,7 +16,7 @@
     <string name="snow_hint">Подсказка</string>
     <string name="snow_flakes">Снежинки: %1$d</string>
     <string name="snow_no_flakes">Снежинки закончились. Проходи подъёмы, чтобы получить ещё.</string>
-    <string name="snow_try_again">Не то, минус одна жизнь. Прочитай подсказку ещё раз.</string>
+    <string name="snow_try_again">Не то. Прочитай подсказку ещё раз.</string>
     <string name="snow_summit">Ты на вершине!</string>
     <string name="snow_points">Очки: %1$d</string>
     <string name="snow_flakes_won">Получено снежинок: %1$d</string>
@@ -35,4 +35,12 @@
     <string name="snow_lives_free">Бесконечные жизни</string>
     <string name="snow_premium">Снежная лестница: Бесконечные жизни</string>
     <string name="snow_ads_note">Если в игре кончатся жизни, можно по желанию посмотреть рекламу, чтобы продолжить.</string>
+    <string name="snow_wrong_letter">Место верное, буква нет.</string>
+    <string name="snow_wrong_place">Буква верная, место нет.</string>
+    <string name="snow_wrong_both">И буква, и место неверные.</string>
+    <string name="snow_life_lost">Минус одна жизнь.</string>
+    <string name="snow_from_camp">Начать с лагеря · шаг %1$d</string>
+    <string name="snow_camp">Ты в лагере! Если жизни закончатся, начнёшь отсюда.</string>
+    <string name="snow_new_record">Новый рекорд!</string>
+    <string name="snow_record">Твой рекорд: %1$d</string>
 </resources>

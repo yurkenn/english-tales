@@ -59,8 +59,10 @@ class SnowLadderGameTest {
         val results = SnowResults(context, owner)
         assertEquals(3, results.stars(level, 0))
         assertTrue(results.open(level, 1))
-        // One flake for the climb and one for each new star.
-        assertEquals(SnowResults.START_FLAKES + 4, results.flakes)
+        // One flake for the climb, one for each new star and one from each present on the way.
+        val climbs = words.size - 1
+        assertEquals(SnowResults.START_FLAKES + 4 + (1..climbs).count { SnowRun.hasGift(it, climbs) }, results.flakes)
+        assertTrue(results.record(level, 0) >= climbs * SnowRun.CLIMB)
     }
 
     @Test fun aGuidedClimbReachesTheTop() = play(SnowLevel.A1)
@@ -130,11 +132,34 @@ class SnowLadderGameTest {
         lives(R.string.snow_lives, 3)
     }
 
+    @Test fun aWrongPlaceIsNamedAndSwitchedOff() {
+        open(SnowLevel.B1)
+        val words = ladders.stages.getValue(SnowLevel.B1).first()
+        val step = SnowStep(words[0], words[1])
+        assertEquals("the first B1 step changes a letter", SnowMove.Change, step.move)
+        val place = step.from.indices.first { it != step.at }
+        compose.onNodeWithTag("snow_tile_$place").performScrollTo().performClick()
+        compose.onNodeWithTag("snow_letter_${step.letter}").performScrollTo().performClick()
+        compose.mainClock.advanceTimeBy(1_500)
+        compose.waitForIdle()
+        compose.onNodeWithText(context.getString(R.string.snow_wrong_place), substring = true).assertExists()
+        climb(SnowLevel.B1, step)
+        lives(R.string.snow_lives, 2)
+    }
+
+    @Test fun aPresentGivesItsSnowflakeOnce() {
+        val results = SnowResults(context, owner)
+        assertTrue(results.openGift(SnowLevel.A1, 0, 3))
+        assertTrue(!results.openGift(SnowLevel.A1, 0, 3))
+        assertEquals(SnowResults.START_FLAKES + 1, results.flakes)
+    }
+
     @Test fun premiumNeverRunsOutOfLives() {
         open(SnowLevel.A1, premium = true)
         missThreeTimes()
         lives(R.string.snow_lives_free)
         compose.onNodeWithTag("snow_out").assertDoesNotExist()
         compose.onNodeWithTag("snow_clue").assertExists()
+        compose.onNodeWithText(context.getString(R.string.snow_life_lost), substring = true).assertDoesNotExist()
     }
 }

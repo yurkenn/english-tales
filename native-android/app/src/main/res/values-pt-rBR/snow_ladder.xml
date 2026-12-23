@@ -16,7 +16,7 @@
     <string name="snow_hint">Dica</string>
     <string name="snow_flakes">Flocos de neve: %1$d</string>
     <string name="snow_no_flakes">Seus flocos acabaram. Termine subidas para ganhar mais.</string>
-    <string name="snow_try_again">Não é essa, você perdeu uma vida. Leia a dica de novo.</string>
+    <string name="snow_try_again">Não é essa. Leia a dica de novo.</string>
     <string name="snow_summit">Você chegou ao topo!</string>
     <string name="snow_points">%1$d pontos</string>
     <string name="snow_flakes_won">Flocos ganhos: %1$d</string>
@@ -35,4 +35,12 @@
     <string name="snow_lives_free">Vidas ilimitadas</string>
     <string name="snow_premium">Escada de neve: Vidas ilimitadas</string>
     <string name="snow_ads_note">Quando suas vidas acabam em um jogo, você escolhe se quer ver um anúncio para continuar.</string>
+    <string name="snow_wrong_letter">Lugar certo, letra errada.</string>
+    <string name="snow_wrong_place">Letra certa, lugar errado.</string>
+    <string name="snow_wrong_both">A letra e o lugar estão errados.</string>
+    <string name="snow_life_lost">Você perdeu uma vida.</string>
+    <string name="snow_from_camp">Começar do acampamento · passo %1$d</string>
+    <string name="snow_camp">Você chegou ao acampamento! Se suas vidas acabarem, você começa daqui.</string>
+    <string name="snow_new_record">Novo recorde!</string>
+    <string name="snow_record">Seu recorde: %1$d pontos</string>
 </resources>

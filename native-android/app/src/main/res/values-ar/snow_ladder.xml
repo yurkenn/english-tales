@@ -16,7 +16,7 @@
     <string name="snow_hint">تلميح</string>
     <string name="snow_flakes">رقاقات الثلج: %1$d</string>
     <string name="snow_no_flakes">لم يبقَ لديك رقاقات ثلج. أكمل الصعود لتكسب المزيد.</string>
-    <string name="snow_try_again">ليس هذا، فقدت محاولة. اقرأ التلميح مرة أخرى.</string>
+    <string name="snow_try_again">ليس هذا. اقرأ التلميح مرة أخرى.</string>
     <string name="snow_summit">وصلت إلى القمة!</string>
     <string name="snow_points">النقاط: %1$d</string>
     <string name="snow_flakes_won">رقاقات ثلج مكتسبة: %1$d</string>
@@ -35,4 +35,12 @@
     <string name="snow_lives_free">محاولات بلا حدود</string>
     <string name="snow_premium">سلّم الثلج: محاولات بلا حدود</string>
     <string name="snow_ads_note">عندما تنتهي محاولاتك في اللعبة، أنت من يختار مشاهدة إعلان للمتابعة.</string>
+    <string name="snow_wrong_letter">المكان صحيح والحرف خطأ.</string>
+    <string name="snow_wrong_place">الحرف صحيح والمكان خطأ.</string>
+    <string name="snow_wrong_both">الحرف والمكان كلاهما خطأ.</string>
+    <string name="snow_life_lost">فقدت محاولة.</string>
+    <string name="snow_from_camp">ابدأ من المخيم · الخطوة %1$d</string>
+    <string name="snow_camp">وصلت إلى المخيم! إذا انتهت محاولاتك فستبدأ من هنا.</string>
+    <string name="snow_new_record">رقم قياسي جديد!</string>
+    <string name="snow_record">رقمك القياسي: %1$d نقطة</string>
 </resources>
