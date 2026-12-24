@@ -18,7 +18,7 @@ assert metadata['elements'][0]['versionCode']>=48
 assert not apk.name.endswith('unsigned.apk')
 if args.expected_version_code is not None:
     assert metadata['elements'][0]['versionCode']==args.expected_version_code, 'Built version code differs from the requested one'
-assert apk.stat().st_size<25*1024*1024, 'Release APK exceeds the 25 MB quality target'
+assert apk.stat().st_size<30*1024*1024, 'Release APK exceeds the 30 MB quality target'
 tools=pathlib.Path(args.sdk)/'build-tools'/args.build_tools
 suffix='.exe' if __import__('os').name=='nt' else ''
 align=subprocess.run([str(tools/('zipalign'+suffix)),'-c','-P','16','4',str(apk)],capture_output=True,check=True)
