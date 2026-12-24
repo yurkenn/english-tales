@@ -51,4 +51,13 @@
     <string name="p_benefit_offline">ডাউনলোড করা গল্প ইন্টারনেট ছাড়াই খোলে</string>
     <string name="p_free_title">বিনামূল্যে পড়া চালিয়ে যান</string>
     <string name="p_first_story">আপনি প্রথম গল্পটি শেষ করেছেন! Premium-এ যত খুশি নতুন গল্প খুলতে পারবেন।</string>
+    <string name="p_monthly_title">মাসিক</string>
+    <string name="p_yearly_title">বার্ষিক</string>
+    <string name="p_best">সেরা মূল্য · %1$s সাশ্রয়</string>
+    <string name="p_trial_short">%1$d দিন বিনামূল্যে</string>
+    <string name="p_cancel">যেকোনো সময় বাতিল করুন</string>
+    <string name="p_tl_today">আজ</string>
+    <string name="p_tl_today_body">Premium সঙ্গে সঙ্গে চালু হয়, আজ কোনো পেমেন্ট নেই।</string>
+    <string name="p_tl_remind">রিমাইন্ডার</string>
+    <string name="p_tl_charge">প্রথম পেমেন্ট</string>
 </resources>

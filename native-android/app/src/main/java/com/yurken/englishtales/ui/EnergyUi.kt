@@ -229,12 +229,20 @@ internal fun localDate(time: Long): String = DateFormat.getDateTimeInstance(
     DateFormat.MEDIUM, DateFormat.SHORT, AppLanguage.locale(LocalContext.current)).format(Date(time))
 
 @Composable
-private fun Link(id: Int, url: String) {
+private fun Link(id: Int, url: String, modifier: Modifier = Modifier) {
     val links = LocalUriHandler.current
     var failed by remember { mutableStateOf(false) }
-    TextButton({ failed = runCatching { links.openUri(url) }.isFailure },
-        Modifier.fillMaxWidth().heightIn(min=48.dp)) { Text(stringResource(id)) }
-    if (failed) Text(stringResource(R.string.energy_unavailable))
+    Column(modifier, horizontalAlignment=Alignment.CenterHorizontally) {
+        FooterLink(id) { failed = runCatching { links.openUri(url) }.isFailure }
+        if (failed) Text(stringResource(R.string.energy_unavailable))
+    }
+}
+
+@Composable
+private fun FooterLink(id: Int, modifier: Modifier = Modifier, enabled: Boolean = true, onClick: ()->Unit) {
+    TextButton(onClick, modifier.heightIn(min=48.dp), enabled=enabled) {
+        Text(stringResource(id), style=MaterialTheme.typography.labelLarge, textAlign=TextAlign.Center)
+    }
 }
 
 internal const val MANAGE_SUBSCRIPTION = "https://play.google.com/store/account/subscriptions?package=com.yurken.englishtales"
@@ -242,7 +250,7 @@ internal const val MANAGE_SUBSCRIPTION = "https://play.google.com/store/account/
 @Composable
 internal fun ManageLink(issue: Boolean) {
     if (issue) Text(stringResource(R.string.p_issue), Modifier.testTag("payment_issue"))
-    Link(R.string.energy_manage, MANAGE_SUBSCRIPTION)
+    Link(R.string.energy_manage, MANAGE_SUBSCRIPTION, Modifier.fillMaxWidth())
 }
 
 @Composable
@@ -256,6 +264,7 @@ internal fun PremiumDetails(ui: MonetizationUi) {
     ManageLink(ui.status.issue)
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun EnergyScreenContent(ui: MonetizationUi, guest: Boolean, restoreAvailable: Boolean,
     actions: EnergyScreenActions, preferred: Plan? = null, hasStory: Boolean = false, adAvailable: Boolean = false) {
@@ -301,15 +310,16 @@ internal fun EnergyScreenContent(ui: MonetizationUi, guest: Boolean, restoreAvai
                 ChunkyButton(stringResource(if (hasStory || purchased?.story != null) R.string.hikayeyi_oku else R.string.okumaya_devam_et),
                     actions.onRead, Modifier.fillMaxWidth().testTag("continue_story"), TaleBlue, TaleOnBlue)
             PremiumDetails(ui)
-            if (restoreAvailable && ui.ready && !ui.purchasePending) {
-                if (guest) Text(stringResource(R.string.p_login_restore))
-                EnergyButton(R.string.energy_restore, "restore", actions.onRestore, !ui.busy)
+            val restore = restoreAvailable && ui.ready && !ui.purchasePending
+            if (restore && guest) Text(stringResource(R.string.p_login_restore), Modifier.fillMaxWidth(), color=TaleMuted,
+                style=MaterialTheme.typography.bodySmall, textAlign=TextAlign.Center)
+            // Small footer links, as store paywalls do; each stays a 48 dp touch target.
+            FlowRow(Modifier.fillMaxWidth(), horizontalArrangement=Arrangement.Center) {
+                if (restore) FooterLink(R.string.energy_restore, Modifier.testTag("restore"), !ui.busy, actions.onRestore)
+                FooterLink(R.string.energy_refresh, enabled=!ui.busy && !ui.loading, onClick=actions.onRefresh)
+                Link(R.string.energy_terms, "https://englishtales-app.web.app/subscription-terms.html")
+                Link(R.string.energy_privacy, "https://englishtales-app.web.app/privacy")
             }
-            TextButton(actions.onRefresh, Modifier.fillMaxWidth().heightIn(min=48.dp), enabled=!ui.busy && !ui.loading) {
-                Text(stringResource(R.string.energy_refresh))
-            }
-            Link(R.string.energy_terms, "https://englishtales-app.web.app/subscription-terms.html")
-            Link(R.string.energy_privacy, "https://englishtales-app.web.app/privacy")
         }
     }
     if (celebrate) ConfettiBurst(Modifier.matchParentSize(), purchased, 110)

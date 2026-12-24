@@ -51,4 +51,13 @@
     <string name="p_benefit_offline">Cerita yang diunduh bisa dibuka tanpa internet</string>
     <string name="p_free_title">Tetap bisa membaca gratis</string>
     <string name="p_first_story">Cerita pertamamu selesai! Dengan Premium, kamu bisa membuka cerita baru sebanyak yang kamu mau.</string>
+    <string name="p_monthly_title">Bulanan</string>
+    <string name="p_yearly_title">Tahunan</string>
+    <string name="p_best">Paling hemat · hemat %1$s</string>
+    <string name="p_trial_short">Gratis %1$d hari</string>
+    <string name="p_cancel">Batalkan kapan saja</string>
+    <string name="p_tl_today">Hari ini</string>
+    <string name="p_tl_today_body">Premium langsung terbuka, tidak ada pembayaran hari ini.</string>
+    <string name="p_tl_remind">Pengingat</string>
+    <string name="p_tl_charge">Pembayaran pertama</string>
 </resources>

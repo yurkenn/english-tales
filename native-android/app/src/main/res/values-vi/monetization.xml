@@ -51,4 +51,13 @@
     <string name="p_benefit_offline">Mở truyện đã tải xuống khi không có mạng</string>
     <string name="p_free_title">Vẫn có thể đọc miễn phí</string>
     <string name="p_first_story">Bạn đã đọc xong truyện đầu tiên! Với Premium, bạn có thể mở bao nhiêu truyện mới tùy thích.</string>
+    <string name="p_monthly_title">Hằng tháng</string>
+    <string name="p_yearly_title">Hằng năm</string>
+    <string name="p_best">Tiết kiệm nhất · giảm %1$s</string>
+    <string name="p_trial_short">Miễn phí %1$d ngày</string>
+    <string name="p_cancel">Hủy bất cứ lúc nào</string>
+    <string name="p_tl_today">Hôm nay</string>
+    <string name="p_tl_today_body">Premium mở ngay, hôm nay chưa phải trả tiền.</string>
+    <string name="p_tl_remind">Nhắc nhở</string>
+    <string name="p_tl_charge">Thanh toán đầu tiên</string>
 </resources>
