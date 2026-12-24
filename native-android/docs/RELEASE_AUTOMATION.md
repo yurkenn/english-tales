@@ -11,7 +11,7 @@
 3. `-PreleaseVersionCode` / `-PreleaseVersionName` ile `assembleRelease` ve `bundleRelease` derlemelerini çalıştırır. Release derlemesi R8 mapping dosyasını Crashlytics'e de yükler.
 4. `verify_release.py --expected-version-code` şunları denetler:
    - istenen sürüm kodu,
-   - APK < 25 MB,
+   - APK < 30 MB,
    - üretim servis adresi, test adresinin pakette bulunmaması,
    - Play yükleme sertifikası, APK/AAB imzası,
    - 16 KB hizalama, baseline profile ve AD_ID izni.

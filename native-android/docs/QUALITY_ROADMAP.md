@@ -33,7 +33,7 @@
 | Kararlılık | ANR oranı | < %0,47 (Play eşiği), hedef < %0,2 | Ölçülmüyor | Play vitals |
 | Performans | Soğuk açılış (orta sınıf cihaz, medyan) | < 1,5 sn | Katalog arka planda (#20); cihaz bazlı Macrobenchmark ölçümü bekliyor | Macrobenchmark |
 | Performans | Okuyucu sayfa geçişi takılma | < %5 yavaş kare | Ölçülmüyor | Macrobenchmark `FrameTimingMetric` |
-| Boyut | İndirme boyutu (release APK) | < 25 MB (13 Aralık 2026'da 15 MB'tan yükseltildi: kayıtlı sesler uygulamanın içinde) | 49: APK 9.323.769 bayt (~8,89 MiB); AAB 13.391.538 bayt; Play yeni kurulum önizlemesi 8,13 MB | `verify_release.py` |
+| Boyut | İndirme boyutu (release APK) | < 30 MB (13 Aralık 2026'da 15 MB'tan 25 MB'a: kayıtlı sesler; 24 Aralık 2026'da 30 MB'a: Tali ve Pip videoları ve yeni sahneler uygulamanın içinde, 60'ın APK'sı 27,5 MB) | 49: APK 9.323.769 bayt (~8,89 MiB); AAB 13.391.538 bayt; Play yeni kurulum önizlemesi 8,13 MB | `verify_release.py` |
 | Doğruluk | PR başına otomatik test | Birim + backend + cihaz testleri CI'da | 49 kaynak master CI: repository/backend/Android/android-device başarılı; yerel 94 release JVM + 144 backend testi geçti | GitHub Actions |
 | Erişilebilirlik | Ana yolculuk TalkBack ile | Tamamlanabilir; etiketsiz etkileşim 0 | On ana ekranda etiketsiz/rolsüz eylem 0 (`AccessibilityAuditTest`); 16 Ekim kullanıcı TalkBack testi mağazadaki 48 / 2.0.0 için sorunsuz; yeni Q3 paketi denenmeli | Kabul testi + lint |
 | Erişilebilirlik | Büyük yazı | fontScale 2.0'da kırpılma yok | 320×640 dp, fontScale 2.0'da on ana ekranda kesilen veya bölünen metin 0 (`LargeTextLayoutTest`) | Compose UI testleri |
