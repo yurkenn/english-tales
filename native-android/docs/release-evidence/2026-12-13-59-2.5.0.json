@@ -1,0 +1,52 @@
+{
+  "versionCode": 59,
+  "versionName": "2.5.0",
+  "baselineProfilePackagingVerified": true,
+  "baselineProfiles": {
+    "baseline-prof.txt": {
+      "rules": 20988,
+      "applicationRules": 1122
+    },
+    "startup-prof.txt": {
+      "rules": 17787,
+      "applicationRules": 855
+    },
+    "apk": {
+      "baseline.prof": {
+        "bytes": 13051,
+        "sha256": "9c06323fafedf398f09b4ac668934ffbb45c2a501c9cc59a1e4dcf08108d8e9b"
+      },
+      "baseline.profm": {
+        "bytes": 917,
+        "sha256": "adeb45b88c4f05e7c4dde44184d35d3f1eca2878ff8fbd79e7a2e1b1078db176"
+      }
+    },
+    "aab": {
+      "baseline.prof": {
+        "bytes": 13051,
+        "sha256": "9c06323fafedf398f09b4ac668934ffbb45c2a501c9cc59a1e4dcf08108d8e9b"
+      },
+      "baseline.profm": {
+        "bytes": 917,
+        "sha256": "adeb45b88c4f05e7c4dde44184d35d3f1eca2878ff8fbd79e7a2e1b1078db176"
+      }
+    }
+  },
+  "productionServiceVerified": true,
+  "apkSignerMatchesPlay": true,
+  "aabSignatureVerified": true,
+  "apkZipAlignment16KB": true,
+  "adIdPermission": true,
+  "nativeDebugSymbols": [],
+  "elf64Libraries": [
+    "lib/arm64-v8a/libandroidx.graphics.path.so",
+    "lib/x86_64/libandroidx.graphics.path.so"
+  ],
+  "elf64AlignmentPassed": true,
+  "alignmentErrors": [],
+  "apkBytes": 22965937,
+  "aabBytes": 30068100,
+  "apkSHA256": "03e83e39358567dcae570228ba7520ba85316462e69beff6cf71ebd79861f5cb",
+  "aabSHA256": "6625a7158aa3d2b8fedc485d63cb3d675a9f2f671ab12354e3918d13e300614a",
+  "limitation": "Static package inspection only; Play-generated split APKs and real 16KB devices still need testing."
+}
