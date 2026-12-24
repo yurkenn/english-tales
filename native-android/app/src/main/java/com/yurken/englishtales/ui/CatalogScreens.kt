@@ -562,7 +562,7 @@ fun SavedWordsScreen(snapshot: LearningSnapshot, onBack: () -> Unit, onRemoveWor
                 Text(stringResource(R.string.kelime, words.size),fontFamily=TaleDisplay,fontSize=20.sp,fontWeight=FontWeight.ExtraBold,modifier=Modifier.padding(horizontal=14.dp,vertical=6.dp))
             }
             item { MemoryCard(true, Modifier, onTrail) }
-            item { LevelWordsCard(snapshot, onLevels) }
+            if(words.isNotEmpty()) item("levels") { LevelWordsCard(snapshot, onLevels) }
             items(words,key={it.id}) { word ->
                 ChunkyBox(TaleSurface,Modifier.fillMaxWidth().animateItem(),RoundedCornerShape(18.dp),depth=4.dp,border=TaleLine) {
                 Row(Modifier.fillMaxWidth().padding(start=10.dp,end=8.dp,top=10.dp,bottom=10.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(12.dp)) {
@@ -588,6 +588,8 @@ fun SavedWordsScreen(snapshot: LearningSnapshot, onBack: () -> Unit, onRemoveWor
                 if(snapshot.savedWordIds.isEmpty() && onBrowse!=null) TaleEmptyState(stringResource(R.string.empty_words_hint),actionLabel=stringResource(R.string.empty_browse_stories),onAction=onBrowse)
                 else TaleEmptyState(stringResource(R.string.bu_asamada_henuz_kelime_yok))
             }
+            // Below the empty state, so its button stays in view on a small phone.
+            if(words.isEmpty()) item("levels") { LevelWordsCard(snapshot, onLevels) }
         }
         if(onReview!=null && snapshot.dueWordIds.isNotEmpty()) {
             val batch=snapshot.dueWordIds.take(5)
