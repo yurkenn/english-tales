@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="level_words">سطح کے مطابق الفاظ</string>
+    <string name="level_words_benefit">A1 سے B2 تک %1$s ضروری الفاظ، موضوعات کے چھوٹے سیٹوں میں۔</string>
+    <string name="level_words_progress">سیکھے یا محفوظ کیے ہوئے: %1$s / %2$s</string>
+    <string name="level_words_add_all">سب کو میرے الفاظ میں شامل کریں</string>
+    <string name="level_words_practice">اس سیٹ کے %1$d الفاظ کی مشق کریں</string>
+    <string name="level_words_add">%1$s شامل کریں</string>
+    <string name="level_words_added">%1$s آپ کے الفاظ میں ہے</string>
+    <string name="word_theme_people">لوگ اور خاندان</string>
+    <string name="word_theme_home">گھر اور چیزیں</string>
+    <string name="word_theme_food">کھانا پینا</string>
+    <string name="word_theme_clothes">کپڑے</string>
+    <string name="word_theme_body">جسم اور صحت</string>
+    <string name="word_theme_school">اسکول اور زبان</string>
+    <string name="word_theme_work">پیشے اور کام</string>
+    <string name="word_theme_town">شہر اور خریداری</string>
+    <string name="word_theme_travel">سفر</string>
+    <string name="word_theme_nature">فطرت اور جانور</string>
+    <string name="word_theme_leisure">تفریح اور فرصت</string>
+    <string name="word_theme_actions">افعال</string>
+    <string name="word_theme_describing">صفات</string>
+    <string name="word_theme_things">مزید اسم</string>
+    <string name="word_theme_small">چھوٹے مگر مفید الفاظ</string>
+</resources>

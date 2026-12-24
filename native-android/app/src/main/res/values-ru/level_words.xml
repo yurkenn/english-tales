@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="level_words">Слова по уровням</string>
+    <string name="level_words_benefit">%1$s основных слов от A1 до B2 в небольших наборах по темам.</string>
+    <string name="level_words_progress">Выучено или сохранено: %1$s / %2$s</string>
+    <string name="level_words_add_all">Добавить все в мои слова</string>
+    <string name="level_words_practice">Повторить слова из набора: %1$d</string>
+    <string name="level_words_add">Добавить %1$s</string>
+    <string name="level_words_added">%1$s уже в ваших словах</string>
+    <string name="word_theme_people">Люди и семья</string>
+    <string name="word_theme_home">Дом и предметы</string>
+    <string name="word_theme_food">Еда и напитки</string>
+    <string name="word_theme_clothes">Одежда</string>
+    <string name="word_theme_body">Тело и здоровье</string>
+    <string name="word_theme_school">Школа и язык</string>
+    <string name="word_theme_work">Профессии и работа</string>
+    <string name="word_theme_town">Город и покупки</string>
+    <string name="word_theme_travel">Путешествия</string>
+    <string name="word_theme_nature">Природа и животные</string>
+    <string name="word_theme_leisure">Развлечения и отдых</string>
+    <string name="word_theme_actions">Действия</string>
+    <string name="word_theme_describing">Прилагательные</string>
+    <string name="word_theme_things">Другие существительные</string>
+    <string name="word_theme_small">Короткие полезные слова</string>
+</resources>

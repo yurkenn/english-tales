@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="level_words">كلمات حسب المستوى</string>
+    <string name="level_words_benefit">%1$s كلمة أساسية من A1 إلى B2 في مجموعات صغيرة حسب الموضوع.</string>
+    <string name="level_words_progress">تعلّمتها أو حفظتها: %1$s / %2$s</string>
+    <string name="level_words_add_all">أضف الكل إلى كلماتي</string>
+    <string name="level_words_practice">تدرّب على كلمات من هذه المجموعة: %1$d</string>
+    <string name="level_words_add">أضف %1$s</string>
+    <string name="level_words_added">%1$s موجودة في كلماتك</string>
+    <string name="word_theme_people">الناس والعائلة</string>
+    <string name="word_theme_home">المنزل والأشياء</string>
+    <string name="word_theme_food">الطعام والشراب</string>
+    <string name="word_theme_clothes">الملابس</string>
+    <string name="word_theme_body">الجسم والصحة</string>
+    <string name="word_theme_school">المدرسة واللغة</string>
+    <string name="word_theme_work">المهن والعمل</string>
+    <string name="word_theme_town">المدينة والتسوق</string>
+    <string name="word_theme_travel">السفر</string>
+    <string name="word_theme_nature">الطبيعة والحيوانات</string>
+    <string name="word_theme_leisure">المرح ووقت الفراغ</string>
+    <string name="word_theme_actions">الأفعال</string>
+    <string name="word_theme_describing">الصفات</string>
+    <string name="word_theme_things">أسماء أخرى</string>
+    <string name="word_theme_small">كلمات صغيرة ومفيدة</string>
+</resources>

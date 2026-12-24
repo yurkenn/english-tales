@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="level_words">स्तर के अनुसार शब्द</string>
+    <string name="level_words_benefit">A1 से B2 तक %1$s ज़रूरी शब्द, विषयों के छोटे सेट में।</string>
+    <string name="level_words_progress">सीखे या सहेजे हुए: %1$s / %2$s</string>
+    <string name="level_words_add_all">सभी को मेरे शब्दों में जोड़ें</string>
+    <string name="level_words_practice">इस सेट के %1$d शब्दों का अभ्यास करें</string>
+    <string name="level_words_add">%1$s जोड़ें</string>
+    <string name="level_words_added">%1$s आपके शब्दों में है</string>
+    <string name="word_theme_people">लोग और परिवार</string>
+    <string name="word_theme_home">घर और चीज़ें</string>
+    <string name="word_theme_food">खाना और पीना</string>
+    <string name="word_theme_clothes">कपड़े</string>
+    <string name="word_theme_body">शरीर और स्वास्थ्य</string>
+    <string name="word_theme_school">स्कूल और भाषा</string>
+    <string name="word_theme_work">पेशे और काम</string>
+    <string name="word_theme_town">शहर और ख़रीदारी</string>
+    <string name="word_theme_travel">यात्रा</string>
+    <string name="word_theme_nature">प्रकृति और जानवर</string>
+    <string name="word_theme_leisure">मनोरंजन और फ़ुरसत</string>
+    <string name="word_theme_actions">क्रियाएँ</string>
+    <string name="word_theme_describing">विशेषण</string>
+    <string name="word_theme_things">और संज्ञाएँ</string>
+    <string name="word_theme_small">छोटे पर उपयोगी शब्द</string>
+</resources>

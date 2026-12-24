@@ -351,7 +351,8 @@ private fun TalesAccountApp(viewModel: LearningViewModel, returnRoute: MutableSt
                         })
                 }
             }
-            composable("words") { SavedWordsScreen(snapshot,onBack={nav.popBackStack()},onRemoveWord=viewModel::removeWord,onBrowse={selectedTab=1;nav.popBackStack("main",false)},onReview=::practice,onTrail={nav.navigate("word-trail")}) }
+            composable("words") { SavedWordsScreen(snapshot,onBack={nav.popBackStack()},onRemoveWord=viewModel::removeWord,onBrowse={selectedTab=1;nav.popBackStack("main",false)},onReview=::practice,onTrail={nav.navigate("word-trail")},onLevels={nav.navigate("level-words")}) }
+            composable("level-words") { LevelWordsScreen(snapshot,onBack={nav.popBackStack()},onAdd=viewModel::addWords,onPractice=::practice) }
         }
         }
     }

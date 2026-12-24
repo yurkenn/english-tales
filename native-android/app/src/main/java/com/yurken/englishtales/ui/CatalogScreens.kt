@@ -529,7 +529,7 @@ private fun ProfilePanel(modifier: Modifier = Modifier, index: Int = 0, color: C
 }
 
 @Composable
-fun SavedWordsScreen(snapshot: LearningSnapshot, onBack: () -> Unit, onRemoveWord: (String) -> Unit, onBrowse: (() -> Unit)? = null, onReview: ((List<String>) -> Unit)? = null, onTrail: () -> Unit = {}) {
+fun SavedWordsScreen(snapshot: LearningSnapshot, onBack: () -> Unit, onRemoveWord: (String) -> Unit, onBrowse: (() -> Unit)? = null, onReview: ((List<String>) -> Unit)? = null, onTrail: () -> Unit = {}, onLevels: () -> Unit = {}) {
     var selectedStage by rememberSaveable { mutableStateOf("learning") }
     val stages=listOf(Triple("learning",stringResource(R.string.ogreniyorum),TaleBlue),Triple("reviewing",stringResource(R.string.tekrar_ediyorum),TaleGreen),Triple("known",stringResource(R.string.biliyorum),TalePurple))
     val words=snapshot.savedWordList().filter { (snapshot.wordStates[it.id]?:"learning")==selectedStage }
@@ -562,6 +562,7 @@ fun SavedWordsScreen(snapshot: LearningSnapshot, onBack: () -> Unit, onRemoveWor
                 Text(stringResource(R.string.kelime, words.size),fontFamily=TaleDisplay,fontSize=20.sp,fontWeight=FontWeight.ExtraBold,modifier=Modifier.padding(horizontal=14.dp,vertical=6.dp))
             }
             item { MemoryCard(true, Modifier, onTrail) }
+            item { LevelWordsCard(snapshot, onLevels) }
             items(words,key={it.id}) { word ->
                 ChunkyBox(TaleSurface,Modifier.fillMaxWidth().animateItem(),RoundedCornerShape(18.dp),depth=4.dp,border=TaleLine) {
                 Row(Modifier.fillMaxWidth().padding(start=10.dp,end=8.dp,top=10.dp,bottom=10.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(12.dp)) {
@@ -597,7 +598,7 @@ fun SavedWordsScreen(snapshot: LearningSnapshot, onBack: () -> Unit, onRemoveWor
 
 /** Five short bars: how settled a word is, from just saved to known. */
 @Composable
-private fun MasteryBar(snapshot: LearningSnapshot,word: WordInfo) {
+internal fun MasteryBar(snapshot: LearningSnapshot,word: WordInfo) {
     val stability=snapshot.wordStability[word.id] ?: 0.0
     // Stages are kept per dictionary form, not per word id.
     val filled=if(WordKnowledge.lemmaOf(word)?.let {snapshot.wordStages[it]}==WordStage.KNOWN) 5 else when {stability>=21 -> 4; stability>=7 -> 3; stability>=2 -> 2; else -> 1}

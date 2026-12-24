@@ -11,6 +11,7 @@ import androidx.compose.ui.test.ForcedSize
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -141,6 +142,14 @@ class DesignGalleryTest {
     @Test fun g65_snowOut() = snow("65-snow-out", 7, lives = 0)
     @Test fun g66_snowCamp() = snow("66-snow-camp", 5, SnowLevel.B1)
 
+    @Test fun g67_levelWords() = shot("67-level-words") { LevelWordsScreen(snapshot, {}, {}, {}) }
+    @Test fun g68_levelWordSet() {
+        shot("68-level-word-set") { LevelWordsScreen(snapshot, {}, {}, {}) }
+        compose.onAllNodesWithTag("word_set")[1].performClick()
+        compose.waitForIdle()
+        save("68-level-word-set")
+    }
+
     private fun board(number: String, id: String, state: String, vararg answer: String) {
         val game = context.assets.boardRound(id)
         val art = context.assets.boardArt(game)
@@ -189,6 +198,10 @@ class DesignGalleryTest {
         tap.forEach {compose.onNodeWithText(context.getString(it)).performScrollTo().performClick();compose.waitForIdle()}
         compose.mainClock.advanceTimeBy(2_000)
         compose.waitForIdle()
+        save(name)
+    }
+
+    private fun save(name: String) {
         val image=compose.onAllNodes(isRoot()).onLast().captureToImage().asAndroidBitmap()
         // Phone-width pictures keep the CI log that carries them small.
         val small=Bitmap.createScaledBitmap(image,390,image.height*390/image.width,true)

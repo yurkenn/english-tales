@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="level_words">স্তর অনুযায়ী শব্দ</string>
+    <string name="level_words_benefit">A1 থেকে B2 পর্যন্ত %1$sটি দরকারি শব্দ, বিষয়ভিত্তিক ছোট সেটে।</string>
+    <string name="level_words_progress">শেখা বা সংরক্ষিত: %1$s / %2$s</string>
+    <string name="level_words_add_all">সবগুলো আমার শব্দে যোগ করুন</string>
+    <string name="level_words_practice">এই সেটের %1$dটি শব্দ অনুশীলন করুন</string>
+    <string name="level_words_add">%1$s যোগ করুন</string>
+    <string name="level_words_added">%1$s আপনার শব্দে আছে</string>
+    <string name="word_theme_people">মানুষ ও পরিবার</string>
+    <string name="word_theme_home">বাড়ি ও জিনিসপত্র</string>
+    <string name="word_theme_food">খাবার ও পানীয়</string>
+    <string name="word_theme_clothes">পোশাক</string>
+    <string name="word_theme_body">শরীর ও স্বাস্থ্য</string>
+    <string name="word_theme_school">স্কুল ও ভাষা</string>
+    <string name="word_theme_work">পেশা ও কাজ</string>
+    <string name="word_theme_town">শহর ও কেনাকাটা</string>
+    <string name="word_theme_travel">ভ্রমণ</string>
+    <string name="word_theme_nature">প্রকৃতি ও প্রাণী</string>
+    <string name="word_theme_leisure">বিনোদন ও অবসর</string>
+    <string name="word_theme_actions">ক্রিয়া</string>
+    <string name="word_theme_describing">বিশেষণ</string>
+    <string name="word_theme_things">আরও বিশেষ্য</string>
+    <string name="word_theme_small">ছোট কিন্তু দরকারি শব্দ</string>
+</resources>

@@ -132,6 +132,13 @@ class LearningViewModel(application: Application,private val auth: AccountServic
         }
     }
 
+    /** Adds level words to My Words; one that is already there keeps its progress. */
+    fun addWords(words: List<WordInfo>) = mutate {
+        val (glossary, learning)=words.partition(Glossary::isLookupOnly)
+        store.saveWords(learning.map {it.id})
+        glossary.filterNot {store.isWordSaved(it.id)}.forEach(store::savePersonalWord)
+    }
+
     fun recordLookup(word: WordInfo) = mutate {store.recordLookup(word)}
 
     // A follow-up runs outside LearningWriteRecovery. Its failure can neither queue a

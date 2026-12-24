@@ -40,6 +40,7 @@ class LargeTextLayoutTest {
     @Test fun storyDetail() = check {StoryDetailScreen(story,40,{},{},{},{})}
     @Test fun profile() = check {Scaffold {ProfileScreen(snapshot,{},it,{})}}
     @Test fun savedWords() = check {SavedWordsScreen(snapshot,{},{})}
+    @Test fun levelWords() = check {LevelWordsScreen(snapshot,{},{},{})}
     @Test fun reader() = check {ReaderScreen(story,snapshot,onBack={},onSaveWord={},onProgress={_,_->},
         onComplete={},onHintDismiss={},sessionId="large-text",onCheckpoint={_,_->},onOpenWords={})}
     @Test fun readingResult() = check {ReadingResultScreen(story,snapshot,{},{})}

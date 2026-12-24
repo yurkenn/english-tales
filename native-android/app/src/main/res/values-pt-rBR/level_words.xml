@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="level_words">Palavras por nível</string>
+    <string name="level_words_benefit">%1$s palavras essenciais de A1 a B2, em pequenos grupos por tema.</string>
+    <string name="level_words_progress">Aprendidas ou salvas: %1$s / %2$s</string>
+    <string name="level_words_add_all">Adicionar todas às minhas palavras</string>
+    <string name="level_words_practice">Praticar %1$d palavras deste grupo</string>
+    <string name="level_words_add">Adicionar %1$s</string>
+    <string name="level_words_added">%1$s está nas suas palavras</string>
+    <string name="word_theme_people">Pessoas e família</string>
+    <string name="word_theme_home">Casa e objetos</string>
+    <string name="word_theme_food">Comida e bebida</string>
+    <string name="word_theme_clothes">Roupas</string>
+    <string name="word_theme_body">Corpo e saúde</string>
+    <string name="word_theme_school">Escola e idioma</string>
+    <string name="word_theme_work">Profissões e trabalho</string>
+    <string name="word_theme_town">Cidade e compras</string>
+    <string name="word_theme_travel">Viagem</string>
+    <string name="word_theme_nature">Natureza e animais</string>
+    <string name="word_theme_leisure">Diversão e tempo livre</string>
+    <string name="word_theme_actions">Ações</string>
+    <string name="word_theme_describing">Adjetivos</string>
+    <string name="word_theme_things">Mais substantivos</string>
+    <string name="word_theme_small">Palavras pequenas mas úteis</string>
+</resources>
