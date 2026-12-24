@@ -34,6 +34,7 @@ class AccessibilityAuditTest {
     @Test fun storyDetail() = audit {StoryDetailScreen(story,40,{},{},{},{})}
     @Test fun profile() = audit {ProfileScreen(snapshot,{},PaddingValues(),{})}
     @Test fun savedWords() = audit {SavedWordsScreen(snapshot,{},{})}
+    @Test fun levelWords() = audit {LevelWordsScreen(snapshot,{},{},{})}
     @Test fun reader() = audit {ReaderScreen(story,snapshot,onBack={},onSaveWord={},onProgress={_,_->},
         onComplete={},onHintDismiss={},sessionId="audit",onCheckpoint={_,_->},onOpenWords={})}
     @Test fun readingResult() = audit {ReadingResultScreen(story,snapshot,{},{})}

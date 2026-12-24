@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="level_words">Từ theo cấp độ</string>
+    <string name="level_words_benefit">%1$s từ thiết yếu từ A1 đến B2, chia thành nhóm nhỏ theo chủ đề.</string>
+    <string name="level_words_progress">Đã học hoặc đã lưu: %1$s / %2$s</string>
+    <string name="level_words_add_all">Thêm tất cả vào từ của tôi</string>
+    <string name="level_words_practice">Luyện %1$d từ trong nhóm này</string>
+    <string name="level_words_add">Thêm %1$s</string>
+    <string name="level_words_added">%1$s đã có trong từ của bạn</string>
+    <string name="word_theme_people">Con người và gia đình</string>
+    <string name="word_theme_home">Nhà cửa và đồ vật</string>
+    <string name="word_theme_food">Đồ ăn và thức uống</string>
+    <string name="word_theme_clothes">Quần áo</string>
+    <string name="word_theme_body">Cơ thể và sức khỏe</string>
+    <string name="word_theme_school">Trường học và ngôn ngữ</string>
+    <string name="word_theme_work">Nghề nghiệp và công việc</string>
+    <string name="word_theme_town">Thành phố và mua sắm</string>
+    <string name="word_theme_travel">Du lịch</string>
+    <string name="word_theme_nature">Thiên nhiên và động vật</string>
+    <string name="word_theme_leisure">Giải trí và thời gian rảnh</string>
+    <string name="word_theme_actions">Hành động</string>
+    <string name="word_theme_describing">Tính từ</string>
+    <string name="word_theme_things">Danh từ khác</string>
+    <string name="word_theme_small">Từ nhỏ mà hữu ích</string>
+</resources>

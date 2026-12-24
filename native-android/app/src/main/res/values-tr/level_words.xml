@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Generated from values: python tooling/sync_turkish_resources.py -->
+    <string name="level_words">Seviye kelimeleri</string>
+    <string name="level_words_benefit">A1\'den B2\'ye %1$s temel kelime, konulara göre küçük setlerde.</string>
+    <string name="level_words_progress">Öğrendiğin veya kaydettiğin: %1$s / %2$s</string>
+    <string name="level_words_add_all">Hepsini kelimelerime ekle</string>
+    <string name="level_words_practice">Bu setten %1$d kelime çalış</string>
+    <string name="level_words_add">%1$s kelimesini ekle</string>
+    <string name="level_words_added">%1$s kelimelerinde</string>
+    <string name="word_theme_people">İnsanlar ve aile</string>
+    <string name="word_theme_home">Ev ve eşyalar</string>
+    <string name="word_theme_food">Yiyecek ve içecek</string>
+    <string name="word_theme_clothes">Giysiler</string>
+    <string name="word_theme_body">Vücut ve sağlık</string>
+    <string name="word_theme_school">Okul ve dil</string>
+    <string name="word_theme_work">Meslekler ve iş</string>
+    <string name="word_theme_town">Şehir ve alışveriş</string>
+    <string name="word_theme_travel">Yolculuk</string>
+    <string name="word_theme_nature">Doğa ve hayvanlar</string>
+    <string name="word_theme_leisure">Eğlence ve boş zaman</string>
+    <string name="word_theme_actions">Eylemler</string>
+    <string name="word_theme_describing">Sıfatlar</string>
+    <string name="word_theme_things">Diğer isimler</string>
+    <string name="word_theme_small">Küçük ama gerekli kelimeler</string>
+</resources>

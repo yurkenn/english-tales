@@ -19,6 +19,7 @@ jobs:
       - run: python tooling/verify_repository.py
       - run: python tooling/verify_localization.py
       - run: python tooling/build_snow_ladders.py --check
+      - run: python tooling/build_level_words.py --check
       - run: python tooling/verify_voice_pack.py
       - run: python tooling/test_voice_pack.py
       - run: python tooling/test_elf_alignment.py

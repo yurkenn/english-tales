@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="level_words">Kata per level</string>
+    <string name="level_words_benefit">%1$s kata penting dari A1 sampai B2, dalam set kecil menurut topik.</string>
+    <string name="level_words_progress">Dipelajari atau disimpan: %1$s / %2$s</string>
+    <string name="level_words_add_all">Tambahkan semua ke kata saya</string>
+    <string name="level_words_practice">Latih %1$d kata dari set ini</string>
+    <string name="level_words_add">Tambahkan %1$s</string>
+    <string name="level_words_added">%1$s ada di kata Anda</string>
+    <string name="word_theme_people">Orang dan keluarga</string>
+    <string name="word_theme_home">Rumah dan benda</string>
+    <string name="word_theme_food">Makanan dan minuman</string>
+    <string name="word_theme_clothes">Pakaian</string>
+    <string name="word_theme_body">Tubuh dan kesehatan</string>
+    <string name="word_theme_school">Sekolah dan bahasa</string>
+    <string name="word_theme_work">Profesi dan pekerjaan</string>
+    <string name="word_theme_town">Kota dan belanja</string>
+    <string name="word_theme_travel">Perjalanan</string>
+    <string name="word_theme_nature">Alam dan hewan</string>
+    <string name="word_theme_leisure">Hiburan dan waktu luang</string>
+    <string name="word_theme_actions">Kata kerja</string>
+    <string name="word_theme_describing">Kata sifat</string>
+    <string name="word_theme_things">Kata benda lainnya</string>
+    <string name="word_theme_small">Kata kecil yang berguna</string>
+</resources>

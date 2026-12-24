@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="level_words">คำศัพท์ตามระดับ</string>
+    <string name="level_words_benefit">คำศัพท์สำคัญ %1$s คำ ตั้งแต่ A1 ถึง B2 แบ่งเป็นชุดเล็กๆ ตามหัวข้อ</string>
+    <string name="level_words_progress">เรียนรู้หรือบันทึกแล้ว: %1$s / %2$s</string>
+    <string name="level_words_add_all">เพิ่มทั้งหมดในคำศัพท์ของฉัน</string>
+    <string name="level_words_practice">ฝึก %1$d คำจากชุดนี้</string>
+    <string name="level_words_add">เพิ่ม %1$s</string>
+    <string name="level_words_added">%1$s อยู่ในคำศัพท์ของคุณแล้ว</string>
+    <string name="word_theme_people">ผู้คนและครอบครัว</string>
+    <string name="word_theme_home">บ้านและสิ่งของ</string>
+    <string name="word_theme_food">อาหารและเครื่องดื่ม</string>
+    <string name="word_theme_clothes">เสื้อผ้า</string>
+    <string name="word_theme_body">ร่างกายและสุขภาพ</string>
+    <string name="word_theme_school">โรงเรียนและภาษา</string>
+    <string name="word_theme_work">อาชีพและการทำงาน</string>
+    <string name="word_theme_town">เมืองและการซื้อของ</string>
+    <string name="word_theme_travel">การเดินทาง</string>
+    <string name="word_theme_nature">ธรรมชาติและสัตว์</string>
+    <string name="word_theme_leisure">ความสนุกและเวลาว่าง</string>
+    <string name="word_theme_actions">คำกริยา</string>
+    <string name="word_theme_describing">คำคุณศัพท์</string>
+    <string name="word_theme_things">คำนามอื่นๆ</string>
+    <string name="word_theme_small">คำเล็กๆ ที่มีประโยชน์</string>
+</resources>

@@ -223,6 +223,10 @@ object LearningContent {
     @Volatile internal var glossarySource: Pair<Map<String, String>, Map<String, String>> = emptyMap<String, String>() to emptyMap()
         private set
 
+    /** The bundled words by level, in the support language. */
+    @Volatile var levelWords: LevelWords = LevelWords.EMPTY
+        private set
+
     /** True once the bundled catalog is installed; readable from composition. */
     val ready: Boolean get() = catalog != null
 
@@ -260,9 +264,11 @@ object LearningContent {
         val root = JSONObject(json)
         require(root.getInt("schemaVersion") in 1..2) { "Unsupported catalog schema" }
         ContentTranslations.install(root, SupportLanguage.code, com.yurken.englishtales.AppLanguage.wrap(context).getString(com.yurken.englishtales.R.string.content_untranslated_description))
-        glossarySource = try {
+        val levels = LevelWords.load(context.assets, SupportLanguage.code)
+        levelWords = levels
+        glossarySource = levels.extend(try {
             Glossary.parse(context.assets.open("glossary/${SupportLanguage.code}.json").bufferedReader(Charsets.UTF_8).use { it.readText() })
-        } catch (missing: java.io.FileNotFoundException) { emptyMap<String, String>() to emptyMap() }
+        } catch (missing: java.io.FileNotFoundException) { emptyMap<String, String>() to emptyMap() })
 
         val wordArray = root.getJSONArray("words")
         val parsedWords = (0 until wordArray.length()).map { index ->
