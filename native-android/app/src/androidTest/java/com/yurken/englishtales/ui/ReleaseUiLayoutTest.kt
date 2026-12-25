@@ -103,8 +103,9 @@ class ReleaseUiLayoutTest {
     }
 
     @Test fun pricedPremiumAtLargeText() = check("premium-plans", dark=true, after={
-        compose.onNodeWithTag("choose_MONTHLY").performScrollTo().assertHeightIsAtLeast(48.dp)
         compose.onNodeWithTag("choose_YEARLY").performScrollTo().assertHeightIsAtLeast(48.dp)
+        compose.onNodeWithTag("plan_MONTHLY").performScrollTo().assertHeightIsAtLeast(48.dp).performClick()
+        compose.onNodeWithTag("choose_MONTHLY").performScrollTo().assertHeightIsAtLeast(48.dp)
         compose.onNodeWithContentDescription(context.getString(R.string.energy_close)).assertIsDisplayed()
     }) {
         EnergyScreenContent(MonetizationUi(true, EnergyState(2,0,0), offers=listOf(

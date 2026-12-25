@@ -51,4 +51,13 @@
     <string name="p_benefit_offline">เปิดเรื่องที่ดาวน์โหลดไว้ได้โดยไม่ต้องใช้อินเทอร์เน็ต</string>
     <string name="p_free_title">อ่านฟรีต่อได้เช่นกัน</string>
     <string name="p_first_story">คุณอ่านเรื่องแรกจบแล้ว! Premium ให้คุณเปิดเรื่องใหม่ได้ไม่จำกัด</string>
+    <string name="p_monthly_title">รายเดือน</string>
+    <string name="p_yearly_title">รายปี</string>
+    <string name="p_best">คุ้มที่สุด · ประหยัด %1$s</string>
+    <string name="p_trial_short">ฟรี %1$d วัน</string>
+    <string name="p_cancel">ยกเลิกได้ทุกเมื่อ</string>
+    <string name="p_tl_today">วันนี้</string>
+    <string name="p_tl_today_body">Premium เปิดใช้ได้ทันที วันนี้ยังไม่ต้องจ่าย</string>
+    <string name="p_tl_remind">การแจ้งเตือน</string>
+    <string name="p_tl_charge">การชำระเงินครั้งแรก</string>
 </resources>

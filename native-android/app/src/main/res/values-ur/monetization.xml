@@ -51,4 +51,13 @@
     <string name="p_benefit_offline">ڈاؤن لوڈ کی گئی کہانیاں انٹرنیٹ کے بغیر کھلتی ہیں</string>
     <string name="p_free_title">مفت پڑھنا جاری رکھیں</string>
     <string name="p_first_story">آپ نے اپنی پہلی کہانی مکمل کر لی! Premium کے ساتھ جتنی چاہیں نئی کہانیاں کھولیں۔</string>
+    <string name="p_monthly_title">ماہانہ</string>
+    <string name="p_yearly_title">سالانہ</string>
+    <string name="p_best">سب سے بہتر قیمت · %1$s بچت</string>
+    <string name="p_trial_short">%1$d دن مفت</string>
+    <string name="p_cancel">کسی بھی وقت منسوخ کریں</string>
+    <string name="p_tl_today">آج</string>
+    <string name="p_tl_today_body">Premium فوراً کھل جاتا ہے، آج کوئی ادائیگی نہیں۔</string>
+    <string name="p_tl_remind">یاد دہانی</string>
+    <string name="p_tl_charge">پہلی ادائیگی</string>
 </resources>

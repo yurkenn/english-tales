@@ -51,4 +51,13 @@
     <string name="p_benefit_offline">فتح القصص التي نزّلتها دون إنترنت</string>
     <string name="p_free_title">واصل القراءة مجانًا</string>
     <string name="p_first_story">أنهيت قصتك الأولى! مع Premium يمكنك فتح قصص جديدة بقدر ما تشاء.</string>
+    <string name="p_monthly_title">شهري</string>
+    <string name="p_yearly_title">سنوي</string>
+    <string name="p_best">الأفضل قيمة · وفّر %1$s</string>
+    <string name="p_trial_short">مجانًا لمدة %1$d يوم</string>
+    <string name="p_cancel">ألغِ في أي وقت</string>
+    <string name="p_tl_today">اليوم</string>
+    <string name="p_tl_today_body">يُفتح Premium فورًا، ولا دفع اليوم.</string>
+    <string name="p_tl_remind">تذكير</string>
+    <string name="p_tl_charge">أول دفعة</string>
 </resources>

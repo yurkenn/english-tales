@@ -51,4 +51,13 @@
     <string name="p_benefit_offline">Загруженные истории открываются без интернета</string>
     <string name="p_free_title">Продолжайте читать бесплатно</string>
     <string name="p_first_story">Вы прочитали первую историю! С Premium можно открывать сколько угодно новых.</string>
+    <string name="p_monthly_title">Месяц</string>
+    <string name="p_yearly_title">Год</string>
+    <string name="p_best">Выгоднее всего · экономия %1$s</string>
+    <string name="p_trial_short">Бесплатно: %1$d дн.</string>
+    <string name="p_cancel">Отмена в любой момент</string>
+    <string name="p_tl_today">Сегодня</string>
+    <string name="p_tl_today_body">Premium открывается сразу, сегодня платить не нужно.</string>
+    <string name="p_tl_remind">Напоминание</string>
+    <string name="p_tl_charge">Первый платёж</string>
 </resources>

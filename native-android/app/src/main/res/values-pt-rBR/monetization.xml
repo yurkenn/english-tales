@@ -51,4 +51,13 @@
     <string name="p_benefit_offline">Histórias baixadas abrem sem internet</string>
     <string name="p_free_title">Continue lendo de graça</string>
     <string name="p_first_story">Você terminou sua primeira história! Com o Premium, pode abrir quantas novas quiser.</string>
+    <string name="p_monthly_title">Mensal</string>
+    <string name="p_yearly_title">Anual</string>
+    <string name="p_best">Melhor custo · economize %1$s</string>
+    <string name="p_trial_short">%1$d dias grátis</string>
+    <string name="p_cancel">Cancele quando quiser</string>
+    <string name="p_tl_today">Hoje</string>
+    <string name="p_tl_today_body">O Premium é liberado na hora. Nada a pagar hoje.</string>
+    <string name="p_tl_remind">Lembrete</string>
+    <string name="p_tl_charge">Primeiro pagamento</string>
 </resources>

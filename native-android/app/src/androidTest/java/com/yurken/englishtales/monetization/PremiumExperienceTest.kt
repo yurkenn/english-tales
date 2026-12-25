@@ -125,6 +125,20 @@ class PremiumExperienceTest {
         compose.runOnIdle { assertSame(eligible,purchase); assertEquals(2,views) }
     }
 
+    @Test fun oneButtonBuysTheSelectedPlanYearlyFirst() {
+        var purchase: PremiumOffer? = null
+        compose.setContent { EnglishTalesTheme {
+            EnergyScreenContent(state,false,true,EnergyScreenActions(onBuy={ purchase=it }))
+        } }
+        tag("plan_YEARLY").assertIsSelected()
+        tag("choose_MONTHLY").assertDoesNotExist()
+        tag("plan_MONTHLY").performScrollTo().performClick()
+        tag("plan_MONTHLY").assertIsSelected()
+        tag("choose_YEARLY").assertDoesNotExist()
+        tag("choose_MONTHLY").performScrollTo().performClick()
+        compose.runOnIdle { assertSame(month,purchase) }
+    }
+
     @Test fun onlyVerifiedPurchaseCelebratesAndCanResumeStory() {
         var ui by mutableStateOf(active.copy(receipt=Receipt.Purchased("wanted")))
         var resumed = 0
