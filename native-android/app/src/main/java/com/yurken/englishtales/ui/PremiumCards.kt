@@ -164,6 +164,8 @@ private fun PlanRow(offer: PremiumOffer, selected: Boolean, picked: Boolean, com
     locale: java.util.Locale, onSelect: ()->Unit) {
     val month = offer.plan == Plan.MONTHLY
     val saving = comparison?.saving?.takeIf { it > 0 }
+    // Outside the card: the card's click merges its children, which would hide this tag.
+    Column(Modifier.fillMaxWidth(), verticalArrangement=Arrangement.spacedBy(4.dp)) {
     Box(Modifier.fillMaxWidth().padding(top=if (saving != null) 12.dp else 0.dp)) {
         ChunkyBox(if (selected) LocalTaleColors.current.tilePurple else TaleSurface,
             Modifier.fillMaxWidth().heightIn(min=64.dp).testTag("plan_${offer.plan}")
@@ -193,8 +195,6 @@ private fun PlanRow(offer: PremiumOffer, selected: Boolean, picked: Boolean, com
                         color=TaleInk, fontWeight=FontWeight.Bold)
                     comparison?.let { Text(stringResource(R.string.p_equivalent, isolate(it.equivalent)), color=TaleMuted,
                         style=MaterialTheme.typography.bodyMedium) }
-                    if (picked) Text(stringResource(R.string.p_selected), Modifier.testTag("selected_plan"), color=TaleMuted,
-                        style=MaterialTheme.typography.bodySmall)
                 }
             }
         }
@@ -202,6 +202,9 @@ private fun PlanRow(offer: PremiumOffer, selected: Boolean, picked: Boolean, com
             Modifier.align(Alignment.TopEnd).padding(end=16.dp).offset(y=(-12).dp)
                 .background(TaleYellow, RoundedCornerShape(10.dp)).padding(horizontal=10.dp, vertical=3.dp),
             color=TaleOnYellow, fontWeight=FontWeight.ExtraBold, style=MaterialTheme.typography.labelLarge)
+    }
+    if (picked) Text(stringResource(R.string.p_selected), Modifier.fillMaxWidth().padding(horizontal=14.dp)
+        .testTag("selected_plan"), color=TaleMuted, style=MaterialTheme.typography.bodySmall)
     }
 }
 

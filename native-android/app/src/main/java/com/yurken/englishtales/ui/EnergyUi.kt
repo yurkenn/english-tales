@@ -241,7 +241,8 @@ private fun Link(id: Int, url: String, modifier: Modifier = Modifier) {
 @Composable
 private fun FooterLink(id: Int, modifier: Modifier = Modifier, enabled: Boolean = true, onClick: ()->Unit) {
     TextButton(onClick, modifier.heightIn(min=48.dp), enabled=enabled) {
-        Text(stringResource(id), style=MaterialTheme.typography.labelLarge, textAlign=TextAlign.Center)
+        // Start-aligned: a centered wrap-content label can draw a pixel past its box at large text.
+        Text(stringResource(id), style=MaterialTheme.typography.labelLarge)
     }
 }
 
