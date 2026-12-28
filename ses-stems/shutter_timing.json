@@ -1,0 +1,56 @@
+{
+ "video": "shutter",
+ "end": 32.6,
+ "recap": 25.4,
+ "card": 29.3,
+ "gain_db": 6.9,
+ "peak_norm": 1,
+ "music_gain": 0.5284,
+ "lines": [],
+ "events": [
+  {
+   "kind": "tap",
+   "t": 3.03
+  },
+  {
+   "kind": "hit",
+   "t": 3.35
+  },
+  {
+   "kind": "question_ticks",
+   "t": 6.4
+  },
+  {
+   "kind": "tap",
+   "t": 12.1
+  },
+  {
+   "kind": "miss",
+   "t": 12.45
+  },
+  {
+   "kind": "tap",
+   "t": 16.37
+  },
+  {
+   "kind": "hit",
+   "t": 16.7
+  },
+  {
+   "kind": "tap",
+   "t": 22.67
+  },
+  {
+   "kind": "hit",
+   "t": 22.8
+  },
+  {
+   "kind": "recap_chime",
+   "t": 25.4
+  },
+  {
+   "kind": "card_chime",
+   "t": 29.3
+  }
+ ]
+}

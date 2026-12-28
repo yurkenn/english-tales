@@ -52,3 +52,37 @@ Tüm replik ve dokunuş zamanları `*_timing.json` içinde. Özet:
 **jump** (once / twice / three times): 0,12–2,12 Ece "Today the magic number is two!" · 2,90–3,98 soru · dokunuşlar 7,15 / 11,85 / 15,78 · 7,87–11,01 Mimo "I jumped once. The box is still closed!" · 12,58–14,94 Can "That's three times. Too many!" · 16,51–18,67 Can "Twice! The box is open!" · 19,09–21,37 Can "What a show! Thank you, Mimo!" · özet 21,83 · kart 26,03.
 
 Sihirli Kutu'da ayrılamayan bir şey yok: müzik sentezlendiği için tamamen çıkarıldı.
+
+## Mini oyunlar (04-mini-oyunlar)
+
+Kurgu ve ses `oyun.py` (`kurgu.json`'dan okur; müzik ve efekt sentezi `02-sihirli-kutu/ses.py`). 48 kHz mono iç miks → `render/<oyun>.wav`, mp4'e AAC 192k. Ekran kayıtlarının kendi sesi kullanılmıyor; bütün ses sentez.
+- **Müzik**: `ses.bed()` fonu (`kurgu.json` `muzik` stili), kazanç 0,07/rms; listen'da kelime okunurken fon %65 kısılır.
+- **Efektler**: dokunuş tıkı (`dokun`), doğru arpeji (`hit`), yanlış "ıh-ıh" (`miss`), soru tıkırtıları, özet ve kapanış zili. Kaynak saniyeleri kesim/hız tablosuyla reel saniyesine çevrilir; çevrilmiş zamanlar `*_timing.json` `events` içinde.
+- **Son işlem**: tepe 0,9 → -16 LUFS'e kazanç (scoops +6,7, shutter +6,9, airmail +6,8, listen +6,3 dB) → alimiter limit 0,75, attack 4 ms, release 70 ms.
+- Kontrol: yeniden kurulan tam miks final mp4'ten çıkarılınca artık -58…-72 dB.
+
+| Reel | Final mp4 | Süre | Konuşma | Dosyalar |
+|---|---|---|---|---|
+| Dondurma tezgâhı | `render/scoops.mp4` (TikTok: `scoops-tiktok.mp4`, aynı ses) | 33,033 s | yok | `scoops_voice+sfx.wav` |
+| Tam o an | `render/shutter.mp4` (TikTok: `shutter-tiktok.mp4`, aynı ses) | 32,600 s | yok | `shutter_voice+sfx.wav` |
+| Ada postası | `render/airmail.mp4` | 32,467 s | yok | `airmail_voice+sfx.wav` |
+| Okunmayan harfler / knife | `render/listen.mp4` | 34,667 s | var | `listen_voice+sfx.wav`, `listen_voice.wav` |
+
+Konuşmasız üç reelde `_voice.wav` tamamen sessiz olacağı için eklenmedi; `_voice+sfx.wav` orada yalnız efekt.
+
+**listen konuşması**: uygulamanın ses paketindeki kelime kayıtları (`kaynak/ses/knife|thumb|castle.wav`, apk `assets/voice`). ElevenLabs, model `eleven_v4`, konuşmacı `narrator`; paketin kayıtlı üretimlerinde ses "Bella - Professional, Bright, Warm". Kokoro değil. (Bu üç kelimenin üretim kaydı repoda yok; aynı narrator paketinden geldikleri için büyük ihtimalle aynı Bella sesi.)
+
+| Başla | Bit | Kelime |
+|---|---|---|
+| 0,300 | 0,957 | knife |
+| 1,800 | 2,457 | knife |
+| 7,100 | 7,757 | knife |
+| 8,800 | 9,372 | thumb |
+| 10,430 | 11,002 | thumb |
+| 15,830 | 16,402 | thumb |
+| 17,530 | 18,151 | castle |
+| 18,960 | 19,581 | castle |
+| 24,660 | 25,281 | castle |
+| 27,517 | 28,174 | knife (özet) |
+| 28,617 | 29,189 | thumb (özet) |
+| 29,717 | 30,338 | castle (özet) |
