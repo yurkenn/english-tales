@@ -58,6 +58,7 @@ private fun TalesAccountApp(viewModel: LearningViewModel, returnRoute: MutableSt
     val writeError by viewModel.writeError.collectAsState()
     val completions by viewModel.completedSessions.collectAsState()
     val ads=com.yurken.englishtales.ads.LocalCompletionAds.current
+    val play=com.yurken.englishtales.play.LocalPlayStoreFeatures.current
     LaunchedEffect(completions) {completions.forEach(ads::recordCompletion)}
     var selectedTab by rememberSaveable { mutableIntStateOf(0) }
     var launchId by rememberSaveable {mutableStateOf<String?>(null)}
@@ -127,6 +128,12 @@ private fun TalesAccountApp(viewModel: LearningViewModel, returnRoute: MutableSt
         else ads.afterCompletion(id,{active() && viewModel.account.value.scope==expected && viewModel.writeError.value==null && nav.currentBackStackEntry?.id==entry},next)
     }
     fun dailyPlan() {selectedTab=0;nav.popBackStack("main",false)}
+    // Asked only back on the home tab, never over a new round, the plans or an ad.
+    fun practiceExit(id: String, active: ()->Boolean, next: ()->Unit) = completedExit(id,active) {
+        val leaving=active()
+        next()
+        if(leaving) play?.onPracticeFinished(snapshot.storyProgress.values.count {it>=100}) {selectedTab==0 && nav.currentDestination?.route=="main"}
+    }
     fun practice(ids: List<String>) {launchWords=ids;launchId=java.util.UUID.randomUUID().toString();selectedTab=2;nav.popBackStack("main",false)}
     var handledRequest by rememberSaveable {mutableLongStateOf(0L)}
     LaunchedEffect(dailyPlanRequest) {
@@ -223,7 +230,7 @@ private fun TalesAccountApp(viewModel: LearningViewModel, returnRoute: MutableSt
                     if(BuildConfig.MONETIZATION_ENABLED && selectedTab!=2) EnergyStatusButton(monetization) {nav.navigate(plans(PaywallSource.BAR))}
                     if(selectedTab==1) ContentConnectionBar(content)
                     Box(Modifier.weight(1f)) {
-                        MainTabs(snapshot,selectedTab,{selectedTab=it},onOpenStory={nav.navigate("story/$it")},onOpenWords={nav.navigate("words")},onLessonComplete=viewModel::completeLesson,onWordReviewed={id,correct -> viewModel.reviewWord(id,correct)},onRead={id -> val revision=snapshot.resumeRevision(id); nav.navigate("reader/$id"+(revision?.let {"?revision=$it"}?:""))},onPractice=::practice,onSettings={nav.navigate("settings")},onAccount={nav.navigate("account")},launchId=launchId,launchWords=launchWords,onLaunchConsumed={launchId=null},onDailyPlan=::dailyPlan,onSessionStart={id,kind,count ->viewModel.beginSession(id,kind,count,null)},onCheckpoint=viewModel::checkpointSession,onSessionAbandoned=viewModel::abandonSession,onCompletedExit=::completedExit,library=library,onMemoryCheck={nav.navigate("memory-check")},
+                        MainTabs(snapshot,selectedTab,{selectedTab=it},onOpenStory={nav.navigate("story/$it")},onOpenWords={nav.navigate("words")},onLessonComplete=viewModel::completeLesson,onWordReviewed={id,correct -> viewModel.reviewWord(id,correct)},onRead={id -> val revision=snapshot.resumeRevision(id); nav.navigate("reader/$id"+(revision?.let {"?revision=$it"}?:""))},onPractice=::practice,onSettings={nav.navigate("settings")},onAccount={nav.navigate("account")},launchId=launchId,launchWords=launchWords,onLaunchConsumed={launchId=null},onDailyPlan=::dailyPlan,onSessionStart={id,kind,count ->viewModel.beginSession(id,kind,count,null)},onCheckpoint=viewModel::checkpointSession,onSessionAbandoned=viewModel::abandonSession,onCompletedExit=::practiceExit,library=library,onMemoryCheck={nav.navigate("memory-check")},
                             league={modifier -> LeagueCard(leagueState,onOpen={nav.navigate("league")},onAccount={nav.navigate("account")},modifier=modifier)},
                             quests={modifier -> DailyQuestsCard(snapshot,chestState,onOpenChest={leagues.openChest(snapshot.ownerId,leagueUser,LearningPolicy.dayKey(System.currentTimeMillis())) {
                                     // A queued rerun completes before retrying; a sync that cannot be requested gives a timely failure.
@@ -294,12 +301,11 @@ private fun TalesAccountApp(viewModel: LearningViewModel, returnRoute: MutableSt
             }
             composable("reading-result/{storyId}?revision={revision}&session={session}",arguments=listOf(navArgument("session") {type=NavType.StringType;defaultValue=""},navArgument("storyId") {type=NavType.StringType},navArgument("revision") {type=NavType.StringType;defaultValue=""})) {entry ->
                 androidx.activity.compose.BackHandler {dailyPlan()}
-                val play=com.yurken.englishtales.play.LocalPlayStoreFeatures.current
                 val session = entry.arguments?.getString("session").orEmpty()
                 val first by viewModel.firstReadingSession.collectAsState()
                 var dismissed by rememberSaveable(session) { mutableStateOf(false) }
                 val finished=snapshot.storyProgress.values.count {it>=100}
-                LaunchedEffect(finished) {play?.onStoryFinished(finished)}
+                LaunchedEffect(finished) {play?.onStoryFinished(finished) {nav.currentBackStackEntry?.id==entry.id}}
                 (entry.arguments?.getString("revision")?.let(LearningContent::revision) ?: LearningContent.storyById[entry.arguments?.getString("storyId")])?.let {story -> ReadingResultScreen(story,snapshot,onPractice={ids ->
                     val newWords=ids.filterNot {it in snapshot.savedWordIds}
                     if(newWords.isNotEmpty()) viewModel.saveWords(newWords)
