@@ -1,0 +1,115 @@
+{
+ "video": "wake",
+ "end": 29.866666666666667,
+ "recap": 22.266666666666666,
+ "card": 26.466666666666665,
+ "gain_db": 4.899999999999999,
+ "peak_norm": 1,
+ "music_gain": 0.2552727751206831,
+ "lines": [
+  {
+   "start": 0.12,
+   "end": 3.62,
+   "speaker": "can",
+   "text": "Oh no! The show starts now. Mimo is asleep!"
+  },
+  {
+   "start": 4.07,
+   "end": 5.15,
+   "speaker": "player",
+   "text": "What do you say to Mimo?"
+  },
+  {
+   "start": 9.04,
+   "end": 11.86,
+   "speaker": "can",
+   "text": "The box is open, but Mimo is still asleep!"
+  },
+  {
+   "start": 13.43,
+   "end": 15.44,
+   "speaker": "ece",
+   "text": "It’s already closed. Zzz…"
+  },
+  {
+   "start": 17.01,
+   "end": 19.45,
+   "speaker": "mimo",
+   "text": "Who’s shaking my box? I’m awake!"
+  },
+  {
+   "start": 19.87,
+   "end": 21.83,
+   "speaker": "ece",
+   "text": "Good morning, Mimo! It’s showtime!"
+  }
+ ],
+ "beats": [
+  {
+   "kind": "scene",
+   "node": "showtime",
+   "start": 0.0,
+   "voice": 0.12,
+   "voice_end": 3.62,
+   "end": 3.97
+  },
+  {
+   "kind": "quiz",
+   "start": 3.967,
+   "end": 8.17
+  },
+  {
+   "kind": "tap",
+   "start": 8.167,
+   "tap": 0.15,
+   "pick": 0,
+   "end": 8.92
+  },
+  {
+   "kind": "scene",
+   "node": "still_asleep",
+   "start": 8.933,
+   "voice": 9.04,
+   "voice_end": 11.86,
+   "end": 12.16
+  },
+  {
+   "kind": "tap",
+   "start": 12.167,
+   "tap": 0.55,
+   "pick": 1,
+   "end": 13.31
+  },
+  {
+   "kind": "scene",
+   "node": "shut_asleep",
+   "start": 13.3,
+   "voice": 13.43,
+   "voice_end": 15.44,
+   "end": 15.74
+  },
+  {
+   "kind": "tap",
+   "start": 15.733,
+   "tap": 0.55,
+   "pick": 2,
+   "end": 16.89
+  },
+  {
+   "kind": "scene",
+   "node": "awake",
+   "start": 16.9,
+   "voice": 17.01,
+   "voice_end": 19.45,
+   "end": 19.75
+  },
+  {
+   "kind": "scene",
+   "node": "morning",
+   "start": 19.767,
+   "voice": 19.87,
+   "voice_end": 21.83,
+   "end": 22.267
+  }
+ ]
+}

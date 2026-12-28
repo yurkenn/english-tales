@@ -1,0 +1,115 @@
+{
+ "video": "jump",
+ "end": 29.43333333333333,
+ "recap": 21.833333333333332,
+ "card": 26.03333333333333,
+ "gain_db": 5.100000000000001,
+ "peak_norm": 1,
+ "music_gain": 0.23855553287116138,
+ "lines": [
+  {
+   "start": 0.12,
+   "end": 2.12,
+   "speaker": "ece",
+   "text": "Today the magic number is two!"
+  },
+  {
+   "start": 2.9,
+   "end": 3.98,
+   "speaker": "player",
+   "text": "What do you say to Mimo?"
+  },
+  {
+   "start": 7.87,
+   "end": 11.01,
+   "speaker": "mimo",
+   "text": "I jumped once. The box is still closed!"
+  },
+  {
+   "start": 12.58,
+   "end": 14.94,
+   "speaker": "can",
+   "text": "That’s three times. Too many!"
+  },
+  {
+   "start": 16.51,
+   "end": 18.67,
+   "speaker": "can",
+   "text": "Twice! The box is open!"
+  },
+  {
+   "start": 19.09,
+   "end": 21.37,
+   "speaker": "can",
+   "text": "What a show! Thank you, Mimo!"
+  }
+ ],
+ "beats": [
+  {
+   "kind": "scene",
+   "node": "two",
+   "start": 0.0,
+   "voice": 0.12,
+   "voice_end": 2.12,
+   "end": 2.8
+  },
+  {
+   "kind": "quiz",
+   "start": 2.8,
+   "end": 7.0
+  },
+  {
+   "kind": "tap",
+   "start": 7.0,
+   "tap": 0.15,
+   "pick": 0,
+   "end": 7.75
+  },
+  {
+   "kind": "scene",
+   "node": "two_low",
+   "start": 7.733,
+   "voice": 7.87,
+   "voice_end": 11.01,
+   "end": 11.31
+  },
+  {
+   "kind": "tap",
+   "start": 11.3,
+   "tap": 0.55,
+   "pick": 2,
+   "end": 12.46
+  },
+  {
+   "kind": "scene",
+   "node": "two_high",
+   "start": 12.467,
+   "voice": 12.58,
+   "voice_end": 14.94,
+   "end": 15.24
+  },
+  {
+   "kind": "tap",
+   "start": 15.233,
+   "tap": 0.55,
+   "pick": 1,
+   "end": 16.39
+  },
+  {
+   "kind": "scene",
+   "node": "two_ok",
+   "start": 16.4,
+   "voice": 16.51,
+   "voice_end": 18.67,
+   "end": 18.97
+  },
+  {
+   "kind": "scene",
+   "node": "finale",
+   "start": 18.967,
+   "voice": 19.09,
+   "voice_end": 21.37,
+   "end": 21.833
+  }
+ ]
+}

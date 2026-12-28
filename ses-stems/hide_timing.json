@@ -1,0 +1,115 @@
+{
+ "video": "hide",
+ "end": 29.46666666666667,
+ "recap": 21.866666666666667,
+ "card": 26.066666666666666,
+ "gain_db": 5.399999999999999,
+ "peak_norm": 1,
+ "music_gain": 0.25098672443961195,
+ "lines": [
+  {
+   "start": 0.12,
+   "end": 1.6,
+   "speaker": "mimo",
+   "text": "Quick! Where can I hide?"
+  },
+  {
+   "start": 2.9,
+   "end": 3.98,
+   "speaker": "player",
+   "text": "What do you say to Mimo?"
+  },
+  {
+   "start": 7.87,
+   "end": 11.14,
+   "speaker": "can",
+   "text": "I can see you! You’re in front of the box."
+  },
+  {
+   "start": 12.71,
+   "end": 14.51,
+   "speaker": "can",
+   "text": "You’re next to the box. I can see you!"
+  },
+  {
+   "start": 16.08,
+   "end": 18.72,
+   "speaker": "can",
+   "text": "Where is Mimo? I can’t see him!"
+  },
+  {
+   "start": 19.14,
+   "end": 21.43,
+   "speaker": "mimo",
+   "text": "I’m behind the box. Hee hee!"
+  }
+ ],
+ "beats": [
+  {
+   "kind": "scene",
+   "node": "wish_hide",
+   "start": 0.0,
+   "voice": 0.12,
+   "voice_end": 1.6,
+   "end": 2.8
+  },
+  {
+   "kind": "quiz",
+   "start": 2.8,
+   "end": 7.0
+  },
+  {
+   "kind": "tap",
+   "start": 7.0,
+   "tap": 0.15,
+   "pick": 0,
+   "end": 7.75
+  },
+  {
+   "kind": "scene",
+   "node": "seen_front",
+   "start": 7.733,
+   "voice": 7.87,
+   "voice_end": 11.14,
+   "end": 11.44
+  },
+  {
+   "kind": "tap",
+   "start": 11.433,
+   "tap": 0.55,
+   "pick": 2,
+   "end": 12.59
+  },
+  {
+   "kind": "scene",
+   "node": "seen_next",
+   "start": 12.6,
+   "voice": 12.71,
+   "voice_end": 14.51,
+   "end": 14.81
+  },
+  {
+   "kind": "tap",
+   "start": 14.8,
+   "tap": 0.55,
+   "pick": 1,
+   "end": 15.96
+  },
+  {
+   "kind": "scene",
+   "node": "hidden",
+   "start": 15.967,
+   "voice": 16.08,
+   "voice_end": 18.72,
+   "end": 19.02
+  },
+  {
+   "kind": "scene",
+   "node": "giggle",
+   "start": 19.033,
+   "voice": 19.14,
+   "voice_end": 21.43,
+   "end": 21.867
+  }
+ ]
+}
