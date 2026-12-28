@@ -48,11 +48,29 @@ class PlayStoreFeaturesTest {
         try { block(setup, step) } finally { instrumentation.runOnMainSync { setup.play.dispose() } }
     }
 
-    @Test fun reviewIsRequestedOnceAfterTheThirdFinishedStory() = features { s, step ->
-        step { s.play.onStoryFinished(2) }
+    @Test fun reviewIsRequestedOnceAfterTheSecondFinishedStory() = features { s, step ->
+        step { s.play.onStoryFinished(1) }
         assertEquals(0, s.reviews.requests)
+        step { s.play.onStoryFinished(2) }
+        step { s.play.onStoryFinished(3) }
+        step { s.play.onPracticeFinished(3) }
+        assertEquals(1, s.reviews.requests)
+    }
+
+    @Test fun reviewWaitsForTheNextChanceWhenTheLearnerMovedOn() = features { s, step ->
+        step { s.play.onStoryFinished(2) { false } }
         step { s.play.onStoryFinished(3) }
         step { s.play.onStoryFinished(4) }
+        assertEquals("the skipped ask is not spent, the shown one is", 2, s.reviews.requests)
+    }
+
+    @Test fun reviewIsRequestedOnceAfterAStoryAndAPractice() = features { s, step ->
+        step { s.play.onPracticeFinished(0) }
+        assertEquals("a practice before any finished story does not ask", 0, s.reviews.requests)
+        step { s.play.onStoryFinished(1) }
+        assertEquals(0, s.reviews.requests)
+        step { s.play.onPracticeFinished(1) }
+        step { s.play.onPracticeFinished(1) }
         assertEquals(1, s.reviews.requests)
     }
 

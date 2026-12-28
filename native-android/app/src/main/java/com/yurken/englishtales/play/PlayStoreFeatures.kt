@@ -24,7 +24,8 @@ import com.google.android.play.core.review.ReviewManagerFactory
  * Play in-app update (flexible) and review request.
  * - An available update is offered at most once per version every [UPDATE_PROMPT_GAP_MS]; a downloaded
  *   update is surfaced through [updateReady] so the UI can offer a restart.
- * - The review flow is requested once, after the third finished story. Play decides whether it shows.
+ * - The review flow is requested once, after a finished story and one more finished activity: on a later story's
+ *   result, or when leaving a finished practice. Play decides whether it shows.
  * Failures (no Play Store, sideloaded/debug installs) are ignored: neither feature may block learning.
  */
 class PlayStoreFeatures(
@@ -35,6 +36,7 @@ class PlayStoreFeatures(
     private val clock: () -> Long = System::currentTimeMillis
 ) {
     private var disposed = false
+    private var reviewLoading = false
 
     var updateReady by mutableStateOf(false)
         private set
@@ -61,10 +63,21 @@ class PlayStoreFeatures(
 
     fun completeUpdate() { if (!disposed) updates.completeUpdate() }
 
-    fun onStoryFinished(finishedStories: Int) {
-        if (disposed || finishedStories < REVIEW_AFTER_STORIES || prefs.getBoolean(KEY_REVIEW_REQUESTED, false)) return
-        prefs.edit().putBoolean(KEY_REVIEW_REQUESTED, true).apply()
-        reviews.requestReviewFlow().addOnSuccessListener { info -> if (!disposed) runCatching { reviews.launchReviewFlow(activity, info) } }
+    /** The first story's result is left alone: that screen can carry the Premium invitation. */
+    fun onStoryFinished(finishedStories: Int, fits: () -> Boolean = { true }) { if (finishedStories >= 2) requestReview(fits) }
+
+    fun onPracticeFinished(finishedStories: Int, fits: () -> Boolean = { true }) { if (finishedStories >= 1) requestReview(fits) }
+
+    /** The request takes a moment, so [fits] is asked again before showing: the learner may have opened the plans meanwhile. */
+    private fun requestReview(fits: () -> Boolean) {
+        if (disposed || reviewLoading || prefs.getBoolean(KEY_REVIEW_REQUESTED, false)) return
+        reviewLoading = true
+        reviews.requestReviewFlow().addOnCompleteListener { task ->
+            reviewLoading = false
+            if (disposed || !task.isSuccessful || !fits()) return@addOnCompleteListener
+            prefs.edit().putBoolean(KEY_REVIEW_REQUESTED, true).apply()
+            runCatching { reviews.launchReviewFlow(activity, task.result) }
+        }
     }
 
     fun dispose() {
@@ -75,7 +88,6 @@ class PlayStoreFeatures(
     }
 
     companion object {
-        const val REVIEW_AFTER_STORIES = 3
         const val UPDATE_PROMPT_GAP_MS = 3 * 24 * 60 * 60 * 1000L
         private const val KEY_PROMPTED_VERSION = "update_prompted_version"
         private const val KEY_PROMPTED_AT = "update_prompted_at"
