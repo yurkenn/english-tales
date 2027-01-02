@@ -67,6 +67,9 @@ import kotlin.math.sin
 
 internal val WheelBlue = Color(0xFF2456C9)
 private val WheelPass = Color(0xFFFFB300)
+/** Below this height the ring cannot share the page with the clue, the tiles, the buttons and the keys. */
+private val WHEEL_ROOMY = 560.dp
+private val WHEEL_SHORT_RING = 300.dp
 
 /** A small wheel with Tali in the middle, for the game's cards. */
 @Composable
@@ -176,10 +179,14 @@ internal fun LetterWheelGame(owner: String, learnerLevel: String, padding: Paddi
         typed = ""
         LetterWheel.next(marksOf(marked), at)?.let { at = it }
     }
-    Column(Modifier.fillMaxSize().padding(padding).background(TaleBackground).padding(horizontal = 12.dp, vertical = 6.dp).testTag("wheel_game"),
+    // A phone on its side or a split screen leaves the ring no height of its own: there it keeps a fixed height and the page scrolls.
+    BoxWithConstraints(Modifier.fillMaxSize().padding(padding).background(TaleBackground)) {
+    val roomy = maxHeight >= WHEEL_ROOMY
+    Column((if (roomy) Modifier.fillMaxSize() else Modifier.fillMaxWidth().verticalScroll(rememberScrollState()))
+        .padding(horizontal = 12.dp, vertical = 6.dp).testTag("wheel_game"),
         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
         WheelHeader(left, right, clues.size, exit)
-        WheelRing(clues, marks, at, Modifier.fillMaxWidth().weight(1f)) { across ->
+        WheelRing(clues, marks, at, if (roomy) Modifier.fillMaxWidth().weight(1f) else Modifier.fillMaxWidth().height(WHEEL_SHORT_RING)) { across ->
             val density = LocalDensity.current
             Text(stringResource(if (clue.starts) R.string.wheel_starts else R.string.wheel_contains, clue.letter.uppercaseChar().toString()),
                 Modifier.background(WheelBlue, RoundedCornerShape(50)).padding(horizontal = 10.dp, vertical = 3.dp),
@@ -200,6 +207,7 @@ internal fun LetterWheelGame(owner: String, learnerLevel: String, padding: Paddi
                 enabled = verdict == null && typed.length == room)
         }
         WheelKeys(verdict == null, { if (typed.length < room) typed += it }) { typed = typed.dropLast(1) }
+    }
     }
 }
 
@@ -256,7 +264,8 @@ private fun WheelRing(clues: List<WheelClue>, marks: List<WheelMark>, at: Int, m
                 }
             }
         }
-        val inside = across - bubble * 2 - 16.dp
+        // Crash in the 61 scan: with almost no height this went below zero, and a negative padding throws.
+        val inside = (across - bubble * 2 - 16.dp).coerceAtLeast(0.dp)
         Column(Modifier.size(inside).padding(horizontal = inside * .06f), horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterVertically)) { center(inside) }
     }
@@ -270,7 +279,7 @@ private fun WheelSlots(clue: WheelClue, typed: String, verdict: Boolean?) {
     val spoken = englishText(shown).text
     BoxWithConstraints(Modifier.fillMaxWidth().semantics { contentDescription = spoken }, contentAlignment = Alignment.Center) {
         val gap = 4.dp
-        val tile = ((maxWidth - gap * (word.length - 1)) / word.length).coerceAtMost(40.dp)
+        val tile = ((maxWidth - gap * (word.length - 1)) / word.length).coerceIn(0.dp, 40.dp)
         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
             Row(horizontalArrangement = Arrangement.spacedBy(gap)) {
                 word.indices.forEach { i ->
@@ -306,7 +315,7 @@ private fun WheelKeys(enabled: Boolean, type: (Char) -> Unit, erase: () -> Unit)
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
         BoxWithConstraints(Modifier.fillMaxWidth().centeredWidth(520.dp)) {
             val gap = 4.dp
-            val key = (maxWidth - gap * 9) / 10
+            val key = ((maxWidth - gap * 9) / 10).coerceAtLeast(0.dp)
             val shape = RoundedCornerShape(8.dp)
             @Composable fun Key(label: String, width: Dp, description: String? = null, press: () -> Unit) {
                 Box(Modifier.size(width, 46.dp).clip(shape).background(TaleSurface, shape).border(1.5.dp, TaleLine, shape)
