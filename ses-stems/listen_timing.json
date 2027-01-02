@@ -1,0 +1,153 @@
+{
+ "video": "listen",
+ "end": 34.667,
+ "recap": 27.467,
+ "card": 31.367,
+ "gain_db": 6.3,
+ "peak_norm": 0.735,
+ "music_gain": 0.5514,
+ "lines": [
+  {
+   "start": 0.3,
+   "end": 0.957,
+   "speaker": "narrator",
+   "text": "knife"
+  },
+  {
+   "start": 1.8,
+   "end": 2.457,
+   "speaker": "narrator",
+   "text": "knife"
+  },
+  {
+   "start": 7.1,
+   "end": 7.757,
+   "speaker": "narrator",
+   "text": "knife"
+  },
+  {
+   "start": 8.8,
+   "end": 9.372,
+   "speaker": "narrator",
+   "text": "thumb"
+  },
+  {
+   "start": 10.43,
+   "end": 11.002,
+   "speaker": "narrator",
+   "text": "thumb"
+  },
+  {
+   "start": 15.83,
+   "end": 16.402,
+   "speaker": "narrator",
+   "text": "thumb"
+  },
+  {
+   "start": 17.53,
+   "end": 18.151,
+   "speaker": "narrator",
+   "text": "castle"
+  },
+  {
+   "start": 18.96,
+   "end": 19.581,
+   "speaker": "narrator",
+   "text": "castle"
+  },
+  {
+   "start": 24.66,
+   "end": 25.281,
+   "speaker": "narrator",
+   "text": "castle"
+  },
+  {
+   "start": 27.517,
+   "end": 28.174,
+   "speaker": "narrator",
+   "text": "knife"
+  },
+  {
+   "start": 28.617,
+   "end": 29.189,
+   "speaker": "narrator",
+   "text": "thumb"
+  },
+  {
+   "start": 29.717,
+   "end": 30.338,
+   "speaker": "narrator",
+   "text": "castle"
+  }
+ ],
+ "events": [
+  {
+   "kind": "tap",
+   "t": 0.03
+  },
+  {
+   "kind": "question_ticks",
+   "t": 1.5
+  },
+  {
+   "kind": "tap",
+   "t": 4.75
+  },
+  {
+   "kind": "tap",
+   "t": 5.95
+  },
+  {
+   "kind": "hit",
+   "t": 6.15
+  },
+  {
+   "kind": "tap",
+   "t": 8.53
+  },
+  {
+   "kind": "question_ticks",
+   "t": 10.13
+  },
+  {
+   "kind": "tap",
+   "t": 13.38
+  },
+  {
+   "kind": "tap",
+   "t": 14.43
+  },
+  {
+   "kind": "miss",
+   "t": 14.63
+  },
+  {
+   "kind": "tap",
+   "t": 17.26
+  },
+  {
+   "kind": "question_ticks",
+   "t": 18.66
+  },
+  {
+   "kind": "tap",
+   "t": 21.91
+  },
+  {
+   "kind": "tap",
+   "t": 23.41
+  },
+  {
+   "kind": "hit",
+   "t": 23.76
+  },
+  {
+   "kind": "recap_chime",
+   "t": 27.467
+  },
+  {
+   "kind": "card_chime",
+   "t": 31.367
+  }
+ ]
+}

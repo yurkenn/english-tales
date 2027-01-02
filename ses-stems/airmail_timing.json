@@ -1,0 +1,88 @@
+{
+ "video": "airmail",
+ "end": 32.467,
+ "recap": 25.267,
+ "card": 29.167,
+ "gain_db": 6.8,
+ "peak_norm": 1,
+ "music_gain": 0.5632,
+ "lines": [],
+ "events": [
+  {
+   "kind": "tap",
+   "t": 0.82
+  },
+  {
+   "kind": "hit",
+   "t": 2.3
+  },
+  {
+   "kind": "tap",
+   "t": 4.38
+  },
+  {
+   "kind": "tap",
+   "t": 5.25
+  },
+  {
+   "kind": "tap",
+   "t": 6.0
+  },
+  {
+   "kind": "tap",
+   "t": 6.8
+  },
+  {
+   "kind": "question_ticks",
+   "t": 7.4
+  },
+  {
+   "kind": "tap",
+   "t": 10.85
+  },
+  {
+   "kind": "miss",
+   "t": 13.25
+  },
+  {
+   "kind": "tap",
+   "t": 15.1
+  },
+  {
+   "kind": "tap",
+   "t": 16.42
+  },
+  {
+   "kind": "hit",
+   "t": 18.35
+  },
+  {
+   "kind": "tap",
+   "t": 19.37
+  },
+  {
+   "kind": "tap",
+   "t": 20.27
+  },
+  {
+   "kind": "tap",
+   "t": 21.17
+  },
+  {
+   "kind": "tap",
+   "t": 22.654
+  },
+  {
+   "kind": "hit",
+   "t": 25.192
+  },
+  {
+   "kind": "recap_chime",
+   "t": 25.267
+  },
+  {
+   "kind": "card_chime",
+   "t": 29.167
+  }
+ ]
+}

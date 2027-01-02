@@ -1,0 +1,84 @@
+{
+ "video": "scoops",
+ "end": 33.033,
+ "recap": 25.833,
+ "card": 29.733,
+ "gain_db": 6.7,
+ "peak_norm": 1,
+ "music_gain": 0.55,
+ "lines": [],
+ "events": [
+  {
+   "kind": "tap",
+   "t": 0.5
+  },
+  {
+   "kind": "tap",
+   "t": 1.8
+  },
+  {
+   "kind": "hit",
+   "t": 3.2
+  },
+  {
+   "kind": "tap",
+   "t": 6.033
+  },
+  {
+   "kind": "tap",
+   "t": 6.5
+  },
+  {
+   "kind": "tap",
+   "t": 6.92
+  },
+  {
+   "kind": "hit",
+   "t": 7.5
+  },
+  {
+   "kind": "question_ticks",
+   "t": 8.633
+  },
+  {
+   "kind": "tap",
+   "t": 12.703
+  },
+  {
+   "kind": "tap",
+   "t": 13.763
+  },
+  {
+   "kind": "tap",
+   "t": 14.933
+  },
+  {
+   "kind": "miss",
+   "t": 16.333
+  },
+  {
+   "kind": "tap",
+   "t": 19.463
+  },
+  {
+   "kind": "tap",
+   "t": 20.463
+  },
+  {
+   "kind": "tap",
+   "t": 21.433
+  },
+  {
+   "kind": "hit",
+   "t": 22.633
+  },
+  {
+   "kind": "recap_chime",
+   "t": 25.833
+  },
+  {
+   "kind": "card_chime",
+   "t": 29.733
+  }
+ ]
+}
