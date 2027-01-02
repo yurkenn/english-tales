@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="widget_name">خواندن روزانه</string>
+    <string name="widget_description">زنجیره، هدف امروز و کلمه‌های منتظر مرور را نشان می‌دهد.</string>
+    <string name="widget_streak">روزهای پیاپی: %1$d</string>
+    <string name="widget_goal">هدف امروز: ⁦%1$d/%2$d⁩</string>
+    <string name="widget_goal_done">هدف امروز انجام شد ✓</string>
+    <string name="widget_due">کلمه‌های مرور: %1$d</string>
+    <string name="widget_open">باز کردن برنامهٔ روزانه</string>
+    <string name="widget_empty">داستان امروز منتظر توست.</string>
+</resources>

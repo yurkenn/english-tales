@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="translation_language_title">زبان ترجمه</string>
+    <string name="translation_language_current">زبان ترجمه: %1$s</string>
+    <string name="translation_language_follow">پیروی از زبان برنامه (%1$s)</string>
+    <string name="translation_language_description">زبانی را برای ترجمهٔ داستان‌ها و واژه‌نامه انتخاب کنید. منوها تغییر نمی‌کنند. با اعمال زبان، صفحه دوباره بارگذاری می‌شود؛ پیشرفت شما حفظ می‌شود.</string>
+    <string name="translation_language_save_failed">زبان ذخیره نشد. دوباره امتحان کنید.</string>
+</resources>

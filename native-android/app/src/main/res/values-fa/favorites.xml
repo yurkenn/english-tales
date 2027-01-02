@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="favorite_add">افزودن به علاقه‌مندی‌ها</string>
+    <string name="favorite_remove">حذف از علاقه‌مندی‌ها</string>
+    <string name="favorites_title">علاقه‌مندی‌های من (%1$d)</string>
+</resources>

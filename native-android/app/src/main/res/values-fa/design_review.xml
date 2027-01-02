@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="story_of_the_day">داستان روز</string>
+    <string name="word_due_chip">الان موعدش است</string>
+    <string name="settings_section_learning">در حال یادگیری</string>
+    <string name="settings_section_reminders">یادآورها و حریم خصوصی</string>
+    <string name="settings_section_app">برنامه</string>
+</resources>

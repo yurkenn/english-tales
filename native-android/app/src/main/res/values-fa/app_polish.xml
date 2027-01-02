@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="stat_language">انگلیسی</string>
+    <string name="stat_level">سطح</string>
+    <string name="stat_streak">زنجیره</string>
+    <string name="stat_points">امتیاز</string>
+    <string name="weekly_today_done">به هدف امروز رسیدی.</string>
+    <string name="weekly_today_progress">امروز: %1$d از %2$d گام</string>
+    <string name="weekly_today_pending">امروز هنوز چیزی نیست. یک داستان یا یک مرور کوتاه زنجیره‌ات را ادامه می‌دهد.</string>
+    <string name="empty_browse_stories">مرور داستان‌ها</string>
+    <string name="empty_clear_search">پاک کردن جست‌وجو</string>
+    <string name="empty_words_hint">هنوز کلمه‌ای ذخیره نشده. هنگام خواندن روی کلمه‌ای ضربه بزن و ذخیره‌اش کن؛ این‌جا نمایش داده می‌شود.</string>
+    <string name="theme_system">تنظیم دستگاه</string>
+    <string name="reader_hint_word">روی کلمه‌ای ضربه بزن تا معنی‌اش را ببینی و اگر خواستی ذخیره‌اش کنی.</string>
+    <string name="reader_hint_sentence">یک جمله را فشار دهید و نگه دارید تا ترجمه‌اش را ببینید. وقتی صفحه بلند خوانده می‌شود، نگه داشتن یک جمله خواندن را از همان‌جا ادامه می‌دهد.</string>
+    <string name="reader_hint_swipe">برای ورق زدن صفحه به چپ یا راست بکش.</string>
+    <string name="page_translate">ترجمهٔ صفحه</string>
+    <string name="page_translate_hide">پنهان کردن ترجمهٔ صفحه</string>
+    <string name="reader_theme_sepia">سپیا</string>
+</resources>

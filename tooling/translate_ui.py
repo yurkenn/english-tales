@@ -18,11 +18,13 @@ RES = ROOT / 'native-android/app/src/main/res'
 LANGUAGES = {'es-419': ('es', 'values-b+es+419'), 'pt-BR': ('pt', 'values-pt-rBR'),
              'id': ('id', 'values-in'), 'ar': ('ar', 'values-ar'), 'vi': ('vi', 'values-vi'),
              'hi': ('hi', 'values-hi'), 'ru': ('ru', 'values-ru'), 'bn': ('bn', 'values-bn'),
-             'ur': ('ur', 'values-ur'), 'th': ('th', 'values-th')}
+             'ur': ('ur', 'values-ur'), 'th': ('th', 'values-th'),
+             'fa': ('fa', 'values-fa')}
 QUANTITIES = {'es-419': ('one', 'many', 'other'), 'pt-BR': ('one', 'many', 'other'),
               'id': ('other',), 'ar': ('zero', 'one', 'two', 'few', 'many', 'other'),
               'vi': ('other',), 'hi': ('one', 'other'), 'ru': ('one', 'few', 'many', 'other'),
-              'bn': ('one', 'other'), 'ur': ('one', 'other'), 'th': ('other',)}
+              'bn': ('one', 'other'), 'ur': ('one', 'other'), 'th': ('other',),
+              'fa': ('one', 'other')}
 TOKEN = re.compile(r'%\d+\$[sdf]|%%|\\[ntr]|A1|A2|B1|English Tales|Google|TalkBack|FSRS')
 
 
@@ -109,7 +111,7 @@ def generate(lang):
             if node.tag in ('string', 'item') and node.text:
                 node.text = node.text.replace('...', '…')
                 node.text = re.sub(r"\\+(['\"])", lambda match: '\\' + match.group(1), node.text)
-                if lang in ('ar', 'ur'):
+                if lang in ('ar', 'ur', 'fa'):
                     # Keep numerator/denominator order in RTL goals, quiz counts and widget labels.
                     node.text = re.sub(r'(%[1-9]\d*\$[sd]\s*/\s*(?:%[1-9]\d*\$[sd]|[0-9]+))',
                                        lambda match: '\u2066' + match.group(1) + '\u2069', node.text)

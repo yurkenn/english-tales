@@ -7,7 +7,7 @@ import {publishedDocuments,auditDocuments} from '../native-android/backend/tools
 import {verifySnapshotMedia} from '../native-android/backend/tools/audit-content.mjs';
 const sha=b=>createHash('sha256').update(b).digest('hex');
 const root=fileURLToPath(new URL('../',import.meta.url));
-const languages=['tr','es-419','pt-BR','id','ar','vi','hi','ru','bn','ur','th'];
+const languages=['tr','es-419','pt-BR','id','ar','vi','hi','ru','bn','ur','th','fa'];
 const fields=(row,keys)=>Object.fromEntries(keys.map(k=>[k,row[k]]));
 const word=row=>fields(row,['id','word','translation','pronunciation','example','translations']);
 export function convertSnapshot(snapshot,previous,coverAssets){

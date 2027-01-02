@@ -10,7 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = ROOT / 'native-android/app/src/main/assets/catalog/v2.json'
 DRAFTS = ROOT / 'native-android/backend/content/translations'
-LANGUAGES = ('es-419', 'pt-BR', 'id', 'ar', 'vi', 'hi', 'ru', 'bn', 'ur', 'th')
+LANGUAGES = ('es-419', 'pt-BR', 'id', 'ar', 'vi', 'hi', 'ru', 'bn', 'ur', 'th', 'fa')
 
 
 def validate_published(catalog):

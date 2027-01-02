@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="new_games_title">بازی‌های تازه</string>
+    <string name="new_games_subtitle">تازه به برنامه اضافه شده. با یک ضربه امتحانش کن!</string>
+    <string name="new_badge">تازه</string>
+    <string name="new_game_pip_title">اشتباه پیپ</string>
+    <string name="new_game_pip_pitch">پیپ اشتباه می‌گوید. کلمهٔ غلط را پیدا کن، درستش را انتخاب کن و تالی قاعده را توضیح می‌دهد.</string>
+    <string name="new_game_videos_title">قسمت‌های تالی و پیپ</string>
+    <string name="new_game_videos_pitch">یک کارتون کوتاه ببین و وقتی مکث می‌کند کلمهٔ درست را انتخاب کن: fun یا funny؟</string>
+    <string name="new_game_scenes_title">جعبهٔ جادویی: صحنه‌های تازه</string>
+    <string name="new_game_scenes_pitch">با اجه، جان و میمو قایم‌باشک بازی کن. کلمه‌هایی مثل behind، next to، open و shake را با بازی یاد بگیر.</string>
+    <string name="new_game_try">همین حالا امتحان کن</string>
+    <string name="new_game_again">دوباره بازی کن</string>
+    <string name="new_game_sentences">%d جمله</string>
+    <string name="new_game_episodes">%d قسمت</string>
+    <string name="new_game_scenes">%d صحنه</string>
+    <string name="new_game_snow_title">نردبان برفی</string>
+    <string name="new_game_snow_pitch">در هر گام با یک حرف کلمه‌ای تازه بساز و به تالی کمک کن تا قلهٔ برفی بالا برود.</string>
+    <string name="new_game_climbs">%d صعود</string>
+</resources>

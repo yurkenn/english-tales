@@ -1,0 +1,4554 @@
+{
+ "schemaVersion": 1,
+ "lang": "fa",
+ "source": "Built by tools/glossary.mjs from backend/content/glossary/fa.json: machine draft, not reviewed by a native speaker.",
+ "entries": [
+  {
+   "lemma": "a",
+   "gloss": "یک"
+  },
+  {
+   "lemma": "abandon",
+   "gloss": "رها کردن"
+  },
+  {
+   "lemma": "abilities",
+   "gloss": "توانایی‌ها"
+  },
+  {
+   "lemma": "aboard",
+   "gloss": "سوار (کشتی یا قطار)"
+  },
+  {
+   "lemma": "about",
+   "gloss": "دربارهٔ، حدوداً"
+  },
+  {
+   "lemma": "above",
+   "gloss": "بالای"
+  },
+  {
+   "lemma": "accept",
+   "gloss": "پذیرفتن"
+  },
+  {
+   "lemma": "accidentally",
+   "gloss": "تصادفاً"
+  },
+  {
+   "lemma": "across",
+   "gloss": "از میان، آن طرفِ"
+  },
+  {
+   "lemma": "act",
+   "gloss": "عمل کردن، کار"
+  },
+  {
+   "lemma": "adds",
+   "gloss": "اضافه می‌کند"
+  },
+  {
+   "lemma": "admired",
+   "gloss": "تحسین کرد"
+  },
+  {
+   "lemma": "admiring",
+   "gloss": "در حال تحسین"
+  },
+  {
+   "lemma": "admit",
+   "gloss": "اعتراف کردن"
+  },
+  {
+   "lemma": "advice",
+   "gloss": "نصیحت، توصیه"
+  },
+  {
+   "lemma": "afraid",
+   "gloss": "ترسیده"
+  },
+  {
+   "lemma": "after",
+   "gloss": "بعد از"
+  },
+  {
+   "lemma": "afternoon",
+   "gloss": "بعدازظهر"
+  },
+  {
+   "lemma": "again",
+   "gloss": "دوباره"
+  },
+  {
+   "lemma": "against",
+   "gloss": "علیهِ، در برابر"
+  },
+  {
+   "lemma": "ago",
+   "gloss": "پیش"
+  },
+  {
+   "lemma": "agreed",
+   "gloss": "موافقت کرد"
+  },
+  {
+   "lemma": "agrees",
+   "gloss": "موافق است"
+  },
+  {
+   "lemma": "air",
+   "gloss": "هوا"
+  },
+  {
+   "lemma": "alive",
+   "gloss": "زنده"
+  },
+  {
+   "lemma": "all",
+   "gloss": "همه"
+  },
+  {
+   "lemma": "allowed",
+   "gloss": "اجازه داد، مجاز"
+  },
+  {
+   "lemma": "almost",
+   "gloss": "تقریباً"
+  },
+  {
+   "lemma": "along",
+   "gloss": "در امتدادِ"
+  },
+  {
+   "lemma": "already",
+   "gloss": "قبلاً، تا حالا"
+  },
+  {
+   "lemma": "also",
+   "gloss": "همچنین"
+  },
+  {
+   "lemma": "although",
+   "gloss": "با اینکه"
+  },
+  {
+   "lemma": "always",
+   "gloss": "همیشه"
+  },
+  {
+   "lemma": "amazed",
+   "gloss": "شگفت‌زده"
+  },
+  {
+   "lemma": "amazing",
+   "gloss": "شگفت‌انگیز"
+  },
+  {
+   "lemma": "among",
+   "gloss": "در میانِ"
+  },
+  {
+   "lemma": "amounts",
+   "gloss": "مقدارها"
+  },
+  {
+   "lemma": "an",
+   "gloss": "یک"
+  },
+  {
+   "lemma": "and",
+   "gloss": "و"
+  },
+  {
+   "lemma": "anger",
+   "gloss": "خشم"
+  },
+  {
+   "lemma": "angry",
+   "gloss": "عصبانی"
+  },
+  {
+   "lemma": "animal",
+   "gloss": "حیوان"
+  },
+  {
+   "lemma": "anna",
+   "gloss": "(نام خاص)"
+  },
+  {
+   "lemma": "another",
+   "gloss": "یکی دیگر، دیگر"
+  },
+  {
+   "lemma": "answered",
+   "gloss": "جواب داد"
+  },
+  {
+   "lemma": "any",
+   "gloss": "هیچ، هر"
+  },
+  {
+   "lemma": "anymore",
+   "gloss": "دیگر (نه)"
+  },
+  {
+   "lemma": "anyone",
+   "gloss": "هر کس، کسی، (با نفی) هیچ‌کس"
+  },
+  {
+   "lemma": "anything",
+   "gloss": "هر چیزی، چیزی"
+  },
+  {
+   "lemma": "apart",
+   "gloss": "جدا از هم"
+  },
+  {
+   "lemma": "appearance",
+   "gloss": "ظاهر"
+  },
+  {
+   "lemma": "appeared",
+   "gloss": "ظاهر شد"
+  },
+  {
+   "lemma": "apple",
+   "gloss": "سیب"
+  },
+  {
+   "lemma": "approached",
+   "gloss": "نزدیک شد"
+  },
+  {
+   "lemma": "armed",
+   "gloss": "مسلح"
+  },
+  {
+   "lemma": "arms",
+   "gloss": "بازوها"
+  },
+  {
+   "lemma": "around",
+   "gloss": "اطرافِ"
+  },
+  {
+   "lemma": "arranging",
+   "gloss": "در حال مرتب کردن"
+  },
+  {
+   "lemma": "arrived",
+   "gloss": "رسید"
+  },
+  {
+   "lemma": "arrives",
+   "gloss": "می‌رسد"
+  },
+  {
+   "lemma": "as",
+   "gloss": "مانندِ، در حالی که"
+  },
+  {
+   "lemma": "ask",
+   "gloss": "پرسیدن، خواستن"
+  },
+  {
+   "lemma": "at",
+   "gloss": "در، به"
+  },
+  {
+   "lemma": "attacked",
+   "gloss": "حمله کرد"
+  },
+  {
+   "lemma": "attendants",
+   "gloss": "ملازمان، خدمه"
+  },
+  {
+   "lemma": "autumn",
+   "gloss": "پاییز"
+  },
+  {
+   "lemma": "away",
+   "gloss": "دور، بیرون"
+  },
+  {
+   "lemma": "awkward",
+   "gloss": "ناشیانه، معذب"
+  },
+  {
+   "lemma": "baby",
+   "gloss": "نوزاد"
+  },
+  {
+   "lemma": "back",
+   "gloss": "عقب، برگشت، پشت"
+  },
+  {
+   "lemma": "bag",
+   "gloss": "کیف، کیسه"
+  },
+  {
+   "lemma": "ball",
+   "gloss": "توپ، مجلس رقص"
+  },
+  {
+   "lemma": "bands",
+   "gloss": "حلقه‌ها، تسمه‌ها"
+  },
+  {
+   "lemma": "bars",
+   "gloss": "میله‌ها"
+  },
+  {
+   "lemma": "be",
+   "gloss": "بودن"
+  },
+  {
+   "lemma": "beat",
+   "gloss": "زدن، شکست دادن"
+  },
+  {
+   "lemma": "beautiful",
+   "gloss": "زیبا"
+  },
+  {
+   "lemma": "beauty",
+   "gloss": "زیبایی"
+  },
+  {
+   "lemma": "because",
+   "gloss": "چون"
+  },
+  {
+   "lemma": "become",
+   "gloss": "شدن"
+  },
+  {
+   "lemma": "bed",
+   "gloss": "تخت"
+  },
+  {
+   "lemma": "before",
+   "gloss": "قبل از"
+  },
+  {
+   "lemma": "begged",
+   "gloss": "التماس کرد"
+  },
+  {
+   "lemma": "begin",
+   "gloss": "شروع کردن"
+  },
+  {
+   "lemma": "behaved",
+   "gloss": "رفتار کرد"
+  },
+  {
+   "lemma": "behind",
+   "gloss": "پشتِ"
+  },
+  {
+   "lemma": "belong",
+   "gloss": "تعلق داشتن"
+  },
+  {
+   "lemma": "below",
+   "gloss": "پایین، زیرِ"
+  },
+  {
+   "lemma": "bend",
+   "gloss": "خم شدن"
+  },
+  {
+   "lemma": "beneath",
+   "gloss": "زیرِ"
+  },
+  {
+   "lemma": "beside",
+   "gloss": "کنارِ"
+  },
+  {
+   "lemma": "between",
+   "gloss": "بینِ"
+  },
+  {
+   "lemma": "beyond",
+   "gloss": "فراتر از، آن سوی"
+  },
+  {
+   "lemma": "big",
+   "gloss": "بزرگ"
+  },
+  {
+   "lemma": "bird",
+   "gloss": "پرنده"
+  },
+  {
+   "lemma": "birthday",
+   "gloss": "تولد"
+  },
+  {
+   "lemma": "bit",
+   "gloss": "تکه، گاز گرفت"
+  },
+  {
+   "lemma": "bite",
+   "gloss": "گاز گرفتن"
+  },
+  {
+   "lemma": "bitterly",
+   "gloss": "به‌شدت (سرد)"
+  },
+  {
+   "lemma": "black",
+   "gloss": "سیاه"
+  },
+  {
+   "lemma": "blamed",
+   "gloss": "سرزنش کرد"
+  },
+  {
+   "lemma": "blankets",
+   "gloss": "پتوها"
+  },
+  {
+   "lemma": "blood",
+   "gloss": "خون"
+  },
+  {
+   "lemma": "bloom",
+   "gloss": "شکوفه دادن"
+  },
+  {
+   "lemma": "blossomed",
+   "gloss": "شکوفه داد"
+  },
+  {
+   "lemma": "blow",
+   "gloss": "ضربه، وزیدن"
+  },
+  {
+   "lemma": "blue",
+   "gloss": "آبی"
+  },
+  {
+   "lemma": "boasted",
+   "gloss": "لاف زد"
+  },
+  {
+   "lemma": "bob",
+   "gloss": "(نام خاص)"
+  },
+  {
+   "lemma": "body",
+   "gloss": "بدن"
+  },
+  {
+   "lemma": "born",
+   "gloss": "به دنیا آمده"
+  },
+  {
+   "lemma": "both",
+   "gloss": "هر دو"
+  },
+  {
+   "lemma": "bottle",
+   "gloss": "بطری"
+  },
+  {
+   "lemma": "bottom",
+   "gloss": "ته، پایین"
+  },
+  {
+   "lemma": "box",
+   "gloss": "جعبه"
+  },
+  {
+   "lemma": "branch",
+   "gloss": "شاخه"
+  },
+  {
+   "lemma": "bread",
+   "gloss": "نان"
+  },
+  {
+   "lemma": "bremen",
+   "gloss": "(نام خاص) برمن"
+  },
+  {
+   "lemma": "briar",
+   "gloss": "بوتهٔ خار"
+  },
+  {
+   "lemma": "bridegroom",
+   "gloss": "داماد"
+  },
+  {
+   "lemma": "bright",
+   "gloss": "روشن، درخشان"
+  },
+  {
+   "lemma": "brightness",
+   "gloss": "روشنایی"
+  },
+  {
+   "lemma": "bring",
+   "gloss": "آوردن"
+  },
+  {
+   "lemma": "brother",
+   "gloss": "برادر"
+  },
+  {
+   "lemma": "brown",
+   "gloss": "قهوه‌ای"
+  },
+  {
+   "lemma": "build",
+   "gloss": "ساختن"
+  },
+  {
+   "lemma": "burn",
+   "gloss": "سوختن، سوزاندن"
+  },
+  {
+   "lemma": "burnt",
+   "gloss": "سوخته"
+  },
+  {
+   "lemma": "burst",
+   "gloss": "ترکیدن، ناگهان وارد شدن"
+  },
+  {
+   "lemma": "busy",
+   "gloss": "مشغول"
+  },
+  {
+   "lemma": "but",
+   "gloss": "اما"
+  },
+  {
+   "lemma": "butterfly",
+   "gloss": "پروانه"
+  },
+  {
+   "lemma": "buy",
+   "gloss": "خریدن"
+  },
+  {
+   "lemma": "by",
+   "gloss": "کنارِ، توسطِ"
+  },
+  {
+   "lemma": "cake",
+   "gloss": "کیک"
+  },
+  {
+   "lemma": "call",
+   "gloss": "تماس، صدا زدن"
+  },
+  {
+   "lemma": "camera",
+   "gloss": "دوربین عکاسی"
+  },
+  {
+   "lemma": "camp",
+   "gloss": "اردوگاه"
+  },
+  {
+   "lemma": "can",
+   "gloss": "توانستن"
+  },
+  {
+   "lemma": "candles",
+   "gloss": "شمع‌ها"
+  },
+  {
+   "lemma": "cannot",
+   "gloss": "نمی‌تواند"
+  },
+  {
+   "lemma": "capture",
+   "gloss": "گرفتن، اسیر کردن"
+  },
+  {
+   "lemma": "care",
+   "gloss": "مراقبت، اهمیت دادن"
+  },
+  {
+   "lemma": "careful",
+   "gloss": "مراقب"
+  },
+  {
+   "lemma": "carriage",
+   "gloss": "کالسکه"
+  },
+  {
+   "lemma": "carry",
+   "gloss": "حمل کردن"
+  },
+  {
+   "lemma": "cat",
+   "gloss": "گربه"
+  },
+  {
+   "lemma": "catch",
+   "gloss": "گرفتن"
+  },
+  {
+   "lemma": "caused",
+   "gloss": "باعث شد"
+  },
+  {
+   "lemma": "causing",
+   "gloss": "که باعث می‌شود"
+  },
+  {
+   "lemma": "celebrated",
+   "gloss": "جشن گرفت"
+  },
+  {
+   "lemma": "celebrating",
+   "gloss": "در حال جشن گرفتن"
+  },
+  {
+   "lemma": "celebration",
+   "gloss": "جشن"
+  },
+  {
+   "lemma": "cents",
+   "gloss": "سنت‌ها"
+  },
+  {
+   "lemma": "certain",
+   "gloss": "مطمئن، معین"
+  },
+  {
+   "lemma": "chair",
+   "gloss": "صندلی"
+  },
+  {
+   "lemma": "chance",
+   "gloss": "فرصت، شانس"
+  },
+  {
+   "lemma": "change",
+   "gloss": "تغییر دادن، تغییر"
+  },
+  {
+   "lemma": "charging",
+   "gloss": "در حال حمله‌ور شدن"
+  },
+  {
+   "lemma": "chased",
+   "gloss": "دنبال کرد"
+  },
+  {
+   "lemma": "cheap",
+   "gloss": "ارزان"
+  },
+  {
+   "lemma": "check",
+   "gloss": "بررسی کردن"
+  },
+  {
+   "lemma": "cheese",
+   "gloss": "پنیر"
+  },
+  {
+   "lemma": "chicago",
+   "gloss": "(نام خاص) شیکاگو"
+  },
+  {
+   "lemma": "child",
+   "gloss": "کودک"
+  },
+  {
+   "lemma": "childhood",
+   "gloss": "کودکی"
+  },
+  {
+   "lemma": "choice",
+   "gloss": "انتخاب"
+  },
+  {
+   "lemma": "choose",
+   "gloss": "انتخاب کردن"
+  },
+  {
+   "lemma": "christmas",
+   "gloss": "کریسمس"
+  },
+  {
+   "lemma": "churchyard",
+   "gloss": "گورستان کلیسا"
+  },
+  {
+   "lemma": "cinderella",
+   "gloss": "(نام خاص) سیندرلا"
+  },
+  {
+   "lemma": "city",
+   "gloss": "شهر"
+  },
+  {
+   "lemma": "claimed",
+   "gloss": "ادعا کرد"
+  },
+  {
+   "lemma": "clear",
+   "gloss": "خالی کردن، روشن"
+  },
+  {
+   "lemma": "clerk",
+   "gloss": "کارمند، منشی"
+  },
+  {
+   "lemma": "climb",
+   "gloss": "بالا رفتن"
+  },
+  {
+   "lemma": "clock",
+   "gloss": "ساعت"
+  },
+  {
+   "lemma": "close",
+   "gloss": "بستن، نزدیک"
+  },
+  {
+   "lemma": "clouds",
+   "gloss": "ابرها"
+  },
+  {
+   "lemma": "cold",
+   "gloss": "سرد"
+  },
+  {
+   "lemma": "collect",
+   "gloss": "جمع کردن"
+  },
+  {
+   "lemma": "colours",
+   "gloss": "رنگ‌ها"
+  },
+  {
+   "lemma": "comb",
+   "gloss": "شانه"
+  },
+  {
+   "lemma": "come",
+   "gloss": "آمدن"
+  },
+  {
+   "lemma": "comfortable",
+   "gloss": "راحت"
+  },
+  {
+   "lemma": "comfortably",
+   "gloss": "به راحتی"
+  },
+  {
+   "lemma": "comforted",
+   "gloss": "دلداری داد"
+  },
+  {
+   "lemma": "companion",
+   "gloss": "همراه"
+  },
+  {
+   "lemma": "compares",
+   "gloss": "مقایسه می‌کند"
+  },
+  {
+   "lemma": "complained",
+   "gloss": "شکایت کرد"
+  },
+  {
+   "lemma": "complete",
+   "gloss": "کامل کردن، کامل"
+  },
+  {
+   "lemma": "confusion",
+   "gloss": "سردرگمی"
+  },
+  {
+   "lemma": "conrad",
+   "gloss": "(نام خاص)"
+  },
+  {
+   "lemma": "contact",
+   "gloss": "تماس"
+  },
+  {
+   "lemma": "continue",
+   "gloss": "ادامه دادن"
+  },
+  {
+   "lemma": "convinced",
+   "gloss": "قانع کرد، قانع"
+  },
+  {
+   "lemma": "cook",
+   "gloss": "آشپز، پختن"
+  },
+  {
+   "lemma": "cooled",
+   "gloss": "خنک کرد"
+  },
+  {
+   "lemma": "corner",
+   "gloss": "گوشه"
+  },
+  {
+   "lemma": "cost",
+   "gloss": "قیمت داشتن، هزینه"
+  },
+  {
+   "lemma": "cottage",
+   "gloss": "کلبه"
+  },
+  {
+   "lemma": "could",
+   "gloss": "توانست، می‌توانست"
+  },
+  {
+   "lemma": "counted",
+   "gloss": "شمرد"
+  },
+  {
+   "lemma": "countless",
+   "gloss": "بی‌شمار"
+  },
+  {
+   "lemma": "couple",
+   "gloss": "زوج"
+  },
+  {
+   "lemma": "covered",
+   "gloss": "پوشیده، پوشاند"
+  },
+  {
+   "lemma": "create",
+   "gloss": "آفریدن، ساختن"
+  },
+  {
+   "lemma": "criticized",
+   "gloss": "انتقاد کرد"
+  },
+  {
+   "lemma": "crossed",
+   "gloss": "عبور کرد"
+  },
+  {
+   "lemma": "crowd",
+   "gloss": "جمعیت"
+  },
+  {
+   "lemma": "cruel",
+   "gloss": "بی‌رحم"
+  },
+  {
+   "lemma": "cruelty",
+   "gloss": "بی‌رحمی"
+  },
+  {
+   "lemma": "cry",
+   "gloss": "گریه کردن"
+  },
+  {
+   "lemma": "curled",
+   "gloss": "فر کرد (مو)، جمع شد"
+  },
+  {
+   "lemma": "customer",
+   "gloss": "مشتری"
+  },
+  {
+   "lemma": "cut",
+   "gloss": "بریدن"
+  },
+  {
+   "lemma": "dance",
+   "gloss": "رقصیدن"
+  },
+  {
+   "lemma": "danger",
+   "gloss": "خطر"
+  },
+  {
+   "lemma": "dangerous",
+   "gloss": "خطرناک"
+  },
+  {
+   "lemma": "dare",
+   "gloss": "جرئت کردن"
+  },
+  {
+   "lemma": "dark",
+   "gloss": "تاریک"
+  },
+  {
+   "lemma": "daughter",
+   "gloss": "دختر (فرزند)"
+  },
+  {
+   "lemma": "dawn",
+   "gloss": "سپیده‌دم"
+  },
+  {
+   "lemma": "day",
+   "gloss": "روز"
+  },
+  {
+   "lemma": "daylight",
+   "gloss": "روشنایی روز"
+  },
+  {
+   "lemma": "dead",
+   "gloss": "مرده"
+  },
+  {
+   "lemma": "death",
+   "gloss": "مرگ"
+  },
+  {
+   "lemma": "deceitful",
+   "gloss": "فریبکار"
+  },
+  {
+   "lemma": "decided",
+   "gloss": "تصمیم گرفت"
+  },
+  {
+   "lemma": "decides",
+   "gloss": "تصمیم می‌گیرد"
+  },
+  {
+   "lemma": "deeds",
+   "gloss": "کارها، اعمال"
+  },
+  {
+   "lemma": "deep",
+   "gloss": "عمیق"
+  },
+  {
+   "lemma": "defeat",
+   "gloss": "شکست دادن"
+  },
+  {
+   "lemma": "defend",
+   "gloss": "دفاع کردن"
+  },
+  {
+   "lemma": "delicate",
+   "gloss": "ظریف"
+  },
+  {
+   "lemma": "delicious",
+   "gloss": "خوشمزه"
+  },
+  {
+   "lemma": "delight",
+   "gloss": "شادی، لذت"
+  },
+  {
+   "lemma": "della",
+   "gloss": "(نام خاص)"
+  },
+  {
+   "lemma": "demanded",
+   "gloss": "مطالبه کرد"
+  },
+  {
+   "lemma": "deny",
+   "gloss": "انکار کردن"
+  },
+  {
+   "lemma": "described",
+   "gloss": "توصیف کرد"
+  },
+  {
+   "lemma": "desk",
+   "gloss": "میز تحریر"
+  },
+  {
+   "lemma": "despair",
+   "gloss": "ناامیدی"
+  },
+  {
+   "lemma": "desperately",
+   "gloss": "ناامیدانه"
+  },
+  {
+   "lemma": "despite",
+   "gloss": "با وجودِ"
+  },
+  {
+   "lemma": "destroyed",
+   "gloss": "نابود کرد"
+  },
+  {
+   "lemma": "diamond",
+   "gloss": "الماس"
+  },
+  {
+   "lemma": "die",
+   "gloss": "مردن"
+  },
+  {
+   "lemma": "died",
+   "gloss": "مرد"
+  },
+  {
+   "lemma": "different",
+   "gloss": "متفاوت"
+  },
+  {
+   "lemma": "difficult",
+   "gloss": "سخت"
+  },
+  {
+   "lemma": "disappear",
+   "gloss": "ناپدید شدن"
+  },
+  {
+   "lemma": "distant",
+   "gloss": "دور"
+  },
+  {
+   "lemma": "do",
+   "gloss": "انجام دادن"
+  },
+  {
+   "lemma": "dollar",
+   "gloss": "دلار"
+  },
+  {
+   "lemma": "door",
+   "gloss": "در"
+  },
+  {
+   "lemma": "doorway",
+   "gloss": "درگاه"
+  },
+  {
+   "lemma": "dough",
+   "gloss": "خمیر"
+  },
+  {
+   "lemma": "down",
+   "gloss": "پایین"
+  },
+  {
+   "lemma": "downstream",
+   "gloss": "پایین‌دستِ رود"
+  },
+  {
+   "lemma": "draw",
+   "gloss": "کشیدن، جذب کردن"
+  },
+  {
+   "lemma": "drawing",
+   "gloss": "نقاشی"
+  },
+  {
+   "lemma": "dreaded",
+   "gloss": "از چیزی وحشت داشت"
+  },
+  {
+   "lemma": "dreamed",
+   "gloss": "خواب دید"
+  },
+  {
+   "lemma": "dreams",
+   "gloss": "رؤیاها، خواب می‌بیند"
+  },
+  {
+   "lemma": "drink",
+   "gloss": "نوشیدن"
+  },
+  {
+   "lemma": "driver",
+   "gloss": "راننده"
+  },
+  {
+   "lemma": "drop",
+   "gloss": "انداختن، قطره"
+  },
+  {
+   "lemma": "drowned",
+   "gloss": "غرق شد"
+  },
+  {
+   "lemma": "due",
+   "gloss": "مورد انتظار، به دلیلِ"
+  },
+  {
+   "lemma": "dull",
+   "gloss": "کدر، کسل‌کننده"
+  },
+  {
+   "lemma": "during",
+   "gloss": "در طولِ"
+  },
+  {
+   "lemma": "dusty",
+   "gloss": "خاک‌آلود"
+  },
+  {
+   "lemma": "each",
+   "gloss": "هر"
+  },
+  {
+   "lemma": "ear",
+   "gloss": "گوش"
+  },
+  {
+   "lemma": "earlier",
+   "gloss": "پیش‌تر"
+  },
+  {
+   "lemma": "easy",
+   "gloss": "آسان"
+  },
+  {
+   "lemma": "eat",
+   "gloss": "خوردن"
+  },
+  {
+   "lemma": "ebony",
+   "gloss": "آبنوس"
+  },
+  {
+   "lemma": "egypt",
+   "gloss": "(نام خاص) مصر"
+  },
+  {
+   "lemma": "eighty",
+   "gloss": "هشتاد"
+  },
+  {
+   "lemma": "either",
+   "gloss": "هم (در نفی)، هر کدام از دو"
+  },
+  {
+   "lemma": "eldest",
+   "gloss": "بزرگ‌ترین (فرزند)"
+  },
+  {
+   "lemma": "eleven",
+   "gloss": "یازده"
+  },
+  {
+   "lemma": "elisa",
+   "gloss": "(نام خاص)"
+  },
+  {
+   "lemma": "else",
+   "gloss": "دیگر"
+  },
+  {
+   "lemma": "embraced",
+   "gloss": "در آغوش گرفت"
+  },
+  {
+   "lemma": "empty",
+   "gloss": "خالی"
+  },
+  {
+   "lemma": "enchanted",
+   "gloss": "جادوشده"
+  },
+  {
+   "lemma": "end",
+   "gloss": "پایان، تمام کردن"
+  },
+  {
+   "lemma": "endangering",
+   "gloss": "به خطر انداختن"
+  },
+  {
+   "lemma": "energy",
+   "gloss": "انرژی"
+  },
+  {
+   "lemma": "enjoyed",
+   "gloss": "لذت برد"
+  },
+  {
+   "lemma": "enormous",
+   "gloss": "بسیار بزرگ"
+  },
+  {
+   "lemma": "enough",
+   "gloss": "کافی"
+  },
+  {
+   "lemma": "enter",
+   "gloss": "وارد شدن"
+  },
+  {
+   "lemma": "enthusiastic",
+   "gloss": "مشتاق"
+  },
+  {
+   "lemma": "entirely",
+   "gloss": "کاملاً"
+  },
+  {
+   "lemma": "entrance",
+   "gloss": "ورودی"
+  },
+  {
+   "lemma": "escape",
+   "gloss": "فرار کردن"
+  },
+  {
+   "lemma": "especially",
+   "gloss": "به‌ویژه"
+  },
+  {
+   "lemma": "eve",
+   "gloss": "شب پیش از عید (شب کریسمس)"
+  },
+  {
+   "lemma": "even",
+   "gloss": "حتی"
+  },
+  {
+   "lemma": "eventually",
+   "gloss": "سرانجام"
+  },
+  {
+   "lemma": "every",
+   "gloss": "هر"
+  },
+  {
+   "lemma": "everyone",
+   "gloss": "همه"
+  },
+  {
+   "lemma": "everything",
+   "gloss": "همه‌چیز"
+  },
+  {
+   "lemma": "everywhere",
+   "gloss": "همه‌جا"
+  },
+  {
+   "lemma": "exact",
+   "gloss": "دقیق"
+  },
+  {
+   "lemma": "except",
+   "gloss": "به جز"
+  },
+  {
+   "lemma": "exchange",
+   "gloss": "در ازای، مبادله"
+  },
+  {
+   "lemma": "exhausted",
+   "gloss": "خسته و کوفته"
+  },
+  {
+   "lemma": "exist",
+   "gloss": "وجود داشتن"
+  },
+  {
+   "lemma": "expected",
+   "gloss": "انتظار داشت، مورد انتظار"
+  },
+  {
+   "lemma": "expecting",
+   "gloss": "در انتظار"
+  },
+  {
+   "lemma": "expenses",
+   "gloss": "هزینه‌ها"
+  },
+  {
+   "lemma": "expensive",
+   "gloss": "گران"
+  },
+  {
+   "lemma": "explain",
+   "gloss": "توضیح دادن"
+  },
+  {
+   "lemma": "explanation",
+   "gloss": "توضیح"
+  },
+  {
+   "lemma": "explore",
+   "gloss": "کاوش کردن"
+  },
+  {
+   "lemma": "expression",
+   "gloss": "حالت چهره، بیان"
+  },
+  {
+   "lemma": "extraordinary",
+   "gloss": "فوق‌العاده"
+  },
+  {
+   "lemma": "eye",
+   "gloss": "چشم"
+  },
+  {
+   "lemma": "eyebrow",
+   "gloss": "ابرو"
+  },
+  {
+   "lemma": "face",
+   "gloss": "صورت"
+  },
+  {
+   "lemma": "faded",
+   "gloss": "کم‌رنگ شد، محو شد"
+  },
+  {
+   "lemma": "failed",
+   "gloss": "شکست خورد"
+  },
+  {
+   "lemma": "fails",
+   "gloss": "شکست می‌خورد"
+  },
+  {
+   "lemma": "falada",
+   "gloss": "(نام خاص)"
+  },
+  {
+   "lemma": "fall",
+   "gloss": "افتادن"
+  },
+  {
+   "lemma": "falling",
+   "gloss": "در حال افتادن"
+  },
+  {
+   "lemma": "falls",
+   "gloss": "می‌افتد، آبشار"
+  },
+  {
+   "lemma": "false",
+   "gloss": "نادرست، دروغین"
+  },
+  {
+   "lemma": "familiar",
+   "gloss": "آشنا"
+  },
+  {
+   "lemma": "family",
+   "gloss": "خانواده"
+  },
+  {
+   "lemma": "far",
+   "gloss": "دور"
+  },
+  {
+   "lemma": "farmer",
+   "gloss": "کشاورز"
+  },
+  {
+   "lemma": "farmyard",
+   "gloss": "حیاط مزرعه"
+  },
+  {
+   "lemma": "fast",
+   "gloss": "سریع"
+  },
+  {
+   "lemma": "fastened",
+   "gloss": "محکم بست"
+  },
+  {
+   "lemma": "fat",
+   "gloss": "چاق، چربی"
+  },
+  {
+   "lemma": "faults",
+   "gloss": "عیب‌ها"
+  },
+  {
+   "lemma": "fear",
+   "gloss": "ترس"
+  },
+  {
+   "lemma": "feed",
+   "gloss": "غذا دادن"
+  },
+  {
+   "lemma": "feel",
+   "gloss": "احساس کردن"
+  },
+  {
+   "lemma": "feeling",
+   "gloss": "احساس"
+  },
+  {
+   "lemma": "fetched",
+   "gloss": "رفت و آورد"
+  },
+  {
+   "lemma": "few",
+   "gloss": "کم، چند"
+  },
+  {
+   "lemma": "field",
+   "gloss": "مزرعه، دشت"
+  },
+  {
+   "lemma": "fierce",
+   "gloss": "درنده، سخت"
+  },
+  {
+   "lemma": "fifteen",
+   "gloss": "پانزده"
+  },
+  {
+   "lemma": "fifteenth",
+   "gloss": "پانزدهم"
+  },
+  {
+   "lemma": "fight",
+   "gloss": "جنگیدن، دعوا کردن"
+  },
+  {
+   "lemma": "filled",
+   "gloss": "پر کرد، پر"
+  },
+  {
+   "lemma": "final",
+   "gloss": "نهایی"
+  },
+  {
+   "lemma": "find",
+   "gloss": "پیدا کردن"
+  },
+  {
+   "lemma": "fine",
+   "gloss": "خوب، نازک"
+  },
+  {
+   "lemma": "finger",
+   "gloss": "انگشت"
+  },
+  {
+   "lemma": "finnish",
+   "gloss": "فنلاندی"
+  },
+  {
+   "lemma": "fire",
+   "gloss": "آتش"
+  },
+  {
+   "lemma": "firmly",
+   "gloss": "محکم"
+  },
+  {
+   "lemma": "first",
+   "gloss": "اول"
+  },
+  {
+   "lemma": "fish",
+   "gloss": "ماهی"
+  },
+  {
+   "lemma": "fitted",
+   "gloss": "اندازه بود"
+  },
+  {
+   "lemma": "five",
+   "gloss": "پنج"
+  },
+  {
+   "lemma": "flat",
+   "gloss": "صاف، آپارتمان"
+  },
+  {
+   "lemma": "fled",
+   "gloss": "گریخت"
+  },
+  {
+   "lemma": "float",
+   "gloss": "شناور بودن"
+  },
+  {
+   "lemma": "flock",
+   "gloss": "گله، دسته"
+  },
+  {
+   "lemma": "floor",
+   "gloss": "کف، طبقه"
+  },
+  {
+   "lemma": "flower",
+   "gloss": "گل"
+  },
+  {
+   "lemma": "fly",
+   "gloss": "پرواز کردن"
+  },
+  {
+   "lemma": "follow",
+   "gloss": "دنبال کردن"
+  },
+  {
+   "lemma": "followers",
+   "gloss": "پیروان"
+  },
+  {
+   "lemma": "fond",
+   "gloss": "علاقه‌مند"
+  },
+  {
+   "lemma": "foolish",
+   "gloss": "احمقانه"
+  },
+  {
+   "lemma": "foot",
+   "gloss": "پا"
+  },
+  {
+   "lemma": "for",
+   "gloss": "برای"
+  },
+  {
+   "lemma": "forever",
+   "gloss": "برای همیشه"
+  },
+  {
+   "lemma": "forget",
+   "gloss": "فراموش کردن"
+  },
+  {
+   "lemma": "form",
+   "gloss": "شکل دادن، شکل"
+  },
+  {
+   "lemma": "four",
+   "gloss": "چهار"
+  },
+  {
+   "lemma": "freeze",
+   "gloss": "یخ زدن"
+  },
+  {
+   "lemma": "freezing",
+   "gloss": "یخ‌زده، بسیار سرد"
+  },
+  {
+   "lemma": "fresh",
+   "gloss": "تازه"
+  },
+  {
+   "lemma": "friend",
+   "gloss": "دوست"
+  },
+  {
+   "lemma": "friendship",
+   "gloss": "دوستی"
+  },
+  {
+   "lemma": "frighten",
+   "gloss": "ترساندن"
+  },
+  {
+   "lemma": "from",
+   "gloss": "از"
+  },
+  {
+   "lemma": "front",
+   "gloss": "جلو"
+  },
+  {
+   "lemma": "fruit",
+   "gloss": "میوه"
+  },
+  {
+   "lemma": "full",
+   "gloss": "پر"
+  },
+  {
+   "lemma": "fun",
+   "gloss": "سرگرمی، خوش گذشتن"
+  },
+  {
+   "lemma": "furious",
+   "gloss": "خشمگین"
+  },
+  {
+   "lemma": "gain",
+   "gloss": "به دست آوردن"
+  },
+  {
+   "lemma": "games",
+   "gloss": "بازی‌ها"
+  },
+  {
+   "lemma": "garden",
+   "gloss": "باغ"
+  },
+  {
+   "lemma": "gather",
+   "gloss": "جمع کردن"
+  },
+  {
+   "lemma": "gaze",
+   "gloss": "خیره شدن، نگاه"
+  },
+  {
+   "lemma": "gentle",
+   "gloss": "مهربان، ملایم"
+  },
+  {
+   "lemma": "gently",
+   "gloss": "به آرامی"
+  },
+  {
+   "lemma": "gerda",
+   "gloss": "(نام خاص)"
+  },
+  {
+   "lemma": "get",
+   "gloss": "گرفتن، شدن، رسیدن"
+  },
+  {
+   "lemma": "ghost",
+   "gloss": "روح، شبح"
+  },
+  {
+   "lemma": "girl",
+   "gloss": "دختر"
+  },
+  {
+   "lemma": "give",
+   "gloss": "دادن"
+  },
+  {
+   "lemma": "givers",
+   "gloss": "بخشندگان"
+  },
+  {
+   "lemma": "glass",
+   "gloss": "شیشه، لیوان"
+  },
+  {
+   "lemma": "go",
+   "gloss": "رفتن"
+  },
+  {
+   "lemma": "goat",
+   "gloss": "بز"
+  },
+  {
+   "lemma": "god",
+   "gloss": "خدا"
+  },
+  {
+   "lemma": "going",
+   "gloss": "در حال رفتن"
+  },
+  {
+   "lemma": "good",
+   "gloss": "خوب"
+  },
+  {
+   "lemma": "goodbye",
+   "gloss": "خداحافظ"
+  },
+  {
+   "lemma": "graceful",
+   "gloss": "باوقار، ظریف"
+  },
+  {
+   "lemma": "grand",
+   "gloss": "باشکوه"
+  },
+  {
+   "lemma": "grandfather",
+   "gloss": "پدربزرگ"
+  },
+  {
+   "lemma": "grandmother",
+   "gloss": "مادربزرگ"
+  },
+  {
+   "lemma": "gray",
+   "gloss": "خاکستری"
+  },
+  {
+   "lemma": "great",
+   "gloss": "بزرگ، عالی"
+  },
+  {
+   "lemma": "green",
+   "gloss": "سبز"
+  },
+  {
+   "lemma": "greeted",
+   "gloss": "سلام کرد"
+  },
+  {
+   "lemma": "gretel",
+   "gloss": "(نام خاص)"
+  },
+  {
+   "lemma": "grey",
+   "gloss": "خاکستری"
+  },
+  {
+   "lemma": "ground",
+   "gloss": "زمین"
+  },
+  {
+   "lemma": "grow",
+   "gloss": "رشد کردن"
+  },
+  {
+   "lemma": "guess",
+   "gloss": "حدس زدن"
+  },
+  {
+   "lemma": "guide",
+   "gloss": "راهنما، راهنمایی کردن"
+  },
+  {
+   "lemma": "gun",
+   "gloss": "تفنگ"
+  },
+  {
+   "lemma": "gust",
+   "gloss": "تندباد"
+  },
+  {
+   "lemma": "hair",
+   "gloss": "مو"
+  },
+  {
+   "lemma": "haircut",
+   "gloss": "کوتاه کردن مو"
+  },
+  {
+   "lemma": "halls",
+   "gloss": "تالارها"
+  },
+  {
+   "lemma": "hand",
+   "gloss": "دست"
+  },
+  {
+   "lemma": "hang",
+   "gloss": "آویزان کردن"
+  },
+  {
+   "lemma": "hansel",
+   "gloss": "(نام خاص)"
+  },
+  {
+   "lemma": "happen",
+   "gloss": "اتفاق افتادن"
+  },
+  {
+   "lemma": "happiness",
+   "gloss": "خوشبختی، شادی"
+  },
+  {
+   "lemma": "happy",
+   "gloss": "خوشحال"
+  },
+  {
+   "lemma": "hard",
+   "gloss": "سخت"
+  },
+  {
+   "lemma": "harsh",
+   "gloss": "خشن، تند"
+  },
+  {
+   "lemma": "hat",
+   "gloss": "کلاه"
+  },
+  {
+   "lemma": "hatch",
+   "gloss": "از تخم بیرون آمدن"
+  },
+  {
+   "lemma": "have",
+   "gloss": "داشتن"
+  },
+  {
+   "lemma": "he",
+   "gloss": "او (مرد)"
+  },
+  {
+   "lemma": "head",
+   "gloss": "سر"
+  },
+  {
+   "lemma": "hear",
+   "gloss": "شنیدن"
+  },
+  {
+   "lemma": "heart",
+   "gloss": "قلب"
+  },
+  {
+   "lemma": "heat",
+   "gloss": "گرم کردن، گرما"
+  },
+  {
+   "lemma": "hedge",
+   "gloss": "پرچین"
+  },
+  {
+   "lemma": "hello",
+   "gloss": "سلام"
+  },
+  {
+   "lemma": "helpers",
+   "gloss": "یاری‌دهندگان"
+  },
+  {
+   "lemma": "henry",
+   "gloss": "(نام خاص)"
+  },
+  {
+   "lemma": "her",
+   "gloss": "او را، ـش (زن)"
+  },
+  {
+   "lemma": "herself",
+   "gloss": "خودش (زن)"
+  },
+  {
+   "lemma": "hid",
+   "gloss": "قایم شد، پنهان کرد"
+  },
+  {
+   "lemma": "hide",
+   "gloss": "قایم شدن، پنهان کردن"
+  },
+  {
+   "lemma": "hill",
+   "gloss": "تپه"
+  },
+  {
+   "lemma": "him",
+   "gloss": "او را (مرد)"
+  },
+  {
+   "lemma": "himself",
+   "gloss": "خودش (مرد)"
+  },
+  {
+   "lemma": "his",
+   "gloss": "ـش، مال او (مرد)"
+  },
+  {
+   "lemma": "hold",
+   "gloss": "نگه داشتن"
+  },
+  {
+   "lemma": "holds",
+   "gloss": "نگه می‌دارد"
+  },
+  {
+   "lemma": "home",
+   "gloss": "خانه، به خانه"
+  },
+  {
+   "lemma": "hood",
+   "gloss": "کلاه (کاپشن)، باشلق"
+  },
+  {
+   "lemma": "hope",
+   "gloss": "امید، امیدوار بودن"
+  },
+  {
+   "lemma": "horn",
+   "gloss": "شاخ"
+  },
+  {
+   "lemma": "horrified",
+   "gloss": "وحشت‌زده"
+  },
+  {
+   "lemma": "horse",
+   "gloss": "اسب"
+  },
+  {
+   "lemma": "hours",
+   "gloss": "ساعت‌ها"
+  },
+  {
+   "lemma": "house",
+   "gloss": "خانه"
+  },
+  {
+   "lemma": "housework",
+   "gloss": "کار خانه"
+  },
+  {
+   "lemma": "how",
+   "gloss": "چطور"
+  },
+  {
+   "lemma": "however",
+   "gloss": "با این حال"
+  },
+  {
+   "lemma": "hugged",
+   "gloss": "بغل کرد"
+  },
+  {
+   "lemma": "human",
+   "gloss": "انسان"
+  },
+  {
+   "lemma": "hundred",
+   "gloss": "صد"
+  },
+  {
+   "lemma": "hung",
+   "gloss": "آویزان کرد، آویزان"
+  },
+  {
+   "lemma": "hurried",
+   "gloss": "عجله کرد"
+  },
+  {
+   "lemma": "hurt",
+   "gloss": "آسیب زدن، زخمی"
+  },
+  {
+   "lemma": "husband",
+   "gloss": "شوهر"
+  },
+  {
+   "lemma": "i",
+   "gloss": "من"
+  },
+  {
+   "lemma": "idea",
+   "gloss": "ایده"
+  },
+  {
+   "lemma": "if",
+   "gloss": "اگر"
+  },
+  {
+   "lemma": "ill",
+   "gloss": "بیمار"
+  },
+  {
+   "lemma": "imaginary",
+   "gloss": "خیالی"
+  },
+  {
+   "lemma": "imagined",
+   "gloss": "تصور کرد"
+  },
+  {
+   "lemma": "immediately",
+   "gloss": "فوراً"
+  },
+  {
+   "lemma": "immortal",
+   "gloss": "جاودان"
+  },
+  {
+   "lemma": "impossible",
+   "gloss": "غیرممکن"
+  },
+  {
+   "lemma": "in",
+   "gloss": "در، داخلِ"
+  },
+  {
+   "lemma": "injured",
+   "gloss": "زخمی، مجروح کرد"
+  },
+  {
+   "lemma": "inside",
+   "gloss": "داخل"
+  },
+  {
+   "lemma": "insisted",
+   "gloss": "اصرار کرد"
+  },
+  {
+   "lemma": "inspect",
+   "gloss": "بازرسی کردن"
+  },
+  {
+   "lemma": "instead",
+   "gloss": "به جای آن"
+  },
+  {
+   "lemma": "interested",
+   "gloss": "علاقه‌مند"
+  },
+  {
+   "lemma": "interrupted",
+   "gloss": "حرفش قطع شد"
+  },
+  {
+   "lemma": "into",
+   "gloss": "به داخلِ"
+  },
+  {
+   "lemma": "invited",
+   "gloss": "دعوت کرد"
+  },
+  {
+   "lemma": "invites",
+   "gloss": "دعوت می‌کند"
+  },
+  {
+   "lemma": "it",
+   "gloss": "آن"
+  },
+  {
+   "lemma": "its",
+   "gloss": "ـش، مال آن"
+  },
+  {
+   "lemma": "jam",
+   "gloss": "مربا"
+  },
+  {
+   "lemma": "jealous",
+   "gloss": "حسود"
+  },
+  {
+   "lemma": "jesus",
+   "gloss": "(نام خاص) عیسی"
+  },
+  {
+   "lemma": "jim",
+   "gloss": "(نام خاص)"
+  },
+  {
+   "lemma": "jimmy",
+   "gloss": "(نام خاص)"
+  },
+  {
+   "lemma": "job",
+   "gloss": "شغل، کار"
+  },
+  {
+   "lemma": "join",
+   "gloss": "پیوستن"
+  },
+  {
+   "lemma": "joked",
+   "gloss": "شوخی کرد"
+  },
+  {
+   "lemma": "joy",
+   "gloss": "شادی"
+  },
+  {
+   "lemma": "judge",
+   "gloss": "قاضی، قضاوت کردن"
+  },
+  {
+   "lemma": "jumped",
+   "gloss": "پرید"
+  },
+  {
+   "lemma": "just",
+   "gloss": "فقط، درست"
+  },
+  {
+   "lemma": "kay",
+   "gloss": "(نام خاص)"
+  },
+  {
+   "lemma": "keep",
+   "gloss": "نگه داشتن"
+  },
+  {
+   "lemma": "kicked",
+   "gloss": "لگد زد"
+  },
+  {
+   "lemma": "kill",
+   "gloss": "کشتن"
+  },
+  {
+   "lemma": "kindness",
+   "gloss": "مهربانی"
+  },
+  {
+   "lemma": "kingdom",
+   "gloss": "پادشاهی"
+  },
+  {
+   "lemma": "kissed",
+   "gloss": "بوسید"
+  },
+  {
+   "lemma": "kisses",
+   "gloss": "بوسه‌ها"
+  },
+  {
+   "lemma": "kitchen",
+   "gloss": "آشپزخانه"
+  },
+  {
+   "lemma": "knees",
+   "gloss": "زانوها"
+  },
+  {
+   "lemma": "knocked",
+   "gloss": "انداخت، در زد"
+  },
+  {
+   "lemma": "know",
+   "gloss": "دانستن، شناختن"
+  },
+  {
+   "lemma": "laces",
+   "gloss": "بند کفش"
+  },
+  {
+   "lemma": "lake",
+   "gloss": "دریاچه"
+  },
+  {
+   "lemma": "land",
+   "gloss": "سرزمین، زمین، فرود آمدن"
+  },
+  {
+   "lemma": "lapland",
+   "gloss": "(نام خاص) لاپلند"
+  },
+  {
+   "lemma": "large",
+   "gloss": "بزرگ"
+  },
+  {
+   "lemma": "last",
+   "gloss": "آخرین"
+  },
+  {
+   "lemma": "later",
+   "gloss": "بعداً"
+  },
+  {
+   "lemma": "laugh",
+   "gloss": "خندیدن"
+  },
+  {
+   "lemma": "lay",
+   "gloss": "دراز کشید، گذاشت، تخم گذاشتن"
+  },
+  {
+   "lemma": "leaned",
+   "gloss": "خم شد، تکیه داد"
+  },
+  {
+   "lemma": "learned",
+   "gloss": "یاد گرفت"
+  },
+  {
+   "lemma": "learning",
+   "gloss": "یادگیری"
+  },
+  {
+   "lemma": "leave",
+   "gloss": "رفتن، ترک کردن"
+  },
+  {
+   "lemma": "left",
+   "gloss": "رفت، چپ"
+  },
+  {
+   "lemma": "leg",
+   "gloss": "پا (ساق)"
+  },
+  {
+   "lemma": "lend",
+   "gloss": "قرض دادن"
+  },
+  {
+   "lemma": "leo",
+   "gloss": "(نام خاص)"
+  },
+  {
+   "lemma": "lesson",
+   "gloss": "درس"
+  },
+  {
+   "lemma": "let",
+   "gloss": "اجازه دادن"
+  },
+  {
+   "lemma": "letter",
+   "gloss": "نامه، حرف"
+  },
+  {
+   "lemma": "lies",
+   "gloss": "دروغ‌ها، دراز کشیده است"
+  },
+  {
+   "lemma": "life",
+   "gloss": "زندگی"
+  },
+  {
+   "lemma": "lift",
+   "gloss": "بلند کردن"
+  },
+  {
+   "lemma": "light",
+   "gloss": "نور، سبک"
+  },
+  {
+   "lemma": "like",
+   "gloss": "مثلِ، دوست داشتن"
+  },
+  {
+   "lemma": "lily",
+   "gloss": "(نام خاص)، سوسن"
+  },
+  {
+   "lemma": "line",
+   "gloss": "خط، صف"
+  },
+  {
+   "lemma": "listen",
+   "gloss": "گوش دادن"
+  },
+  {
+   "lemma": "little",
+   "gloss": "کوچک، کمی"
+  },
+  {
+   "lemma": "live",
+   "gloss": "زندگی کردن"
+  },
+  {
+   "lemma": "local",
+   "gloss": "محلی"
+  },
+  {
+   "lemma": "locked",
+   "gloss": "قفل کرد، قفل‌شده"
+  },
+  {
+   "lemma": "lonely",
+   "gloss": "تنها"
+  },
+  {
+   "lemma": "long",
+   "gloss": "بلند، طولانی"
+  },
+  {
+   "lemma": "look",
+   "gloss": "به نظر رسیدن، نگاه کردن"
+  },
+  {
+   "lemma": "loosened",
+   "gloss": "شل کرد"
+  },
+  {
+   "lemma": "lose",
+   "gloss": "از دست دادن، گم کردن"
+  },
+  {
+   "lemma": "loud",
+   "gloss": "بلند (صدا)"
+  },
+  {
+   "lemma": "love",
+   "gloss": "دوست داشتن، عشق"
+  },
+  {
+   "lemma": "lowered",
+   "gloss": "پایین آورد"
+  },
+  {
+   "lemma": "luck",
+   "gloss": "شانس"
+  },
+  {
+   "lemma": "lump",
+   "gloss": "تکه، برآمدگی"
+  },
+  {
+   "lemma": "magi",
+   "gloss": "(نام خاص) مُغان"
+  },
+  {
+   "lemma": "maia",
+   "gloss": "(نام خاص)"
+  },
+  {
+   "lemma": "make",
+   "gloss": "ساختن، درست کردن"
+  },
+  {
+   "lemma": "man",
+   "gloss": "مرد"
+  },
+  {
+   "lemma": "many",
+   "gloss": "بسیار، زیاد"
+  },
+  {
+   "lemma": "marks",
+   "gloss": "نشانه‌ها، لکه‌ها"
+  },
+  {
+   "lemma": "marriage",
+   "gloss": "ازدواج"
+  },
+  {
+   "lemma": "marry",
+   "gloss": "ازدواج کردن"
+  },
+  {
+   "lemma": "marsh",
+   "gloss": "مرداب"
+  },
+  {
+   "lemma": "master",
+   "gloss": "ارباب، استاد"
+  },
+  {
+   "lemma": "match",
+   "gloss": "کبریت، جور بودن"
+  },
+  {
+   "lemma": "materials",
+   "gloss": "مواد، مصالح"
+  },
+  {
+   "lemma": "mattered",
+   "gloss": "مهم بود"
+  },
+  {
+   "lemma": "mayor",
+   "gloss": "شهردار"
+  },
+  {
+   "lemma": "me",
+   "gloss": "مرا، به من"
+  },
+  {
+   "lemma": "mean",
+   "gloss": "بدجنس، معنی دادن"
+  },
+  {
+   "lemma": "meet",
+   "gloss": "دیدن، آشنا شدن"
+  },
+  {
+   "lemma": "melt",
+   "gloss": "ذوب شدن"
+  },
+  {
+   "lemma": "mess",
+   "gloss": "به‌هم‌ریختگی"
+  },
+  {
+   "lemma": "message",
+   "gloss": "پیام"
+  },
+  {
+   "lemma": "messenger",
+   "gloss": "پیک"
+  },
+  {
+   "lemma": "metal",
+   "gloss": "فلز"
+  },
+  {
+   "lemma": "mia",
+   "gloss": "(نام خاص)"
+  },
+  {
+   "lemma": "midnight",
+   "gloss": "نیمه‌شب"
+  },
+  {
+   "lemma": "might",
+   "gloss": "ممکن است"
+  },
+  {
+   "lemma": "miles",
+   "gloss": "مایل‌ها"
+  },
+  {
+   "lemma": "milk",
+   "gloss": "شیر"
+  },
+  {
+   "lemma": "minister",
+   "gloss": "وزیر"
+  },
+  {
+   "lemma": "minutes",
+   "gloss": "دقیقه‌ها"
+  },
+  {
+   "lemma": "missed",
+   "gloss": "دلتنگ شد، از دست داد"
+  },
+  {
+   "lemma": "missing",
+   "gloss": "گم‌شده"
+  },
+  {
+   "lemma": "mock",
+   "gloss": "مسخره کردن"
+  },
+  {
+   "lemma": "moment",
+   "gloss": "لحظه"
+  },
+  {
+   "lemma": "more",
+   "gloss": "بیشتر"
+  },
+  {
+   "lemma": "most",
+   "gloss": "بیشترین، بیشترِ"
+  },
+  {
+   "lemma": "mother",
+   "gloss": "مادر"
+  },
+  {
+   "lemma": "mountains",
+   "gloss": "کوه‌ها"
+  },
+  {
+   "lemma": "move",
+   "gloss": "حرکت کردن، نقل مکان کردن"
+  },
+  {
+   "lemma": "movement",
+   "gloss": "حرکت"
+  },
+  {
+   "lemma": "mrs",
+   "gloss": "خانم"
+  },
+  {
+   "lemma": "music",
+   "gloss": "موسیقی"
+  },
+  {
+   "lemma": "must",
+   "gloss": "باید"
+  },
+  {
+   "lemma": "my",
+   "gloss": "ـم، مال من"
+  },
+  {
+   "lemma": "name",
+   "gloss": "نام"
+  },
+  {
+   "lemma": "narrator",
+   "gloss": "راوی"
+  },
+  {
+   "lemma": "narrow",
+   "gloss": "باریک"
+  },
+  {
+   "lemma": "near",
+   "gloss": "نزدیک"
+  },
+  {
+   "lemma": "nearby",
+   "gloss": "نزدیک، همان نزدیکی"
+  },
+  {
+   "lemma": "necks",
+   "gloss": "گردن‌ها"
+  },
+  {
+   "lemma": "need",
+   "gloss": "نیاز داشتن"
+  },
+  {
+   "lemma": "needles",
+   "gloss": "سوزن‌ها"
+  },
+  {
+   "lemma": "neighbour",
+   "gloss": "همسایه"
+  },
+  {
+   "lemma": "neither",
+   "gloss": "نه... نه"
+  },
+  {
+   "lemma": "net",
+   "gloss": "تور"
+  },
+  {
+   "lemma": "never",
+   "gloss": "هرگز"
+  },
+  {
+   "lemma": "new",
+   "gloss": "تازه، جدید"
+  },
+  {
+   "lemma": "newcomer",
+   "gloss": "تازه‌وارد"
+  },
+  {
+   "lemma": "newspaper",
+   "gloss": "روزنامه"
+  },
+  {
+   "lemma": "next",
+   "gloss": "بعدی، کنارِ"
+  },
+  {
+   "lemma": "night",
+   "gloss": "شب"
+  },
+  {
+   "lemma": "no",
+   "gloss": "نه، هیچ"
+  },
+  {
+   "lemma": "noise",
+   "gloss": "سروصدا"
+  },
+  {
+   "lemma": "none",
+   "gloss": "هیچ‌کدام"
+  },
+  {
+   "lemma": "nor",
+   "gloss": "و نه"
+  },
+  {
+   "lemma": "nora",
+   "gloss": "(نام خاص)"
+  },
+  {
+   "lemma": "nose",
+   "gloss": "بینی"
+  },
+  {
+   "lemma": "not",
+   "gloss": "نه، نیست"
+  },
+  {
+   "lemma": "note",
+   "gloss": "یادداشت"
+  },
+  {
+   "lemma": "noticed",
+   "gloss": "متوجه شد"
+  },
+  {
+   "lemma": "notices",
+   "gloss": "متوجه می‌شود"
+  },
+  {
+   "lemma": "now",
+   "gloss": "اکنون"
+  },
+  {
+   "lemma": "of",
+   "gloss": "از، ـِ"
+  },
+  {
+   "lemma": "off",
+   "gloss": "راه افتادن، خاموش"
+  },
+  {
+   "lemma": "offer",
+   "gloss": "پیشنهاد دادن"
+  },
+  {
+   "lemma": "officer",
+   "gloss": "مأمور، افسر"
+  },
+  {
+   "lemma": "official",
+   "gloss": "رسمی، مقام رسمی"
+  },
+  {
+   "lemma": "often",
+   "gloss": "اغلب"
+  },
+  {
+   "lemma": "old",
+   "gloss": "پیر، قدیمی"
+  },
+  {
+   "lemma": "on",
+   "gloss": "روی، در"
+  },
+  {
+   "lemma": "once",
+   "gloss": "یک بار، روزگاری"
+  },
+  {
+   "lemma": "one",
+   "gloss": "یک، کسی"
+  },
+  {
+   "lemma": "only",
+   "gloss": "فقط"
+  },
+  {
+   "lemma": "onto",
+   "gloss": "روی"
+  },
+  {
+   "lemma": "onward",
+   "gloss": "به پیش"
+  },
+  {
+   "lemma": "open",
+   "gloss": "باز کردن، باز"
+  },
+  {
+   "lemma": "or",
+   "gloss": "یا"
+  },
+  {
+   "lemma": "ordered",
+   "gloss": "دستور داد"
+  },
+  {
+   "lemma": "original",
+   "gloss": "اصلی"
+  },
+  {
+   "lemma": "ornament",
+   "gloss": "زینت"
+  },
+  {
+   "lemma": "other",
+   "gloss": "دیگر"
+  },
+  {
+   "lemma": "out",
+   "gloss": "بیرون"
+  },
+  {
+   "lemma": "outfit",
+   "gloss": "لباس، دست لباس"
+  },
+  {
+   "lemma": "outside",
+   "gloss": "بیرون"
+  },
+  {
+   "lemma": "over",
+   "gloss": "روی، آن طرف"
+  },
+  {
+   "lemma": "overhead",
+   "gloss": "بالای سر"
+  },
+  {
+   "lemma": "package",
+   "gloss": "بسته"
+  },
+  {
+   "lemma": "packing",
+   "gloss": "بسته‌بندی"
+  },
+  {
+   "lemma": "pain",
+   "gloss": "درد"
+  },
+  {
+   "lemma": "painful",
+   "gloss": "دردناک"
+  },
+  {
+   "lemma": "pair",
+   "gloss": "جفت"
+  },
+  {
+   "lemma": "palace",
+   "gloss": "کاخ"
+  },
+  {
+   "lemma": "paper",
+   "gloss": "کاغذ"
+  },
+  {
+   "lemma": "parents",
+   "gloss": "والدین"
+  },
+  {
+   "lemma": "parting",
+   "gloss": "جدایی، خداحافظی"
+  },
+  {
+   "lemma": "partner",
+   "gloss": "همراه (رقص)، همسر"
+  },
+  {
+   "lemma": "passage",
+   "gloss": "راهرو، گذرگاه"
+  },
+  {
+   "lemma": "passed",
+   "gloss": "گذشت"
+  },
+  {
+   "lemma": "passing",
+   "gloss": "گذرا، در حال گذر"
+  },
+  {
+   "lemma": "past",
+   "gloss": "گذشته، از کنارِ"
+  },
+  {
+   "lemma": "patch",
+   "gloss": "وصله، تکه"
+  },
+  {
+   "lemma": "patience",
+   "gloss": "صبر"
+  },
+  {
+   "lemma": "pay",
+   "gloss": "پرداختن"
+  },
+  {
+   "lemma": "payment",
+   "gloss": "پرداخت"
+  },
+  {
+   "lemma": "peach",
+   "gloss": "هلو"
+  },
+  {
+   "lemma": "pebble",
+   "gloss": "سنگ‌ریزه"
+  },
+  {
+   "lemma": "pennies",
+   "gloss": "سکه‌های خرد"
+  },
+  {
+   "lemma": "perfect",
+   "gloss": "بی‌نقص"
+  },
+  {
+   "lemma": "person",
+   "gloss": "شخص"
+  },
+  {
+   "lemma": "persuaded",
+   "gloss": "متقاعد کرد"
+  },
+  {
+   "lemma": "photograph",
+   "gloss": "عکس"
+  },
+  {
+   "lemma": "photos",
+   "gloss": "عکس‌ها"
+  },
+  {
+   "lemma": "pick",
+   "gloss": "چیدن، انتخاب کردن"
+  },
+  {
+   "lemma": "piece",
+   "gloss": "تکه"
+  },
+  {
+   "lemma": "pigeons",
+   "gloss": "کبوترها"
+  },
+  {
+   "lemma": "pile",
+   "gloss": "توده"
+  },
+  {
+   "lemma": "place",
+   "gloss": "جا"
+  },
+  {
+   "lemma": "plain",
+   "gloss": "ساده، (لباس) شخصی"
+  },
+  {
+   "lemma": "plan",
+   "gloss": "نقشه، برنامه"
+  },
+  {
+   "lemma": "planted",
+   "gloss": "کاشت"
+  },
+  {
+   "lemma": "planting",
+   "gloss": "کاشتن"
+  },
+  {
+   "lemma": "plants",
+   "gloss": "گیاهان"
+  },
+  {
+   "lemma": "play",
+   "gloss": "بازی کردن"
+  },
+  {
+   "lemma": "plunged",
+   "gloss": "فرو رفت"
+  },
+  {
+   "lemma": "pointed",
+   "gloss": "اشاره کرد، نوک‌تیز"
+  },
+  {
+   "lemma": "police",
+   "gloss": "پلیس"
+  },
+  {
+   "lemma": "policeman",
+   "gloss": "مأمور پلیس"
+  },
+  {
+   "lemma": "poor",
+   "gloss": "فقیر، بیچاره"
+  },
+  {
+   "lemma": "position",
+   "gloss": "مقام، جایگاه"
+  },
+  {
+   "lemma": "poured",
+   "gloss": "ریخت"
+  },
+  {
+   "lemma": "power",
+   "gloss": "قدرت"
+  },
+  {
+   "lemma": "powerful",
+   "gloss": "قدرتمند"
+  },
+  {
+   "lemma": "prefer",
+   "gloss": "ترجیح دادن"
+  },
+  {
+   "lemma": "preparations",
+   "gloss": "تدارکات"
+  },
+  {
+   "lemma": "present",
+   "gloss": "هدیه، کنونی"
+  },
+  {
+   "lemma": "pretended",
+   "gloss": "وانمود کرد"
+  },
+  {
+   "lemma": "prevented",
+   "gloss": "جلوگیری کرد"
+  },
+  {
+   "lemma": "price",
+   "gloss": "قیمت"
+  },
+  {
+   "lemma": "prick",
+   "gloss": "سوزن زدن"
+  },
+  {
+   "lemma": "prison",
+   "gloss": "زندان"
+  },
+  {
+   "lemma": "prosper",
+   "gloss": "کامیاب شدن"
+  },
+  {
+   "lemma": "protect",
+   "gloss": "محافظت کردن"
+  },
+  {
+   "lemma": "prove",
+   "gloss": "ثابت کردن"
+  },
+  {
+   "lemma": "pull",
+   "gloss": "کشیدن"
+  },
+  {
+   "lemma": "punished",
+   "gloss": "مجازات کرد"
+  },
+  {
+   "lemma": "punishment",
+   "gloss": "مجازات"
+  },
+  {
+   "lemma": "purr",
+   "gloss": "خرخر کردن (گربه)"
+  },
+  {
+   "lemma": "push",
+   "gloss": "هل دادن"
+  },
+  {
+   "lemma": "put",
+   "gloss": "گذاشتن"
+  },
+  {
+   "lemma": "quickly",
+   "gloss": "به سرعت"
+  },
+  {
+   "lemma": "rainy",
+   "gloss": "بارانی"
+  },
+  {
+   "lemma": "rapunzel",
+   "gloss": "(نام خاص) راپونزل"
+  },
+  {
+   "lemma": "reaction",
+   "gloss": "واکنش"
+  },
+  {
+   "lemma": "read",
+   "gloss": "خواندن"
+  },
+  {
+   "lemma": "ready",
+   "gloss": "آماده"
+  },
+  {
+   "lemma": "real",
+   "gloss": "واقعی"
+  },
+  {
+   "lemma": "realized",
+   "gloss": "فهمید"
+  },
+  {
+   "lemma": "reason",
+   "gloss": "دلیل"
+  },
+  {
+   "lemma": "received",
+   "gloss": "دریافت کرد"
+  },
+  {
+   "lemma": "recently",
+   "gloss": "اخیراً"
+  },
+  {
+   "lemma": "recognize",
+   "gloss": "شناختن"
+  },
+  {
+   "lemma": "red",
+   "gloss": "قرمز"
+  },
+  {
+   "lemma": "refuse",
+   "gloss": "رد کردن، امتناع کردن"
+  },
+  {
+   "lemma": "rejected",
+   "gloss": "رد کرد"
+  },
+  {
+   "lemma": "rejection",
+   "gloss": "رد شدن"
+  },
+  {
+   "lemma": "remained",
+   "gloss": "ماند"
+  },
+  {
+   "lemma": "remaining",
+   "gloss": "باقی‌مانده"
+  },
+  {
+   "lemma": "remark",
+   "gloss": "اظهار نظر"
+  },
+  {
+   "lemma": "remarkable",
+   "gloss": "قابل توجه"
+  },
+  {
+   "lemma": "remember",
+   "gloss": "به یاد آوردن"
+  },
+  {
+   "lemma": "reminded",
+   "gloss": "یادآوری کرد"
+  },
+  {
+   "lemma": "reminder",
+   "gloss": "یادآور"
+  },
+  {
+   "lemma": "remove",
+   "gloss": "برداشتن"
+  },
+  {
+   "lemma": "repeated",
+   "gloss": "تکرار کرد"
+  },
+  {
+   "lemma": "reply",
+   "gloss": "پاسخ"
+  },
+  {
+   "lemma": "report",
+   "gloss": "گزارش، گزارش دادن"
+  },
+  {
+   "lemma": "request",
+   "gloss": "درخواست"
+  },
+  {
+   "lemma": "rescuer",
+   "gloss": "نجات‌دهنده"
+  },
+  {
+   "lemma": "responsible",
+   "gloss": "مسئول"
+  },
+  {
+   "lemma": "restaurant",
+   "gloss": "رستوران"
+  },
+  {
+   "lemma": "restored",
+   "gloss": "بازگرداند"
+  },
+  {
+   "lemma": "reveal",
+   "gloss": "آشکار کردن"
+  },
+  {
+   "lemma": "reward",
+   "gloss": "پاداش"
+  },
+  {
+   "lemma": "ribbon",
+   "gloss": "روبان"
+  },
+  {
+   "lemma": "ride",
+   "gloss": "سوار شدن"
+  },
+  {
+   "lemma": "riding",
+   "gloss": "سوارکاری"
+  },
+  {
+   "lemma": "right",
+   "gloss": "درست، راست"
+  },
+  {
+   "lemma": "rises",
+   "gloss": "بالا می‌آید، طلوع می‌کند"
+  },
+  {
+   "lemma": "riverbank",
+   "gloss": "کنارهٔ رود"
+  },
+  {
+   "lemma": "roast",
+   "gloss": "کباب کردن، کباب"
+  },
+  {
+   "lemma": "rob",
+   "gloss": "دزدیدن"
+  },
+  {
+   "lemma": "robber",
+   "gloss": "دزد"
+  },
+  {
+   "lemma": "rolls",
+   "gloss": "نان‌های کوچک"
+  },
+  {
+   "lemma": "roof",
+   "gloss": "سقف، بام"
+  },
+  {
+   "lemma": "room",
+   "gloss": "اتاق"
+  },
+  {
+   "lemma": "roots",
+   "gloss": "ریشه‌ها"
+  },
+  {
+   "lemma": "rose",
+   "gloss": "گل سرخ، بلند شد"
+  },
+  {
+   "lemma": "rough",
+   "gloss": "زبر، خشن"
+  },
+  {
+   "lemma": "rumpelstiltskin",
+   "gloss": "(نام خاص) رامپل‌استیلتسکین"
+  },
+  {
+   "lemma": "run",
+   "gloss": "دویدن"
+  },
+  {
+   "lemma": "rushed",
+   "gloss": "شتافت"
+  },
+  {
+   "lemma": "s",
+   "gloss": "('s) نشانهٔ مالکیت"
+  },
+  {
+   "lemma": "sadness",
+   "gloss": "اندوه"
+  },
+  {
+   "lemma": "sam",
+   "gloss": "(نام خاص)"
+  },
+  {
+   "lemma": "same",
+   "gloss": "همان"
+  },
+  {
+   "lemma": "sapphire",
+   "gloss": "یاقوت کبود"
+  },
+  {
+   "lemma": "sausages",
+   "gloss": "سوسیس‌ها"
+  },
+  {
+   "lemma": "save",
+   "gloss": "نجات دادن، پس‌انداز کردن"
+  },
+  {
+   "lemma": "saving",
+   "gloss": "پس‌انداز"
+  },
+  {
+   "lemma": "say",
+   "gloss": "گفتن"
+  },
+  {
+   "lemma": "scarcely",
+   "gloss": "به زحمت، تقریباً نه"
+  },
+  {
+   "lemma": "scattered",
+   "gloss": "پراکند، پراکنده شد"
+  },
+  {
+   "lemma": "school",
+   "gloss": "مدرسه"
+  },
+  {
+   "lemma": "sea",
+   "gloss": "دریا"
+  },
+  {
+   "lemma": "search",
+   "gloss": "جست‌وجو کردن"
+  },
+  {
+   "lemma": "secret",
+   "gloss": "راز"
+  },
+  {
+   "lemma": "see",
+   "gloss": "دیدن"
+  },
+  {
+   "lemma": "seed",
+   "gloss": "دانه"
+  },
+  {
+   "lemma": "seek",
+   "gloss": "جست‌وجو کردن"
+  },
+  {
+   "lemma": "seemed",
+   "gloss": "به نظر رسید"
+  },
+  {
+   "lemma": "seems",
+   "gloss": "به نظر می‌رسد"
+  },
+  {
+   "lemma": "seized",
+   "gloss": "چنگ زد، گرفت"
+  },
+  {
+   "lemma": "sell",
+   "gloss": "فروختن"
+  },
+  {
+   "lemma": "send",
+   "gloss": "فرستادن"
+  },
+  {
+   "lemma": "sending",
+   "gloss": "در حال فرستادن"
+  },
+  {
+   "lemma": "sentence",
+   "gloss": "جمله، حکم"
+  },
+  {
+   "lemma": "service",
+   "gloss": "خدمت"
+  },
+  {
+   "lemma": "set",
+   "gloss": "گذاشتن، راه افتادن، غروب کردن"
+  },
+  {
+   "lemma": "seven",
+   "gloss": "هفت"
+  },
+  {
+   "lemma": "several",
+   "gloss": "چند"
+  },
+  {
+   "lemma": "sewed",
+   "gloss": "دوخت"
+  },
+  {
+   "lemma": "sewing",
+   "gloss": "خیاطی"
+  },
+  {
+   "lemma": "shape",
+   "gloss": "شکل"
+  },
+  {
+   "lemma": "she",
+   "gloss": "او (زن)"
+  },
+  {
+   "lemma": "shell",
+   "gloss": "صدف، پوسته"
+  },
+  {
+   "lemma": "shine",
+   "gloss": "درخشیدن"
+  },
+  {
+   "lemma": "shines",
+   "gloss": "می‌درخشد"
+  },
+  {
+   "lemma": "shining",
+   "gloss": "درخشان"
+  },
+  {
+   "lemma": "ship",
+   "gloss": "کشتی"
+  },
+  {
+   "lemma": "shoe",
+   "gloss": "کفش"
+  },
+  {
+   "lemma": "shop",
+   "gloss": "مغازه"
+  },
+  {
+   "lemma": "shore",
+   "gloss": "ساحل"
+  },
+  {
+   "lemma": "short",
+   "gloss": "کوتاه"
+  },
+  {
+   "lemma": "should",
+   "gloss": "باید"
+  },
+  {
+   "lemma": "shoulders",
+   "gloss": "شانه‌ها"
+  },
+  {
+   "lemma": "shouted",
+   "gloss": "فریاد زد"
+  },
+  {
+   "lemma": "show",
+   "gloss": "نشان دادن"
+  },
+  {
+   "lemma": "shut",
+   "gloss": "بسته، بستن"
+  },
+  {
+   "lemma": "sick",
+   "gloss": "بیمار"
+  },
+  {
+   "lemma": "sight",
+   "gloss": "منظره، دید"
+  },
+  {
+   "lemma": "sign",
+   "gloss": "نشانه، امضا کردن"
+  },
+  {
+   "lemma": "signature",
+   "gloss": "امضا"
+  },
+  {
+   "lemma": "silent",
+   "gloss": "ساکت"
+  },
+  {
+   "lemma": "silver",
+   "gloss": "نقره"
+  },
+  {
+   "lemma": "simple",
+   "gloss": "ساده"
+  },
+  {
+   "lemma": "simpleton",
+   "gloss": "ساده‌لوح"
+  },
+  {
+   "lemma": "sing",
+   "gloss": "آواز خواندن"
+  },
+  {
+   "lemma": "sink",
+   "gloss": "غرق شدن، سینک"
+  },
+  {
+   "lemma": "sister",
+   "gloss": "خواهر"
+  },
+  {
+   "lemma": "sit",
+   "gloss": "نشستن"
+  },
+  {
+   "lemma": "six",
+   "gloss": "شش"
+  },
+  {
+   "lemma": "size",
+   "gloss": "اندازه"
+  },
+  {
+   "lemma": "sky",
+   "gloss": "آسمان"
+  },
+  {
+   "lemma": "sleep",
+   "gloss": "خوابیدن"
+  },
+  {
+   "lemma": "sleeve",
+   "gloss": "آستین"
+  },
+  {
+   "lemma": "slipped",
+   "gloss": "لیز خورد"
+  },
+  {
+   "lemma": "slips",
+   "gloss": "لیز می‌خورد"
+  },
+  {
+   "lemma": "small",
+   "gloss": "کوچک"
+  },
+  {
+   "lemma": "smell",
+   "gloss": "بو، بو کردن"
+  },
+  {
+   "lemma": "snore",
+   "gloss": "خروپف کردن"
+  },
+  {
+   "lemma": "snow",
+   "gloss": "برف"
+  },
+  {
+   "lemma": "so",
+   "gloss": "پس، آن‌قدر"
+  },
+  {
+   "lemma": "soft",
+   "gloss": "نرم"
+  },
+  {
+   "lemma": "soften",
+   "gloss": "نرم کردن، نرم شدن"
+  },
+  {
+   "lemma": "some",
+   "gloss": "کمی، چند"
+  },
+  {
+   "lemma": "someone",
+   "gloss": "کسی"
+  },
+  {
+   "lemma": "something",
+   "gloss": "چیزی"
+  },
+  {
+   "lemma": "somewhere",
+   "gloss": "جایی"
+  },
+  {
+   "lemma": "son",
+   "gloss": "پسر (فرزند)"
+  },
+  {
+   "lemma": "song",
+   "gloss": "آواز"
+  },
+  {
+   "lemma": "soon",
+   "gloss": "به‌زودی"
+  },
+  {
+   "lemma": "sorrow",
+   "gloss": "اندوه"
+  },
+  {
+   "lemma": "sorrowfully",
+   "gloss": "با اندوه"
+  },
+  {
+   "lemma": "sound",
+   "gloss": "صدا"
+  },
+  {
+   "lemma": "soup",
+   "gloss": "سوپ"
+  },
+  {
+   "lemma": "space",
+   "gloss": "فضا، جا"
+  },
+  {
+   "lemma": "speak",
+   "gloss": "حرف زدن"
+  },
+  {
+   "lemma": "special",
+   "gloss": "ویژه"
+  },
+  {
+   "lemma": "spend",
+   "gloss": "خرج کردن، گذراندن (وقت)"
+  },
+  {
+   "lemma": "spills",
+   "gloss": "می‌ریزد"
+  },
+  {
+   "lemma": "spirit",
+   "gloss": "روح"
+  },
+  {
+   "lemma": "spread",
+   "gloss": "پهن کردن، گسترش یافتن"
+  },
+  {
+   "lemma": "spring",
+   "gloss": "بهار، چشمه"
+  },
+  {
+   "lemma": "square",
+   "gloss": "میدان، مربع"
+  },
+  {
+   "lemma": "squeeze",
+   "gloss": "به زور رد شدن، فشردن"
+  },
+  {
+   "lemma": "stairs",
+   "gloss": "پله‌ها"
+  },
+  {
+   "lemma": "stalls",
+   "gloss": "غرفه‌ها"
+  },
+  {
+   "lemma": "stamped",
+   "gloss": "پا بر زمین کوبید"
+  },
+  {
+   "lemma": "stand",
+   "gloss": "ایستادن"
+  },
+  {
+   "lemma": "star",
+   "gloss": "ستاره"
+  },
+  {
+   "lemma": "starts",
+   "gloss": "شروع می‌شود"
+  },
+  {
+   "lemma": "stay",
+   "gloss": "ماندن"
+  },
+  {
+   "lemma": "steal",
+   "gloss": "دزدیدن"
+  },
+  {
+   "lemma": "stem",
+   "gloss": "ساقه"
+  },
+  {
+   "lemma": "stepmother",
+   "gloss": "نامادری"
+  },
+  {
+   "lemma": "stepsister",
+   "gloss": "خواهر ناتنی"
+  },
+  {
+   "lemma": "stick",
+   "gloss": "چوب، چسبیدن"
+  },
+  {
+   "lemma": "sticky",
+   "gloss": "چسبناک"
+  },
+  {
+   "lemma": "still",
+   "gloss": "هنوز، بی‌حرکت"
+  },
+  {
+   "lemma": "stitched",
+   "gloss": "دوخت"
+  },
+  {
+   "lemma": "stomach",
+   "gloss": "معده، شکم"
+  },
+  {
+   "lemma": "stone",
+   "gloss": "سنگ"
+  },
+  {
+   "lemma": "stop",
+   "gloss": "ایستادن، متوقف کردن"
+  },
+  {
+   "lemma": "storm",
+   "gloss": "طوفان"
+  },
+  {
+   "lemma": "story",
+   "gloss": "داستان"
+  },
+  {
+   "lemma": "straight",
+   "gloss": "مستقیم، صاف"
+  },
+  {
+   "lemma": "strand",
+   "gloss": "رشته (مو یا نخ)"
+  },
+  {
+   "lemma": "strange",
+   "gloss": "عجیب"
+  },
+  {
+   "lemma": "stranger",
+   "gloss": "غریبه"
+  },
+  {
+   "lemma": "stream",
+   "gloss": "جویبار"
+  },
+  {
+   "lemma": "street",
+   "gloss": "خیابان"
+  },
+  {
+   "lemma": "strength",
+   "gloss": "نیرو"
+  },
+  {
+   "lemma": "stretched",
+   "gloss": "کش آمد، دراز کرد"
+  },
+  {
+   "lemma": "strike",
+   "gloss": "روشن کردن (کبریت)، زدن"
+  },
+  {
+   "lemma": "stumbled",
+   "gloss": "سکندری خورد"
+  },
+  {
+   "lemma": "stupid",
+   "gloss": "احمق"
+  },
+  {
+   "lemma": "succeed",
+   "gloss": "موفق شدن"
+  },
+  {
+   "lemma": "successful",
+   "gloss": "موفق"
+  },
+  {
+   "lemma": "such",
+   "gloss": "چنین، آن‌قدر"
+  },
+  {
+   "lemma": "suddenly",
+   "gloss": "ناگهان"
+  },
+  {
+   "lemma": "sugar",
+   "gloss": "شکر"
+  },
+  {
+   "lemma": "suggested",
+   "gloss": "پیشنهاد کرد"
+  },
+  {
+   "lemma": "summer",
+   "gloss": "تابستان"
+  },
+  {
+   "lemma": "sunlight",
+   "gloss": "نور خورشید"
+  },
+  {
+   "lemma": "sunrise",
+   "gloss": "طلوع آفتاب"
+  },
+  {
+   "lemma": "sunset",
+   "gloss": "غروب آفتاب"
+  },
+  {
+   "lemma": "supposed",
+   "gloss": "قرار بود، فرضی"
+  },
+  {
+   "lemma": "surprise",
+   "gloss": "شگفتی، غافلگیری"
+  },
+  {
+   "lemma": "surrounded",
+   "gloss": "احاطه‌شده"
+  },
+  {
+   "lemma": "suspected",
+   "gloss": "مشکوک شد"
+  },
+  {
+   "lemma": "sword",
+   "gloss": "شمشیر"
+  },
+  {
+   "lemma": "table",
+   "gloss": "میز"
+  },
+  {
+   "lemma": "take",
+   "gloss": "بردن، گرفتن"
+  },
+  {
+   "lemma": "talked",
+   "gloss": "حرف زد"
+  },
+  {
+   "lemma": "talking",
+   "gloss": "سخنگو، در حال حرف زدن"
+  },
+  {
+   "lemma": "tall",
+   "gloss": "بلندقد"
+  },
+  {
+   "lemma": "task",
+   "gloss": "کار، وظیفه"
+  },
+  {
+   "lemma": "tea",
+   "gloss": "چای"
+  },
+  {
+   "lemma": "tear",
+   "gloss": "اشک، پاره کردن"
+  },
+  {
+   "lemma": "tell",
+   "gloss": "گفتن، تعریف کردن"
+  },
+  {
+   "lemma": "ten",
+   "gloss": "ده"
+  },
+  {
+   "lemma": "terrible",
+   "gloss": "وحشتناک"
+  },
+  {
+   "lemma": "than",
+   "gloss": "از (در مقایسه)"
+  },
+  {
+   "lemma": "thank",
+   "gloss": "تشکر کردن"
+  },
+  {
+   "lemma": "that",
+   "gloss": "آن، که"
+  },
+  {
+   "lemma": "the",
+   "gloss": "(حرف تعریف)"
+  },
+  {
+   "lemma": "their",
+   "gloss": "ـشان، مال آن‌ها"
+  },
+  {
+   "lemma": "them",
+   "gloss": "آن‌ها را، به آن‌ها"
+  },
+  {
+   "lemma": "themselves",
+   "gloss": "خودشان"
+  },
+  {
+   "lemma": "then",
+   "gloss": "سپس، پس"
+  },
+  {
+   "lemma": "there",
+   "gloss": "آن‌جا"
+  },
+  {
+   "lemma": "these",
+   "gloss": "این‌ها"
+  },
+  {
+   "lemma": "they",
+   "gloss": "آن‌ها"
+  },
+  {
+   "lemma": "thick",
+   "gloss": "کلفت، غلیظ"
+  },
+  {
+   "lemma": "thief",
+   "gloss": "دزد"
+  },
+  {
+   "lemma": "thin",
+   "gloss": "لاغر، نازک"
+  },
+  {
+   "lemma": "thing",
+   "gloss": "چیز"
+  },
+  {
+   "lemma": "think",
+   "gloss": "فکر کردن"
+  },
+  {
+   "lemma": "third",
+   "gloss": "سوم"
+  },
+  {
+   "lemma": "thirteen",
+   "gloss": "سیزده"
+  },
+  {
+   "lemma": "this",
+   "gloss": "این"
+  },
+  {
+   "lemma": "those",
+   "gloss": "آن‌ها"
+  },
+  {
+   "lemma": "though",
+   "gloss": "با اینکه"
+  },
+  {
+   "lemma": "thought",
+   "gloss": "فکر کرد، فکر"
+  },
+  {
+   "lemma": "thousand",
+   "gloss": "هزار"
+  },
+  {
+   "lemma": "thread",
+   "gloss": "نخ"
+  },
+  {
+   "lemma": "threatened",
+   "gloss": "تهدید کرد"
+  },
+  {
+   "lemma": "threatening",
+   "gloss": "تهدیدآمیز"
+  },
+  {
+   "lemma": "three",
+   "gloss": "سه"
+  },
+  {
+   "lemma": "throat",
+   "gloss": "گلو"
+  },
+  {
+   "lemma": "through",
+   "gloss": "از میانِ"
+  },
+  {
+   "lemma": "throughout",
+   "gloss": "در سراسرِ"
+  },
+  {
+   "lemma": "throw",
+   "gloss": "پرتاب کردن"
+  },
+  {
+   "lemma": "thumbelina",
+   "gloss": "(نام خاص) بندانگشتی"
+  },
+  {
+   "lemma": "tie",
+   "gloss": "بستن، کراوات"
+  },
+  {
+   "lemma": "tied",
+   "gloss": "بست، بسته"
+  },
+  {
+   "lemma": "tightly",
+   "gloss": "محکم"
+  },
+  {
+   "lemma": "time",
+   "gloss": "زمان، بار"
+  },
+  {
+   "lemma": "tiny",
+   "gloss": "خیلی کوچک"
+  },
+  {
+   "lemma": "to",
+   "gloss": "به، برای"
+  },
+  {
+   "lemma": "today",
+   "gloss": "امروز"
+  },
+  {
+   "lemma": "together",
+   "gloss": "با هم"
+  },
+  {
+   "lemma": "tom",
+   "gloss": "(نام خاص)"
+  },
+  {
+   "lemma": "too",
+   "gloss": "هم، بیش از حد"
+  },
+  {
+   "lemma": "tooth",
+   "gloss": "دندان"
+  },
+  {
+   "lemma": "top",
+   "gloss": "بالا، قله"
+  },
+  {
+   "lemma": "touch",
+   "gloss": "تماس (در تماس ماندن)"
+  },
+  {
+   "lemma": "toward",
+   "gloss": "به سویِ"
+  },
+  {
+   "lemma": "town",
+   "gloss": "شهر کوچک"
+  },
+  {
+   "lemma": "toy",
+   "gloss": "اسباب‌بازی"
+  },
+  {
+   "lemma": "trade",
+   "gloss": "حرفه"
+  },
+  {
+   "lemma": "train",
+   "gloss": "قطار"
+  },
+  {
+   "lemma": "travel",
+   "gloss": "سفر کردن"
+  },
+  {
+   "lemma": "travelled",
+   "gloss": "سفر کرد"
+  },
+  {
+   "lemma": "treasure",
+   "gloss": "گنج"
+  },
+  {
+   "lemma": "treated",
+   "gloss": "رفتار کرد"
+  },
+  {
+   "lemma": "tree",
+   "gloss": "درخت"
+  },
+  {
+   "lemma": "trembled",
+   "gloss": "لرزید"
+  },
+  {
+   "lemma": "troubles",
+   "gloss": "گرفتاری‌ها، غم‌ها"
+  },
+  {
+   "lemma": "trough",
+   "gloss": "آبشخور"
+  },
+  {
+   "lemma": "true",
+   "gloss": "درست، واقعی"
+  },
+  {
+   "lemma": "trunk",
+   "gloss": "تنهٔ درخت"
+  },
+  {
+   "lemma": "try",
+   "gloss": "تلاش کردن"
+  },
+  {
+   "lemma": "turn",
+   "gloss": "چرخیدن، نوبت"
+  },
+  {
+   "lemma": "twelve",
+   "gloss": "دوازده"
+  },
+  {
+   "lemma": "twenty",
+   "gloss": "بیست"
+  },
+  {
+   "lemma": "two",
+   "gloss": "دو"
+  },
+  {
+   "lemma": "ugly",
+   "gloss": "زشت"
+  },
+  {
+   "lemma": "unable",
+   "gloss": "ناتوان"
+  },
+  {
+   "lemma": "under",
+   "gloss": "زیرِ"
+  },
+  {
+   "lemma": "underground",
+   "gloss": "زیرزمینی"
+  },
+  {
+   "lemma": "understand",
+   "gloss": "فهمیدن"
+  },
+  {
+   "lemma": "unfinished",
+   "gloss": "ناتمام"
+  },
+  {
+   "lemma": "unfit",
+   "gloss": "نامناسب"
+  },
+  {
+   "lemma": "unfolded",
+   "gloss": "باز کرد (تا خورده)"
+  },
+  {
+   "lemma": "unhappy",
+   "gloss": "ناراحت"
+  },
+  {
+   "lemma": "unlike",
+   "gloss": "برخلافِ"
+  },
+  {
+   "lemma": "unlit",
+   "gloss": "خاموش، روشن‌نشده"
+  },
+  {
+   "lemma": "unties",
+   "gloss": "باز می‌کند (گره)"
+  },
+  {
+   "lemma": "until",
+   "gloss": "تا"
+  },
+  {
+   "lemma": "unusual",
+   "gloss": "غیرعادی"
+  },
+  {
+   "lemma": "up",
+   "gloss": "بالا"
+  },
+  {
+   "lemma": "upset",
+   "gloss": "ناراحت"
+  },
+  {
+   "lemma": "upstairs",
+   "gloss": "طبقهٔ بالا"
+  },
+  {
+   "lemma": "us",
+   "gloss": "ما را، به ما"
+  },
+  {
+   "lemma": "use",
+   "gloss": "استفاده کردن"
+  },
+  {
+   "lemma": "useful",
+   "gloss": "مفید"
+  },
+  {
+   "lemma": "vast",
+   "gloss": "پهناور"
+  },
+  {
+   "lemma": "very",
+   "gloss": "خیلی"
+  },
+  {
+   "lemma": "victories",
+   "gloss": "پیروزی‌ها"
+  },
+  {
+   "lemma": "violently",
+   "gloss": "به‌شدت"
+  },
+  {
+   "lemma": "visit",
+   "gloss": "دیدن کردن"
+  },
+  {
+   "lemma": "visitors",
+   "gloss": "بازدیدکنندگان"
+  },
+  {
+   "lemma": "waited",
+   "gloss": "منتظر ماند"
+  },
+  {
+   "lemma": "waiting",
+   "gloss": "در انتظار"
+  },
+  {
+   "lemma": "wake",
+   "gloss": "بیدار شدن"
+  },
+  {
+   "lemma": "walk",
+   "gloss": "راه رفتن"
+  },
+  {
+   "lemma": "wall",
+   "gloss": "دیوار"
+  },
+  {
+   "lemma": "wandered",
+   "gloss": "پرسه زد"
+  },
+  {
+   "lemma": "wandering",
+   "gloss": "سرگردان"
+  },
+  {
+   "lemma": "want",
+   "gloss": "خواستن"
+  },
+  {
+   "lemma": "wardrobe",
+   "gloss": "کمد لباس، لباس‌ها"
+  },
+  {
+   "lemma": "warm",
+   "gloss": "گرم"
+  },
+  {
+   "lemma": "warned",
+   "gloss": "هشدار داد"
+  },
+  {
+   "lemma": "washed",
+   "gloss": "شست"
+  },
+  {
+   "lemma": "watch",
+   "gloss": "ساعت مچی، تماشا کردن"
+  },
+  {
+   "lemma": "water",
+   "gloss": "آب"
+  },
+  {
+   "lemma": "waved",
+   "gloss": "دست تکان داد"
+  },
+  {
+   "lemma": "waves",
+   "gloss": "موج‌ها"
+  },
+  {
+   "lemma": "way",
+   "gloss": "راه، روش"
+  },
+  {
+   "lemma": "we",
+   "gloss": "ما"
+  },
+  {
+   "lemma": "weak",
+   "gloss": "ضعیف"
+  },
+  {
+   "lemma": "weakened",
+   "gloss": "ضعیف شد، ضعیف کرد"
+  },
+  {
+   "lemma": "wealthy",
+   "gloss": "ثروتمند"
+  },
+  {
+   "lemma": "wear",
+   "gloss": "پوشیدن"
+  },
+  {
+   "lemma": "wedding",
+   "gloss": "عروسی"
+  },
+  {
+   "lemma": "week",
+   "gloss": "هفته"
+  },
+  {
+   "lemma": "welcomed",
+   "gloss": "خوشامد گفت"
+  },
+  {
+   "lemma": "west",
+   "gloss": "غرب"
+  },
+  {
+   "lemma": "wet",
+   "gloss": "خیس"
+  },
+  {
+   "lemma": "what",
+   "gloss": "چه"
+  },
+  {
+   "lemma": "when",
+   "gloss": "وقتی، کِی"
+  },
+  {
+   "lemma": "where",
+   "gloss": "کجا، جایی که"
+  },
+  {
+   "lemma": "wherever",
+   "gloss": "هر جا"
+  },
+  {
+   "lemma": "whether",
+   "gloss": "آیا (یا نه)"
+  },
+  {
+   "lemma": "which",
+   "gloss": "کدام، که"
+  },
+  {
+   "lemma": "while",
+   "gloss": "در حالی که"
+  },
+  {
+   "lemma": "white",
+   "gloss": "سفید"
+  },
+  {
+   "lemma": "who",
+   "gloss": "چه کسی، که"
+  },
+  {
+   "lemma": "whoever",
+   "gloss": "هر کس"
+  },
+  {
+   "lemma": "whole",
+   "gloss": "تمام"
+  },
+  {
+   "lemma": "whose",
+   "gloss": "مال چه کسی، که ـش"
+  },
+  {
+   "lemma": "why",
+   "gloss": "چرا"
+  },
+  {
+   "lemma": "wicked",
+   "gloss": "بدجنس، شریر"
+  },
+  {
+   "lemma": "wife",
+   "gloss": "همسر، زن"
+  },
+  {
+   "lemma": "wild",
+   "gloss": "وحشی"
+  },
+  {
+   "lemma": "wilderness",
+   "gloss": "بیابان، طبیعت بکر"
+  },
+  {
+   "lemma": "will",
+   "gloss": "(نشانهٔ آینده)، اراده"
+  },
+  {
+   "lemma": "willingly",
+   "gloss": "با میل"
+  },
+  {
+   "lemma": "win",
+   "gloss": "بردن، پیروز شدن"
+  },
+  {
+   "lemma": "windowsill",
+   "gloss": "لبهٔ پنجره"
+  },
+  {
+   "lemma": "wine",
+   "gloss": "شراب"
+  },
+  {
+   "lemma": "wing",
+   "gloss": "بال"
+  },
+  {
+   "lemma": "wise",
+   "gloss": "دانا"
+  },
+  {
+   "lemma": "wish",
+   "gloss": "آرزو کردن، آرزو"
+  },
+  {
+   "lemma": "with",
+   "gloss": "با"
+  },
+  {
+   "lemma": "without",
+   "gloss": "بدون"
+  },
+  {
+   "lemma": "woman",
+   "gloss": "زن"
+  },
+  {
+   "lemma": "wonderful",
+   "gloss": "شگفت‌انگیز"
+  },
+  {
+   "lemma": "wood",
+   "gloss": "چوب، هیزم، جنگل"
+  },
+  {
+   "lemma": "wooden",
+   "gloss": "چوبی"
+  },
+  {
+   "lemma": "word",
+   "gloss": "کلمه"
+  },
+  {
+   "lemma": "work",
+   "gloss": "کار کردن، کار"
+  },
+  {
+   "lemma": "workers",
+   "gloss": "کارگران"
+  },
+  {
+   "lemma": "workshop",
+   "gloss": "کارگاه"
+  },
+  {
+   "lemma": "world",
+   "gloss": "جهان"
+  },
+  {
+   "lemma": "worried",
+   "gloss": "نگران"
+  },
+  {
+   "lemma": "worthy",
+   "gloss": "شایسته"
+  },
+  {
+   "lemma": "would",
+   "gloss": "(شرطی)"
+  },
+  {
+   "lemma": "wounds",
+   "gloss": "زخم‌ها"
+  },
+  {
+   "lemma": "write",
+   "gloss": "نوشتن"
+  },
+  {
+   "lemma": "writer",
+   "gloss": "نویسنده"
+  },
+  {
+   "lemma": "wrong",
+   "gloss": "نادرست"
+  },
+  {
+   "lemma": "year",
+   "gloss": "سال"
+  },
+  {
+   "lemma": "yet",
+   "gloss": "هنوز، با این حال"
+  },
+  {
+   "lemma": "york",
+   "gloss": "(نام خاص) یورک"
+  },
+  {
+   "lemma": "you",
+   "gloss": "تو، شما"
+  },
+  {
+   "lemma": "young",
+   "gloss": "جوان"
+  },
+  {
+   "lemma": "youngster",
+   "gloss": "نوجوان"
+  },
+  {
+   "lemma": "your",
+   "gloss": "ـت، مال تو"
+  }
+ ],
+ "forms": {
+  "am": "be",
+  "are": "be",
+  "ate": "eat",
+  "beaten": "beat",
+  "became": "become",
+  "been": "be",
+  "began": "begin",
+  "begun": "begin",
+  "being": "be",
+  "bent": "bend",
+  "best": "good",
+  "better": "good",
+  "bit": "bite",
+  "bitten": "bite",
+  "blew": "blow",
+  "blown": "blow",
+  "bought": "buy",
+  "broke": "break",
+  "broken": "break",
+  "brought": "bring",
+  "built": "build",
+  "came": "come",
+  "caught": "catch",
+  "children": "child",
+  "chose": "choose",
+  "chosen": "choose",
+  "crept": "creep",
+  "did": "do",
+  "does": "do",
+  "doing": "do",
+  "done": "do",
+  "drank": "drink",
+  "drawn": "draw",
+  "drew": "draw",
+  "driven": "drive",
+  "drove": "drive",
+  "drunk": "drink",
+  "dug": "dig",
+  "eaten": "eat",
+  "fallen": "fall",
+  "farther": "far",
+  "farthest": "far",
+  "fed": "feed",
+  "feet": "foot",
+  "fell": "fall",
+  "felt": "feel",
+  "flew": "fly",
+  "flown": "fly",
+  "forgot": "forget",
+  "forgotten": "forget",
+  "fought": "fight",
+  "found": "find",
+  "froze": "freeze",
+  "frozen": "freeze",
+  "gave": "give",
+  "geese": "goose",
+  "given": "give",
+  "goes": "go",
+  "gone": "go",
+  "got": "get",
+  "gotten": "get",
+  "grew": "grow",
+  "grown": "grow",
+  "had": "have",
+  "halves": "half",
+  "has": "have",
+  "having": "have",
+  "heard": "hear",
+  "held": "hold",
+  "hid": "hide",
+  "hidden": "hide",
+  "hung": "hang",
+  "is": "be",
+  "kept": "keep",
+  "knew": "know",
+  "knives": "knife",
+  "known": "know",
+  "least": "little",
+  "leaves": "leaf",
+  "led": "lead",
+  "lent": "lend",
+  "less": "little",
+  "lit": "light",
+  "loaves": "loaf",
+  "lost": "lose",
+  "made": "make",
+  "meant": "mean",
+  "men": "man",
+  "met": "meet",
+  "mice": "mouse",
+  "paid": "pay",
+  "people": "person",
+  "ran": "run",
+  "ridden": "ride",
+  "rode": "ride",
+  "said": "say",
+  "sang": "sing",
+  "sank": "sink",
+  "sat": "sit",
+  "saw": "see",
+  "seen": "see",
+  "sent": "send",
+  "shaken": "shake",
+  "shelves": "shelf",
+  "shone": "shine",
+  "shook": "shake",
+  "shot": "shoot",
+  "slept": "sleep",
+  "sold": "sell",
+  "sought": "seek",
+  "spent": "spend",
+  "spoke": "speak",
+  "spoken": "speak",
+  "spun": "spin",
+  "stole": "steal",
+  "stolen": "steal",
+  "stood": "stand",
+  "struck": "strike",
+  "stuck": "stick",
+  "sung": "sing",
+  "sunk": "sink",
+  "swam": "swim",
+  "swept": "sweep",
+  "swum": "swim",
+  "swung": "swing",
+  "taken": "take",
+  "taught": "teach",
+  "teeth": "tooth",
+  "thieves": "thief",
+  "thought": "think",
+  "threw": "throw",
+  "thrown": "throw",
+  "told": "tell",
+  "took": "take",
+  "tore": "tear",
+  "torn": "tear",
+  "understood": "understand",
+  "was": "be",
+  "went": "go",
+  "wept": "weep",
+  "were": "be",
+  "wives": "wife",
+  "woke": "wake",
+  "woken": "wake",
+  "wolves": "wolf",
+  "women": "woman",
+  "won": "win",
+  "wore": "wear",
+  "worn": "wear",
+  "worse": "bad",
+  "worst": "bad",
+  "written": "write",
+  "wrote": "write"
+ }
+}

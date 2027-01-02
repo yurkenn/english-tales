@@ -1,0 +1,5 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="content_message_language_incomplete">بعضی ترجمه‌های این زبان هنوز دانلود نشده‌اند. می‌توانید داستان انگلیسی را بخوانید و وقتی به اینترنت وصل شدید دوباره امتحان کنید.</string>
+    <string name="guest_chest_transfer_note">جایزه‌های صندوقچهٔ مأموریت مهمان در بخش مهمان می‌مانند؛ به حساب شما یا امتیاز تجربهٔ لیگ منتقل نمی‌شوند.</string>
+</resources>

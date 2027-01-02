@@ -1,0 +1,5 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="glossary_label">واژه‌نامه</string>
+    <string name="glossary_lemma">شکل واژه‌نامه‌ای: %1$s</string>
+</resources>

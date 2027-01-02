@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="order_mode">جمله را بساز</string>
+    <string name="order_subtitle">جملهٔ داستان را به ترتیب درست بچین</string>
+    <string name="order_instruction">روی کلمه‌ها ضربه بزن تا جمله ساخته شود</string>
+    <string name="order_hint">معنی: %1$s</string>
+    <string name="order_answer_empty">کلمه‌ها را به ترتیب انتخاب کن</string>
+    <string name="order_remove">حذف %1$s از جمله</string>
+    <string name="order_correct">درست! %1$s</string>
+    <string name="order_incorrect">درست: %1$s</string>
+    <string name="order_source">%1$s · %2$s</string>
+</resources>

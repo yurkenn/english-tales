@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="content_untranslated_description">این داستان انگلیسی را بخوان و واژگانش را تمرین کن.</string>
+    <string name="app_language_title">زبان برنامه</string>
+    <string name="app_language_description">زبان منو را انتخاب کنید. داستان‌ها انگلیسی می‌مانند؛ در تنظیمات می‌توانید زبان ترجمهٔ جداگانه‌ای انتخاب کنید.</string>
+    <string name="app_language_system">زبان سیستم</string>
+    <string name="app_language_current">زبان برنامه: %1$s</string>
+    <string name="henuz_indirilen_hikaye_yok">هنوز داستانی دانلود نشده.</string>
+</resources>

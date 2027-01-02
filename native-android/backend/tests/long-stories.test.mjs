@@ -8,7 +8,7 @@ const dir=new URL('../content/drafts/long-stories/',import.meta.url);
 const drafts=readdirSync(dir).filter(f=>f.endsWith('.json')).map(f=>({file:f,doc:JSON.parse(readFileSync(new URL(f,dir),'utf8'))}));
 const catalog=JSON.parse(readFileSync(new URL('../../app/src/main/assets/catalog/v1.json',import.meta.url),'utf8'));
 const words=text=>[...text.matchAll(/[\p{L}\p{N}]+(?:['’][\p{L}]+)?/gu)].length;
-const languages=['tr','es-419','pt-BR','id','ar','vi','hi','ru','bn','ur','th'];
+const languages=['tr','es-419','pt-BR','id','ar','vi','hi','ru','bn','ur','th','fa'];
 
 test('long story drafts are complete, unpublished and do not collide with the catalog',()=>{
   assert.ok(drafts.length>0);

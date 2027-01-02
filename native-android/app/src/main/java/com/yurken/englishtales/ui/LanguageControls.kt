@@ -18,7 +18,7 @@ import com.yurken.englishtales.R
 /** Native language names stay recognizable before the learner has selected their language. */
 internal val appLanguages = listOf("tr" to "Türkçe", "en" to "English", "es-419" to "Español (Latinoamérica)",
     "pt-BR" to "Português (Brasil)", "id" to "Bahasa Indonesia", "ar" to "العربية", "vi" to "Tiếng Việt",
-    "hi" to "हिन्दी", "ru" to "Русский", "bn" to "বাংলা", "ur" to "اردو", "th" to "ไทย")
+    "hi" to "हिन्दी", "ru" to "Русский", "bn" to "বাংলা", "ur" to "اردو", "th" to "ไทย", "fa" to "فارسی")
 
 @Composable
 internal fun LanguageControls(compact: Boolean = false, row: Boolean = false) {

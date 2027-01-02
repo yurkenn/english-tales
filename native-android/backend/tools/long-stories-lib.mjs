@@ -1,7 +1,7 @@
 import {createHash} from 'node:crypto';
 import {questionDocument,questionErrors,matchWords} from '../admin/workflow.js';
 
-export const LANGUAGES=['tr','es-419','pt-BR','id','ar','vi','hi','ru','bn','ur','th'];
+export const LANGUAGES=['tr','es-419','pt-BR','id','ar','vi','hi','ru','bn','ur','th','fa'];
 const sha256=value=>createHash('sha256').update(value).digest('hex');
 const canonical=value=>Array.isArray(value)?value.map(canonical):value&&typeof value==='object'?
   Object.fromEntries(Object.keys(value).sort().map(k=>[k,canonical(value[k])])):value;
