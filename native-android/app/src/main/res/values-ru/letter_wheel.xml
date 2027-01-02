@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Letter wheel: one English word for each letter from A to Z, typed from its meaning, with passes and a clock. -->
+    <string name="wheel_badge">Новая игра · Слова</string>
+    <string name="wheel_title">Колесо букв</string>
+    <string name="wheel_subtitle">По одному английскому слову на каждую букву от A до Z. Пройди всё колесо!</string>
+    <string name="wheel_rule_clue">На каждой букве ты видишь значение слова. Напиши его по-английски.</string>
+    <string name="wheel_rule_pass">Не знаешь? Нажми «Пас». Буква вернётся в конце круга.</string>
+    <string name="wheel_rule_time">Минут на игру: %1$d. Неверный ответ делает букву красной.</string>
+    <string name="wheel_level">Уровень слов</string>
+    <string name="wheel_start">Запустить колесо</string>
+    <string name="wheel_record">Твой лучший результат: %1$d верно</string>
+    <string name="wheel_starts">Начинается на %1$s</string>
+    <string name="wheel_contains">Содержит %1$s</string>
+    <string name="wheel_pass">Пас</string>
+    <string name="wheel_answer">Ответить</string>
+    <string name="wheel_erase">Стереть</string>
+    <string name="wheel_listen">Послушать слово</string>
+    <string name="wheel_time_left">Осталось времени: %1$s</string>
+    <string name="wheel_result_full">Ты прошёл всё колесо!</string>
+    <string name="wheel_result_done">Колесо пройдено!</string>
+    <string name="wheel_result_time">Время вышло!</string>
+    <string name="wheel_missed">Слова, которые стоит повторить</string>
+    <string name="wheel_play_again">Новое колесо</string>
+    <string name="wheel_back">Назад к играм</string>
+</resources>

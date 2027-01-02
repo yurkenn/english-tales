@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Letter wheel: one English word for each letter from A to Z, typed from its meaning, with passes and a clock. -->
+    <string name="wheel_badge">Juego nuevo · Palabras</string>
+    <string name="wheel_title">Rueda de letras</string>
+    <string name="wheel_subtitle">Una palabra en inglés por cada letra, de la A a la Z. ¡Completa la rueda!</string>
+    <string name="wheel_rule_clue">En cada letra ves el significado de una palabra. Escríbela en inglés.</string>
+    <string name="wheel_rule_pass">¿No la sabes? Toca Paso. La letra vuelve al final de la vuelta.</string>
+    <string name="wheel_rule_time">Tienes %1$d minutos. Una respuesta incorrecta pone la letra en rojo.</string>
+    <string name="wheel_level">Nivel de palabras</string>
+    <string name="wheel_start">Iniciar la rueda</string>
+    <string name="wheel_record">Tu mejor rueda: %1$d aciertos</string>
+    <string name="wheel_starts">Empieza con %1$s</string>
+    <string name="wheel_contains">Contiene la %1$s</string>
+    <string name="wheel_pass">Paso</string>
+    <string name="wheel_answer">Responder</string>
+    <string name="wheel_erase">Borrar</string>
+    <string name="wheel_listen">Escuchar la palabra</string>
+    <string name="wheel_time_left">Tiempo restante: %1$s</string>
+    <string name="wheel_result_full">¡Completaste la rueda!</string>
+    <string name="wheel_result_done">¡Se terminó la rueda!</string>
+    <string name="wheel_result_time">¡Se acabó el tiempo!</string>
+    <string name="wheel_missed">Palabras para repasar</string>
+    <string name="wheel_play_again">Nueva rueda</string>
+    <string name="wheel_back">Volver a los juegos</string>
+</resources>

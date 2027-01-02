@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Letter wheel: one English word for each letter from A to Z, typed from its meaning, with passes and a clock. -->
+    <string name="wheel_badge">Trò chơi mới · Từ vựng</string>
+    <string name="wheel_title">Vòng quay chữ cái</string>
+    <string name="wheel_subtitle">Mỗi chữ cái từ A đến Z một từ tiếng Anh. Hãy hoàn thành vòng quay!</string>
+    <string name="wheel_rule_clue">Ở mỗi chữ cái, bạn thấy nghĩa của một từ. Hãy viết từ tiếng Anh.</string>
+    <string name="wheel_rule_pass">Không biết? Chạm Bỏ qua. Chữ cái sẽ quay lại ở cuối vòng.</string>
+    <string name="wheel_rule_time">Bạn có %1$d phút. Trả lời sai làm chữ cái chuyển sang màu đỏ.</string>
+    <string name="wheel_level">Cấp độ từ</string>
+    <string name="wheel_start">Bắt đầu vòng quay</string>
+    <string name="wheel_record">Vòng quay tốt nhất: %1$d từ đúng</string>
+    <string name="wheel_starts">Bắt đầu bằng %1$s</string>
+    <string name="wheel_contains">Có chứa %1$s</string>
+    <string name="wheel_pass">Bỏ qua</string>
+    <string name="wheel_answer">Trả lời</string>
+    <string name="wheel_erase">Xóa</string>
+    <string name="wheel_listen">Nghe từ</string>
+    <string name="wheel_time_left">Thời gian còn lại: %1$s</string>
+    <string name="wheel_result_full">Bạn đã hoàn thành vòng quay!</string>
+    <string name="wheel_result_done">Vòng quay đã xong!</string>
+    <string name="wheel_result_time">Hết giờ!</string>
+    <string name="wheel_missed">Những từ cần xem lại</string>
+    <string name="wheel_play_again">Vòng quay mới</string>
+    <string name="wheel_back">Quay lại trò chơi</string>
+</resources>

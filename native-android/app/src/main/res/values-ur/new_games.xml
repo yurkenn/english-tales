@@ -18,4 +18,7 @@
     <string name="new_game_snow_title">برف کی سیڑھی</string>
     <string name="new_game_snow_pitch">ہر قدم پر ایک حرف بدلیں، نیا لفظ ڈھونڈیں اور تالی کو برفیلی چوٹی تک پہنچائیں۔</string>
     <string name="new_game_climbs">%d چڑھائیاں</string>
+    <string name="new_game_wheel_title">حروف کا پہیہ</string>
+    <string name="new_game_wheel_pitch">A سے Z تک ہر حرف کے لیے ایک انگریزی لفظ تلاش کرو۔ نہ آئے تو پاس کرو اور وقت ختم ہونے سے پہلے پہیہ مکمل کرو۔</string>
+    <string name="new_game_letters">%d حروف</string>
 </resources>

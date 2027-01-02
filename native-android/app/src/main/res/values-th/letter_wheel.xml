@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Letter wheel: one English word for each letter from A to Z, typed from its meaning, with passes and a clock. -->
+    <string name="wheel_badge">เกมใหม่ · คำศัพท์</string>
+    <string name="wheel_title">วงล้อตัวอักษร</string>
+    <string name="wheel_subtitle">คำภาษาอังกฤษหนึ่งคำสำหรับทุกตัวอักษรจาก A ถึง Z ทำวงล้อให้ครบ!</string>
+    <string name="wheel_rule_clue">แต่ละตัวอักษรจะแสดงความหมายของคำหนึ่งคำ พิมพ์คำภาษาอังกฤษ</string>
+    <string name="wheel_rule_pass">ไม่รู้ใช่ไหม แตะ ผ่าน ตัวอักษรนั้นจะกลับมาอีกครั้งตอนจบรอบ</string>
+    <string name="wheel_rule_time">คุณมีเวลา %1$d นาที ตอบผิดตัวอักษรจะเป็นสีแดง</string>
+    <string name="wheel_level">ระดับคำศัพท์</string>
+    <string name="wheel_start">เริ่มวงล้อ</string>
+    <string name="wheel_record">วงล้อที่ดีที่สุดของคุณ: ถูก %1$d คำ</string>
+    <string name="wheel_starts">ขึ้นต้นด้วย %1$s</string>
+    <string name="wheel_contains">มีตัว %1$s</string>
+    <string name="wheel_pass">ผ่าน</string>
+    <string name="wheel_answer">ตอบ</string>
+    <string name="wheel_erase">ลบ</string>
+    <string name="wheel_listen">ฟังคำศัพท์</string>
+    <string name="wheel_time_left">เวลาที่เหลือ: %1$s</string>
+    <string name="wheel_result_full">คุณทำวงล้อครบแล้ว!</string>
+    <string name="wheel_result_done">จบวงล้อแล้ว!</string>
+    <string name="wheel_result_time">หมดเวลา!</string>
+    <string name="wheel_missed">คำที่ควรดูอีกครั้ง</string>
+    <string name="wheel_play_again">วงล้อใหม่</string>
+    <string name="wheel_back">กลับไปที่เกม</string>
+</resources>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Letter wheel: one English word for each letter from A to Z, typed from its meaning, with passes and a clock. -->
+    <string name="wheel_badge">New game · Words</string>
+    <string name="wheel_title">Letter Wheel</string>
+    <string name="wheel_subtitle">One English word for every letter from A to Z. Finish the wheel!</string>
+    <string name="wheel_rule_clue">Each letter shows the meaning of a word. Type the English word.</string>
+    <string name="wheel_rule_pass">Not sure? Tap Pass. The letter comes back at the end of the lap.</string>
+    <string name="wheel_rule_time">You have %1$d minutes. A wrong answer turns the letter red.</string>
+    <string name="wheel_level">Word level</string>
+    <string name="wheel_start">Start the wheel</string>
+    <string name="wheel_record">Your best wheel: %1$d correct</string>
+    <string name="wheel_starts">Starts with %1$s</string>
+    <string name="wheel_contains">Contains %1$s</string>
+    <string name="wheel_pass">Pass</string>
+    <string name="wheel_answer">Answer</string>
+    <string name="wheel_erase">Delete</string>
+    <string name="wheel_listen">Listen to the word</string>
+    <string name="wheel_time_left">Time left: %1$s</string>
+    <string name="wheel_result_full">You finished the wheel!</string>
+    <string name="wheel_result_done">The wheel is done!</string>
+    <string name="wheel_result_time">Time is up!</string>
+    <string name="wheel_missed">Words to look at again</string>
+    <string name="wheel_play_again">New wheel</string>
+    <string name="wheel_back">Back to games</string>
+</resources>

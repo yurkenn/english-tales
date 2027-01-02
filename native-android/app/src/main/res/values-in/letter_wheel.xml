@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Letter wheel: one English word for each letter from A to Z, typed from its meaning, with passes and a clock. -->
+    <string name="wheel_badge">Game baru · Kata</string>
+    <string name="wheel_title">Roda Huruf</string>
+    <string name="wheel_subtitle">Satu kata bahasa Inggris untuk setiap huruf dari A sampai Z. Selesaikan rodanya!</string>
+    <string name="wheel_rule_clue">Di setiap huruf kamu melihat arti sebuah kata. Tulis kata Inggrisnya.</string>
+    <string name="wheel_rule_pass">Tidak tahu? Ketuk Lewat. Huruf itu datang lagi di akhir putaran.</string>
+    <string name="wheel_rule_time">Kamu punya %1$d menit. Jawaban salah membuat huruf jadi merah.</string>
+    <string name="wheel_level">Tingkat kata</string>
+    <string name="wheel_start">Mulai roda</string>
+    <string name="wheel_record">Roda terbaikmu: %1$d benar</string>
+    <string name="wheel_starts">Diawali %1$s</string>
+    <string name="wheel_contains">Mengandung %1$s</string>
+    <string name="wheel_pass">Lewat</string>
+    <string name="wheel_answer">Jawab</string>
+    <string name="wheel_erase">Hapus</string>
+    <string name="wheel_listen">Dengarkan kata</string>
+    <string name="wheel_time_left">Sisa waktu: %1$s</string>
+    <string name="wheel_result_full">Kamu menyelesaikan roda!</string>
+    <string name="wheel_result_done">Roda selesai!</string>
+    <string name="wheel_result_time">Waktu habis!</string>
+    <string name="wheel_missed">Kata yang perlu dilihat lagi</string>
+    <string name="wheel_play_again">Roda baru</string>
+    <string name="wheel_back">Kembali ke game</string>
+</resources>

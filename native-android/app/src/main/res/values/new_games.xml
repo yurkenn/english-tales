@@ -18,4 +18,7 @@
     <string name="new_game_snow_title">Kar Merdiveni</string>
     <string name="new_game_snow_pitch">Her adımda tek harfle yeni bir kelime bul, Tali\'yi karlı zirveye çıkar.</string>
     <string name="new_game_climbs">%d tırmanış</string>
+    <string name="new_game_wheel_title">Harf Çarkı</string>
+    <string name="new_game_wheel_pitch">A\'dan Z\'ye sırayla her harfe bir İngilizce kelime bul. Bilemezsen pas de, süre dolmadan çarkı tamamla.</string>
+    <string name="new_game_letters">%d harf</string>
 </resources>

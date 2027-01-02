@@ -17,4 +17,7 @@
     <string name="new_game_snow_title">نردبان برفی</string>
     <string name="new_game_snow_pitch">در هر گام با یک حرف کلمه‌ای تازه بساز و به تالی کمک کن تا قلهٔ برفی بالا برود.</string>
     <string name="new_game_climbs">%d صعود</string>
+    <string name="new_game_wheel_title">چرخ حروف</string>
+    <string name="new_game_wheel_pitch">برای هر حرف از A تا Z یک واژهٔ انگلیسی پیدا کن. اگر نمی‌دانی رد کن و پیش از تمام شدن وقت چرخ را کامل کن.</string>
+    <string name="new_game_letters">%d حرف</string>
 </resources>
