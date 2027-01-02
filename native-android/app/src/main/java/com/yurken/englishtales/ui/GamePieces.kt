@@ -93,7 +93,8 @@ internal fun StatPill(value: String, title: String, explanation: String, label: 
 internal fun TileBoard(columns: Int, modifier: Modifier = Modifier, gap: Dp = 12.dp, uniform: Boolean = false, content: @Composable () -> Unit) {
     androidx.compose.ui.layout.Layout(content, modifier) { tiles, constraints ->
         val space = gap.roundToPx()
-        val width = (constraints.maxWidth - space * (columns - 1)) / columns
+        // A board can be measured at almost no width while its window is being resized; a tile's width must not go below zero.
+        val width = ((constraints.maxWidth - space * (columns - 1)) / columns).coerceAtLeast(0)
         // FlowRow's fillMaxRowHeight guesses the height at a narrower width and leaves blank space, so ask each tile at its real width.
         // A uniform board gives every row the height of the tallest tile, so no tile looks bigger than its neighbours.
         val tallest = if (uniform) tiles.maxOfOrNull { it.maxIntrinsicHeight(width) } ?: 0 else 0
