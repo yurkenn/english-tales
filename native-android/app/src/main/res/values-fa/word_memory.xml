@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="memory_trail">دنبال کردن کلمه‌های من</string>
+    <string name="memory_check">بررسی هفتگی حافظه</string>
+    <string name="memory_trail_benefit">کلمه‌های ذخیره‌شده‌ات را دوباره در داستان‌های هم‌سطح خودت پیدا کن.</string>
+    <string name="memory_check_benefit">هر هفته ببینید کدام کلمه‌ها را به یاد دارید.</string>
+    <string name="memory_trail_sample">یک فهرست داستان رایگان</string>
+    <string name="memory_check_sample">یک بررسی حافظهٔ رایگان</string>
+    <string name="memory_pick">تا ۵ کلمه انتخاب کنید یا به ما بسپارید.</string>
+    <string name="memory_suggested">پیشنهادهای ما برای تو</string>
+    <string name="memory_make">ساختن فهرست من</string>
+    <string name="memory_next">ساختن فهرستی دیگر</string>
+    <string name="memory_none">کلمه‌ای را در داستانی هم‌سطح خودت ذخیره کن تا با هم دنبالش کنیم.</string>
+    <string name="memory_need">یک داستان را تمام کن یا هنگام خواندن روی کلمه‌ها ضربه بزن. بعد از دیدن دست‌کم ۶ کلمه می‌توانی هفته را شروع کنی.</string>
+    <string name="memory_start">شروع بررسی</string>
+    <string name="memory_due">بررسی بعدی در %1$s</string>
+    <string name="memory_remembered">%1$d از %2$d را به یاد آوردی</string>
+    <string name="memory_compare">کلمه‌های هر دو بررسی (%1$d)\nدفعهٔ قبل %2$d و این بار %3$d را به یاد آوردی.</string>
+    <string name="memory_see">دیدنش در داستان</string>
+</resources>

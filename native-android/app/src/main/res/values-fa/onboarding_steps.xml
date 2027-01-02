@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="onboarding_level_a1">جمله‌های کوتاه، کلمه‌های پایه</string>
+    <string name="onboarding_level_a2">موضوعات روزمره، داستان‌های ساده</string>
+    <string name="onboarding_level_b1">داستان‌های بلندتر، آثار کلاسیک</string>
+</resources>

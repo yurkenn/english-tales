@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="reader_font">قلم</string>
+    <string name="reader_font_rounded">گرد</string>
+    <string name="reader_font_book">کتاب</string>
+</resources>

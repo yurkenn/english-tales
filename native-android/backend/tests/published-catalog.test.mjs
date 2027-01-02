@@ -4,7 +4,7 @@ import {readFile} from 'node:fs/promises';
 import {convertSnapshot} from '../../../tooling/import_published_catalog.mjs';
 import {bundledDocuments,compareDocuments,publishedDocuments} from '../tools/content-audit-lib.mjs';
 import {verifyBundleMedia} from '../tools/audit-content.mjs';
-const langs=['tr','es-419','pt-BR','id','ar','vi','hi','ru','bn','ur','th'];
+const langs=['tr','es-419','pt-BR','id','ar','vi','hi','ru','bn','ur','th','fa'];
 const revision='11111111-1111-4111-a111-111111111111';
 function fixture(){
  const previous={schemaVersion:1,tags:[],stories:[{id:'tale',sentences:[]}],words:[{id:'bank',word:'bank',translation:'banka'}]};

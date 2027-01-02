@@ -8,12 +8,12 @@ import android.os.Build
 
 /**
  * App UI language. Turkish is the unqualified resource set (res/resources.properties); the other
- * eleven resource sets are listed by the system picker via generateLocaleConfig.
+ * twelve resource sets are listed by the system picker via generateLocaleConfig.
  * A device whose languages are all unsupported would otherwise fall back to Turkish, so it gets English.
  */
 object AppLanguage {
     /** Languages with a res/values-* folder. Add a language here together with its folder. */
-    val supported = listOf("tr", "en", "es", "pt", "id", "ar", "vi", "hi", "ru", "bn", "ur", "th")
+    val supported = listOf("tr", "en", "es", "pt", "id", "ar", "vi", "hi", "ru", "bn", "ur", "th", "fa")
     val fallback: Locale = Locale.ENGLISH
 
     /** Android through API 34 can return the legacy Indonesian code `in` from Locale.language. */

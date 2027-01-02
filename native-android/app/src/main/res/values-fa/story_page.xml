@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="story_listen_read">بخوان و گوش بده</string>
+    <string name="story_stat_minutes">دقیقه</string>
+    <string name="story_stat_sentences">جمله</string>
+    <string name="story_stat_new_words">کلمهٔ تازه</string>
+</resources>

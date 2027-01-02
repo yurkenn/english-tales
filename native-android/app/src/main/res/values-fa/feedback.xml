@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="alert_dismiss">بستن هشدار</string>
+    <string name="alert_word_saved">«%1$s» به کلمه‌های تو اضافه شد</string>
+    <string name="alert_word_removed">«%1$s» از کلمه‌های تو حذف شد</string>
+    <string name="alert_favorite_added">به علاقه‌مندی‌ها اضافه شد</string>
+    <string name="alert_favorite_removed">از علاقه‌مندی‌ها حذف شد</string>
+    <string name="alert_settings_saved">تنظیماتت ذخیره شد</string>
+    <string name="alert_daily_goal">به هدف روزانه‌ات رسیدی. آفرین!</string>
+    <string name="alert_streak">%1$d روز پشت سر هم یاد گرفته‌ای! فردا برگرد تا ادامه پیدا کند.</string>
+    <string name="alert_reminder_on">یادآور هر روز برای %1$s تنظیم شد</string>
+    <string name="alert_reminder_off">یادآور خاموش شد</string>
+    <string name="alert_reminder_denied">یادآور بدون اجازهٔ اعلان کار نمی‌کند</string>
+    <string name="alert_write_recovered">رکوردهای در انتظارت ذخیره شد</string>
+    <string name="alert_link_failed">پیوند باز نشد</string>
+    <string name="alert_quiz_perfect">همه درست! داستان را خیلی خوب فهمیدی.</string>
+    <string name="feedback_correct_title">درست!</string>
+    <string name="feedback_wrong_title">دوباره امتحان کن!</string>
+    <string name="weekly_today">امروز</string>
+</resources>

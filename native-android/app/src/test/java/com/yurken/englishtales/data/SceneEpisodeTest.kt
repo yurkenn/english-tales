@@ -10,7 +10,7 @@ class SceneEpisodeTest {
     private val folder = File("src/main/assets/scenes/the_magic_box")
     private val json = folder.resolve("episode.json").readText()
     private val episode = SceneParser.parse(json)
-    private val languages = setOf("en", "tr", "es", "pt", "id", "ar", "vi", "hi", "ru", "bn", "ur", "th")
+    private val languages = setOf("en", "tr", "es", "pt", "id", "ar", "vi", "hi", "ru", "bn", "ur", "th", "fa")
 
     private val bundled get() = folder.parentFile!!.listFiles()!!.map { it.resolve("episode.json") }
         .filter { it.isFile }.map { SceneParser.parse(it.readText()) }

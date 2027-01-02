@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="word_mastery">تسلط، %1$d از ۵</string>
+    <plurals name="retry_mistakes">
+        <item quantity="one">امتحان دوبارهٔ %1$d کلمهٔ جاافتاده</item>
+        <item quantity="other">امتحان دوبارهٔ %1$d کلمهٔ جاافتاده</item>
+    </plurals>
+    <plurals name="save_and_practice">
+        <item quantity="one">ذخیره و تمرین %1$d کلمه</item>
+        <item quantity="other">ذخیره و تمرین %1$d کلمه</item>
+    </plurals>
+    <plurals name="practice_selected">
+        <item quantity="one">تمرین %1$d کلمه</item>
+        <item quantity="other">تمرین %1$d کلمه</item>
+    </plurals>
+</resources>

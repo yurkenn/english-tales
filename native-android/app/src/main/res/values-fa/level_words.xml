@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="level_words">کلمه‌ها بر اساس سطح</string>
+    <string name="level_words_benefit">%1$s کلمهٔ ضروری از A1 تا B2، در دسته‌های کوچک موضوعی.</string>
+    <string name="level_words_progress">یادگرفته یا ذخیره‌شده: ⁦%1$s / %2$s⁩</string>
+    <string name="level_words_add_all">افزودن همه به کلمه‌های من</string>
+    <string name="level_words_practice">%1$d کلمه از این دسته را تمرین کن</string>
+    <string name="level_words_add">افزودن %1$s</string>
+    <string name="level_words_added">%1$s در کلمه‌های شماست</string>
+    <string name="word_theme_people">مردم و خانواده</string>
+    <string name="word_theme_home">خانه و اشیا</string>
+    <string name="word_theme_food">خوراک و نوشیدنی</string>
+    <string name="word_theme_clothes">لباس‌ها</string>
+    <string name="word_theme_body">بدن و سلامت</string>
+    <string name="word_theme_school">مدرسه و زبان</string>
+    <string name="word_theme_work">شغل و کار</string>
+    <string name="word_theme_town">شهر و خرید</string>
+    <string name="word_theme_travel">سفر</string>
+    <string name="word_theme_nature">طبیعت و حیوانات</string>
+    <string name="word_theme_leisure">سرگرمی و اوقات فراغت</string>
+    <string name="word_theme_actions">کارها</string>
+    <string name="word_theme_describing">کلمه‌های توصیفی</string>
+    <string name="word_theme_things">اسم‌های بیشتر</string>
+    <string name="word_theme_small">کلمه‌های کوچک اما کاربردی</string>
+</resources>

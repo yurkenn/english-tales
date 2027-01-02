@@ -1,4 +1,4 @@
-# Dil desteği — 10 yeni dil
+# Dil desteği — 11 yeni dil
 
 18 Ekim 2026 · Çeviri kaynağı: Claude’un #90 çalışması (`8523eb3`). Uygulama entegrasyonu `codex/complete-ten-languages` dalındadır.
 
@@ -20,6 +20,7 @@
 | Bengalce | bn | values-bn |
 | Urduca | ur | values-ur |
 | Tayca | th | values-th |
+| Farsça | fa | values-fa |
 
 İspanyolca bölgesel varyantları es-419’a, Portekizce varyantları pt-BR’ye eşlenir. Desteklenmeyen arayüz dilleri İngilizceye döner. İngilizce öğrenilen dildir: hikâyelerin İngilizce cümleleri, soru/cevap bankaları, telaffuz ve İngilizce örnekler çevrilmez.
 
@@ -39,11 +40,11 @@ Canlı sunucunun ilgili dildeki çevirisi önceliklidir. Bulunmuyorsa `ContentTr
 
 Eski indirilmiş belgeler ve katalog her geri yüklemede seçili dilde çözülür. Ham belgeler, kapaklar ve indirme kimlikleri değiştirilmez. Eski dilde başlamış bir içerik isteğinin yeni dildeki kataloğu kurmasına izin verilmez. Paketle eşleşmeyen yeni/düzenlenmiş bir içerik henüz çevrilmemişse İngilizce kaynak gösterilir; açıklama için seçili dilde genel bir metin kullanılır. Sunucu çevirisi eklendiğinde o metin öncelik kazanır. Yeni içerik yayımlayan editör her açık dilin çevirilerini de tamamlamalıdır.
 
-Paket içi ek genel sözlük (1.098 kelime) tüm dillerde açıktır: Türkçe incelenmiş, diğer 10 dil makine taslağıdır (`reviewStatus: machine-draft`) ve anadil incelemesi bekler. Mevcut 359 öğrenme kelimesinin anlamları ve alıştırmaları her yeni dilde çalışır. Kullanıcının kendi kaydettiği kişisel sözlük anlamları kullanıcı verisi olarak korunur.
+Paket içi ek genel sözlük (1.098 kelime) tüm dillerde açıktır: Türkçe incelenmiş, diğer 11 dil makine taslağıdır (`reviewStatus: machine-draft`) ve anadil incelemesi bekler. Mevcut 359 öğrenme kelimesinin anlamları ve alıştırmaları her yeni dilde çalışır. Kullanıcının kendi kaydettiği kişisel sözlük anlamları kullanıcı verisi olarak korunur.
 
-Türkçe kaynaklar `sync_turkish_resources.py` ile ayrıca `values-tr` içine eşlenir; böylece Android’in Türkçeden sonraki İngilizceyi açık kaynak eşleşmesi nedeniyle seçmesi önlenir. CI bu eşlemenin ve 10 dilin kapsamının güncel olduğunu kontrol eder.
+Türkçe kaynaklar `sync_turkish_resources.py` ile ayrıca `values-tr` içine eşlenir; böylece Android’in Türkçeden sonraki İngilizceyi açık kaynak eşleşmesi nedeniyle seçmesi önlenir. CI bu eşlemenin ve 11 dilin kapsamının güncel olduğunu kontrol eder.
 
-Arapça ve Urduca ekranlar sağdan sola yerleşir. İngilizce okuyucu metni, dikte giriş alanı, cümle sıralama ve harf oluşturma alanları soldan sağa kalır; geri/ileri ikonları ekran yönünü izler. İngilizce cevap değişkenleri ve sayısal kesirler yön izolasyonu kullanır; örneğin sayfa 1/2 ve “The cat sat.” cümlesinin noktalaması ters dönmez. Play’den yüklenen uygulamada da bütün diller çevrimdışı seçilebilsin diye AAB dil parçalama kapatılmıştır.
+Arapça, Urduca ve Farsça ekranlar sağdan sola yerleşir. İngilizce okuyucu metni, dikte giriş alanı, cümle sıralama ve harf oluşturma alanları soldan sağa kalır; geri/ileri ikonları ekran yönünü izler. İngilizce cevap değişkenleri ve sayısal kesirler yön izolasyonu kullanır; örneğin sayfa 1/2 ve “The cat sat.” cümlesinin noktalaması ters dönmez. Play’den yüklenen uygulamada da bütün diller çevrimdışı seçilebilsin diye AAB dil parçalama kapatılmıştır.
 
 ## Çeviri niteliği ve kaynakları
 
@@ -80,3 +81,9 @@ Android 15 emülatöründe doğrulanan Arapça cümle kurma ve Urduca okuyucu:
 | Arapça — İngilizce kelime sırası ve noktalama | Urduca — İngilizce kaynak, çeviri ve 1/2 sayfa sayacı |
 | --- | --- |
 | ![Arapça alıştırma](language-previews/ar-order.png) | ![Urduca okuyucu](language-previews/ur-reader.png) |
+
+## Farsça (2027-01-02)
+
+Bir kullanıcının e-postadaki isteği üzerine Farsça (`fa`, sağdan sola) eklendi. Kapsam diğer dillerle aynıdır: arayüz (`values-fa`, 896 kaynak), 67 hikâyenin tüm açıklama ve cümleleri, 503 öğrenme kelimesi, eski 50 hikâyelik katalog (`backend/content/translations/fa.json`), dokunmatik sözlük (1.098 kelime), seviye kelimeleri (762), Kar Merdiveni anlamları (310), Sihirli Kutu sahneleri ve oyun panoları. Metinler Claude tarafından İngilizceden, İspanyolca ve Urduca taslaklar referans alınarak yazılmış makine taslağıdır; ana dili Farsça olan biri tarafından incelenmemiştir. Çeviri servisi kullanılmadı, `build/localization/fa.json` önbelleği elle yazılıp `translate_ui.py --languages fa` çevrimdışı çalıştırıldı.
+
+Yayımlanmış revizyon taslaklarının `baseStorySHA256` değerleri katalogdaki yeni `fa` haritası nedeniyle yeniden hesaplandı; her eski değer, `fa` çıkarılmış hikâyenin özetiyle birebir eşleştiği doğrulandıktan sonra güncellendi.

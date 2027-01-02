@@ -70,7 +70,7 @@ test('revision pilot preserves its base identity and accurately reports translat
       for(const correction of corrections.filter(c=>c.sentenceId===sentence.id)){
         const key=`${correction.sentenceId}:${correction.field}`;
         assert.ok(!used.has(key),`${s.id}: duplicate correction`);used.add(key);
-        assert.match(correction.field,/^(english|turkish|translations\.(es-419|pt-BR|id|ar|vi|hi|ru|bn|ur|th))$/);
+        assert.match(correction.field,/^(english|turkish|translations\.(es-419|pt-BR|id|ar|vi|hi|ru|bn|ur|th|fa))$/);
         assert.ok(correction.reason?.trim()&&correction.after?.trim(),`${s.id}: undocumented correction`);
         assert.notEqual(correction.before,correction.after,`${s.id}: empty correction`);
         const parts=correction.field.split('.'),field=parts.pop();
@@ -141,7 +141,7 @@ test('new classic retellings record historical sources and remain separate from 
     assert.match(d.rights.sourceChapterSha256,/^[a-f0-9]{64}$/);
     assert.equal(d.reviewedBy,null);
     assert.deepEqual(d.translationReadiness.pendingLanguages,[]);
-    assert.equal(d.translationReadiness.completeLanguages.length,11);
+    assert.equal(d.translationReadiness.completeLanguages.length,12);
     assert.equal(d.ownerPublicationAuthorization.nativeSpeakerApproved,false);
     assert.ok(d.publicationBlockers.some(b=>b.includes('Native-speaker')));
     assert.equal(d.readingSections[0].firstSentenceId,d.story.sentences[0].id);
@@ -159,13 +159,13 @@ test('new classic retellings record historical sources and remain separate from 
 
 test('all five existing story drafts are multilingual with complete question evidence and owner approval without native review',()=>{
   for(const d of revisions){
-    assert.equal(d.translationReadiness.completeLanguages.length,11);
+    assert.equal(d.translationReadiness.completeLanguages.length,12);
     assert.deepEqual(d.translationReadiness.pendingLanguages,[]);
     assert.deepEqual(d.translationReadiness.reviewedLanguages,d.translationReadiness.requiredLanguages);
     assert.equal(d.reviewedBy,'oguz');assert.equal(d.editorialReview.ownerApproval.nativeSpeakerApproval,false);
     assert.ok(d.publicationBlockers.some(x=>x.includes('Native-speaker language review not done')));
     for(const sentence of d.story.sentences){
-      assert.equal(Object.keys(sentence.translations).length,10,sentence.id);
+      assert.equal(Object.keys(sentence.translations).length,11,sentence.id);
       for(const value of Object.values(sentence.translations))assert.ok(value.trim()!==sentence.english.trim(),sentence.id);
     }
     assert.deepEqual(d.questionEvidence.map(e=>e.questionId),d.story.questions.map(q=>q.id));

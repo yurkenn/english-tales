@@ -1,0 +1,40 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="combo_label">%1$d درست پشت سر هم</string>
+    <string name="combo_cheer_3">عالی!</string>
+    <string name="combo_cheer_5">داغ کردی!</string>
+    <string name="combo_cheer_8">توقف‌ناپذیر!</string>
+    <string name="result_stars">%1$d از ۳ ستاره</string>
+    <string name="result_perfect">دور بی‌نقص!</string>
+    <string name="result_accuracy">دقت</string>
+    <string name="result_best_combo">طولانی‌ترین زنجیرهٔ پاسخ</string>
+    <string name="match_new_record">رکورد تازه: %1$s</string>
+    <string name="match_time">زمان: %1$s · رکورد تو: %2$s</string>
+    <string name="card_swipe_hint">به راست بکش: بلدم · به چپ بکش: دوباره</string>
+    <string name="card_stamp_known">بلدم</string>
+    <string name="card_stamp_again">دوباره</string>
+    <string name="quests_title">مأموریت‌های روزانه</string>
+    <string name="quest_progress">⁦%1$d/%2$d⁩</string>
+    <string name="quest_goal">به هدف روزانه‌ات برس</string>
+    <string name="quest_story">یک داستان را تمام کن</string>
+    <string name="quest_combo">%1$d پاسخ درست پشت سر هم بده</string>
+    <string name="quests_chest_locked">هر سه مأموریت را تمام کن تا صندوقچه باز شود.</string>
+    <string name="quests_chest_ready">صندوقچه آماده است! برای باز کردن ضربه بزن.</string>
+    <string name="quests_chest_opened">صندوقچهٔ امروز باز است. مأموریت‌های تازه فردا می‌رسند.</string>
+    <string name="quests_reward_title">همهٔ مأموریت‌ها انجام شد!</string>
+    <string name="quests_reward_bonus">از صندوقچه %1$d امتیاز جایزه گرفتی!</string>
+    <string name="quests_reward_league">این امتیازها در لیگ هفتگی‌ات هم حساب می‌شوند.</string>
+    <string name="quests_reward_guest">حساب بسازید تا امتیاز صندوقچه در لیگ هفتگی هم حساب شود.</string>
+    <string name="quests_chest_opening">در حال باز کردن صندوقچه…</string>
+    <string name="quests_chest_syncing">تمرینت هنوز در حال ذخیره است. وقتی تمام شد دوباره روی صندوقچه ضربه بزن.</string>
+    <string name="quests_chest_failed">صندوقچه باز نشد. اتصال اینترنت را بررسی کن و دوباره ضربه بزن.</string>
+    <string name="quests_chest_opened_points">صندوقچهٔ امروز %1$d امتیاز داد. مأموریت‌های تازه فردا می‌رسند.</string>
+    <string name="streak_milestone_title">زنجیرهٔ %1$d روزه!</string>
+    <string name="streak_milestone_text">هر روز برگشتی و شعله بزرگ‌تر شد. یک خواندن یا مرور کوتاه فردا آن را روشن نگه می‌دارد.</string>
+    <string name="reminder_streak_title">زنجیرهٔ %1$d روزه‌ات در خطر است</string>
+    <string name="reminder_streak_text">یک مرور کوتاه برای حفظ زنجیره کافی است.</string>
+    <string name="streak_freeze_chip">%1$d محافظ زنجیره</string>
+    <string name="streak_freeze_day">زنجیره محافظت شد</string>
+    <string name="streak_freeze_info">هر %1$d روز مطالعه ۱ محافظ زنجیره می‌دهد (حداکثر %2$d). اگر روزی را از دست بدهید، محافظ خودکار استفاده می‌شود و زنجیره‌تان می‌ماند.</string>
+    <string name="streak_freeze_used">دیروز یک محافظ زنجیره از زنجیره‌ات محافظت کرد، پس زنجیره ادامه دارد.</string>
+</resources>

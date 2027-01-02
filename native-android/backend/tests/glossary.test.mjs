@@ -42,7 +42,7 @@ const script={ar:/\p{Script=Arabic}/u,ur:/\p{Script=Arabic}/u,hi:/\p{Script=Deva
 const read=lang=>JSON.parse(readFileSync(new URL(`../content/glossary/${lang}.json`,import.meta.url),'utf8'));
 
 test('every other language is a complete machine draft of the Turkish lemma list, and its app asset is what build writes',()=>{
-  assert.deepEqual(drafts,['es-419','pt-BR','id','ar','vi','hi','ru','bn','ur','th']);
+  assert.deepEqual(drafts,['es-419','pt-BR','id','ar','vi','hi','ru','bn','ur','th','fa']);
   for(const lang of drafts){
     const draft=read(lang),shipped=readFileSync(new URL(`../../app/src/main/assets/glossary/${lang}.json`,import.meta.url),'utf8');
     assert.deepEqual(validateTranslation(draft,doc,lang),[],lang);

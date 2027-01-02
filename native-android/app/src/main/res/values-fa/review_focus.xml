@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="weak_words_practice">%1$d کلمهٔ سختت را تمرین کن</string>
+    <string name="weak_words_summary">کلمه‌هایی که در ۳۰ روز گذشته غلط جواب دادی اول می‌آیند.</string>
+    <string name="weak_words_count">کلمه‌های سخت: %1$d. در مرور اول این‌ها می‌آیند.</string>
+</resources>

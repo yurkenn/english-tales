@@ -14,7 +14,7 @@ data class StorySentence(val id: String, val english: String, val translation: S
 /** Language of the translations shown next to the English content; English is always the lesson language. */
 object SupportLanguage {
     const val DEFAULT = "tr"
-    val enabled = listOf(DEFAULT, "es-419", "pt-BR", "id", "ar", "vi", "hi", "ru", "bn", "ur", "th")
+    val enabled = listOf(DEFAULT, "es-419", "pt-BR", "id", "ar", "vi", "hi", "ru", "bn", "ur", "th", "fa")
     fun resolve(preferred: List<java.util.Locale>, available: List<String> = enabled): String =
         preferred.firstNotNullOfOrNull { locale ->
             (when (val language = com.yurken.englishtales.AppLanguage.languageCode(locale)) { "es" -> "es-419"; "pt" -> "pt-BR"; else -> language }).takeIf { it in available }

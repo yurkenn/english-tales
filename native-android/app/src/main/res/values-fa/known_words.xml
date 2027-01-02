@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="known_words_title">کلمه‌های یادگرفته</string>
+    <string name="known_words_detail">خوانده اما هنوز یاد گرفته نشده: %1$d · در حال مرور: %2$d</string>
+    <string name="known_words_explanation">کلمه‌هایی شمرده می‌شوند که هنگام مرور برایشان «بلدم» را انتخاب کرده‌ای و کلمه‌هایی که در دست‌کم دو داستان تمام‌شده بدون دیدن معنی‌شان خوانده‌ای.</string>
+</resources>

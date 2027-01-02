@@ -33,7 +33,7 @@ internal class BoardRound(
 
 /** Coordinates in the authoring file are percentages of the physical 4:3 stage. */
 internal object BoardParser : SceneJsonReader() {
-    private val languages = setOf("en", "tr", "es", "pt", "id", "ar", "vi", "hi", "ru", "bn", "ur", "th")
+    private val languages = setOf("en", "tr", "es", "pt", "id", "ar", "vi", "hi", "ru", "bn", "ur", "th", "fa")
     private val token = Regex("\\{[^}]*\\}")
     private fun JsonObject.text() = SceneText(languages.associateWith { str(it) }).also { text ->
         fun tokens(line: String) = token.findAll(line).map { it.value }.sorted().toList()
