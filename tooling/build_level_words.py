@@ -22,7 +22,10 @@ SMALLEST = 6
 # These explain a noun or adjective in the sets; in a story the word is nearly always the verb, which the glossary explains.
 SETS_ONLY = set('''beginning climbing dancing fishing living meeting painting reading shopping smoking swimming
     camping cooking ending heating running sailing singing skiing training writing
-    advanced bored broken closed confused dressed excited pleased relaxed retired'''.split())
+    advanced bored broken closed confused dressed excited pleased relaxed retired
+    annoyed concerned confusing delighted depressed divorced engaged farming frozen hearing involved leading limited
+    opening parking prepared qualified recording relaxing satisfied scared setting shocked spelling talented teaching
+    found related united fixed detailed educated impressed planning hunting clothing marketing'''.split())
 # Snow Ladder words whose meaning there also fits the stories. The others were written for one clue only.
 READER = set('''add bad bake bay bet boast bold bow cab calm car charm chin clap dive east farm fence fill fit fold fool fur hall hate
     hit hot lane late lawn less list lock lost low main mile mill mind mud pale pan park part pet port pot rare rise roar rope rude

@@ -14,4 +14,4 @@ farklı karşılık çıktı, hepsi eş anlamlı ya da daha güncel bir söyleyi
 
 02/01/2027: Harf Çarkı oyununda az kelimesi olan harfler için (B1 ve B2'de A, J, K, Q, U, V, Y, Z) CEFR-J'den 69 kelime eklendi.
 
-02/01/2027: Oxford 3000 listesinde de geçen A1 ve A2 kelimelerinden 351'i CEFR-J'den eklendi (seviye CEFR-J'den; Oxford yalnız hangi kelimelerin eksik olduğunu görmek için). Ay ve gün adları, zamirler ve yardımcı fiiller alınmadı.
+02/01/2027: Oxford 3000 listesinde de geçen ama bizde olmayan kelimelerden 989'u CEFR-J'den eklendi (A1 31, A2 320, B1 492, B2 146; seviye CEFR-J'den, Oxford yalnız hangi kelimelerin eksik olduğunu görmek için). Ay ve gün adları, zamirler, yardımcı fiiller, edatlar ve aile uygulamasına uymayan kelimeler alınmadı.
