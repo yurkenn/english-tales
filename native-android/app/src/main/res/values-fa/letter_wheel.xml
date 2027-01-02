@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Letter wheel: one English word for each letter from A to Z, typed from its meaning, with passes and a clock. -->
+    <string name="wheel_badge">بازی جدید · واژه‌ها</string>
+    <string name="wheel_title">چرخ حروف</string>
+    <string name="wheel_subtitle">برای هر حرف از A تا Z یک واژهٔ انگلیسی. چرخ را کامل کن!</string>
+    <string name="wheel_rule_clue">در هر حرف معنی یک واژه را می‌بینی. انگلیسی‌اش را بنویس.</string>
+    <string name="wheel_rule_pass">نمی‌دانی؟ «رد» را بزن. آن حرف آخر دور دوباره می‌آید.</string>
+    <string name="wheel_rule_time">%1$d دقیقه وقت داری. جواب غلط حرف را قرمز می‌کند.</string>
+    <string name="wheel_level">سطح واژه‌ها</string>
+    <string name="wheel_start">شروع چرخ</string>
+    <string name="wheel_record">بهترین چرخ تو: %1$d درست</string>
+    <string name="wheel_starts">با %1$s شروع می‌شود</string>
+    <string name="wheel_contains">حرف %1$s را دارد</string>
+    <string name="wheel_pass">رد</string>
+    <string name="wheel_answer">جواب بده</string>
+    <string name="wheel_erase">پاک کن</string>
+    <string name="wheel_listen">گوش دادن به واژه</string>
+    <string name="wheel_time_left">زمان باقی‌مانده: %1$s</string>
+    <string name="wheel_result_full">چرخ را کامل کردی!</string>
+    <string name="wheel_result_done">چرخ تمام شد!</string>
+    <string name="wheel_result_time">وقت تمام شد!</string>
+    <string name="wheel_missed">واژه‌هایی که باید دوباره ببینی</string>
+    <string name="wheel_play_again">چرخ جدید</string>
+    <string name="wheel_back">بازگشت به بازی‌ها</string>
+</resources>
