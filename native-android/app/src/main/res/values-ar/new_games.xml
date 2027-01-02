@@ -18,4 +18,7 @@
     <string name="new_game_snow_title">سلّم الثلج</string>
     <string name="new_game_snow_pitch">غيّر حرفًا واحدًا في كل خطوة، واعثر على الكلمة الجديدة، وساعد تالي على بلوغ القمة الثلجية.</string>
     <string name="new_game_climbs">%d تسلّقات</string>
+    <string name="new_game_wheel_title">عجلة الحروف</string>
+    <string name="new_game_wheel_pitch">جد كلمة إنجليزية لكل حرف من A إلى Z. تجاوز الحرف إن لم تعرفه، وأكمل العجلة قبل انتهاء الوقت.</string>
+    <string name="new_game_letters">%d حرفًا</string>
 </resources>

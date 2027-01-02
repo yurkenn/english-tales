@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Letter wheel: one English word for each letter from A to Z, typed from its meaning, with passes and a clock. -->
+    <string name="wheel_badge">لعبة جديدة · كلمات</string>
+    <string name="wheel_title">عجلة الحروف</string>
+    <string name="wheel_subtitle">كلمة إنجليزية لكل حرف من A إلى Z. أكمل العجلة!</string>
+    <string name="wheel_rule_clue">مع كل حرف ترى معنى كلمة. اكتبها بالإنجليزية.</string>
+    <string name="wheel_rule_pass">لا تعرفها؟ اضغط «تجاوز». يعود الحرف في نهاية الدورة.</string>
+    <string name="wheel_rule_time">لديك %1$d دقائق. الإجابة الخاطئة تجعل الحرف أحمر.</string>
+    <string name="wheel_level">مستوى الكلمات</string>
+    <string name="wheel_start">ابدأ العجلة</string>
+    <string name="wheel_record">أفضل عجلة لك: %1$d إجابات صحيحة</string>
+    <string name="wheel_starts">تبدأ بحرف %1$s</string>
+    <string name="wheel_contains">تحتوي على %1$s</string>
+    <string name="wheel_pass">تجاوز</string>
+    <string name="wheel_answer">أجب</string>
+    <string name="wheel_erase">حذف</string>
+    <string name="wheel_listen">استمع إلى الكلمة</string>
+    <string name="wheel_time_left">الوقت المتبقي: %1$s</string>
+    <string name="wheel_result_full">أكملت العجلة!</string>
+    <string name="wheel_result_done">انتهت العجلة!</string>
+    <string name="wheel_result_time">انتهى الوقت!</string>
+    <string name="wheel_missed">كلمات تحتاج إلى مراجعة</string>
+    <string name="wheel_play_again">عجلة جديدة</string>
+    <string name="wheel_back">العودة إلى الألعاب</string>
+</resources>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Letter wheel: one English word for each letter from A to Z, typed from its meaning, with passes and a clock. -->
+    <string name="wheel_badge">Yeni oyun · Kelime</string>
+    <string name="wheel_title">Harf Çarkı</string>
+    <string name="wheel_subtitle">A\'dan Z\'ye her harfe bir İngilizce kelime. Çarkı tamamla!</string>
+    <string name="wheel_rule_clue">Her harfte bir kelimenin anlamını görürsün. İngilizcesini yaz.</string>
+    <string name="wheel_rule_pass">Bilemediysen Pas de. O harf tur sonunda yeniden gelir.</string>
+    <string name="wheel_rule_time">%1$d dakikan var. Yanlış cevap harfi kırmızı yapar.</string>
+    <string name="wheel_level">Kelime seviyesi</string>
+    <string name="wheel_start">Çarkı başlat</string>
+    <string name="wheel_record">En iyi çarkın: %1$d doğru</string>
+    <string name="wheel_starts">%1$s ile başlar</string>
+    <string name="wheel_contains">İçinde %1$s var</string>
+    <string name="wheel_pass">Pas</string>
+    <string name="wheel_answer">Cevapla</string>
+    <string name="wheel_erase">Sil</string>
+    <string name="wheel_listen">Kelimeyi dinle</string>
+    <string name="wheel_time_left">Kalan süre: %1$s</string>
+    <string name="wheel_result_full">Çarkı tamamladın!</string>
+    <string name="wheel_result_done">Çark bitti!</string>
+    <string name="wheel_result_time">Süre doldu!</string>
+    <string name="wheel_missed">Bir daha bakacağın kelimeler</string>
+    <string name="wheel_play_again">Yeni çark</string>
+    <string name="wheel_back">Oyunlara dön</string>
+</resources>

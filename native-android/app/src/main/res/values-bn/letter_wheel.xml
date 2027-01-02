@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Letter wheel: one English word for each letter from A to Z, typed from its meaning, with passes and a clock. -->
+    <string name="wheel_badge">নতুন খেলা · শব্দ</string>
+    <string name="wheel_title">অক্ষর চাকা</string>
+    <string name="wheel_subtitle">A থেকে Z পর্যন্ত প্রতিটি অক্ষরের জন্য একটি ইংরেজি শব্দ। চাকা শেষ করো!</string>
+    <string name="wheel_rule_clue">প্রতিটি অক্ষরে একটি শব্দের অর্থ দেখবে। ইংরেজি শব্দটি লেখো।</string>
+    <string name="wheel_rule_pass">জানো না? পাস চাপো। অক্ষরটি চক্করের শেষে আবার আসবে।</string>
+    <string name="wheel_rule_time">তোমার হাতে %1$d মিনিট আছে। ভুল উত্তরে অক্ষরটি লাল হয়ে যায়।</string>
+    <string name="wheel_level">শব্দের স্তর</string>
+    <string name="wheel_start">চাকা শুরু করো</string>
+    <string name="wheel_record">তোমার সেরা চাকা: %1$dটি সঠিক</string>
+    <string name="wheel_starts">%1$s দিয়ে শুরু</string>
+    <string name="wheel_contains">এতে %1$s আছে</string>
+    <string name="wheel_pass">পাস</string>
+    <string name="wheel_answer">উত্তর দাও</string>
+    <string name="wheel_erase">মুছো</string>
+    <string name="wheel_listen">শব্দটি শোনো</string>
+    <string name="wheel_time_left">বাকি সময়: %1$s</string>
+    <string name="wheel_result_full">তুমি চাকা শেষ করেছ!</string>
+    <string name="wheel_result_done">চাকা শেষ!</string>
+    <string name="wheel_result_time">সময় শেষ!</string>
+    <string name="wheel_missed">যে শব্দগুলো আবার দেখা দরকার</string>
+    <string name="wheel_play_again">নতুন চাকা</string>
+    <string name="wheel_back">খেলায় ফিরে যাও</string>
+</resources>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Letter wheel: one English word for each letter from A to Z, typed from its meaning, with passes and a clock. -->
+    <string name="wheel_badge">नया खेल · शब्द</string>
+    <string name="wheel_title">अक्षर चक्र</string>
+    <string name="wheel_subtitle">A से Z तक हर अक्षर के लिए एक अंग्रेज़ी शब्द। चक्र पूरा करो!</string>
+    <string name="wheel_rule_clue">हर अक्षर पर एक शब्द का अर्थ दिखता है। उसका अंग्रेज़ी शब्द लिखो।</string>
+    <string name="wheel_rule_pass">नहीं पता? पास दबाओ। वह अक्षर चक्कर के अंत में फिर आएगा।</string>
+    <string name="wheel_rule_time">तुम्हारे पास %1$d मिनट हैं। गलत जवाब अक्षर को लाल कर देता है।</string>
+    <string name="wheel_level">शब्द स्तर</string>
+    <string name="wheel_start">चक्र शुरू करो</string>
+    <string name="wheel_record">तुम्हारा सबसे अच्छा चक्र: %1$d सही</string>
+    <string name="wheel_starts">%1$s से शुरू होता है</string>
+    <string name="wheel_contains">इसमें %1$s है</string>
+    <string name="wheel_pass">पास</string>
+    <string name="wheel_answer">जवाब दो</string>
+    <string name="wheel_erase">मिटाओ</string>
+    <string name="wheel_listen">शब्द सुनो</string>
+    <string name="wheel_time_left">बचा समय: %1$s</string>
+    <string name="wheel_result_full">तुमने चक्र पूरा कर लिया!</string>
+    <string name="wheel_result_done">चक्र खत्म हुआ!</string>
+    <string name="wheel_result_time">समय खत्म!</string>
+    <string name="wheel_missed">फिर से देखने वाले शब्द</string>
+    <string name="wheel_play_again">नया चक्र</string>
+    <string name="wheel_back">खेलों पर वापस</string>
+</resources>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Letter wheel: one English word for each letter from A to Z, typed from its meaning, with passes and a clock. -->
+    <string name="wheel_badge">نیا کھیل · الفاظ</string>
+    <string name="wheel_title">حروف کا پہیہ</string>
+    <string name="wheel_subtitle">A سے Z تک ہر حرف کے لیے ایک انگریزی لفظ۔ پہیہ مکمل کرو!</string>
+    <string name="wheel_rule_clue">ہر حرف پر ایک لفظ کا مطلب نظر آتا ہے۔ اس کا انگریزی لفظ لکھو۔</string>
+    <string name="wheel_rule_pass">نہیں معلوم؟ پاس دباؤ۔ وہ حرف چکر کے آخر میں دوبارہ آئے گا۔</string>
+    <string name="wheel_rule_time">تمہارے پاس %1$d منٹ ہیں۔ غلط جواب حرف کو سرخ کر دیتا ہے۔</string>
+    <string name="wheel_level">الفاظ کی سطح</string>
+    <string name="wheel_start">پہیہ شروع کرو</string>
+    <string name="wheel_record">تمہارا بہترین پہیہ: %1$d درست</string>
+    <string name="wheel_starts">%1$s سے شروع ہوتا ہے</string>
+    <string name="wheel_contains">اس میں %1$s ہے</string>
+    <string name="wheel_pass">پاس</string>
+    <string name="wheel_answer">جواب دو</string>
+    <string name="wheel_erase">مٹاؤ</string>
+    <string name="wheel_listen">لفظ سنو</string>
+    <string name="wheel_time_left">باقی وقت: %1$s</string>
+    <string name="wheel_result_full">تم نے پہیہ مکمل کر لیا!</string>
+    <string name="wheel_result_done">پہیہ ختم ہوا!</string>
+    <string name="wheel_result_time">وقت ختم!</string>
+    <string name="wheel_missed">دوبارہ دیکھنے والے الفاظ</string>
+    <string name="wheel_play_again">نیا پہیہ</string>
+    <string name="wheel_back">کھیلوں پر واپس</string>
+</resources>

@@ -104,7 +104,7 @@ private fun PracticeSession(snapshot: LearningSnapshot,onLessonComplete: (Int,St
             onCompletedExit(expected,active) {if(active()) leave()}
         } else leave()
     }
-    BackHandler(enabled=mode.isNotEmpty()) { if(mode.startsWith("scene:") || mode=="pip" || mode=="snow") mode="" else exit() }
+    BackHandler(enabled=mode.isNotEmpty()) { if(mode.startsWith("scene:") || mode=="pip" || mode=="snow" || mode=="wheel") mode="" else exit() }
     LaunchedEffect(mode) { onSessionActive(mode.isNotEmpty()) }
     DisposableEffect(Unit) { onDispose {onSessionActive(false)} }
     // A local story has no word reviews or practice draft. It shares the game's full-screen host.
@@ -115,6 +115,11 @@ private fun PracticeSession(snapshot: LearningSnapshot,onLessonComplete: (Int,St
     // Pip's mistake game keeps its own stars like the animated stories; it is not a word-review session.
     if(mode=="pip") {
         PipMistakeGame(snapshot.ownerId,padding) { mode="" }
+        return
+    }
+    // The letter wheel draws its words from the level words and keeps its own best score.
+    if(mode=="wheel") {
+        LetterWheelGame(snapshot.ownerId,snapshot.level,padding) { mode="" }
         return
     }
     // The Snow Ladder keeps its own stars and snowflakes too.
@@ -199,7 +204,7 @@ private fun PracticeSession(snapshot: LearningSnapshot,onLessonComplete: (Int,St
     // It waits for the sentence prompts and the voice probe, else every context and listening rung would fall back to recall.
     LaunchedEffect(launchId) {
         if(launchId==null) return@LaunchedEffect
-        if(launchId!=launchedId && (launchMode=="match" || launchMode=="pip" || launchMode=="snow" || launchMode.startsWith("scene:"))) {
+        if(launchId!=launchedId && (launchMode=="match" || launchMode=="pip" || launchMode=="snow" || launchMode=="wheel" || launchMode.startsWith("scene:"))) {
             launchedId=launchId
             if(mode.isEmpty()) {if(launchMode=="match") start("match") else if(startJob?.isActive!=true) mode=launchMode}
         } else if(launchId!=launchedId) {
@@ -222,6 +227,9 @@ private fun PracticeSession(snapshot: LearningSnapshot,onLessonComplete: (Int,St
             SceneCards(snapshot.ownerId,{ id ->
                 if(startJob?.isActive!=true && launchId==null) mode="scene:$id"
             }) {
+                WheelGameCard(snapshot.ownerId) {
+                    if(startJob?.isActive!=true && launchId==null) mode="wheel"
+                }
                 SnowLadderCard(snapshot.ownerId) {
                     if(startJob?.isActive!=true && launchId==null) mode="snow"
                 }

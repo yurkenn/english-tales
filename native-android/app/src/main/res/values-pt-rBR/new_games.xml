@@ -18,4 +18,7 @@
     <string name="new_game_snow_title">Escada de Neve</string>
     <string name="new_game_snow_pitch">Troque uma letra a cada passo, ache a palavra nova e leve a Tali ao topo nevado.</string>
     <string name="new_game_climbs">%d subidas</string>
+    <string name="new_game_wheel_title">Roda das letras</string>
+    <string name="new_game_wheel_pitch">Encontre uma palavra em inglês para cada letra, de A a Z. Se não souber, passe, e complete a roda antes que o tempo acabe.</string>
+    <string name="new_game_letters">%d letras</string>
 </resources>

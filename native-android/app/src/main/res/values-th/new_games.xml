@@ -18,4 +18,7 @@
     <string name="new_game_snow_title">บันไดหิมะ</string>
     <string name="new_game_snow_pitch">เปลี่ยนตัวอักษรหนึ่งตัวในแต่ละขั้น หาคำใหม่ แล้วพาทาลีขึ้นยอดเขาหิมะ</string>
     <string name="new_game_climbs">%d การปีน</string>
+    <string name="new_game_wheel_title">วงล้อตัวอักษร</string>
+    <string name="new_game_wheel_pitch">หาคำภาษาอังกฤษหนึ่งคำสำหรับทุกตัวอักษรจาก A ถึง Z ไม่รู้ก็กดผ่าน แล้วทำวงล้อให้ครบก่อนหมดเวลา</string>
+    <string name="new_game_letters">%d ตัวอักษร</string>
 </resources>

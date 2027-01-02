@@ -36,7 +36,7 @@ private val PipPurple = Color(0xFF7B3FD0)
 private val SceneBlue = Color(0xFF1F7AE0)
 private val SnowBlue = Color(0xFF1C3F86)
 
-/** One game the home page introduces. [launch] is the Play mode it opens: "snow", "pip" or "scene:<id>". */
+/** One game the home page introduces. [launch] is the Play mode it opens: "wheel", "snow", "pip" or "scene:<id>". */
 private class NewGame(val key: String, val color: Color, val title: Int, val pitch: Int, val unit: Int, val count: Int, val launch: String,
     val tried: Boolean, val picture: @Composable BoxScope.() -> Unit)
 
@@ -50,6 +50,7 @@ internal fun NewGamesShowcase(owner: String, open: (String) -> Unit, modifier: M
     val results = remember(owner) { SceneResults(context, owner) }
     val pipTried = remember(owner) { PipResults(context, owner).best() != null }
     val snowTried = remember(owner) { SnowResults(context, owner).best() != null }
+    val wheelTried = remember(owner) { WheelResults(context, owner).best() != null }
     val climbs by produceState<Int?>(null) {
         value = withContext(Dispatchers.IO) {
             SnowLadders.parse(context.assets.open("ladders/snow.json").bufferedReader().use { it.readText() }).stages.values.sumOf { it.size }
@@ -73,7 +74,10 @@ internal fun NewGamesShowcase(owner: String, open: (String) -> Unit, modifier: M
     val videos = loaded.filter { it.first.video != null }
     val sprites = loaded.filter { it.first.video == null }
     val games = buildList {
-        // The winter word ladder is the newest, so it leads while it is untried.
+        // The letter wheel is the newest, so it leads while it is untried.
+        add(NewGame("wheel", WheelBlue, R.string.new_game_wheel_title, R.string.new_game_wheel_pitch, R.string.new_game_letters, 26, "wheel", wheelTried) {
+            WheelArt(Modifier.fillMaxSize(), 64.dp)
+        })
         add(NewGame("snow", SnowBlue, R.string.new_game_snow_title, R.string.new_game_snow_pitch, R.string.new_game_climbs, climbCount, "snow", snowTried) {
             val clock = rememberSnowClock()
             SnowBackdrop(Modifier.fillMaxSize(), clock) { 0f }

@@ -18,4 +18,7 @@
     <string name="new_game_snow_title">Tangga Salju</string>
     <string name="new_game_snow_pitch">Ubah satu huruf di setiap langkah, temukan kata baru, dan bawa Tali ke puncak bersalju.</string>
     <string name="new_game_climbs">%d pendakian</string>
+    <string name="new_game_wheel_title">Roda Huruf</string>
+    <string name="new_game_wheel_pitch">Temukan satu kata bahasa Inggris untuk setiap huruf dari A sampai Z. Lewati kalau tidak tahu, dan selesaikan roda sebelum waktu habis.</string>
+    <string name="new_game_letters">%d huruf</string>
 </resources>
