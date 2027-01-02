@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Google Play services reads these registration files from outside the app (Play Billing's are
+  com_android_billingclient_*). No code points at them, so R8's resource shrinking removed them in the
+  release 61 scan; they shipped in every release up to 60.
+-->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@raw/*_heterodyne_info,@raw/*_registration_info,@xml/*_phenotype" />
