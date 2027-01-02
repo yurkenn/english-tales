@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <plurals name="story_new_words">
+        <item quantity="one">کلمه‌های تازهٔ این داستان: حدود %1$d</item>
+        <item quantity="other">کلمه‌های تازهٔ این داستان: حدود %1$d</item>
+    </plurals>
+</resources>

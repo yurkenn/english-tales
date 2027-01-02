@@ -1,0 +1,5499 @@
+{
+ "schemaVersion": 1,
+ "lang": "fa",
+ "reviewStatus": "machine-draft",
+ "policy": "Machine draft of the tap-glossary meanings, one per Turkish lemma. The full 1098-entry Claude review and Codex adjudication are recorded in docs/GLOSSARY_FULL_REVIEW_2026-10-20.md. Follow-up decisions for all 73 deferred candidates, coordinated source/target sense expansions and a fresh-context Claude audit are recorded in docs/GLOSSARY_DEFERRED_RESOLUTION_2026-10-20.md. This remains AI-assisted review, not native-speaker approval. sampleApprovedBy is the owner decision to ship a draft, not a claim of native review.",
+ "entries": [
+  {
+   "lemma": "a",
+   "gloss": "یک",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "abandon",
+   "gloss": "رها کردن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "abilities",
+   "gloss": "توانایی‌ها",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "aboard",
+   "gloss": "سوار (کشتی یا قطار)",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "about",
+   "gloss": "دربارهٔ، حدوداً",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "above",
+   "gloss": "بالای",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "accept",
+   "gloss": "پذیرفتن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "accidentally",
+   "gloss": "تصادفاً",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "across",
+   "gloss": "از میان، آن طرفِ",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "act",
+   "gloss": "عمل کردن، کار",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "adds",
+   "gloss": "اضافه می‌کند",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "admired",
+   "gloss": "تحسین کرد",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "admiring",
+   "gloss": "در حال تحسین",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "admit",
+   "gloss": "اعتراف کردن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "advice",
+   "gloss": "نصیحت، توصیه",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "afraid",
+   "gloss": "ترسیده",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "after",
+   "gloss": "بعد از",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "afternoon",
+   "gloss": "بعدازظهر",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "again",
+   "gloss": "دوباره",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "against",
+   "gloss": "علیهِ، در برابر",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "ago",
+   "gloss": "پیش",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "agreed",
+   "gloss": "موافقت کرد",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "agrees",
+   "gloss": "موافق است",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "air",
+   "gloss": "هوا",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "alive",
+   "gloss": "زنده",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "all",
+   "gloss": "همه",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "allowed",
+   "gloss": "اجازه داد، مجاز",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "almost",
+   "gloss": "تقریباً",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "along",
+   "gloss": "در امتدادِ",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "already",
+   "gloss": "قبلاً، تا حالا",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "also",
+   "gloss": "همچنین",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "although",
+   "gloss": "با اینکه",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "always",
+   "gloss": "همیشه",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "amazed",
+   "gloss": "شگفت‌زده",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "amazing",
+   "gloss": "شگفت‌انگیز",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "among",
+   "gloss": "در میانِ",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "amounts",
+   "gloss": "مقدارها",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "an",
+   "gloss": "یک",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "and",
+   "gloss": "و",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "anger",
+   "gloss": "خشم",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "angry",
+   "gloss": "عصبانی",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "animal",
+   "gloss": "حیوان",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "anna",
+   "gloss": "(نام خاص)",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "another",
+   "gloss": "یکی دیگر، دیگر",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "answered",
+   "gloss": "جواب داد",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "any",
+   "gloss": "هیچ، هر",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "anymore",
+   "gloss": "دیگر (نه)",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "anyone",
+   "gloss": "هر کس، کسی، (با نفی) هیچ‌کس",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "anything",
+   "gloss": "هر چیزی، چیزی",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "apart",
+   "gloss": "جدا از هم",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "appearance",
+   "gloss": "ظاهر",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "appeared",
+   "gloss": "ظاهر شد",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "apple",
+   "gloss": "سیب",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "approached",
+   "gloss": "نزدیک شد",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "armed",
+   "gloss": "مسلح",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "arms",
+   "gloss": "بازوها",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "around",
+   "gloss": "اطرافِ",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "arranging",
+   "gloss": "در حال مرتب کردن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "arrived",
+   "gloss": "رسید",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "arrives",
+   "gloss": "می‌رسد",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "as",
+   "gloss": "مانندِ، در حالی که",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "ask",
+   "gloss": "پرسیدن، خواستن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "at",
+   "gloss": "در، به",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "attacked",
+   "gloss": "حمله کرد",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "attendants",
+   "gloss": "ملازمان، خدمه",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "autumn",
+   "gloss": "پاییز",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "away",
+   "gloss": "دور، بیرون",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "awkward",
+   "gloss": "ناشیانه، معذب",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "baby",
+   "gloss": "نوزاد",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "back",
+   "gloss": "عقب، برگشت، پشت",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "bag",
+   "gloss": "کیف، کیسه",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "ball",
+   "gloss": "توپ، مجلس رقص",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "bands",
+   "gloss": "حلقه‌ها، تسمه‌ها",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "bars",
+   "gloss": "میله‌ها",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "be",
+   "gloss": "بودن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "beat",
+   "gloss": "زدن، شکست دادن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "beautiful",
+   "gloss": "زیبا",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "beauty",
+   "gloss": "زیبایی",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "because",
+   "gloss": "چون",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "become",
+   "gloss": "شدن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "bed",
+   "gloss": "تخت",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "before",
+   "gloss": "قبل از",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "begged",
+   "gloss": "التماس کرد",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "begin",
+   "gloss": "شروع کردن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "behaved",
+   "gloss": "رفتار کرد",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "behind",
+   "gloss": "پشتِ",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "belong",
+   "gloss": "تعلق داشتن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "below",
+   "gloss": "پایین، زیرِ",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "bend",
+   "gloss": "خم شدن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "beneath",
+   "gloss": "زیرِ",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "beside",
+   "gloss": "کنارِ",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "between",
+   "gloss": "بینِ",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "beyond",
+   "gloss": "فراتر از، آن سوی",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "big",
+   "gloss": "بزرگ",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "bird",
+   "gloss": "پرنده",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "birthday",
+   "gloss": "تولد",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "bit",
+   "gloss": "تکه، گاز گرفت",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "bite",
+   "gloss": "گاز گرفتن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "bitterly",
+   "gloss": "به‌شدت (سرد)",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "black",
+   "gloss": "سیاه",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "blamed",
+   "gloss": "سرزنش کرد",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "blankets",
+   "gloss": "پتوها",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "blood",
+   "gloss": "خون",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "bloom",
+   "gloss": "شکوفه دادن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "blossomed",
+   "gloss": "شکوفه داد",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "blow",
+   "gloss": "ضربه، وزیدن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "blue",
+   "gloss": "آبی",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "boasted",
+   "gloss": "لاف زد",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "bob",
+   "gloss": "(نام خاص)",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "body",
+   "gloss": "بدن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "born",
+   "gloss": "به دنیا آمده",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "both",
+   "gloss": "هر دو",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "bottle",
+   "gloss": "بطری",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "bottom",
+   "gloss": "ته، پایین",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "box",
+   "gloss": "جعبه",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "branch",
+   "gloss": "شاخه",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "bread",
+   "gloss": "نان",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "bremen",
+   "gloss": "(نام خاص) برمن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "briar",
+   "gloss": "بوتهٔ خار",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "bridegroom",
+   "gloss": "داماد",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "bright",
+   "gloss": "روشن، درخشان",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "brightness",
+   "gloss": "روشنایی",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "bring",
+   "gloss": "آوردن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "brother",
+   "gloss": "برادر",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "brown",
+   "gloss": "قهوه‌ای",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "build",
+   "gloss": "ساختن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "burn",
+   "gloss": "سوختن، سوزاندن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "burnt",
+   "gloss": "سوخته",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "burst",
+   "gloss": "ترکیدن، ناگهان وارد شدن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "busy",
+   "gloss": "مشغول",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "but",
+   "gloss": "اما",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "butterfly",
+   "gloss": "پروانه",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "buy",
+   "gloss": "خریدن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "by",
+   "gloss": "کنارِ، توسطِ",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "cake",
+   "gloss": "کیک",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "call",
+   "gloss": "تماس، صدا زدن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "camera",
+   "gloss": "دوربین عکاسی",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "camp",
+   "gloss": "اردوگاه",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "can",
+   "gloss": "توانستن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "candles",
+   "gloss": "شمع‌ها",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "cannot",
+   "gloss": "نمی‌تواند",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "capture",
+   "gloss": "گرفتن، اسیر کردن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "care",
+   "gloss": "مراقبت، اهمیت دادن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "careful",
+   "gloss": "مراقب",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "carriage",
+   "gloss": "کالسکه",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "carry",
+   "gloss": "حمل کردن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "cat",
+   "gloss": "گربه",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "catch",
+   "gloss": "گرفتن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "caused",
+   "gloss": "باعث شد",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "causing",
+   "gloss": "که باعث می‌شود",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "celebrated",
+   "gloss": "جشن گرفت",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "celebrating",
+   "gloss": "در حال جشن گرفتن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "celebration",
+   "gloss": "جشن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "cents",
+   "gloss": "سنت‌ها",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "certain",
+   "gloss": "مطمئن، معین",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "chair",
+   "gloss": "صندلی",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "chance",
+   "gloss": "فرصت، شانس",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "change",
+   "gloss": "تغییر دادن، تغییر",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "charging",
+   "gloss": "در حال حمله‌ور شدن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "chased",
+   "gloss": "دنبال کرد",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "cheap",
+   "gloss": "ارزان",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "check",
+   "gloss": "بررسی کردن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "cheese",
+   "gloss": "پنیر",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "chicago",
+   "gloss": "(نام خاص) شیکاگو",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "child",
+   "gloss": "کودک",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "childhood",
+   "gloss": "کودکی",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "choice",
+   "gloss": "انتخاب",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "choose",
+   "gloss": "انتخاب کردن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "christmas",
+   "gloss": "کریسمس",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "churchyard",
+   "gloss": "گورستان کلیسا",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "cinderella",
+   "gloss": "(نام خاص) سیندرلا",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "city",
+   "gloss": "شهر",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "claimed",
+   "gloss": "ادعا کرد",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "clear",
+   "gloss": "خالی کردن، روشن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "clerk",
+   "gloss": "کارمند، منشی",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "climb",
+   "gloss": "بالا رفتن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "clock",
+   "gloss": "ساعت",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "close",
+   "gloss": "بستن، نزدیک",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "clouds",
+   "gloss": "ابرها",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "cold",
+   "gloss": "سرد",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "collect",
+   "gloss": "جمع کردن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "colours",
+   "gloss": "رنگ‌ها",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "comb",
+   "gloss": "شانه",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "come",
+   "gloss": "آمدن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "comfortable",
+   "gloss": "راحت",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "comfortably",
+   "gloss": "به راحتی",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "comforted",
+   "gloss": "دلداری داد",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "companion",
+   "gloss": "همراه",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "compares",
+   "gloss": "مقایسه می‌کند",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "complained",
+   "gloss": "شکایت کرد",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "complete",
+   "gloss": "کامل کردن، کامل",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "confusion",
+   "gloss": "سردرگمی",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "conrad",
+   "gloss": "(نام خاص)",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "contact",
+   "gloss": "تماس",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "continue",
+   "gloss": "ادامه دادن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "convinced",
+   "gloss": "قانع کرد، قانع",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "cook",
+   "gloss": "آشپز، پختن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "cooled",
+   "gloss": "خنک کرد",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "corner",
+   "gloss": "گوشه",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "cost",
+   "gloss": "قیمت داشتن، هزینه",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "cottage",
+   "gloss": "کلبه",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "could",
+   "gloss": "توانست، می‌توانست",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "counted",
+   "gloss": "شمرد",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "countless",
+   "gloss": "بی‌شمار",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "couple",
+   "gloss": "زوج",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "covered",
+   "gloss": "پوشیده، پوشاند",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "create",
+   "gloss": "آفریدن، ساختن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "criticized",
+   "gloss": "انتقاد کرد",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "crossed",
+   "gloss": "عبور کرد",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "crowd",
+   "gloss": "جمعیت",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "cruel",
+   "gloss": "بی‌رحم",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "cruelty",
+   "gloss": "بی‌رحمی",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "cry",
+   "gloss": "گریه کردن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "curled",
+   "gloss": "فر کرد (مو)، جمع شد",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "customer",
+   "gloss": "مشتری",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "cut",
+   "gloss": "بریدن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "dance",
+   "gloss": "رقصیدن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "danger",
+   "gloss": "خطر",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "dangerous",
+   "gloss": "خطرناک",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "dare",
+   "gloss": "جرئت کردن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "dark",
+   "gloss": "تاریک",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "daughter",
+   "gloss": "دختر (فرزند)",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "dawn",
+   "gloss": "سپیده‌دم",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "day",
+   "gloss": "روز",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "daylight",
+   "gloss": "روشنایی روز",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "dead",
+   "gloss": "مرده",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "death",
+   "gloss": "مرگ",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "deceitful",
+   "gloss": "فریبکار",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "decided",
+   "gloss": "تصمیم گرفت",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "decides",
+   "gloss": "تصمیم می‌گیرد",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "deeds",
+   "gloss": "کارها، اعمال",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "deep",
+   "gloss": "عمیق",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "defeat",
+   "gloss": "شکست دادن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "defend",
+   "gloss": "دفاع کردن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "delicate",
+   "gloss": "ظریف",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "delicious",
+   "gloss": "خوشمزه",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "delight",
+   "gloss": "شادی، لذت",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "della",
+   "gloss": "(نام خاص)",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "demanded",
+   "gloss": "مطالبه کرد",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "deny",
+   "gloss": "انکار کردن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "described",
+   "gloss": "توصیف کرد",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "desk",
+   "gloss": "میز تحریر",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "despair",
+   "gloss": "ناامیدی",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "desperately",
+   "gloss": "ناامیدانه",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "despite",
+   "gloss": "با وجودِ",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "destroyed",
+   "gloss": "نابود کرد",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "diamond",
+   "gloss": "الماس",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "die",
+   "gloss": "مردن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "died",
+   "gloss": "مرد",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "different",
+   "gloss": "متفاوت",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "difficult",
+   "gloss": "سخت",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "disappear",
+   "gloss": "ناپدید شدن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "distant",
+   "gloss": "دور",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "do",
+   "gloss": "انجام دادن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "dollar",
+   "gloss": "دلار",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "door",
+   "gloss": "در",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "doorway",
+   "gloss": "درگاه",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "dough",
+   "gloss": "خمیر",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "down",
+   "gloss": "پایین",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "downstream",
+   "gloss": "پایین‌دستِ رود",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "draw",
+   "gloss": "کشیدن، جذب کردن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "drawing",
+   "gloss": "نقاشی",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "dreaded",
+   "gloss": "از چیزی وحشت داشت",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "dreamed",
+   "gloss": "خواب دید",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "dreams",
+   "gloss": "رؤیاها، خواب می‌بیند",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "drink",
+   "gloss": "نوشیدن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "driver",
+   "gloss": "راننده",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "drop",
+   "gloss": "انداختن، قطره",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "drowned",
+   "gloss": "غرق شد",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "due",
+   "gloss": "مورد انتظار، به دلیلِ",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "dull",
+   "gloss": "کدر، کسل‌کننده",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "during",
+   "gloss": "در طولِ",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "dusty",
+   "gloss": "خاک‌آلود",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "each",
+   "gloss": "هر",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "ear",
+   "gloss": "گوش",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "earlier",
+   "gloss": "پیش‌تر",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "easy",
+   "gloss": "آسان",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "eat",
+   "gloss": "خوردن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "ebony",
+   "gloss": "آبنوس",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "egypt",
+   "gloss": "(نام خاص) مصر",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "eighty",
+   "gloss": "هشتاد",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "either",
+   "gloss": "هم (در نفی)، هر کدام از دو",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "eldest",
+   "gloss": "بزرگ‌ترین (فرزند)",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "eleven",
+   "gloss": "یازده",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "elisa",
+   "gloss": "(نام خاص)",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "else",
+   "gloss": "دیگر",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "embraced",
+   "gloss": "در آغوش گرفت",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "empty",
+   "gloss": "خالی",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "enchanted",
+   "gloss": "جادوشده",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "end",
+   "gloss": "پایان، تمام کردن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "endangering",
+   "gloss": "به خطر انداختن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "energy",
+   "gloss": "انرژی",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "enjoyed",
+   "gloss": "لذت برد",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "enormous",
+   "gloss": "بسیار بزرگ",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "enough",
+   "gloss": "کافی",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "enter",
+   "gloss": "وارد شدن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "enthusiastic",
+   "gloss": "مشتاق",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "entirely",
+   "gloss": "کاملاً",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "entrance",
+   "gloss": "ورودی",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "escape",
+   "gloss": "فرار کردن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "especially",
+   "gloss": "به‌ویژه",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "eve",
+   "gloss": "شب پیش از عید (شب کریسمس)",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "even",
+   "gloss": "حتی",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "eventually",
+   "gloss": "سرانجام",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "every",
+   "gloss": "هر",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "everyone",
+   "gloss": "همه",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "everything",
+   "gloss": "همه‌چیز",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "everywhere",
+   "gloss": "همه‌جا",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "exact",
+   "gloss": "دقیق",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "except",
+   "gloss": "به جز",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "exchange",
+   "gloss": "در ازای، مبادله",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "exhausted",
+   "gloss": "خسته و کوفته",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "exist",
+   "gloss": "وجود داشتن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "expected",
+   "gloss": "انتظار داشت، مورد انتظار",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "expecting",
+   "gloss": "در انتظار",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "expenses",
+   "gloss": "هزینه‌ها",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "expensive",
+   "gloss": "گران",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "explain",
+   "gloss": "توضیح دادن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "explanation",
+   "gloss": "توضیح",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "explore",
+   "gloss": "کاوش کردن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "expression",
+   "gloss": "حالت چهره، بیان",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "extraordinary",
+   "gloss": "فوق‌العاده",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "eye",
+   "gloss": "چشم",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "eyebrow",
+   "gloss": "ابرو",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "face",
+   "gloss": "صورت",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "faded",
+   "gloss": "کم‌رنگ شد، محو شد",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "failed",
+   "gloss": "شکست خورد",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "fails",
+   "gloss": "شکست می‌خورد",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "falada",
+   "gloss": "(نام خاص)",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "fall",
+   "gloss": "افتادن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "falling",
+   "gloss": "در حال افتادن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "falls",
+   "gloss": "می‌افتد، آبشار",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "false",
+   "gloss": "نادرست، دروغین",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "familiar",
+   "gloss": "آشنا",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "family",
+   "gloss": "خانواده",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "far",
+   "gloss": "دور",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "farmer",
+   "gloss": "کشاورز",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "farmyard",
+   "gloss": "حیاط مزرعه",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "fast",
+   "gloss": "سریع",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "fastened",
+   "gloss": "محکم بست",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "fat",
+   "gloss": "چاق، چربی",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "faults",
+   "gloss": "عیب‌ها",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "fear",
+   "gloss": "ترس",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "feed",
+   "gloss": "غذا دادن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "feel",
+   "gloss": "احساس کردن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "feeling",
+   "gloss": "احساس",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "fetched",
+   "gloss": "رفت و آورد",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "few",
+   "gloss": "کم، چند",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "field",
+   "gloss": "مزرعه، دشت",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "fierce",
+   "gloss": "درنده، سخت",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "fifteen",
+   "gloss": "پانزده",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "fifteenth",
+   "gloss": "پانزدهم",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "fight",
+   "gloss": "جنگیدن، دعوا کردن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "filled",
+   "gloss": "پر کرد، پر",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "final",
+   "gloss": "نهایی",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "find",
+   "gloss": "پیدا کردن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "fine",
+   "gloss": "خوب، نازک",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "finger",
+   "gloss": "انگشت",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "finnish",
+   "gloss": "فنلاندی",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "fire",
+   "gloss": "آتش",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "firmly",
+   "gloss": "محکم",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "first",
+   "gloss": "اول",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "fish",
+   "gloss": "ماهی",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "fitted",
+   "gloss": "اندازه بود",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "five",
+   "gloss": "پنج",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "flat",
+   "gloss": "صاف، آپارتمان",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "fled",
+   "gloss": "گریخت",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "float",
+   "gloss": "شناور بودن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "flock",
+   "gloss": "گله، دسته",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "floor",
+   "gloss": "کف، طبقه",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "flower",
+   "gloss": "گل",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "fly",
+   "gloss": "پرواز کردن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "follow",
+   "gloss": "دنبال کردن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "followers",
+   "gloss": "پیروان",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "fond",
+   "gloss": "علاقه‌مند",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "foolish",
+   "gloss": "احمقانه",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "foot",
+   "gloss": "پا",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "for",
+   "gloss": "برای",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "forever",
+   "gloss": "برای همیشه",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "forget",
+   "gloss": "فراموش کردن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "form",
+   "gloss": "شکل دادن، شکل",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "four",
+   "gloss": "چهار",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "freeze",
+   "gloss": "یخ زدن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "freezing",
+   "gloss": "یخ‌زده، بسیار سرد",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "fresh",
+   "gloss": "تازه",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "friend",
+   "gloss": "دوست",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "friendship",
+   "gloss": "دوستی",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "frighten",
+   "gloss": "ترساندن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "from",
+   "gloss": "از",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "front",
+   "gloss": "جلو",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "fruit",
+   "gloss": "میوه",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "full",
+   "gloss": "پر",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "fun",
+   "gloss": "سرگرمی، خوش گذشتن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "furious",
+   "gloss": "خشمگین",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "gain",
+   "gloss": "به دست آوردن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "games",
+   "gloss": "بازی‌ها",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "garden",
+   "gloss": "باغ",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "gather",
+   "gloss": "جمع کردن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "gaze",
+   "gloss": "خیره شدن، نگاه",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "gentle",
+   "gloss": "مهربان، ملایم",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "gently",
+   "gloss": "به آرامی",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "gerda",
+   "gloss": "(نام خاص)",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "get",
+   "gloss": "گرفتن، شدن، رسیدن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "ghost",
+   "gloss": "روح، شبح",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "girl",
+   "gloss": "دختر",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "give",
+   "gloss": "دادن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "givers",
+   "gloss": "بخشندگان",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "glass",
+   "gloss": "شیشه، لیوان",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "go",
+   "gloss": "رفتن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "goat",
+   "gloss": "بز",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "god",
+   "gloss": "خدا",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "going",
+   "gloss": "در حال رفتن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "good",
+   "gloss": "خوب",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "goodbye",
+   "gloss": "خداحافظ",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "graceful",
+   "gloss": "باوقار، ظریف",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "grand",
+   "gloss": "باشکوه",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "grandfather",
+   "gloss": "پدربزرگ",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "grandmother",
+   "gloss": "مادربزرگ",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "gray",
+   "gloss": "خاکستری",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "great",
+   "gloss": "بزرگ، عالی",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "green",
+   "gloss": "سبز",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "greeted",
+   "gloss": "سلام کرد",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "gretel",
+   "gloss": "(نام خاص)",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "grey",
+   "gloss": "خاکستری",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "ground",
+   "gloss": "زمین",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "grow",
+   "gloss": "رشد کردن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "guess",
+   "gloss": "حدس زدن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "guide",
+   "gloss": "راهنما، راهنمایی کردن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "gun",
+   "gloss": "تفنگ",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "gust",
+   "gloss": "تندباد",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "hair",
+   "gloss": "مو",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "haircut",
+   "gloss": "کوتاه کردن مو",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "halls",
+   "gloss": "تالارها",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "hand",
+   "gloss": "دست",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "hang",
+   "gloss": "آویزان کردن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "hansel",
+   "gloss": "(نام خاص)",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "happen",
+   "gloss": "اتفاق افتادن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "happiness",
+   "gloss": "خوشبختی، شادی",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "happy",
+   "gloss": "خوشحال",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "hard",
+   "gloss": "سخت",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "harsh",
+   "gloss": "خشن، تند",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "hat",
+   "gloss": "کلاه",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "hatch",
+   "gloss": "از تخم بیرون آمدن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "have",
+   "gloss": "داشتن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "he",
+   "gloss": "او (مرد)",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "head",
+   "gloss": "سر",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "hear",
+   "gloss": "شنیدن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "heart",
+   "gloss": "قلب",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "heat",
+   "gloss": "گرم کردن، گرما",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "hedge",
+   "gloss": "پرچین",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "hello",
+   "gloss": "سلام",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "helpers",
+   "gloss": "یاری‌دهندگان",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "henry",
+   "gloss": "(نام خاص)",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "her",
+   "gloss": "او را، ـش (زن)",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "herself",
+   "gloss": "خودش (زن)",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "hid",
+   "gloss": "قایم شد، پنهان کرد",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "hide",
+   "gloss": "قایم شدن، پنهان کردن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "hill",
+   "gloss": "تپه",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "him",
+   "gloss": "او را (مرد)",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "himself",
+   "gloss": "خودش (مرد)",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "his",
+   "gloss": "ـش، مال او (مرد)",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "hold",
+   "gloss": "نگه داشتن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "holds",
+   "gloss": "نگه می‌دارد",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "home",
+   "gloss": "خانه، به خانه",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "hood",
+   "gloss": "کلاه (کاپشن)، باشلق",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "hope",
+   "gloss": "امید، امیدوار بودن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "horn",
+   "gloss": "شاخ",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "horrified",
+   "gloss": "وحشت‌زده",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "horse",
+   "gloss": "اسب",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "hours",
+   "gloss": "ساعت‌ها",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "house",
+   "gloss": "خانه",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "housework",
+   "gloss": "کار خانه",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "how",
+   "gloss": "چطور",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "however",
+   "gloss": "با این حال",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "hugged",
+   "gloss": "بغل کرد",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "human",
+   "gloss": "انسان",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "hundred",
+   "gloss": "صد",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "hung",
+   "gloss": "آویزان کرد، آویزان",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "hurried",
+   "gloss": "عجله کرد",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "hurt",
+   "gloss": "آسیب زدن، زخمی",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "husband",
+   "gloss": "شوهر",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "i",
+   "gloss": "من",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "idea",
+   "gloss": "ایده",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "if",
+   "gloss": "اگر",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "ill",
+   "gloss": "بیمار",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "imaginary",
+   "gloss": "خیالی",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "imagined",
+   "gloss": "تصور کرد",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "immediately",
+   "gloss": "فوراً",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "immortal",
+   "gloss": "جاودان",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "impossible",
+   "gloss": "غیرممکن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "in",
+   "gloss": "در، داخلِ",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "injured",
+   "gloss": "زخمی، مجروح کرد",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "inside",
+   "gloss": "داخل",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "insisted",
+   "gloss": "اصرار کرد",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "inspect",
+   "gloss": "بازرسی کردن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "instead",
+   "gloss": "به جای آن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "interested",
+   "gloss": "علاقه‌مند",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "interrupted",
+   "gloss": "حرفش قطع شد",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "into",
+   "gloss": "به داخلِ",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "invited",
+   "gloss": "دعوت کرد",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "invites",
+   "gloss": "دعوت می‌کند",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "it",
+   "gloss": "آن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "its",
+   "gloss": "ـش، مال آن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "jam",
+   "gloss": "مربا",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "jealous",
+   "gloss": "حسود",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "jesus",
+   "gloss": "(نام خاص) عیسی",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "jim",
+   "gloss": "(نام خاص)",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "jimmy",
+   "gloss": "(نام خاص)",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "job",
+   "gloss": "شغل، کار",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "join",
+   "gloss": "پیوستن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "joked",
+   "gloss": "شوخی کرد",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "joy",
+   "gloss": "شادی",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "judge",
+   "gloss": "قاضی، قضاوت کردن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "jumped",
+   "gloss": "پرید",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "just",
+   "gloss": "فقط، درست",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "kay",
+   "gloss": "(نام خاص)",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "keep",
+   "gloss": "نگه داشتن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "kicked",
+   "gloss": "لگد زد",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "kill",
+   "gloss": "کشتن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "kindness",
+   "gloss": "مهربانی",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "kingdom",
+   "gloss": "پادشاهی",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "kissed",
+   "gloss": "بوسید",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "kisses",
+   "gloss": "بوسه‌ها",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "kitchen",
+   "gloss": "آشپزخانه",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "knees",
+   "gloss": "زانوها",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "knocked",
+   "gloss": "انداخت، در زد",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "know",
+   "gloss": "دانستن، شناختن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "laces",
+   "gloss": "بند کفش",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "lake",
+   "gloss": "دریاچه",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "land",
+   "gloss": "سرزمین، زمین، فرود آمدن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "lapland",
+   "gloss": "(نام خاص) لاپلند",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "large",
+   "gloss": "بزرگ",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "last",
+   "gloss": "آخرین",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "later",
+   "gloss": "بعداً",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "laugh",
+   "gloss": "خندیدن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "lay",
+   "gloss": "دراز کشید، گذاشت، تخم گذاشتن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "leaned",
+   "gloss": "خم شد، تکیه داد",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "learned",
+   "gloss": "یاد گرفت",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "learning",
+   "gloss": "یادگیری",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "leave",
+   "gloss": "رفتن، ترک کردن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "left",
+   "gloss": "رفت، چپ",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "leg",
+   "gloss": "پا (ساق)",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "lend",
+   "gloss": "قرض دادن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "leo",
+   "gloss": "(نام خاص)",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "lesson",
+   "gloss": "درس",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "let",
+   "gloss": "اجازه دادن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "letter",
+   "gloss": "نامه، حرف",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "lies",
+   "gloss": "دروغ‌ها، دراز کشیده است",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "life",
+   "gloss": "زندگی",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "lift",
+   "gloss": "بلند کردن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "light",
+   "gloss": "نور، سبک",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "like",
+   "gloss": "مثلِ، دوست داشتن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "lily",
+   "gloss": "(نام خاص)، سوسن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "line",
+   "gloss": "خط، صف",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "listen",
+   "gloss": "گوش دادن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "little",
+   "gloss": "کوچک، کمی",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "live",
+   "gloss": "زندگی کردن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "local",
+   "gloss": "محلی",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "locked",
+   "gloss": "قفل کرد، قفل‌شده",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "lonely",
+   "gloss": "تنها",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "long",
+   "gloss": "بلند، طولانی",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "look",
+   "gloss": "به نظر رسیدن، نگاه کردن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "loosened",
+   "gloss": "شل کرد",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "lose",
+   "gloss": "از دست دادن، گم کردن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "loud",
+   "gloss": "بلند (صدا)",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "love",
+   "gloss": "دوست داشتن، عشق",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "lowered",
+   "gloss": "پایین آورد",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "luck",
+   "gloss": "شانس",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "lump",
+   "gloss": "تکه، برآمدگی",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "magi",
+   "gloss": "(نام خاص) مُغان",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "maia",
+   "gloss": "(نام خاص)",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "make",
+   "gloss": "ساختن، درست کردن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "man",
+   "gloss": "مرد",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "many",
+   "gloss": "بسیار، زیاد",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "marks",
+   "gloss": "نشانه‌ها، لکه‌ها",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "marriage",
+   "gloss": "ازدواج",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "marry",
+   "gloss": "ازدواج کردن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "marsh",
+   "gloss": "مرداب",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "master",
+   "gloss": "ارباب، استاد",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "match",
+   "gloss": "کبریت، جور بودن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "materials",
+   "gloss": "مواد، مصالح",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "mattered",
+   "gloss": "مهم بود",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "mayor",
+   "gloss": "شهردار",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "me",
+   "gloss": "مرا، به من",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "mean",
+   "gloss": "بدجنس، معنی دادن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "meet",
+   "gloss": "دیدن، آشنا شدن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "melt",
+   "gloss": "ذوب شدن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "mess",
+   "gloss": "به‌هم‌ریختگی",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "message",
+   "gloss": "پیام",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "messenger",
+   "gloss": "پیک",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "metal",
+   "gloss": "فلز",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "mia",
+   "gloss": "(نام خاص)",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "midnight",
+   "gloss": "نیمه‌شب",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "might",
+   "gloss": "ممکن است",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "miles",
+   "gloss": "مایل‌ها",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "milk",
+   "gloss": "شیر",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "minister",
+   "gloss": "وزیر",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "minutes",
+   "gloss": "دقیقه‌ها",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "missed",
+   "gloss": "دلتنگ شد، از دست داد",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "missing",
+   "gloss": "گم‌شده",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "mock",
+   "gloss": "مسخره کردن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "moment",
+   "gloss": "لحظه",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "more",
+   "gloss": "بیشتر",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "most",
+   "gloss": "بیشترین، بیشترِ",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "mother",
+   "gloss": "مادر",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "mountains",
+   "gloss": "کوه‌ها",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "move",
+   "gloss": "حرکت کردن، نقل مکان کردن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "movement",
+   "gloss": "حرکت",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "mrs",
+   "gloss": "خانم",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "music",
+   "gloss": "موسیقی",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "must",
+   "gloss": "باید",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "my",
+   "gloss": "ـم، مال من",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "name",
+   "gloss": "نام",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "narrator",
+   "gloss": "راوی",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "narrow",
+   "gloss": "باریک",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "near",
+   "gloss": "نزدیک",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "nearby",
+   "gloss": "نزدیک، همان نزدیکی",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "necks",
+   "gloss": "گردن‌ها",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "need",
+   "gloss": "نیاز داشتن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "needles",
+   "gloss": "سوزن‌ها",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "neighbour",
+   "gloss": "همسایه",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "neither",
+   "gloss": "نه... نه",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "net",
+   "gloss": "تور",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "never",
+   "gloss": "هرگز",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "new",
+   "gloss": "تازه، جدید",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "newcomer",
+   "gloss": "تازه‌وارد",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "newspaper",
+   "gloss": "روزنامه",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "next",
+   "gloss": "بعدی، کنارِ",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "night",
+   "gloss": "شب",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "no",
+   "gloss": "نه، هیچ",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "noise",
+   "gloss": "سروصدا",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "none",
+   "gloss": "هیچ‌کدام",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "nor",
+   "gloss": "و نه",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "nora",
+   "gloss": "(نام خاص)",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "nose",
+   "gloss": "بینی",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "not",
+   "gloss": "نه، نیست",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "note",
+   "gloss": "یادداشت",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "noticed",
+   "gloss": "متوجه شد",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "notices",
+   "gloss": "متوجه می‌شود",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "now",
+   "gloss": "اکنون",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "of",
+   "gloss": "از، ـِ",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "off",
+   "gloss": "راه افتادن، خاموش",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "offer",
+   "gloss": "پیشنهاد دادن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "officer",
+   "gloss": "مأمور، افسر",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "official",
+   "gloss": "رسمی، مقام رسمی",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "often",
+   "gloss": "اغلب",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "old",
+   "gloss": "پیر، قدیمی",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "on",
+   "gloss": "روی، در",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "once",
+   "gloss": "یک بار، روزگاری",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "one",
+   "gloss": "یک، کسی",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "only",
+   "gloss": "فقط",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "onto",
+   "gloss": "روی",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "onward",
+   "gloss": "به پیش",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "open",
+   "gloss": "باز کردن، باز",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "or",
+   "gloss": "یا",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "ordered",
+   "gloss": "دستور داد",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "original",
+   "gloss": "اصلی",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "ornament",
+   "gloss": "زینت",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "other",
+   "gloss": "دیگر",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "out",
+   "gloss": "بیرون",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "outfit",
+   "gloss": "لباس، دست لباس",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "outside",
+   "gloss": "بیرون",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "over",
+   "gloss": "روی، آن طرف",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "overhead",
+   "gloss": "بالای سر",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "package",
+   "gloss": "بسته",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "packing",
+   "gloss": "بسته‌بندی",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "pain",
+   "gloss": "درد",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "painful",
+   "gloss": "دردناک",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "pair",
+   "gloss": "جفت",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "palace",
+   "gloss": "کاخ",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "paper",
+   "gloss": "کاغذ",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "parents",
+   "gloss": "والدین",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "parting",
+   "gloss": "جدایی، خداحافظی",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "partner",
+   "gloss": "همراه (رقص)، همسر",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "passage",
+   "gloss": "راهرو، گذرگاه",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "passed",
+   "gloss": "گذشت",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "passing",
+   "gloss": "گذرا، در حال گذر",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "past",
+   "gloss": "گذشته، از کنارِ",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "patch",
+   "gloss": "وصله، تکه",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "patience",
+   "gloss": "صبر",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "pay",
+   "gloss": "پرداختن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "payment",
+   "gloss": "پرداخت",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "peach",
+   "gloss": "هلو",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "pebble",
+   "gloss": "سنگ‌ریزه",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "pennies",
+   "gloss": "سکه‌های خرد",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "perfect",
+   "gloss": "بی‌نقص",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "person",
+   "gloss": "شخص",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "persuaded",
+   "gloss": "متقاعد کرد",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "photograph",
+   "gloss": "عکس",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "photos",
+   "gloss": "عکس‌ها",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "pick",
+   "gloss": "چیدن، انتخاب کردن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "piece",
+   "gloss": "تکه",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "pigeons",
+   "gloss": "کبوترها",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "pile",
+   "gloss": "توده",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "place",
+   "gloss": "جا",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "plain",
+   "gloss": "ساده، (لباس) شخصی",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "plan",
+   "gloss": "نقشه، برنامه",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "planted",
+   "gloss": "کاشت",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "planting",
+   "gloss": "کاشتن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "plants",
+   "gloss": "گیاهان",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "play",
+   "gloss": "بازی کردن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "plunged",
+   "gloss": "فرو رفت",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "pointed",
+   "gloss": "اشاره کرد، نوک‌تیز",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "police",
+   "gloss": "پلیس",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "policeman",
+   "gloss": "مأمور پلیس",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "poor",
+   "gloss": "فقیر، بیچاره",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "position",
+   "gloss": "مقام، جایگاه",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "poured",
+   "gloss": "ریخت",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "power",
+   "gloss": "قدرت",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "powerful",
+   "gloss": "قدرتمند",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "prefer",
+   "gloss": "ترجیح دادن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "preparations",
+   "gloss": "تدارکات",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "present",
+   "gloss": "هدیه، کنونی",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "pretended",
+   "gloss": "وانمود کرد",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "prevented",
+   "gloss": "جلوگیری کرد",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "price",
+   "gloss": "قیمت",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "prick",
+   "gloss": "سوزن زدن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "prison",
+   "gloss": "زندان",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "prosper",
+   "gloss": "کامیاب شدن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "protect",
+   "gloss": "محافظت کردن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "prove",
+   "gloss": "ثابت کردن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "pull",
+   "gloss": "کشیدن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "punished",
+   "gloss": "مجازات کرد",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "punishment",
+   "gloss": "مجازات",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "purr",
+   "gloss": "خرخر کردن (گربه)",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "push",
+   "gloss": "هل دادن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "put",
+   "gloss": "گذاشتن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "quickly",
+   "gloss": "به سرعت",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "rainy",
+   "gloss": "بارانی",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "rapunzel",
+   "gloss": "(نام خاص) راپونزل",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "reaction",
+   "gloss": "واکنش",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "read",
+   "gloss": "خواندن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "ready",
+   "gloss": "آماده",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "real",
+   "gloss": "واقعی",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "realized",
+   "gloss": "فهمید",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "reason",
+   "gloss": "دلیل",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "received",
+   "gloss": "دریافت کرد",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "recently",
+   "gloss": "اخیراً",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "recognize",
+   "gloss": "شناختن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "red",
+   "gloss": "قرمز",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "refuse",
+   "gloss": "رد کردن، امتناع کردن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "rejected",
+   "gloss": "رد کرد",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "rejection",
+   "gloss": "رد شدن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "remained",
+   "gloss": "ماند",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "remaining",
+   "gloss": "باقی‌مانده",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "remark",
+   "gloss": "اظهار نظر",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "remarkable",
+   "gloss": "قابل توجه",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "remember",
+   "gloss": "به یاد آوردن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "reminded",
+   "gloss": "یادآوری کرد",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "reminder",
+   "gloss": "یادآور",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "remove",
+   "gloss": "برداشتن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "repeated",
+   "gloss": "تکرار کرد",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "reply",
+   "gloss": "پاسخ",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "report",
+   "gloss": "گزارش، گزارش دادن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "request",
+   "gloss": "درخواست",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "rescuer",
+   "gloss": "نجات‌دهنده",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "responsible",
+   "gloss": "مسئول",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "restaurant",
+   "gloss": "رستوران",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "restored",
+   "gloss": "بازگرداند",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "reveal",
+   "gloss": "آشکار کردن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "reward",
+   "gloss": "پاداش",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "ribbon",
+   "gloss": "روبان",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "ride",
+   "gloss": "سوار شدن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "riding",
+   "gloss": "سوارکاری",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "right",
+   "gloss": "درست، راست",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "rises",
+   "gloss": "بالا می‌آید، طلوع می‌کند",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "riverbank",
+   "gloss": "کنارهٔ رود",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "roast",
+   "gloss": "کباب کردن، کباب",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "rob",
+   "gloss": "دزدیدن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "robber",
+   "gloss": "دزد",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "rolls",
+   "gloss": "نان‌های کوچک",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "roof",
+   "gloss": "سقف، بام",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "room",
+   "gloss": "اتاق",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "roots",
+   "gloss": "ریشه‌ها",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "rose",
+   "gloss": "گل سرخ، بلند شد",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "rough",
+   "gloss": "زبر، خشن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "rumpelstiltskin",
+   "gloss": "(نام خاص) رامپل‌استیلتسکین",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "run",
+   "gloss": "دویدن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "rushed",
+   "gloss": "شتافت",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "s",
+   "gloss": "('s) نشانهٔ مالکیت",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "sadness",
+   "gloss": "اندوه",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "sam",
+   "gloss": "(نام خاص)",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "same",
+   "gloss": "همان",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "sapphire",
+   "gloss": "یاقوت کبود",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "sausages",
+   "gloss": "سوسیس‌ها",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "save",
+   "gloss": "نجات دادن، پس‌انداز کردن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "saving",
+   "gloss": "پس‌انداز",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "say",
+   "gloss": "گفتن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "scarcely",
+   "gloss": "به زحمت، تقریباً نه",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "scattered",
+   "gloss": "پراکند، پراکنده شد",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "school",
+   "gloss": "مدرسه",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "sea",
+   "gloss": "دریا",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "search",
+   "gloss": "جست‌وجو کردن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "secret",
+   "gloss": "راز",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "see",
+   "gloss": "دیدن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "seed",
+   "gloss": "دانه",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "seek",
+   "gloss": "جست‌وجو کردن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "seemed",
+   "gloss": "به نظر رسید",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "seems",
+   "gloss": "به نظر می‌رسد",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "seized",
+   "gloss": "چنگ زد، گرفت",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "sell",
+   "gloss": "فروختن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "send",
+   "gloss": "فرستادن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "sending",
+   "gloss": "در حال فرستادن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "sentence",
+   "gloss": "جمله، حکم",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "service",
+   "gloss": "خدمت",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "set",
+   "gloss": "گذاشتن، راه افتادن، غروب کردن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "seven",
+   "gloss": "هفت",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "several",
+   "gloss": "چند",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "sewed",
+   "gloss": "دوخت",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "sewing",
+   "gloss": "خیاطی",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "shape",
+   "gloss": "شکل",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "she",
+   "gloss": "او (زن)",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "shell",
+   "gloss": "صدف، پوسته",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "shine",
+   "gloss": "درخشیدن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "shines",
+   "gloss": "می‌درخشد",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "shining",
+   "gloss": "درخشان",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "ship",
+   "gloss": "کشتی",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "shoe",
+   "gloss": "کفش",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "shop",
+   "gloss": "مغازه",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "shore",
+   "gloss": "ساحل",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "short",
+   "gloss": "کوتاه",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "should",
+   "gloss": "باید",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "shoulders",
+   "gloss": "شانه‌ها",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "shouted",
+   "gloss": "فریاد زد",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "show",
+   "gloss": "نشان دادن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "shut",
+   "gloss": "بسته، بستن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "sick",
+   "gloss": "بیمار",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "sight",
+   "gloss": "منظره، دید",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "sign",
+   "gloss": "نشانه، امضا کردن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "signature",
+   "gloss": "امضا",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "silent",
+   "gloss": "ساکت",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "silver",
+   "gloss": "نقره",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "simple",
+   "gloss": "ساده",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "simpleton",
+   "gloss": "ساده‌لوح",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "sing",
+   "gloss": "آواز خواندن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "sink",
+   "gloss": "غرق شدن، سینک",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "sister",
+   "gloss": "خواهر",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "sit",
+   "gloss": "نشستن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "six",
+   "gloss": "شش",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "size",
+   "gloss": "اندازه",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "sky",
+   "gloss": "آسمان",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "sleep",
+   "gloss": "خوابیدن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "sleeve",
+   "gloss": "آستین",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "slipped",
+   "gloss": "لیز خورد",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "slips",
+   "gloss": "لیز می‌خورد",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "small",
+   "gloss": "کوچک",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "smell",
+   "gloss": "بو، بو کردن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "snore",
+   "gloss": "خروپف کردن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "snow",
+   "gloss": "برف",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "so",
+   "gloss": "پس، آن‌قدر",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "soft",
+   "gloss": "نرم",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "soften",
+   "gloss": "نرم کردن، نرم شدن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "some",
+   "gloss": "کمی، چند",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "someone",
+   "gloss": "کسی",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "something",
+   "gloss": "چیزی",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "somewhere",
+   "gloss": "جایی",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "son",
+   "gloss": "پسر (فرزند)",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "song",
+   "gloss": "آواز",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "soon",
+   "gloss": "به‌زودی",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "sorrow",
+   "gloss": "اندوه",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "sorrowfully",
+   "gloss": "با اندوه",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "sound",
+   "gloss": "صدا",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "soup",
+   "gloss": "سوپ",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "space",
+   "gloss": "فضا، جا",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "speak",
+   "gloss": "حرف زدن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "special",
+   "gloss": "ویژه",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "spend",
+   "gloss": "خرج کردن، گذراندن (وقت)",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "spills",
+   "gloss": "می‌ریزد",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "spirit",
+   "gloss": "روح",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "spread",
+   "gloss": "پهن کردن، گسترش یافتن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "spring",
+   "gloss": "بهار، چشمه",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "square",
+   "gloss": "میدان، مربع",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "squeeze",
+   "gloss": "به زور رد شدن، فشردن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "stairs",
+   "gloss": "پله‌ها",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "stalls",
+   "gloss": "غرفه‌ها",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "stamped",
+   "gloss": "پا بر زمین کوبید",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "stand",
+   "gloss": "ایستادن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "star",
+   "gloss": "ستاره",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "starts",
+   "gloss": "شروع می‌شود",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "stay",
+   "gloss": "ماندن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "steal",
+   "gloss": "دزدیدن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "stem",
+   "gloss": "ساقه",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "stepmother",
+   "gloss": "نامادری",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "stepsister",
+   "gloss": "خواهر ناتنی",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "stick",
+   "gloss": "چوب، چسبیدن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "sticky",
+   "gloss": "چسبناک",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "still",
+   "gloss": "هنوز، بی‌حرکت",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "stitched",
+   "gloss": "دوخت",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "stomach",
+   "gloss": "معده، شکم",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "stone",
+   "gloss": "سنگ",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "stop",
+   "gloss": "ایستادن، متوقف کردن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "storm",
+   "gloss": "طوفان",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "story",
+   "gloss": "داستان",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "straight",
+   "gloss": "مستقیم، صاف",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "strand",
+   "gloss": "رشته (مو یا نخ)",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "strange",
+   "gloss": "عجیب",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "stranger",
+   "gloss": "غریبه",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "stream",
+   "gloss": "جویبار",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "street",
+   "gloss": "خیابان",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "strength",
+   "gloss": "نیرو",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "stretched",
+   "gloss": "کش آمد، دراز کرد",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "strike",
+   "gloss": "روشن کردن (کبریت)، زدن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "stumbled",
+   "gloss": "سکندری خورد",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "stupid",
+   "gloss": "احمق",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "succeed",
+   "gloss": "موفق شدن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "successful",
+   "gloss": "موفق",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "such",
+   "gloss": "چنین، آن‌قدر",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "suddenly",
+   "gloss": "ناگهان",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "sugar",
+   "gloss": "شکر",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "suggested",
+   "gloss": "پیشنهاد کرد",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "summer",
+   "gloss": "تابستان",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "sunlight",
+   "gloss": "نور خورشید",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "sunrise",
+   "gloss": "طلوع آفتاب",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "sunset",
+   "gloss": "غروب آفتاب",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "supposed",
+   "gloss": "قرار بود، فرضی",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "surprise",
+   "gloss": "شگفتی، غافلگیری",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "surrounded",
+   "gloss": "احاطه‌شده",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "suspected",
+   "gloss": "مشکوک شد",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "sword",
+   "gloss": "شمشیر",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "table",
+   "gloss": "میز",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "take",
+   "gloss": "بردن، گرفتن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "talked",
+   "gloss": "حرف زد",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "talking",
+   "gloss": "سخنگو، در حال حرف زدن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "tall",
+   "gloss": "بلندقد",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "task",
+   "gloss": "کار، وظیفه",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "tea",
+   "gloss": "چای",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "tear",
+   "gloss": "اشک، پاره کردن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "tell",
+   "gloss": "گفتن، تعریف کردن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "ten",
+   "gloss": "ده",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "terrible",
+   "gloss": "وحشتناک",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "than",
+   "gloss": "از (در مقایسه)",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "thank",
+   "gloss": "تشکر کردن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "that",
+   "gloss": "آن، که",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "the",
+   "gloss": "(حرف تعریف)",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "their",
+   "gloss": "ـشان، مال آن‌ها",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "them",
+   "gloss": "آن‌ها را، به آن‌ها",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "themselves",
+   "gloss": "خودشان",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "then",
+   "gloss": "سپس، پس",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "there",
+   "gloss": "آن‌جا",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "these",
+   "gloss": "این‌ها",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "they",
+   "gloss": "آن‌ها",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "thick",
+   "gloss": "کلفت، غلیظ",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "thief",
+   "gloss": "دزد",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "thin",
+   "gloss": "لاغر، نازک",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "thing",
+   "gloss": "چیز",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "think",
+   "gloss": "فکر کردن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "third",
+   "gloss": "سوم",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "thirteen",
+   "gloss": "سیزده",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "this",
+   "gloss": "این",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "those",
+   "gloss": "آن‌ها",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "though",
+   "gloss": "با اینکه",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "thought",
+   "gloss": "فکر کرد، فکر",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "thousand",
+   "gloss": "هزار",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "thread",
+   "gloss": "نخ",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "threatened",
+   "gloss": "تهدید کرد",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "threatening",
+   "gloss": "تهدیدآمیز",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "three",
+   "gloss": "سه",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "throat",
+   "gloss": "گلو",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "through",
+   "gloss": "از میانِ",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "throughout",
+   "gloss": "در سراسرِ",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "throw",
+   "gloss": "پرتاب کردن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "thumbelina",
+   "gloss": "(نام خاص) بندانگشتی",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "tie",
+   "gloss": "بستن، کراوات",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "tied",
+   "gloss": "بست، بسته",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "tightly",
+   "gloss": "محکم",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "time",
+   "gloss": "زمان، بار",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "tiny",
+   "gloss": "خیلی کوچک",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "to",
+   "gloss": "به، برای",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "today",
+   "gloss": "امروز",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "together",
+   "gloss": "با هم",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "tom",
+   "gloss": "(نام خاص)",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "too",
+   "gloss": "هم، بیش از حد",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "tooth",
+   "gloss": "دندان",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "top",
+   "gloss": "بالا، قله",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "touch",
+   "gloss": "تماس (در تماس ماندن)",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "toward",
+   "gloss": "به سویِ",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "town",
+   "gloss": "شهر کوچک",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "toy",
+   "gloss": "اسباب‌بازی",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "trade",
+   "gloss": "حرفه",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "train",
+   "gloss": "قطار",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "travel",
+   "gloss": "سفر کردن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "travelled",
+   "gloss": "سفر کرد",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "treasure",
+   "gloss": "گنج",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "treated",
+   "gloss": "رفتار کرد",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "tree",
+   "gloss": "درخت",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "trembled",
+   "gloss": "لرزید",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "troubles",
+   "gloss": "گرفتاری‌ها، غم‌ها",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "trough",
+   "gloss": "آبشخور",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "true",
+   "gloss": "درست، واقعی",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "trunk",
+   "gloss": "تنهٔ درخت",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "try",
+   "gloss": "تلاش کردن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "turn",
+   "gloss": "چرخیدن، نوبت",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "twelve",
+   "gloss": "دوازده",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "twenty",
+   "gloss": "بیست",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "two",
+   "gloss": "دو",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "ugly",
+   "gloss": "زشت",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "unable",
+   "gloss": "ناتوان",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "under",
+   "gloss": "زیرِ",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "underground",
+   "gloss": "زیرزمینی",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "understand",
+   "gloss": "فهمیدن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "unfinished",
+   "gloss": "ناتمام",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "unfit",
+   "gloss": "نامناسب",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "unfolded",
+   "gloss": "باز کرد (تا خورده)",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "unhappy",
+   "gloss": "ناراحت",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "unlike",
+   "gloss": "برخلافِ",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "unlit",
+   "gloss": "خاموش، روشن‌نشده",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "unties",
+   "gloss": "باز می‌کند (گره)",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "until",
+   "gloss": "تا",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "unusual",
+   "gloss": "غیرعادی",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "up",
+   "gloss": "بالا",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "upset",
+   "gloss": "ناراحت",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "upstairs",
+   "gloss": "طبقهٔ بالا",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "us",
+   "gloss": "ما را، به ما",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "use",
+   "gloss": "استفاده کردن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "useful",
+   "gloss": "مفید",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "vast",
+   "gloss": "پهناور",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "very",
+   "gloss": "خیلی",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "victories",
+   "gloss": "پیروزی‌ها",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "violently",
+   "gloss": "به‌شدت",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "visit",
+   "gloss": "دیدن کردن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "visitors",
+   "gloss": "بازدیدکنندگان",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "waited",
+   "gloss": "منتظر ماند",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "waiting",
+   "gloss": "در انتظار",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "wake",
+   "gloss": "بیدار شدن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "walk",
+   "gloss": "راه رفتن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "wall",
+   "gloss": "دیوار",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "wandered",
+   "gloss": "پرسه زد",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "wandering",
+   "gloss": "سرگردان",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "want",
+   "gloss": "خواستن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "wardrobe",
+   "gloss": "کمد لباس، لباس‌ها",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "warm",
+   "gloss": "گرم",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "warned",
+   "gloss": "هشدار داد",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "washed",
+   "gloss": "شست",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "watch",
+   "gloss": "ساعت مچی، تماشا کردن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "water",
+   "gloss": "آب",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "waved",
+   "gloss": "دست تکان داد",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "waves",
+   "gloss": "موج‌ها",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "way",
+   "gloss": "راه، روش",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "we",
+   "gloss": "ما",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "weak",
+   "gloss": "ضعیف",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "weakened",
+   "gloss": "ضعیف شد، ضعیف کرد",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "wealthy",
+   "gloss": "ثروتمند",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "wear",
+   "gloss": "پوشیدن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "wedding",
+   "gloss": "عروسی",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "week",
+   "gloss": "هفته",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "welcomed",
+   "gloss": "خوشامد گفت",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "west",
+   "gloss": "غرب",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "wet",
+   "gloss": "خیس",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "what",
+   "gloss": "چه",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "when",
+   "gloss": "وقتی، کِی",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "where",
+   "gloss": "کجا، جایی که",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "wherever",
+   "gloss": "هر جا",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "whether",
+   "gloss": "آیا (یا نه)",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "which",
+   "gloss": "کدام، که",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "while",
+   "gloss": "در حالی که",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "white",
+   "gloss": "سفید",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "who",
+   "gloss": "چه کسی، که",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "whoever",
+   "gloss": "هر کس",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "whole",
+   "gloss": "تمام",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "whose",
+   "gloss": "مال چه کسی، که ـش",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "why",
+   "gloss": "چرا",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "wicked",
+   "gloss": "بدجنس، شریر",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "wife",
+   "gloss": "همسر، زن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "wild",
+   "gloss": "وحشی",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "wilderness",
+   "gloss": "بیابان، طبیعت بکر",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "will",
+   "gloss": "(نشانهٔ آینده)، اراده",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "willingly",
+   "gloss": "با میل",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "win",
+   "gloss": "بردن، پیروز شدن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "windowsill",
+   "gloss": "لبهٔ پنجره",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "wine",
+   "gloss": "شراب",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "wing",
+   "gloss": "بال",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "wise",
+   "gloss": "دانا",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "wish",
+   "gloss": "آرزو کردن، آرزو",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "with",
+   "gloss": "با",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "without",
+   "gloss": "بدون",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "woman",
+   "gloss": "زن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "wonderful",
+   "gloss": "شگفت‌انگیز",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "wood",
+   "gloss": "چوب، هیزم، جنگل",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "wooden",
+   "gloss": "چوبی",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "word",
+   "gloss": "کلمه",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "work",
+   "gloss": "کار کردن، کار",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "workers",
+   "gloss": "کارگران",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "workshop",
+   "gloss": "کارگاه",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "world",
+   "gloss": "جهان",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "worried",
+   "gloss": "نگران",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "worthy",
+   "gloss": "شایسته",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "would",
+   "gloss": "(شرطی)",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "wounds",
+   "gloss": "زخم‌ها",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "write",
+   "gloss": "نوشتن",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "writer",
+   "gloss": "نویسنده",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "wrong",
+   "gloss": "نادرست",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "year",
+   "gloss": "سال",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "yet",
+   "gloss": "هنوز، با این حال",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "york",
+   "gloss": "(نام خاص) یورک",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "you",
+   "gloss": "تو، شما",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "young",
+   "gloss": "جوان",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "youngster",
+   "gloss": "نوجوان",
+   "source": "claude-draft"
+  },
+  {
+   "lemma": "your",
+   "gloss": "ـت، مال تو",
+   "source": "claude-draft"
+  }
+ ],
+ "sampleApprovedBy": "owner-asked-all-languages-2026-10-19"
+}

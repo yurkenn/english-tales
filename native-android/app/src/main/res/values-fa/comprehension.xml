@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="quiz_title">فهمیدی؟</string>
+    <string name="quiz_intro">چند سؤال کوتاه دربارهٔ داستان. روی امتیازتان اثری ندارند.</string>
+    <string name="quiz_progress">سؤال ⁦%1$d / %2$d⁩</string>
+    <string name="quiz_kind_main">ایدهٔ اصلی</string>
+    <string name="quiz_kind_detail">جزئیات</string>
+    <string name="quiz_kind_inference">استنباط</string>
+    <string name="quiz_check">بررسی</string>
+    <string name="quiz_correct">درست!</string>
+    <string name="quiz_incorrect">پاسخ درست: %1$s</string>
+    <string name="quiz_next">سؤال بعدی</string>
+    <string name="quiz_finish">پایان</string>
+    <string name="quiz_result">نتیجه: ⁦%1$d/%2$d⁩</string>
+    <string name="quiz_best">بهترین نتیجه‌ات: ⁦%1$d/%2$d⁩</string>
+    <string name="quiz_retry">دوباره امتحان کن</string>
+</resources>

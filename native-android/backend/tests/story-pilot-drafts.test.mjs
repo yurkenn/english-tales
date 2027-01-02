@@ -80,7 +80,7 @@ test('reviewed pilots become editor drafts only; after publishing, the anonymous
   for(const plan of packet.drafts){
     const live=publishedDocuments(snapshot).find(d=>d.id===plan.storyId),doc=plan.save.args.p_document;
     assert.equal(doc.cover_asset_id,live.cover_asset_id);assert.equal(doc.words.length,10);
-    assert.equal(Object.keys(doc.descriptions).length,11);
+    assert.equal(Object.keys(doc.descriptions).length,12);
   }
   calls=[];const result=await applyDrafts(packet,{apply:true,rpc});
   assert.ok(result.stories.every(s=>s.status==='saved'));assert.ok(!calls.includes('admin_publish'));
@@ -91,7 +91,7 @@ test('reviewed pilots become editor drafts only; after publishing, the anonymous
   for(const plan of packet.drafts){
     const doc=live.find(d=>d.id===plan.storyId);
     assert.ok(equivalent(doc,plan.save.args.p_document),plan.storyId);
-    for(const s of doc.sentences)assert.equal(Object.keys(s.translations).length,11,s.id);
+    for(const s of doc.sentences)assert.equal(Object.keys(s.translations).length,12,s.id);
   }
   // Earlier revisions, and the stories outside the pilot, are untouched.
   const untouched=publishedDocuments(snapshot).filter(d=>!scope.activeRevisionStoryIds.includes(d.id));

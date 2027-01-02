@@ -98,7 +98,7 @@ android {
         minSdk = 24
         targetSdk = 36
         // Keep every supported UI language offline, without bundling unused SDK translations.
-        resourceConfigurations += listOf("tr", "en", "es", "b+es+419", "pt", "pt-rBR", "in", "id", "ar", "vi", "hi", "ru", "bn", "ur", "th")
+        resourceConfigurations += listOf("tr", "en", "es", "b+es+419", "pt", "pt-rBR", "in", "id", "ar", "vi", "hi", "ru", "bn", "ur", "th", "fa")
         // Live on 2026-12-13: 59 / 2.5.0. 60 / 2.6.0 is the next release.
         // Recheck before upload; a local candidate does not reserve a version code in Play Console.
         // The release workflow passes -PreleaseVersionCode/-PreleaseVersionName.

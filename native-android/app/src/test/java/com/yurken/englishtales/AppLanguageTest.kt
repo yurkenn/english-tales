@@ -25,7 +25,7 @@ class AppLanguageTest {
     }
 
     @Test fun everyNewLanguageResolvesAndRegionalVariantsUseTheirShippedResources() {
-        for (tag in listOf("id", "ar", "vi", "hi", "ru", "bn", "ur", "th"))
+        for (tag in listOf("id", "ar", "vi", "hi", "ru", "bn", "ur", "th", "fa"))
             assertEquals(tag, AppLanguage.resolve(listOf(Locale.forLanguageTag(tag))).language)
         assertEquals("pt-BR", AppLanguage.resolve(listOf(Locale.forLanguageTag("pt-PT"))).toLanguageTag())
         assertEquals("es-419", AppLanguage.resolve(listOf(Locale.forLanguageTag("es-ES"))).toLanguageTag())

@@ -169,7 +169,7 @@ internal fun BoardRound.summary(answer: List<String>, lang: String): String {
         return "${ui.getValue("frame")[lang]} $n/${frames.size} · ${frames[n - 1].caption[lang]}"
     }
     if (answer.isEmpty()) return ui.getValue("empty")[lang]
-    val arrow = if (lang == "ar" || lang == "ur") " ← " else " → "
+    val arrow = if (lang == "ar" || lang == "ur" || lang == "fa") " ← " else " → "
     return ui.getValue("order")[lang] + " · " + answer.joinToString(arrow) { items.getValue(it).name[lang] }
 }
 

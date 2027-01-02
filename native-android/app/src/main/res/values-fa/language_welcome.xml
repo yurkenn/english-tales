@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="first_language_title">با کدام زبان شروع کنیم؟</string>
+    <string name="first_language_description">زبان منوها و ترجمهٔ داستان‌ها را انتخاب کن. داستان‌ها انگلیسی می‌مانند.</string>
+    <string name="first_language_english_note">منوها انگلیسی خواهند بود. زبان ترجمهٔ داستان را می‌توانی در تنظیمات انتخاب کنی.</string>
+    <string name="first_language_continue">ادامه به %1$s</string>
+    <string name="first_language_later">بعداً می‌توانی زبان را در تنظیمات تغییر دهی.</string>
+    <string name="first_language_suggested">زبان دستگاه تو</string>
+</resources>

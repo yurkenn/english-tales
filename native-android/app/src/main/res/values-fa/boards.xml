@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="board_group">بازی‌های متحرک</string>
+    <string name="board_badge">بازی کوچک</string>
+    <string name="board_undo">واگرد</string>
+    <string name="board_edit">ویرایش</string>
+    <string name="board_restart">شروع دوبارهٔ دور</string>
+    <string name="board_warning">از نو شروع می‌کنی؟ بهترین نتیجه‌ات می‌ماند.</string>
+    <string name="board_explain">برای هر کاری که بار اول درست انجام دهی یک ستاره بگیر.</string>
+    <string name="board_first">بار اول</string>
+    <string name="board_fixed">پس از تمرین</string>
+</resources>

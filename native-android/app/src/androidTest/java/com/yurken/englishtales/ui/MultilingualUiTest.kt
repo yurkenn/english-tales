@@ -69,7 +69,7 @@ class MultilingualUiTest {
                     assertFalse("$tag/$id/$number", localized.resources.getQuantityString(id, number, number).contains("%"))
                 assertTrue(localized.resources.getQuantityString(R.plurals.dictation_incorrect, number, number, "The cat sat.").contains("The cat sat."))
             }
-            assertEquals(if (tag in listOf("ar", "ur")) 1 else 0, localized.resources.configuration.layoutDirection)
+            assertEquals(if (tag in listOf("ar", "ur", "fa")) 1 else 0, localized.resources.configuration.layoutDirection)
         }
     }
 

@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="scene_story">داستان تعاملی</string>
+    <string name="scene_continue">ادامه</string>
+    <string name="scene_pause">مکث</string>
+    <string name="scene_resume">ادامه</string>
+    <string name="scene_replay">پخش دوبارهٔ صحنه</string>
+    <string name="scene_mute">بی‌صدا</string>
+    <string name="scene_unmute">روشن کردن صدا</string>
+    <string name="scene_again">دوباره بازی کن</string>
+    <string name="scene_done">تمام</string>
+    <string name="scene_you">تو</string>
+    <string name="today_scene">صحنهٔ امروز</string>
+</resources>

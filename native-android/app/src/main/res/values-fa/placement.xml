@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="placement_title">آزمون سریع سطح</string>
+    <string name="placement_entry">سطحم را با یک آزمون سریع پیدا کن</string>
+    <string name="placement_intro">۹ سؤال · حدود ۲ تا ۳ دقیقه</string>
+    <string name="placement_explanation">جمله‌های کوتاه انگلیسی می‌خوانی و پاسخ‌ها را انتخاب می‌کنی. سؤال‌هایی را که نمی‌دانی می‌توانی رد کنی؛ محدودیت زمانی نیست.</string>
+    <string name="placement_scope">نتیجه یک پیشنهاد برای شروع داستان‌های A1 تا B1 است. نتیجهٔ رسمی مهارت زبان نیست. پاسخ‌های شما از این دستگاه فرستاده نمی‌شوند.</string>
+    <string name="placement_start">شروع آزمون</string>
+    <string name="placement_manual">سطحم را خودم انتخاب می‌کنم</string>
+    <string name="placement_progress">سؤال ⁦%1$d / %2$d⁩</string>
+    <string name="placement_complete_sentence">جمله را کامل کن.</string>
+    <string name="placement_read_question">متن را بخوان و به سؤال پاسخ بده.</string>
+    <string name="placement_unknown">نمی‌دانم</string>
+    <string name="placement_next">سؤال بعدی</string>
+    <string name="placement_finish">دیدن پیشنهاد من</string>
+    <string name="placement_result">سطح پیشنهادی برای شروع: %1$s</string>
+    <string name="placement_result_description">می‌توانی با داستان‌های این سطح شروع کنی. اگر خیلی آسان یا سخت بودند، می‌توانی سطحت را در تنظیمات تغییر دهی.</string>
+    <string name="placement_score">%1$s سؤال: ⁦%2$d / 3⁩ درست</string>
+    <string name="placement_use">ادامه با %1$s</string>
+    <string name="placement_settings_hint">پس از انتخاب پیشنهاد، تغییرات را در تنظیمات ذخیره کنید تا سطحتان به‌روز شود.</string>
+    <string name="placement_cancel_title">از آزمون خارج می‌شوی؟</string>
+    <string name="placement_cancel_message">پاسخ‌های این تلاش حذف می‌شوند. سطح انتخابی شما تغییر نمی‌کند.</string>
+    <string name="placement_cancel_confirm">ترک آزمون</string>
+    <string name="placement_cancel_keep">بازگشت به آزمون</string>
+</resources>

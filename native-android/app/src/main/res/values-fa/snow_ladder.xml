@@ -1,0 +1,46 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="snow_badge">بازی تازه · زمستان</string>
+    <string name="snow_title">نردبان برفی</string>
+    <string name="snow_subtitle">یک حرف کلمهٔ بعدی را می‌سازد. تالی را به قله برسان!</string>
+    <string name="snow_pick">یک صعود انتخاب کن</string>
+    <string name="snow_stage">صعود %1$d</string>
+    <string name="snow_locked">قفل</string>
+    <string name="snow_change">یک حرف را عوض کن</string>
+    <string name="snow_add">یک حرف اضافه کن</string>
+    <string name="snow_drop">یک حرف را بردار</string>
+    <string name="snow_tap_change">روی حرفی که باید عوض شود ضربه بزن، بعد حرف تازه را انتخاب کن.</string>
+    <string name="snow_tap_gap">روی حرف‌ها ضربه بزن تا جای خالی جابه‌جا شود، بعد حرفی انتخاب کن.</string>
+    <string name="snow_tap_drop">روی حرفی که باید برداشته شود ضربه بزن.</string>
+    <string name="snow_blank">جعبهٔ خالی</string>
+    <string name="snow_hint">راهنما</string>
+    <string name="snow_flakes">دانه‌برف‌ها: %1$d</string>
+    <string name="snow_no_flakes">دانه‌برفی نمانده. صعودها را تمام کن تا بیشتر بگیری.</string>
+    <string name="snow_try_again">این یکی نه. سرنخ را دوباره بخوان.</string>
+    <string name="snow_summit">به قله رسیدی!</string>
+    <string name="snow_points">%1$d امتیاز</string>
+    <string name="snow_flakes_won">دانه‌برف‌های به‌دست‌آمده: %1$d</string>
+    <string name="snow_words">کلمه‌های این صعود</string>
+    <string name="snow_next">صعود بعدی</string>
+    <string name="snow_again">دوباره صعود کن</string>
+    <string name="snow_map">بازگشت به صعودها</string>
+    <string name="snow_lives">جان‌ها: %1$d</string>
+    <string name="snow_out">جانی نمانده!</string>
+    <string name="snow_left">گام‌ها تا قله: %1$d</string>
+    <string name="snow_watch">یک تبلیغ ببین و از این‌جا ادامه بده</string>
+    <string name="snow_go_on">از این‌جا ادامه بده</string>
+    <string name="snow_restart">از نو شروع کن</string>
+    <string name="snow_ad_loading">در حال آماده کردن تبلیغ…</string>
+    <string name="snow_ad_failed">تبلیغ باز نشد. کمی بعد دوباره امتحان کن یا از نو شروع کن.</string>
+    <string name="snow_lives_free">جان نامحدود</string>
+    <string name="snow_premium">جان نامحدود در نردبان برفی</string>
+    <string name="snow_ads_note">وقتی در بازی جانت تمام شود، خودت انتخاب می‌کنی که برای ادامه تبلیغ ببینی یا نه.</string>
+    <string name="snow_wrong_letter">جای درست، حرف غلط.</string>
+    <string name="snow_wrong_place">حرف درست، جای غلط.</string>
+    <string name="snow_wrong_both">حرف غلط و جای غلط.</string>
+    <string name="snow_life_lost">یک جان از دست رفت.</string>
+    <string name="snow_from_camp">از اردوگاه شروع کن · گام %1$d</string>
+    <string name="snow_camp">به یک اردوگاه رسیدی! اگر جانت تمام شود، از این‌جا شروع می‌کنی.</string>
+    <string name="snow_new_record">رکورد تازه!</string>
+    <string name="snow_record">رکورد تو: %1$d امتیاز</string>
+</resources>

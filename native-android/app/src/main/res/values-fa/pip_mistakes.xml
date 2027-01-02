@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="pip_game_badge">بازی تازه · زمستان</string>
+    <string name="pip_game_title">اشتباه پیپ</string>
+    <string name="pip_game_subtitle">پیپ اشتباه می‌گوید. اشتباه را پیدا کن و با تالی درستش کن!</string>
+    <string name="pip_says">پیپ می‌گوید:</string>
+    <string name="pip_listen">به پیپ گوش بده</string>
+    <string name="pip_find">پیپ اشتباه کرد! روی کلمهٔ غلط ضربه بزن.</string>
+    <string name="pip_fix">کدام درست است؟</string>
+    <string name="pip_try_again">این نه. دوباره امتحان کن!</string>
+    <string name="pip_correct">عالی، جملهٔ پیپ را درست کردی!</string>
+    <string name="pip_wrong">نه کاملاً، اما تالی توضیح می‌دهد:</string>
+    <string name="pip_rule_title">قاعدهٔ تالی</string>
+    <string name="pip_result_title">پیپ حالا بهتر حرف می‌زند!</string>
+    <string name="pip_play_again">دوباره بازی کن</string>
+    <string name="pip_back">بازگشت به بازی‌ها</string>
+    <string name="pip_rule_bored">-ed می‌گوید چه حسی دارید (I\'m bored). -ing می‌گوید چیزی چطور است (the film is boring).</string>
+    <string name="pip_rule_snowing">برای برف یک کلمه کافی است: It\'s snowing. نمی‌گوییم \"raining snow\".</string>
+    <string name="pip_rule_wish">در انگلیسی make a wish می‌گویند، نه do a wish.</string>
+    <string name="pip_rule_excited">اگر این حس را داری، بگو I\'m excited. I\'m exciting یعنی دیگران تو را هیجان‌انگیز می‌دانند.</string>
+    <string name="pip_rule_lend">Lend = برای مدتی دادن، borrow = برای مدتی گرفتن. \"Give me\" یعنی lend.</string>
+    <string name="pip_rule_funny">Fun = لذت‌بخش (یک فعالیت). Funny = خنده‌دار (یک شخص یا چیز).</string>
+    <string name="pip_rule_homework">می‌گوییم We do homework. Make برای ساختن چیزی است (make a cake).</string>
+    <string name="pip_rule_agree">Agree خودش فعل است، پس am لازم نیست: I agree.</string>
+    <string name="pip_rule_light">برای چراغ‌ها و دستگاه‌ها بگو turn on / turn off. Open برای در و پنجره است.</string>
+    <string name="pip_rule_tell">چیزی را به کسی گفتن: tell me a story. بعد از say بلافاصله شخص نمی‌آید.</string>
+    <string name="pip_rule_wait">بعد از wait پیش از چیزی که منتظرش هستی for می‌آید: wait for the bus.</string>
+    <string name="pip_rule_many">Many برای چیزهای شمردنی است (people, apples)؛ much برای چیزهای غیرشمردنی (water, time).</string>
+    <string name="pip_rule_listen">بعد از listen باید to بیاید، پیش از چیزی که می‌شنوی: listen to me, listen to music.</string>
+    <string name="pip_rule_age">در انگلیسی برای سن از be استفاده می‌شود: He is six years old. نه have.</string>
+</resources>

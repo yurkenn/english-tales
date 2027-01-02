@@ -133,7 +133,7 @@ internal object SceneParser : SceneJsonReader() {
         }
         val video = assets["video"]?.let {
             require(base == "art/" && it.string().matches(Regex("[a-zA-Z0-9_-]+[.]mp4")))
-            require(locales.size == 11 && locales.toSet() == setOf("tr", "es", "pt", "id", "ar", "vi", "hi", "ru", "bn", "ur", "th"))
+            require(locales.size == 12 && locales.toSet() == setOf("tr", "es", "pt", "id", "ar", "vi", "hi", "ru", "bn", "ur", "th", "fa"))
             SceneVideo(base + it.string(), file(assets.str("cover")), assets["durationMs"].int().also { ms -> require(ms > 0) })
         }
         val actors = if (video == null) actors(assets, ::file) else assets.entriesOf("characters") {

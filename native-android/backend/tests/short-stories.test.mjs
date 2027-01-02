@@ -6,7 +6,7 @@ const read=p=>JSON.parse(readFileSync(new URL(p,import.meta.url),'utf8'));
 const catalog=read('../../app/src/main/assets/catalog/v1.json');
 const dir=new URL('../content/drafts/stories/',import.meta.url);
 const drafts=readdirSync(dir).filter(f=>f.endsWith('.json')).map(f=>read('../content/drafts/stories/'+f));
-test('four short stories compile into complete 11-language documents without inventing human approval',()=>{
+test('four short stories compile into complete 12-language documents without inventing human approval',()=>{
   assert.equal(drafts.length,4);
   for(const draft of drafts){
     const doc=shortStoryDocument(draft,catalog);

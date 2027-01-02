@@ -9,7 +9,7 @@ import {readFile,writeFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 
 /** The languages that carry a tap glossary: the app's SupportLanguage codes except English itself. */
-export const languages=['tr','es-419','pt-BR','id','ar','vi','hi','ru','bn','ur','th'];
+export const languages=['tr','es-419','pt-BR','id','ar','vi','hi','ru','bn','ur','th','fa'];
 const source=lang=>new URL(`../content/glossary/${lang}.json`,import.meta.url);
 const asset=lang=>new URL(`../../app/src/main/assets/glossary/${lang}.json`,import.meta.url);
 

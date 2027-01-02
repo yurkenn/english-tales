@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="listen_mode">گوش بده و معنی را انتخاب کن</string>
+    <string name="listen_subtitle">به کلمهٔ انگلیسی گوش بده و معنی درست را پیدا کن.</string>
+    <string name="listen_preparing">در حال آماده کردن صدا…</string>
+    <string name="listen_unavailable">این دستگاه صدای انگلیسی ندارد. می‌توانید دادهٔ صدای انگلیسی را از تنظیمات ← دسترس‌پذیری ← خروجی متن به گفتار دانلود کنید.</string>
+    <string name="listen_instruction">گوش بده و معنی درست را انتخاب کن.</string>
+    <string name="listen_progress">کلمهٔ ⁦%1$d / %2$d⁩</string>
+    <string name="listen_play">گوش دادن به کلمه</string>
+    <string name="listen_replay">دوباره گوش بده</string>
+    <string name="listen_stop">توقف صدا</string>
+    <string name="listen_check">بررسی</string>
+    <string name="listen_correct">درست! کلمه‌ای که شنیدی: %1$s</string>
+    <string name="listen_incorrect">کلمه‌ای که شنیدی: %1$s (%2$s)</string>
+    <string name="listen_next">کلمهٔ بعدی</string>
+    <string name="listen_finish">دیدن نتیجه</string>
+    <string name="listen_exit">ترک تمرین</string>
+</resources>

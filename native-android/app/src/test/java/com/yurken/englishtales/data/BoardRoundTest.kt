@@ -17,7 +17,7 @@ class BoardRoundTest {
         for (folder in root.listFiles()!!.filter { it.isDirectory }) {
             val game = round(folder.name)
             assertEquals(folder.name, game.id)
-            assertEquals(setOf("tr","en","es","pt","id","ar","vi","hi","ru","bn","ur","th"), game.title.values.keys)
+            assertEquals(setOf("tr","en","es","pt","id","ar","vi","hi","ru","bn","ur","th","fa"), game.title.values.keys)
             for (file in game.files) assertTrue(file, folder.resolve("$file.webp").length() > 0)
             for (actor in game.actors.values) for (pose in listOf("neutral", "happy", "surprised"))
                 assertTrue(actor.name, scene.resolve(actor.image(pose)).length() > 0)

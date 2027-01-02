@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="dictation_mode">گوش بده و بنویس</string>
+    <string name="dictation_subtitle">جملهٔ داستان را همان‌طور که می‌شنوی بنویس</string>
+    <string name="dictation_instruction">جمله‌ای را که می‌شنوی بنویس</string>
+    <string name="dictation_field">جمله</string>
+    <string name="dictation_play">گوش دادن به جمله</string>
+    <string name="dictation_correct">درست! %1$s</string>
+    <plurals name="dictation_incorrect">
+        <item quantity="one">تعداد کلمه‌های متفاوت: %1$d. جملهٔ درست: %2$s</item>
+        <item quantity="other">تعداد کلمه‌های متفاوت: %1$d. جملهٔ درست: %2$s</item>
+    </plurals>
+</resources>

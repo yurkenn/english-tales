@@ -51,7 +51,7 @@ export function buildPilotPreview(catalog,scope,drafts,{requireReviewed=false}={
     for(const x of s.sentences)translationEntries(x.translations,x.turkish,x.id);
     for(const w of words)translationEntries(w.translations,w.translation,w.id);
     const languages=d.translationReadiness?.requiredLanguages;
-    const expected=['tr','es-419','pt-BR','id','ar','vi','hi','ru','bn','ur','th'];
+    const expected=['tr','es-419','pt-BR','id','ar','vi','hi','ru','bn','ur','th','fa'];
     requireValue(Array.isArray(languages)&&languages.length===expected.length&&new Set(languages).size===expected.length&&expected.every(l=>languages.includes(l))&&languages.every(validSupportLanguage),`Invalid support languages: ${id}`);
     for(const lang of languages)requireValue(Object.values(supportCompleteness(document,lang)).every(n=>n===0),`Incomplete translation: ${id}/${lang}`);
     const reviewedLanguages=d.translationReadiness.reviewedLanguages;

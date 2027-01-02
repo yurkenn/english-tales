@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <plurals name="festive_days_to_new_year">
+        <item quantity="one">%d روز تا سال نو</item>
+        <item quantity="other">%d روز تا سال نو</item>
+    </plurals>
+    <string name="festive_new_years_eve">سال نو امشب شروع می‌شود!</string>
+    <string name="festive_happy_new_year">سال نو %d مبارک!</string>
+</resources>

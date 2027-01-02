@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="reading_minutes">حدود %1$d دقیقه</string>
+    <plurals name="reading_minutes_description">
+        <item quantity="one">زمان تقریبی خواندن به دقیقه: %1$d</item>
+        <item quantity="other">زمان تقریبی خواندن به دقیقه: %1$d</item>
+    </plurals>
+    <string name="length_all">هر طولی</string>
+    <string name="length_short">کوتاه · حداکثر ۲ دقیقه</string>
+    <string name="length_medium">متوسط · ۳ تا ۵ دقیقه</string>
+    <string name="length_long">بلند · بیش از ۶ دقیقه</string>
+</resources>
